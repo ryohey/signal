@@ -22,7 +22,7 @@ export type IEventSource = EventSchedulerSource<PlayerEvent>
 
 export class Player {
   private scheduler: EventScheduler<PlayerEvent> | null = null
-  private interval: number | null = null
+  private interval: ReturnType<typeof setInterval> | null = null
 
   private readonly _currentTempo = new ObservableValue(DEFAULT_TEMPO)
   private readonly _currentTick = new ObservableValue(0)
@@ -59,7 +59,7 @@ export class Player {
     )
     this._isPlaying.set(true)
     this.output.activate()
-    this.interval = window.setInterval(() => this._onTimer(), TIMER_INTERVAL)
+    this.interval = setInterval(() => this._onTimer(), TIMER_INTERVAL)
     this.output.activate()
   }
 
