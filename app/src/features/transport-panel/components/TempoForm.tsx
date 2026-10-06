@@ -42,6 +42,7 @@ const TempoWrapper = styled.div`
 `
 
 export const TempoForm: FC = () => {
+  "use memo"
   const { tempo, changeTempo } = useTempoForm()
 
   return (

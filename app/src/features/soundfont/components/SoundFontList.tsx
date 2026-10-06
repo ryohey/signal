@@ -30,6 +30,7 @@ const Overlay = styled.div`
 `
 
 export const SoundFontList: FC = () => {
+  "use memo"
   const { files, selectedSoundFontId, load, removeSoundFont } = useSoundFont()
   const [isLoading, setIsLoading] = useState(false)
   const toast = useToast()
@@ -47,9 +48,8 @@ export const SoundFontList: FC = () => {
               await load(file.id)
             } catch (e) {
               toast.error((e as Error).message)
-            } finally {
-              setIsLoading(false)
             }
+            setIsLoading(false)
           }}
           onClickDelete={async () => {
             await removeSoundFont(file.id)
@@ -88,6 +88,7 @@ const SoundFontRow: FC<SoundFontRowProps> = ({
   onClick,
   onClickDelete,
 }) => {
+  "use memo"
   return (
     <RowWrapper>
       <RadioButton
