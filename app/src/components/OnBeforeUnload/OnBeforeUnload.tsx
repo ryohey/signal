@@ -4,6 +4,7 @@ import { useSong } from "../../hooks/useSong"
 import { useLocalization } from "../../localize/useLocalization"
 
 export const OnBeforeUnload = () => {
+  "use memo"
   const { getSong } = useSong()
   const localized = useLocalization()
 
