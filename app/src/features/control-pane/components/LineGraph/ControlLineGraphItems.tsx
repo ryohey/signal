@@ -1,5 +1,5 @@
 import { type Point, Rect } from "@signal-app/geometry"
-import { useCallback, useMemo } from "react"
+import { useMemo } from "react"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../../entities/ControlCoordTransform"
@@ -26,6 +26,7 @@ export const ControlLineGraphItems = ({
   circleRadius: number
   controlTransform: ControlCoordTransform
 }) => {
+  "use memo"
   const { selectedEventIds } = useControlPane()
   const { mouseMode } = usePianoRoll()
   const { scrollLeft } = useTickScroll()
@@ -40,25 +41,19 @@ export const ControlLineGraphItems = ({
     [items, circleRadius],
   )
 
-  const getLocal = useCallback(
-    (e: MouseEvent): Point => ({
-      x: e.offsetX + scrollLeft,
-      y: e.offsetY,
-    }),
-    [scrollLeft],
-  )
+  const getLocal = (e: MouseEvent): Point => ({
+    x: e.offsetX + scrollLeft,
+    y: e.offsetY,
+  })
 
-  const handleMouseDownItem = useCallback(
-    (e: MouseEvent, hitEventId: number) => {
-      if (mouseMode !== "selection") {
-        return
-      }
-      e.stopPropagation()
-      const local = getLocal(e)
-      dragSelectionGesture(e, hitEventId, local, controlTransform)
-    },
-    [mouseMode, dragSelectionGesture, getLocal, controlTransform],
-  )
+  const handleMouseDownItem = (e: MouseEvent, hitEventId: number) => {
+    if (mouseMode !== "selection") {
+      return
+    }
+    e.stopPropagation()
+    const local = getLocal(e)
+    dragSelectionGesture(e, hitEventId, local, controlTransform)
+  }
 
   return (
     <LineGraphItems
