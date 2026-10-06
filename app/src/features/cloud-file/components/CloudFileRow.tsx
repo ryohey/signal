@@ -58,6 +58,7 @@ export const CloudFileRow: FC<CloudFileRowProps> = ({
   onClick,
   dateType,
 }) => {
+  "use memo"
   const theme = useTheme()
   const toast = useToast()
   const localized = useLocalization()
