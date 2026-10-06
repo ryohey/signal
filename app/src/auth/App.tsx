@@ -6,6 +6,7 @@ import { themes } from "../theme/Theme"
 import { SignInPage } from "./SignInPage"
 
 export const App: FC = () => {
+  "use memo"
   return (
     <ThemeProvider theme={themes.dark}>
       <LocalizationContext.Provider value={{ language: null }}>
