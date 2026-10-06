@@ -1,5 +1,5 @@
 import { MenuHotKey as HotKey, MenuDivider, MenuItem } from "@signal-app/ui"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { EditMenuPortal } from "../../../../components/Navigation/EditMenuPortal"
 import { envString } from "../../../../localize/envString"
 import { Localized } from "../../../../localize/useLocalization"
@@ -18,6 +18,7 @@ import { usePianoRoll } from "../../hooks/usePianoRoll"
 import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
 
 export const PianoRollEditMenu: FC = () => {
+  "use memo"
   const { selectedNoteIds, setOpenTransposeDialog } = usePianoRoll()
   const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
   const copySelection = useCopySelection()
@@ -31,58 +32,58 @@ export const PianoRollEditMenu: FC = () => {
   const transposeSelection = useTransposeSelection()
   const anySelectedNotes = selectedNoteIds.length > 0
 
-  const onClickCut = useCallback(async () => {
+  const onClickCut = async () => {
     await copySelection()
     deleteSelection()
-  }, [copySelection, deleteSelection])
+  }
 
-  const onClickCopy = useCallback(async () => {
+  const onClickCopy = async () => {
     await copySelection()
-  }, [copySelection])
+  }
 
-  const onClickPaste = useCallback(async () => {
+  const onClickPaste = async () => {
     await pasteSelection()
-  }, [pasteSelection])
+  }
 
-  const onClickDelete = useCallback(() => {
+  const onClickDelete = () => {
     deleteSelection()
-  }, [deleteSelection])
+  }
 
-  const onClickSelectAll = useCallback(() => {
+  const onClickSelectAll = () => {
     selectAllNotes()
-  }, [selectAllNotes])
+  }
 
-  const onClickDuplicate = useCallback(() => {
+  const onClickDuplicate = () => {
     duplicateSelection()
-  }, [duplicateSelection])
+  }
 
-  const onClickSelectNextNote = useCallback(() => {
+  const onClickSelectNextNote = () => {
     selectNextNote()
-  }, [selectNextNote])
+  }
 
-  const onClickSelectPreviousNote = useCallback(() => {
+  const onClickSelectPreviousNote = () => {
     selectPreviousNote()
-  }, [selectPreviousNote])
+  }
 
-  const onClickQuantizeSelectedNotes = useCallback(() => {
+  const onClickQuantizeSelectedNotes = () => {
     quantizeSelectedNotes()
-  }, [quantizeSelectedNotes])
+  }
 
-  const onClickTransposeUpOctave = useCallback(() => {
+  const onClickTransposeUpOctave = () => {
     transposeSelection(12)
-  }, [transposeSelection])
+  }
 
-  const onClickTransposeDownOctave = useCallback(() => {
+  const onClickTransposeDownOctave = () => {
     transposeSelection(-12)
-  }, [transposeSelection])
+  }
 
-  const onClickTranspose = useCallback(() => {
+  const onClickTranspose = () => {
     setOpenTransposeDialog(true)
-  }, [setOpenTransposeDialog])
+  }
 
-  const onClickVelocity = useCallback(() => {
+  const onClickVelocity = () => {
     setOpenVelocityDialog(true)
-  }, [setOpenVelocityDialog])
+  }
 
   return (
     <EditMenuPortal>

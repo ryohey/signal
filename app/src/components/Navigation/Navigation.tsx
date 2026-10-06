@@ -3,12 +3,7 @@ import { Tooltip } from "@signal-app/ui"
 import Forum from "mdi-react/ForumIcon"
 import Help from "mdi-react/HelpCircleIcon"
 import Settings from "mdi-react/SettingsIcon"
-import React, {
-  type CSSProperties,
-  type FC,
-  type MouseEvent,
-  useCallback,
-} from "react"
+import React, { type CSSProperties, type FC, type MouseEvent } from "react"
 import { getPlatform, isRunningInElectron } from "../../helpers/platform"
 import { useRootView } from "../../hooks/useRootView"
 import { useRouter } from "../../hooks/useRouter"
@@ -89,48 +84,34 @@ export const IconStyle: CSSProperties = {
 }
 
 const _Navigation: FC = () => {
+  "use memo"
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
   const { path, setPath } = useRouter()
 
-  const onClickPianoRollTab = useCallback(
-    (e: MouseEvent) => {
-      e.preventDefault()
-      setPath("/track")
-    },
-    [setPath],
-  )
+  const onClickPianoRollTab = (e: MouseEvent) => {
+    e.preventDefault()
+    setPath("/track")
+  }
 
-  const onClickArrangeTab = useCallback(
-    (e: MouseEvent) => {
-      e.preventDefault()
-      setPath("/arrange")
-    },
-    [setPath],
-  )
+  const onClickArrangeTab = (e: MouseEvent) => {
+    e.preventDefault()
+    setPath("/arrange")
+  }
 
-  const onClickTempoTab = useCallback(
-    (e: MouseEvent) => {
-      e.preventDefault()
-      setPath("/tempo")
-    },
-    [setPath],
-  )
+  const onClickTempoTab = (e: MouseEvent) => {
+    e.preventDefault()
+    setPath("/tempo")
+  }
 
-  const onClickSettings = useCallback(
-    (e: MouseEvent) => {
-      e.preventDefault()
-      setOpenSettingDialog(true)
-    },
-    [setOpenSettingDialog],
-  )
+  const onClickSettings = (e: MouseEvent) => {
+    e.preventDefault()
+    setOpenSettingDialog(true)
+  }
 
-  const onClickHelp = useCallback(
-    (e: MouseEvent) => {
-      e.preventDefault()
-      setOpenHelpDialog(true)
-    },
-    [setOpenHelpDialog],
-  )
+  const onClickHelp = (e: MouseEvent) => {
+    e.preventDefault()
+    setOpenHelpDialog(true)
+  }
 
   return (
     <Container>

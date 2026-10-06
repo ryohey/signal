@@ -40,6 +40,7 @@ const _Option = styled.div`
 const Option: FC<
   PropsWithChildren<{ checked: boolean; onClick: () => void }>
 > = ({ checked, onClick, children }) => {
+  "use memo"
   return (
     <_Option className={checked ? "checked" : ""} onClick={onClick}>
       {children}
@@ -52,6 +53,7 @@ export const SelectBox = <T,>({
   selectedValue,
   onChange,
 }: SelectBoxProps<T>) => {
+  "use memo"
   const onKeyDown: React.KeyboardEventHandler<HTMLElement> = (e) => {
     const currentIndex = items.findIndex((item) => item.value === selectedValue)
 
