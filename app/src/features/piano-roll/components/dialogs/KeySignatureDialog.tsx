@@ -51,6 +51,7 @@ const _KeySignatureDialog: FC<KeySignatureDialogProps> = ({
   open,
   onOpenChange,
 }) => {
+  "use memo"
   const { keySignature, setKeySignature } = usePianoRoll()
   const onClose = () => onOpenChange(false)
 
