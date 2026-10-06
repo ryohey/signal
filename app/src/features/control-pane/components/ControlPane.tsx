@@ -17,6 +17,7 @@ export interface ControlPaneProps {
 }
 
 const VelocityGraph: FC<ControlPaneProps> = ({ axisWidth }) => {
+  "use memo"
   return (
     <VelocityEditorProvider>
       <ControlLayout
@@ -31,6 +32,7 @@ const ControllerGraph: FC<ControlPaneProps & { type: ValueEventType }> = ({
   axisWidth,
   type,
 }) => {
+  "use memo"
   const { mouseMode } = usePianoRoll()
   const { controlMode: mode } = useControlPane()
   const keyboardShortcutProps = useControlPaneKeyboardShortcut()
@@ -50,6 +52,7 @@ const ControllerGraph: FC<ControlPaneProps & { type: ValueEventType }> = ({
 }
 
 const ControlPaneWrapper: FC<ControlPaneProps> = (props) => {
+  "use memo"
   const { controlMode: mode } = useControlPane()
 
   switch (mode.type) {
