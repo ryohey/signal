@@ -10,7 +10,7 @@ import {
 import { range } from "lodash"
 import ChevronDoubleLeftIcon from "mdi-react/ChevronDoubleLeftIcon"
 import ChevronDoubleRightIcon from "mdi-react/ChevronDoubleRightIcon"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import { DraggableList } from "../../../../components/DraggableList/DraggableList"
 import { useRootView } from "../../../../hooks/useRootView"
 import { Localized } from "../../../../localize/useLocalization"
@@ -76,6 +76,7 @@ const InsertButton = styled(Button)`
 `
 
 export const ControlSettingDialog = () => {
+  "use memo"
   const { openControlSettingDialog: open, setOpenControlSettingDialog } =
     useRootView()
   const { controlModes, setControlModes } = useControlPane()
@@ -103,10 +104,7 @@ export const ControlSettingDialog = () => {
       selectedRightMode !== null && isEqualControlMode(mode, selectedRightMode),
   }))
 
-  const onClose = useCallback(
-    () => setOpenControlSettingDialog(false),
-    [setOpenControlSettingDialog],
-  )
+  const onClose = () => setOpenControlSettingDialog(false)
 
   const onClickAdd = () => {
     if (selectedRightMode) {
