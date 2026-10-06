@@ -71,6 +71,7 @@ export function QuantizePopup({
   onChangeDotted,
   trigger,
 }: QuantizePopupProps) {
+  "use memo"
   const prevValue = () => {
     const index = Math.max(values.indexOf(value) - 1, 0)
     return values[index]
