@@ -8,7 +8,7 @@ import {
   DialogTitle,
   RadioButton,
 } from "@signal-app/ui"
-import { type FC, useCallback, useEffect, useState } from "react"
+import { type FC, useEffect, useState } from "react"
 import { Localized } from "../../localize/useLocalization"
 import { StyledNumberInput } from "../ui/StyledNumberInput"
 
@@ -39,6 +39,7 @@ export const VelocityDialog: FC<VelocityDialogProps> = ({
   onClickOK,
   onClose,
 }) => {
+  "use memo"
   const [operationType, setOperationType] =
     useState<BatchUpdateOperation["type"]>("set")
   const [value, setValue] = useState(initialValue)
@@ -50,10 +51,10 @@ export const VelocityDialog: FC<VelocityDialogProps> = ({
     }
   }, [open])
 
-  const _onClickOK = useCallback(() => {
+  const _onClickOK = () => {
     onClickOK(value, operationType)
     onClose()
-  }, [value, operationType, onClickOK, onClose])
+  }
 
   return (
     <Dialog
