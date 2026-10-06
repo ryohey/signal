@@ -5,7 +5,7 @@ import {
   MenuDivider,
   MenuItem,
 } from "@signal-app/ui"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { envString } from "../../../localize/envString"
 import { Localized } from "../../../localize/useLocalization"
 import {
@@ -17,6 +17,7 @@ import {
 import { useControlPane } from "../hooks/useControlPane"
 
 export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
+  "use memo"
   const { handleClose } = props
   const { selectedEventIds, setValueDialogOpen } = useControlPane()
   const isEventSelected = selectedEventIds.length > 0
@@ -25,31 +26,31 @@ export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
   const duplicateControlSelection = useDuplicateControlSelection()
   const pasteControlSelection = usePasteControlSelection()
 
-  const onClickCut = useCallback(() => {
+  const onClickCut = () => {
     copyControlSelection()
     deleteControlSelection()
-  }, [copyControlSelection, deleteControlSelection])
+  }
 
-  const onClickCopy = useCallback(() => {
+  const onClickCopy = () => {
     copyControlSelection()
-  }, [copyControlSelection])
+  }
 
-  const onClickPaste = useCallback(() => {
+  const onClickPaste = () => {
     pasteControlSelection()
-  }, [pasteControlSelection])
+  }
 
-  const onClickDuplicate = useCallback(() => {
+  const onClickDuplicate = () => {
     duplicateControlSelection()
-  }, [duplicateControlSelection])
+  }
 
-  const onClickDelete = useCallback(() => {
+  const onClickDelete = () => {
     deleteControlSelection()
-  }, [deleteControlSelection])
+  }
 
-  const onClickSetValue = useCallback(() => {
+  const onClickSetValue = () => {
     setValueDialogOpen(true)
     handleClose()
-  }, [setValueDialogOpen, handleClose])
+  }
 
   return (
     <ContextMenu {...props}>

@@ -5,7 +5,7 @@ import {
   MenuDivider,
   MenuItem,
 } from "@signal-app/ui"
-import React, { type FC, useCallback } from "react"
+import React, { type FC } from "react"
 import { envString } from "../../../../localize/envString"
 import { Localized } from "../../../../localize/useLocalization"
 import {
@@ -21,6 +21,7 @@ import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDial
 
 export const PianoSelectionContextMenu: FC<ContextMenuProps> = React.memo(
   (props) => {
+    "use memo"
     const { selectedNoteIds, setOpenTransposeDialog } = usePianoRoll()
     const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
     const isNoteSelected = selectedNoteIds.length > 0
@@ -32,46 +33,46 @@ export const PianoSelectionContextMenu: FC<ContextMenuProps> = React.memo(
     const quantizeSelectedNotes = useQuantizeSelectedNotes()
     const transposeSelection = useTransposeSelection()
 
-    const onClickCut = useCallback(() => {
+    const onClickCut = () => {
       copySelection()
       deleteSelection()
-    }, [copySelection, deleteSelection])
+    }
 
-    const onClickCopy = useCallback(() => {
+    const onClickCopy = () => {
       copySelection()
-    }, [copySelection])
+    }
 
-    const onClickPaste = useCallback(() => {
+    const onClickPaste = () => {
       pasteSelection()
-    }, [pasteSelection])
+    }
 
-    const onClickDuplicate = useCallback(() => {
+    const onClickDuplicate = () => {
       duplicateSelection()
-    }, [duplicateSelection])
+    }
 
-    const onClickDelete = useCallback(() => {
+    const onClickDelete = () => {
       deleteSelection()
-    }, [deleteSelection])
+    }
 
-    const onClickOctaveUp = useCallback(() => {
+    const onClickOctaveUp = () => {
       transposeSelection(12)
-    }, [transposeSelection])
+    }
 
-    const onClickOctaveDown = useCallback(() => {
+    const onClickOctaveDown = () => {
       transposeSelection(-12)
-    }, [transposeSelection])
+    }
 
-    const onClickQuantize = useCallback(() => {
+    const onClickQuantize = () => {
       quantizeSelectedNotes()
-    }, [quantizeSelectedNotes])
+    }
 
-    const onClickTranspose = useCallback(() => {
+    const onClickTranspose = () => {
       setOpenTransposeDialog(true)
-    }, [setOpenTransposeDialog])
+    }
 
-    const onClickVelocity = useCallback(() => {
+    const onClickVelocity = () => {
       setOpenVelocityDialog(true)
-    }, [setOpenVelocityDialog])
+    }
 
     return (
       <ContextMenu {...props}>

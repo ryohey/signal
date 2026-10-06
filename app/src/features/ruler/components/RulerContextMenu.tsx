@@ -4,7 +4,7 @@ import {
   ContextMenuHotKey as HotKey,
   MenuItem,
 } from "@signal-app/ui"
-import React, { type FC, useCallback, useState } from "react"
+import React, { type FC, useState } from "react"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { envString } from "../../../localize/envString"
 import { Localized } from "../../../localize/useLocalization"
@@ -22,6 +22,7 @@ const _RulerContextMenu: FC<RulerContextMenuProps> = ({
   selectedTimeSignatureEventIds,
   ...props
 }) => {
+  "use memo"
   const { setLoopBegin, setLoopEnd } = usePlayer()
   const { removeTimeSignatures } = useRulerEditor()
   const addTimeSignature = useAddTimeSignature()
@@ -30,38 +31,35 @@ const _RulerContextMenu: FC<RulerContextMenuProps> = ({
 
   const isTimeSignatureSelected = selectedTimeSignatureEventIds.size > 0
 
-  const onClickAddTimeSignature = useCallback(() => {
+  const onClickAddTimeSignature = () => {
     setOpenTimeSignatureDialog(true)
-  }, [])
+  }
 
-  const onClickRemoveTimeSignature = useCallback(() => {
+  const onClickRemoveTimeSignature = () => {
     removeTimeSignatures(Array.from(selectedTimeSignatureEventIds))
-  }, [removeTimeSignatures, selectedTimeSignatureEventIds])
+  }
 
-  const onClickSetLoopStart = useCallback(() => {
+  const onClickSetLoopStart = () => {
     setLoopBegin(tick)
-  }, [tick, setLoopBegin])
+  }
 
-  const onClickSetLoopEnd = useCallback(() => {
+  const onClickSetLoopEnd = () => {
     setLoopEnd(tick)
-  }, [tick, setLoopEnd])
+  }
 
-  const closeOpenTimeSignatureDialog = useCallback(() => {
+  const closeOpenTimeSignatureDialog = () => {
     setOpenTimeSignatureDialog(false)
-  }, [])
+  }
 
-  const _addTimeSignature = useCallback(
-    ({
-      numerator,
-      denominator,
-    }: {
-      numerator: number
-      denominator: number
-    }) => {
-      addTimeSignature(tick, numerator, denominator)
-    },
-    [tick, addTimeSignature],
-  )
+  const _addTimeSignature = ({
+    numerator,
+    denominator,
+  }: {
+    numerator: number
+    denominator: number
+  }) => {
+    addTimeSignature(tick, numerator, denominator)
+  }
 
   return (
     <>

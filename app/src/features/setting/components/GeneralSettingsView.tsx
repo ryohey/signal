@@ -6,7 +6,7 @@ import {
   Label,
   Select,
 } from "@signal-app/ui"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import {
   type Language,
   Localized,
@@ -22,6 +22,7 @@ interface LanguageItem {
 }
 
 const LanguageSelect: FC = () => {
+  "use memo"
   const { language, setLanguage } = useSettings()
   const currentLanguage = useCurrentLanguage()
   const items: LanguageItem[] = [
@@ -51,6 +52,7 @@ const LanguageSelect: FC = () => {
 }
 
 const ThemeSelect: FC = () => {
+  "use memo"
   const { themeType, setThemeType } = useSettings()
   return (
     <Label>
@@ -71,13 +73,11 @@ const ThemeSelect: FC = () => {
 }
 
 const ShowNoteLabelCheckbox: FC = () => {
+  "use memo"
   const { showNoteLabels, setShowNoteLabels } = useSettings()
-  const onCheckedChange = useCallback(
-    (checked: boolean) => {
-      setShowNoteLabels(checked)
-    },
-    [setShowNoteLabels],
-  )
+  const onCheckedChange = (checked: boolean) => {
+    setShowNoteLabels(checked)
+  }
 
   return (
     <Checkbox
@@ -105,6 +105,7 @@ const SectionContent = styled.div`
 `
 
 export const GeneralSettingsView: FC = () => {
+  "use memo"
   return (
     <>
       <DialogSectionTitle>

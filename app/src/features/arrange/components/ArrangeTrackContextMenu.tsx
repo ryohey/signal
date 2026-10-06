@@ -8,6 +8,7 @@ import { useDuplicateTrack } from "../hooks/useDuplicateTrack"
 import { useInsertTrack } from "../hooks/useInsertTrack"
 
 export const ArrangeTrackContextMenu: FC<ContextMenuProps> = (props) => {
+  "use memo"
   const { selectedTrackIndex, selectedTrackId } = useArrangeView()
   const trackCount = useArrangeTrackCount()
   const insertTrack = useInsertTrack()
