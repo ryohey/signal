@@ -7,6 +7,7 @@ import { Localized } from "../../localize/useLocalization"
 import { FileInput } from "./LegacyFileMenu"
 
 export const CloudFileMenu: FC = () => {
+  "use memo"
   const { cloudSongId, isSaved } = useSong()
   const isCloudSaved = cloudSongId !== null
   const {
