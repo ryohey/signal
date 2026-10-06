@@ -61,6 +61,7 @@ const Content = styled.div`
 `
 
 const SeverityIcon: FC<{ severity: ToastSeverity }> = ({ severity }) => {
+  "use memo"
   const theme = useTheme()
   const fill = colorForSeverity(severity, theme)
   switch (severity) {
@@ -78,6 +79,7 @@ const SeverityIcon: FC<{ severity: ToastSeverity }> = ({ severity }) => {
 const exitDuration = 5000
 
 export const Toast: FC<ToastProps> = ({ message, severity, onExited }) => {
+  "use memo"
   const [show, setShow] = useState(true)
 
   useEffect(() => {
