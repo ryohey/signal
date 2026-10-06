@@ -14,7 +14,7 @@ import {
   VisuallyHidden,
 } from "@signal-app/ui"
 import type { ProgramChangeEvent } from "midifile-ts"
-import React, { type FC, useCallback } from "react"
+import React, { type FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { InstrumentName } from "../../track-list/components/InstrumentName"
 import { useInstrumentBrowser } from "../hooks/useInstrumentBrowser"
@@ -77,6 +77,7 @@ const InstrumentBrowserContent: FC<
     onClose: () => void
   }
 > = ({ trackId, targetEvent, showInsertButton = false, onClose }) => {
+  "use memo"
   const {
     programNumber,
     isRhythmTrack,
@@ -90,10 +91,8 @@ const InstrumentBrowserContent: FC<
     deleteTargetEvent,
   } = useInstrumentBrowser(trackId, targetEvent)
 
-  const handleChangeRhythmTrack = useCallback(
-    (state: CheckedState) => changeRhythmTrack(state === true),
-    [changeRhythmTrack],
-  )
+  const handleChangeRhythmTrack = (state: CheckedState) =>
+    changeRhythmTrack(state === true)
 
   const categoryOptions = categoryFirstProgramEvents.map((preset, i) => ({
     value: i,
@@ -109,20 +108,20 @@ const InstrumentBrowserContent: FC<
     label: <InstrumentName programNumber={p} isRhythmTrack={isRhythmTrack} />,
   }))
 
-  const handleClickOK = useCallback(() => {
+  const handleClickOK = () => {
     applyInstrument()
     onClose()
-  }, [applyInstrument, onClose])
+  }
 
-  const handleClickInsert = useCallback(() => {
+  const handleClickInsert = () => {
     insertInstrumentAtCurrentPosition()
     onClose()
-  }, [insertInstrumentAtCurrentPosition, onClose])
+  }
 
-  const handleClickDelete = useCallback(() => {
+  const handleClickDelete = () => {
     deleteTargetEvent()
     onClose()
-  }, [deleteTargetEvent, onClose])
+  }
 
   return (
     <>

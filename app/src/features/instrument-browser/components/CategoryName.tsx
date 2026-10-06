@@ -3,6 +3,7 @@ import { Localized } from "../../../localize/useLocalization"
 import { categoryEmojis, getCategoryIndex } from "../../../midi/GM"
 
 const CategoryName: FC<{ programNumber: number }> = ({ programNumber }) => {
+  "use memo"
   switch (getCategoryIndex(programNumber)) {
     case 0:
       return <Localized name="Piano" />
@@ -43,6 +44,7 @@ const CategoryName: FC<{ programNumber: number }> = ({ programNumber }) => {
 export const FancyCategoryName: FC<{ programNumber: number }> = ({
   programNumber,
 }) => {
+  "use memo"
   const emoji = categoryEmojis[getCategoryIndex(programNumber)]
   return (
     <>
@@ -52,6 +54,7 @@ export const FancyCategoryName: FC<{ programNumber: number }> = ({
 }
 
 export const DrumKitCategoryName: FC = () => {
+  "use memo"
   return (
     <>
       🥁 <Localized name="Drum Kits" />
