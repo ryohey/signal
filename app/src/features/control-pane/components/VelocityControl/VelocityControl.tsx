@@ -21,6 +21,7 @@ const PianoVelocityControl: FC<PianoVelocityControlProps> = ({
   height,
   axisWidth,
 }: PianoVelocityControlProps) => {
+  "use memo"
   return (
     <Parent>
       <GraphAxis

@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import type { TrackEventOf } from "@signal-app/core"
 import type { ProgramChangeEvent } from "midifile-ts"
-import { type FC, useCallback, useMemo, useState } from "react"
+import { type FC, useMemo, useState } from "react"
 import type { TickTransform } from "../../../entities/transform/TickTransform"
 import { observeDrag2 } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -40,6 +40,7 @@ export const InstrumentMark: FC<{
   event: TrackEventOf<ProgramChangeEvent>
   transform: TickTransform
 }> = ({ event, transform }) => {
+  "use memo"
   const style = useMemo(() => {
     return {
       left: transform.getX(event.tick),
@@ -51,42 +52,36 @@ export const InstrumentMark: FC<{
   const { pushHistory } = useHistory()
   const { quantizeRound } = useQuantizer()
 
-  const handleDoubleClick = useCallback(() => {
+  const handleDoubleClick = () => {
     setIsOpenInstrumentBrowser(true)
-  }, [])
+  }
 
-  const handleContextMenu = useCallback(
-    (e: React.MouseEvent) => {
-      e.preventDefault()
-      removeEvents([event.id])
-    },
-    [event.id, removeEvents],
-  )
+  const handleContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault()
+    removeEvents([event.id])
+  }
 
-  const handleMouseDown = useCallback(
-    (e: React.MouseEvent) => {
-      if (e.button !== 0) {
-        return
-      }
-      e.stopPropagation()
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0) {
+      return
+    }
+    e.stopPropagation()
 
-      const startTick = event.tick
-      let isChanged = false
+    const startTick = event.tick
+    let isChanged = false
 
-      observeDrag2(e.nativeEvent, {
-        onMouseMove: (_e, delta) => {
-          if (!isChanged) {
-            isChanged = true
-            pushHistory()
-          }
-          const deltaTick = transform.getTick(delta.x)
-          const newTick = Math.max(0, quantizeRound(startTick + deltaTick))
-          updateEvent(event.id, { tick: newTick })
-        },
-      })
-    },
-    [event.id, event.tick, transform, updateEvent, pushHistory, quantizeRound],
-  )
+    observeDrag2(e.nativeEvent, {
+      onMouseMove: (_e, delta) => {
+        if (!isChanged) {
+          isChanged = true
+          pushHistory()
+        }
+        const deltaTick = transform.getTick(delta.x)
+        const newTick = Math.max(0, quantizeRound(startTick + deltaTick))
+        updateEvent(event.id, { tick: newTick })
+      },
+    })
+  }
 
   return (
     <>
