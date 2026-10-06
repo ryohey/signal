@@ -50,6 +50,7 @@ export const Notes: FC<NotesProps> = ({ zIndex }) => {
 - Opt in per component after confirming it follows the Rules of React.
 - If an opted-in component cannot be compiled, a `[react-compiler]` warning is printed by Vite and the component stays uncompiled.
 - Use `"use no memo"` to temporarily exclude a component while debugging.
+- The compiler treats property reads as side-effect free and removes unused ones. Do not rely on bare reads such as `void el.offsetWidth` to force a reflow inside compiled code; call a method such as `el.getBoundingClientRect()` instead.
 
 ## Related Documents
 

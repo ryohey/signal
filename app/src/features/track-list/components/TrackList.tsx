@@ -13,6 +13,7 @@ const List = styled.div`
 `
 
 export const TrackList: FC = () => {
+  "use memo"
   const { moveTrack, trackIds } = useTrackList()
 
   return (

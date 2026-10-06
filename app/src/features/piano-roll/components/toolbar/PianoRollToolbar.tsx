@@ -20,6 +20,7 @@ const FlexibleSpacer = styled.div`
 `
 
 export const PianoRollToolbar: FC = () => {
+  "use memo"
   return (
     <Toolbar>
       <TrackListMenuButton />

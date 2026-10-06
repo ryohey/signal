@@ -5,13 +5,7 @@ import Headset from "mdi-react/HeadphonesIcon"
 import Layers from "mdi-react/LayersIcon"
 import VolumeUp from "mdi-react/VolumeHighIcon"
 import VolumeOff from "mdi-react/VolumeOffIcon"
-import React, {
-  type FC,
-  type MouseEventHandler,
-  useCallback,
-  useRef,
-  useState,
-} from "react"
+import React, { type FC, type MouseEventHandler, useRef, useState } from "react"
 import { useSelectTrack } from "../../../actions"
 import { useContextMenu } from "../../../hooks/useContextMenu"
 import { useRouter } from "../../../hooks/useRouter"
@@ -178,6 +172,7 @@ const ControlButton = styled.div`
 `
 
 const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
+  "use memo"
   const { selectedTrackId, notGhostTrackIds } = usePianoRoll()
   const {
     channel,
@@ -201,63 +196,56 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
   const [isDialogOpened, setDialogOpened] = useState(false)
   const [isInstrumentBrowserOpen, setInstrumentBrowserOpen] = useState(false)
 
-  const onDoubleClickIcon = useCallback(() => {
+  const onDoubleClickIcon = () => {
     if (isConductorTrack) {
       return
     }
     setInstrumentBrowserOpen(true)
-  }, [isConductorTrack])
+  }
 
-  const onClickMute: MouseEventHandler = useCallback(
-    (e) => {
-      e.stopPropagation()
-      toggleMuteTrack(trackId)
-    },
-    [trackId, toggleMuteTrack],
-  )
+  const onClickMute: MouseEventHandler = (e) => {
+    e.stopPropagation()
+    toggleMuteTrack(trackId)
+  }
 
-  const onClickSolo: MouseEventHandler = useCallback(
-    (e) => {
-      e.stopPropagation()
-      toggleSoloTrack(trackId)
-    },
-    [trackId, toggleSoloTrack],
-  )
+  const onClickSolo: MouseEventHandler = (e) => {
+    e.stopPropagation()
+    toggleSoloTrack(trackId)
+  }
 
-  const onClickGhostTrack: MouseEventHandler = useCallback(
-    (e) => {
-      e.stopPropagation()
-      if (e.nativeEvent.altKey) {
-        toggleAllGhostTracks()
-      } else {
-        toggleGhostTrack(trackId)
-      }
-    },
-    [trackId, toggleAllGhostTracks, toggleGhostTrack],
-  )
+  const onClickGhostTrack: MouseEventHandler = (e) => {
+    e.stopPropagation()
+    if (e.nativeEvent.altKey) {
+      toggleAllGhostTracks()
+    } else {
+      toggleGhostTrack(trackId)
+    }
+  }
 
-  const onSelectTrack = useCallback(() => {
+  const onSelectTrack = () => {
     setPath("/track")
     selectTrack(trackId)
-  }, [trackId, selectTrack, setPath])
+  }
 
-  const onClickChannel = useCallback(() => {
+  const onClickChannel = () => {
     setDialogOpened(true)
-  }, [])
+  }
 
   const midiIndicatorRef = useRef<HTMLDivElement>(null)
 
-  const onActivity = useCallback(() => {
+  const onActivity = () => {
     const el = midiIndicatorRef.current
     if (!el) {
       return
     }
     // Restart the CSS animation by removing the data-active attribute,
     // forcing a reflow, then re-adding it.
+    // Use a method call for the reflow: React Compiler drops unused property
+    // reads such as `void el.offsetWidth`.
     el.removeAttribute("data-active")
-    void el.offsetWidth
+    el.getBoundingClientRect()
     el.setAttribute("data-active", "true")
-  }, [])
+  }
 
   useMIDIActivity(trackId, onActivity)
 

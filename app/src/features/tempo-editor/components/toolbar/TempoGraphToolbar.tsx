@@ -18,6 +18,7 @@ const FlexibleSpacer = styled.div`
 `
 
 export const TempoGraphToolbar: FC = () => {
+  "use memo"
   return (
     <Toolbar>
       <Title>
