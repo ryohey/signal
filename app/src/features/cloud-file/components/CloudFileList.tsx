@@ -73,6 +73,7 @@ const Header = styled.div`
 `
 
 export const CloudFileList = () => {
+  "use memo"
   const {
     isLoading,
     dateType,
