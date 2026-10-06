@@ -33,6 +33,7 @@ const labelFormatterForType =
 
 export const ValueEventGraph: FC<ValueEventGraphProps> = React.memo(
   ({ width, height, type, axisWidth }) => {
+    "use memo"
     const axis = useMemo(() => axisForType(type), [type])
     const maxValue = useMemo(() => maxValueForType(type), [type])
     const labelFormatter = useMemo(() => labelFormatterForType(type), [type])

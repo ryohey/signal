@@ -19,6 +19,8 @@ export interface LineGraphProps {
   axisLabelFormatter?: (value: number) => string
 }
 
+const defaultValueFormatter = (v: number) => v.toString()
+
 const LineGraph = ({
   maxValue,
   width,
@@ -27,8 +29,9 @@ const LineGraph = ({
   circleRadius = 4,
   axis,
   axisWidth,
-  axisLabelFormatter = (v) => v.toString(),
+  axisLabelFormatter = defaultValueFormatter,
 }: LineGraphProps) => {
+  "use memo"
   const createOrUpdateControlEventsValue = useCreateOrUpdateControlEventsValue()
 
   return (

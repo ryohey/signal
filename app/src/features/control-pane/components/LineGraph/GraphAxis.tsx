@@ -33,13 +33,11 @@ export interface GraphAxisProps {
   onClick: (value: number) => void
 }
 
+const defaultValueFormatter = (v: number) => v.toString()
+
 export const GraphAxis: FC<GraphAxisProps> = React.memo(
-  ({
-    width,
-    values,
-    valueFormatter = (v: number) => v.toString(),
-    onClick,
-  }) => {
+  ({ width, values, valueFormatter = defaultValueFormatter, onClick }) => {
+    "use memo"
     return (
       <Parent style={{ width }}>
         <Values>
