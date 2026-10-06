@@ -27,6 +27,7 @@ const ChannelSelect: FC<{
   channel: number | undefined
   onChange: (channel: number) => void
 }> = ({ channel, onChange }) => {
+  "use memo"
   return (
     <Select
       value={channel}
@@ -54,6 +55,7 @@ export const TrackDialog: FC<TrackDialogProps> = ({
   open,
   onClose,
 }) => {
+  "use memo"
   const setName = useSetTrackName(trackId)
   const { name, channel, setChannel } = useTrack(trackId)
   const [_name, _setName] = useState(name)
