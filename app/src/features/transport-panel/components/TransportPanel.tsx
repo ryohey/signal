@@ -52,6 +52,7 @@ const TimestampText = styled.div`
 `
 
 const Timestamp: FC = () => {
+  "use memo"
   const { currentMBTTime } = useTransportPanel()
   return <TimestampText>{currentMBTTime}</TimestampText>
 }
@@ -69,6 +70,7 @@ export const Right = styled.div`
 `
 
 export const TransportPanel: FC = () => {
+  "use memo"
   const {
     rewindOneBar,
     fastForwardOneBar,
