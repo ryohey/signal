@@ -31,6 +31,7 @@ const Input = styled.input`
 `
 
 export const TrackNameInput: FC = () => {
+  "use memo"
   const { selectedTrackId } = usePianoRoll()
   const { name } = useTrack(selectedTrackId)
   const setName = useSetTrackName(selectedTrackId)

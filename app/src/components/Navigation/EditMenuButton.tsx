@@ -5,6 +5,7 @@ import { EditMenu } from "./EditMenu"
 import { Tab } from "./Navigation"
 
 export const EditMenuButton: FC = () => {
+  "use memo"
   return (
     <EditMenu
       trigger={

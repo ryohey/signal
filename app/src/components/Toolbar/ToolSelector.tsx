@@ -4,7 +4,7 @@ import {
   ToolbarButtonGroupItem,
   Tooltip,
 } from "@signal-app/ui"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import PencilIcon from "../../images/icons/pencil.svg"
 import SelectionIcon from "../../images/icons/selection.svg"
 import { Localized } from "../../localize/useLocalization"
@@ -27,10 +27,11 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
   mouseMode,
   onSelect,
 }) => {
+  "use memo"
   return (
     <ButtonGroup>
       <ToolbarButtonGroupItem
-        onMouseDown={useCallback(() => onSelect("pencil"), [onSelect])}
+        onMouseDown={() => onSelect("pencil")}
         selected={mouseMode === "pencil"}
       >
         <Tooltip
@@ -53,7 +54,7 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
         </Tooltip>
       </ToolbarButtonGroupItem>
       <ToolbarButtonGroupItem
-        onMouseDown={useCallback(() => onSelect("selection"), [onSelect])}
+        onMouseDown={() => onSelect("selection")}
         selected={mouseMode === "selection"}
       >
         <Tooltip

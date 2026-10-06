@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import { ToolbarButton, Tooltip } from "@signal-app/ui"
 import KeyboardTab from "mdi-react/KeyboardTabIcon"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { useTickScroll } from "../../hooks/useTickScroll"
 import { Localized } from "../../localize/useLocalization"
 
@@ -19,13 +19,11 @@ const AutoScrollButtonContent: FC<AutoScrollButtonProps> = ({
   onClick,
   selected,
 }) => {
-  const onMouseDown = useCallback(
-    (e: React.MouseEvent) => {
-      e.preventDefault()
-      onClick()
-    },
-    [onClick],
-  )
+  "use memo"
+  const onMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault()
+    onClick()
+  }
   return (
     <Tooltip title={<Localized name="auto-scroll" />}>
       <ToolbarButton onMouseDown={onMouseDown} selected={selected}>
@@ -36,12 +34,10 @@ const AutoScrollButtonContent: FC<AutoScrollButtonProps> = ({
 }
 
 export const AutoScrollButton: FC = () => {
+  "use memo"
   const { autoScroll, setAutoScroll } = useTickScroll()
 
-  const onClickAutoScroll = useCallback(
-    () => setAutoScroll((prev) => !prev),
-    [setAutoScroll],
-  )
+  const onClickAutoScroll = () => setAutoScroll((prev) => !prev)
 
   return (
     <AutoScrollButtonContent
