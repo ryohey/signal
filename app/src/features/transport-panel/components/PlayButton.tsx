@@ -26,6 +26,7 @@ export interface PlayButtonProps {
 }
 
 export const PlayButton: FC<PlayButtonProps> = ({ onMouseDown, isPlaying }) => {
+  "use memo"
   return (
     <Tooltip
       title={
