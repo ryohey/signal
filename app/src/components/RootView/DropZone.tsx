@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import { type FC, type PropsWithChildren, useCallback } from "react"
+import type { FC, PropsWithChildren } from "react"
 import { useSetSong } from "../../actions"
 import { songFromFile } from "../../actions/file"
 import { useSong } from "../../hooks/useSong"
@@ -14,28 +14,26 @@ const Container = styled.div`
 `
 
 export const DropZone: FC<PropsWithChildren> = ({ children }) => {
+  "use memo"
   const { isSaved } = useSong()
   const localized = useLocalization()
   const setSong = useSetSong()
 
-  const onDragOver = useCallback((e: React.DragEvent) => {
+  const onDragOver = (e: React.DragEvent) => {
     e.preventDefault()
-  }, [])
+  }
 
-  const onDrop = useCallback(
-    async (e: React.DragEvent) => {
-      e.preventDefault()
-      const file = e.dataTransfer.files[0]
-      if (file.type !== "audio/midi" && file.type !== "audio/mid") {
-        return
-      }
-      if (isSaved || confirm(localized["confirm-open"])) {
-        const newSong = await songFromFile(file)
-        setSong(newSong)
-      }
-    },
-    [isSaved, setSong, localized],
-  )
+  const onDrop = async (e: React.DragEvent) => {
+    e.preventDefault()
+    const file = e.dataTransfer.files[0]
+    if (file.type !== "audio/midi" && file.type !== "audio/mid") {
+      return
+    }
+    if (isSaved || confirm(localized["confirm-open"])) {
+      const newSong = await songFromFile(file)
+      setSong(newSong)
+    }
+  }
 
   return (
     <Container onDrop={onDrop} onDragOver={onDragOver}>

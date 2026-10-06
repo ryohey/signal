@@ -42,6 +42,7 @@ export const NumberPicker: FC<NumberPickerProps> = ({
   className,
   onChange,
 }) => {
+  "use memo"
   function handleWheel(e: React.WheelEvent) {
     onChange(e.deltaY < 0 ? prevValue() : nextValue())
   }
