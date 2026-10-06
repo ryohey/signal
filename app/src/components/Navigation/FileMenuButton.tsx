@@ -3,7 +3,7 @@ import { Menu, MenuDivider, MenuItem, SubMenu } from "@signal-app/ui"
 import ChevronRight from "mdi-react/ChevronRightIcon"
 import CloudOutlined from "mdi-react/CloudOutlineIcon"
 import KeyboardArrowDown from "mdi-react/KeyboardArrowDownIcon"
-import { type FC, useCallback, useState } from "react"
+import { type FC, useState } from "react"
 import { hasFSAccess } from "../../actions/file"
 import { useExport } from "../../features/export/hooks/useExport"
 import { useAuth } from "../../hooks/useAuth"
@@ -15,19 +15,20 @@ import { LegacyFileMenu } from "./LegacyFileMenu"
 import { Tab } from "./Navigation"
 
 export const FileMenuButton: FC = () => {
+  "use memo"
   const { authUser: user } = useAuth()
   const { setOpenSignInDialog } = useRootView()
   const { exportSong } = useExport()
   const theme = useTheme()
   const [isOpen, setOpen] = useState(false)
 
-  const onClickExportWav = useCallback(() => {
+  const onClickExportWav = () => {
     exportSong("WAV")
-  }, [exportSong])
+  }
 
-  const onClickExportMp3 = useCallback(() => {
+  const onClickExportMp3 = () => {
     exportSong("MP3")
-  }, [exportSong])
+  }
 
   return (
     <Menu
