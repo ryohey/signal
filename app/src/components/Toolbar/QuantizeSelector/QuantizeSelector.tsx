@@ -6,7 +6,7 @@ import {
 } from "@signal-app/ui"
 import FiberManualRecord from "mdi-react/FiberManualRecordIcon"
 import MusicNote from "mdi-react/MusicNoteIcon"
-import React, { type FC, useCallback } from "react"
+import React, { type FC } from "react"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { Localized } from "../../../localize/useLocalization"
 import { QuantizePopup } from "./QuantizePopup"
@@ -70,6 +70,7 @@ export interface QuantizeSelectorProps {
 
 const QuantizeSelectorContent = React.memo(
   ({ value, enabled, onSelect, onClickSwitch }: QuantizeSelectorProps) => {
+    "use memo"
     // 整数ではなく 1.5 をかけると整数になるとき付点
     // When it is not integer and multiply 1.5 becomes integer, it becomes a dotted note
 
@@ -126,12 +127,13 @@ const QuantizeSelectorContent = React.memo(
 )
 
 export const QuantizeSelector: FC = () => {
+  "use memo"
   const { quantize, setQuantize, isQuantizeEnabled, setIsQuantizeEnabled } =
     useQuantizer()
 
-  const onClickQuantizeSwitch = useCallback(() => {
+  const onClickQuantizeSwitch = () => {
     setIsQuantizeEnabled((prev) => !prev)
-  }, [setIsQuantizeEnabled])
+  }
 
   return (
     <QuantizeSelectorContent

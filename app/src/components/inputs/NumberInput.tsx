@@ -26,6 +26,7 @@ export const NumberInput: FC<NumberInputProps> = ({
   style,
   className,
 }) => {
+  "use memo"
   return (
     <NumericFormat
       // @ts-expect-error - React 19 type compatibility issue with react-number-format

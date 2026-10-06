@@ -21,6 +21,7 @@ const UserCardWrapper = styled.div`
 `
 
 const UserCard = () => {
+  "use memo"
   const { authUser: user } = useAuth()
 
   if (user === null) {
@@ -46,6 +47,7 @@ const DeleteButton = styled(Button)`
 `
 
 export const UserSettingsDialog: FC = () => {
+  "use memo"
   const {
     openUserSettingsDialog,
     setOpenUserSettingsDialog,
