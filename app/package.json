@@ -103,6 +103,7 @@
     "@types/web-bluetooth": "catalog:",
     "@types/wicg-file-system-access": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "babel-plugin-react-compiler": "catalog:",
     "concurrently": "catalog:",
     "jsdom": "catalog:",
     "typescript": "catalog:",

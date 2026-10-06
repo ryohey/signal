@@ -35,6 +35,22 @@ Each feature in `src/features` should:
 - Depend on stable package interfaces.
 - Avoid direct imports of core internal state implementation details.
 
+## React Compiler
+
+React Compiler is enabled in opt-in mode (`compilationMode: "annotation"`, configured in `reactCompiler.mts`).
+Only components and hooks that contain the `"use memo"` directive are compiled:
+
+```tsx
+export const Notes: FC<NotesProps> = ({ zIndex }) => {
+  "use memo"
+  // ...
+}
+```
+
+- Opt in per component after confirming it follows the Rules of React.
+- If an opted-in component cannot be compiled, a `[react-compiler]` warning is printed by Vite and the component stays uncompiled.
+- Use `"use no memo"` to temporarily exclude a component while debugging.
+
 ## Related Documents
 
 - `../README.md`
