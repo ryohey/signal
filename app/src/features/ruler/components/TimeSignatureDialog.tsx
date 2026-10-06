@@ -40,6 +40,7 @@ const _TimeSignatureDialog: FC<TimeSignatureDialogProps> = ({
   onClose,
   onClickOK,
 }) => {
+  "use memo"
   const [numerator, setNumerator] = useState(initialNumerator)
   const [denominator, setDenominator] = useState(initialDenominator)
 
