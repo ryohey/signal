@@ -1,18 +1,16 @@
 import { useToast } from "dialog-hooks"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { useRootView } from "../../hooks/useRootView"
 import { useLocalization } from "../../localize/useLocalization"
 import { SignInDialogContent } from "./SignInDialogContent"
 
 export const SignInDialog: FC = () => {
+  "use memo"
   const { openSignInDialog, setOpenSignInDialog } = useRootView()
   const toast = useToast()
   const localized = useLocalization()
 
-  const onClose = useCallback(
-    () => setOpenSignInDialog(false),
-    [setOpenSignInDialog],
-  )
+  const onClose = () => setOpenSignInDialog(false)
 
   const signInSuccessWithAuthResult = async () => {
     setOpenSignInDialog(false)

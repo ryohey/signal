@@ -51,6 +51,7 @@ export const Notes: FC<NotesProps> = ({ zIndex }) => {
 - If an opted-in component cannot be compiled, a `[react-compiler]` warning is printed by Vite and the component stays uncompiled.
 - Use `"use no memo"` to temporarily exclude a component while debugging.
 - The compiler treats property reads as side-effect free and removes unused ones. Do not rely on bare reads such as `void el.offsetWidth` to force a reflow inside compiled code; call a method such as `el.getBoundingClientRect()` instead.
+- The compiler caches the result of a function call made during render, and recomputes it only when its inputs (the function and its arguments) change. Calls that read mutable external state through a stable reference, such as `editor.getItemsByIds(ids)` on an editor from context, can return stale values. Subscribe to that state through a hook instead, or leave the component uncompiled.
 
 ## Related Documents
 

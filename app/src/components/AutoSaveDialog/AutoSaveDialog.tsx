@@ -7,7 +7,6 @@ import {
   DialogTitle,
   PrimaryButton,
 } from "@signal-app/ui"
-import { useCallback } from "react"
 import { useAutoSave } from "../../hooks/useAutoSave"
 import { Localized } from "../../localize/useLocalization"
 
@@ -20,19 +19,20 @@ export const AutoSaveDialog: React.FC<AutoSaveDialogProps> = ({
   open,
   onClose,
 }) => {
+  "use memo"
   const { restoreAutoSave, onUserExplicitAction, getLastSaveTime } =
     useAutoSave()
   const lastSaveTime = getLastSaveTime()
 
-  const handleRestore = useCallback(() => {
+  const handleRestore = () => {
     restoreAutoSave()
     onClose()
-  }, [restoreAutoSave, onClose])
+  }
 
-  const handleDiscard = useCallback(() => {
+  const handleDiscard = () => {
     onUserExplicitAction()
     onClose()
-  }, [onUserExplicitAction, onClose])
+  }
 
   const formatTime = (date: Date) => {
     return date.toLocaleString()
