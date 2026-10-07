@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import { Tooltip } from "@signal-app/ui"
 import ArrowDropDownIcon from "mdi-react/ArrowDropDownIcon"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import PencilIcon from "../../../images/icons/pencil.svg"
 import { Localized } from "../../../localize/useLocalization"
 import { type CurveType, curveTypes } from "../gestures/useCurveGesture"
@@ -198,6 +198,7 @@ const EaseOutIcon = () => (
 )
 
 export function PencilModeSelector() {
+  "use memo"
   const {
     controlPencilMode,
     setControlPencilMode,
@@ -207,40 +208,25 @@ export function PencilModeSelector() {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
-  const onSelectPencilMode = useCallback(
-    () => setControlPencilMode("pencil"),
-    [setControlPencilMode],
-  )
-  const onSelectLineMode = useCallback(
-    () => setControlPencilMode("line"),
-    [setControlPencilMode],
-  )
-  const onSelectCurveMode = useCallback(
-    () => setControlPencilMode("curve"),
-    [setControlPencilMode],
-  )
-  const onSelectCurveType = useCallback(
-    (type: CurveType) => {
-      setControlCurveType(type)
-      setControlPencilMode("curve")
-      setDropdownOpen(false)
-    },
-    [setControlCurveType, setControlPencilMode],
-  )
+  const onSelectPencilMode = () => setControlPencilMode("pencil")
+  const onSelectLineMode = () => setControlPencilMode("line")
+  const onSelectCurveMode = () => setControlPencilMode("curve")
+  const onSelectCurveType = (type: CurveType) => {
+    setControlCurveType(type)
+    setControlPencilMode("curve")
+    setDropdownOpen(false)
+  }
 
-  const onWheelCurveButton = useCallback(
-    (e: React.WheelEvent) => {
-      e.preventDefault()
-      const index = curveTypes.indexOf(controlCurveType)
-      const nextIndex = index + (e.deltaY > 0 ? 1 : -1)
-      if (nextIndex < 0 || nextIndex >= curveTypes.length) {
-        return
-      }
-      setControlCurveType(curveTypes[nextIndex])
-      setControlPencilMode("curve")
-    },
-    [controlCurveType, setControlCurveType, setControlPencilMode],
-  )
+  const onWheelCurveButton = (e: React.WheelEvent) => {
+    e.preventDefault()
+    const index = curveTypes.indexOf(controlCurveType)
+    const nextIndex = index + (e.deltaY > 0 ? 1 : -1)
+    if (nextIndex < 0 || nextIndex >= curveTypes.length) {
+      return
+    }
+    setControlCurveType(curveTypes[nextIndex])
+    setControlPencilMode("curve")
+  }
 
   useEffect(() => {
     if (!dropdownOpen) {
@@ -326,6 +312,7 @@ export function PencilModeSelector() {
 }
 
 function CurveIcon({ type }: { type: CurveType }) {
+  "use memo"
   switch (type) {
     case "easeIn":
       return <EaseInIcon />
@@ -337,6 +324,7 @@ function CurveIcon({ type }: { type: CurveType }) {
 }
 
 function CurveLabel({ type }: { type: CurveType }) {
+  "use memo"
   switch (type) {
     case "easeIn":
       return <Localized name="curve-ease-in" />
