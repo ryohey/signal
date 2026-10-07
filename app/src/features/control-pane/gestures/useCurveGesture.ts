@@ -52,57 +52,48 @@ export const useCurveGesture = (curveType: CurveType) => {
     null,
   )
 
-  const gesture: MouseDownHandler<[Point, ControlCoordTransform]> = useCallback(
-    (e, startPoint, transform) => {
-      pushHistory()
+  const gesture: MouseDownHandler<[Point, ControlCoordTransform]> = (
+    e,
+    startPoint,
+    transform,
+  ) => {
+    pushHistory()
 
-      setSelectedEventIds([])
-      setSelection(null)
-      setPianoRollSelection(null)
-      setSelectedNoteIds([])
+    setSelectedEventIds([])
+    setSelection(null)
+    setPianoRollSelection(null)
+    setSelectedNoteIds([])
 
-      const startClientPos = getClientPos(e)
-      setCurveDragState({ start: startPoint, end: startPoint })
+    const startClientPos = getClientPos(e)
+    setCurveDragState({ start: startPoint, end: startPoint })
 
-      observeDrag({
-        onMouseMove(e) {
-          const posPx = getClientPos(e)
-          const deltaPx = Point.sub(posPx, startClientPos)
-          const endPoint = Point.add(startPoint, deltaPx)
-          setCurveDragState({ start: startPoint, end: endPoint })
-        },
-        onMouseUp(e) {
-          const posPx = getClientPos(e)
-          const deltaPx = Point.sub(posPx, startClientPos)
-          const endPoint = Point.add(startPoint, deltaPx)
+    observeDrag({
+      onMouseMove(e) {
+        const posPx = getClientPos(e)
+        const deltaPx = Point.sub(posPx, startClientPos)
+        const endPoint = Point.add(startPoint, deltaPx)
+        setCurveDragState({ start: startPoint, end: endPoint })
+      },
+      onMouseUp(e) {
+        const posPx = getClientPos(e)
+        const deltaPx = Point.sub(posPx, startClientPos)
+        const endPoint = Point.add(startPoint, deltaPx)
 
-          const startPos = transform.fromPosition(startPoint)
-          const endValue = Math.max(
-            0,
-            Math.min(
-              transform.maxValue,
-              transform.fromPosition(endPoint).value,
-            ),
-          )
-          const endTick = transform.getTick(endPoint.x)
+        const startPos = transform.fromPosition(startPoint)
+        const endValue = Math.max(
+          0,
+          Math.min(transform.maxValue, transform.fromPosition(endPoint).value),
+        )
+        const endTick = transform.getTick(endPoint.x)
 
-          updateValueEvents(
-            Range.fromUnordered(startPos.value, endValue),
-            Range.fromUnordered(startPos.tick, endTick),
-          )
-          setCurveDragState(null)
-        },
-      })
-    },
-    [
-      pushHistory,
-      setPianoRollSelection,
-      setSelectedEventIds,
-      setSelection,
-      setSelectedNoteIds,
-      updateValueEvents,
-    ],
-  )
+        updateValueEvents(
+          Range.fromUnordered(startPos.value, endValue),
+          Range.fromUnordered(startPos.tick, endTick),
+        )
+        setCurveDragState(null)
+      },
+    })
+  }
 
   return { gesture, curveDragState }
 }

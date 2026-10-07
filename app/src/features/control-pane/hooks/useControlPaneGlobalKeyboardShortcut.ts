@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
 import {
@@ -16,16 +15,16 @@ export function useControlPaneGlobalKeyboardShortcut() {
   const deleteControlSelection = useDeleteControlSelection()
   const pasteControlSelection = usePasteControlSelection()
 
-  const onCopy = useCallback(() => {
+  const onCopy = () => {
     if (path !== "/track") {
       return
     }
     if (controlSelectedEventIds.length > 0) {
       copyControlSelection()
     }
-  }, [path, controlSelectedEventIds, copyControlSelection])
+  }
 
-  const onCut = useCallback(() => {
+  const onCut = () => {
     if (path !== "/track") {
       return
     }
@@ -33,19 +32,14 @@ export function useControlPaneGlobalKeyboardShortcut() {
       copyControlSelection()
       deleteControlSelection()
     }
-  }, [
-    path,
-    controlSelectedEventIds,
-    copyControlSelection,
-    deleteControlSelection,
-  ])
+  }
 
-  const onPaste = useCallback(() => {
+  const onPaste = () => {
     if (path !== "/track") {
       return
     }
     pasteControlSelection()
-  }, [path, pasteControlSelection])
+  }
 
   useGlobalClipboardEvents({
     onCopy,

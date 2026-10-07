@@ -31,32 +31,29 @@ export function usePanSlider() {
   const [isDragging, setIsDragging] = useState(false)
   const currentPan = useCurrentPan(trackId)
 
-  const setTrackPan = useCallback(
-    (pan: number) => {
-      if (!isDragging) {
-        // record history for the keyboard event (no dragging)
-        pushHistory()
-      }
+  const setTrackPan = (pan: number) => {
+    if (!isDragging) {
+      // record history for the keyboard event (no dragging)
+      pushHistory()
+    }
 
-      setPan(pan, position)
+    setPan(pan, position)
 
-      if (channel !== undefined) {
-        sendEvent(panMidiEvent(0, channel, pan))
-      }
-    },
-    [pushHistory, setPan, position, sendEvent, channel, isDragging],
-  )
+    if (channel !== undefined) {
+      sendEvent(panMidiEvent(0, channel, pan))
+    }
+  }
 
   return {
     value: currentPan ?? PAN_CENTER,
     setValue: setTrackPan,
     defaultValue: PAN_CENTER,
-    onPointerDown: useCallback(() => {
+    onPointerDown: () => {
       pushHistory()
       setIsDragging(true)
-    }, [pushHistory]),
-    onPointerUp: useCallback(() => {
+    },
+    onPointerUp: () => {
       setIsDragging(false)
-    }, []),
+    },
   }
 }

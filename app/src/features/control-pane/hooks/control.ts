@@ -1,5 +1,4 @@
 import { ClipboardDataSchema, ValueEventType } from "@signal-app/control-editor"
-import { useCallback } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import {
@@ -17,14 +16,11 @@ export const useCreateOrUpdateControlEventsValue = () => {
   const { pushHistory } = useHistory()
   const { selectedEventIds } = useControlPane()
 
-  return useCallback(
-    (value: number) => {
-      pushHistory()
+  return (value: number) => {
+    pushHistory()
 
-      controlEditor.createOrUpdateItemValue(selectedEventIds, value, position)
-    },
-    [selectedEventIds, controlEditor, position, pushHistory],
-  )
+    controlEditor.createOrUpdateItemValue(selectedEventIds, value, position)
+  }
 }
 
 // value is in display units (e.g. pitch bend center is 0)
@@ -33,21 +29,18 @@ export const useUpdateControlEventsValue = () => {
   const controlEditor = useControlEditor()
   const { pushHistory } = useHistory()
 
-  return useCallback(
-    (eventIds: readonly number[], value: number) => {
-      if (controlEditor.getItemsByIds(eventIds).length === 0) {
-        return
-      }
+  return (eventIds: readonly number[], value: number) => {
+    if (controlEditor.getItemsByIds(eventIds).length === 0) {
+      return
+    }
 
-      pushHistory()
-      controlEditor.createOrUpdateItemValue(
-        eventIds,
-        ValueEventType.fromDisplayValue(controlEditor.type, value),
-        0,
-      )
-    },
-    [controlEditor, pushHistory],
-  )
+    pushHistory()
+    controlEditor.createOrUpdateItemValue(
+      eventIds,
+      ValueEventType.fromDisplayValue(controlEditor.type, value),
+      0,
+    )
+  }
 }
 
 export const useDeleteControlSelection = () => {
@@ -56,7 +49,7 @@ export const useDeleteControlSelection = () => {
   const { selectedEventIds, setSelection } = useControlPane()
   const controlEditor = useControlEditor()
 
-  return useCallback(() => {
+  return () => {
     if (selectedEventIds.length === 0) {
       return
     }
@@ -65,7 +58,7 @@ export const useDeleteControlSelection = () => {
 
     controlEditor.removeItems(selectedEventIds)
     setSelection(null)
-  }, [selectedEventIds, controlEditor, pushHistory, setSelection])
+  }
 }
 
 export const useCopyControlSelection = () => {
@@ -73,7 +66,7 @@ export const useCopyControlSelection = () => {
   const { selectedEventIds } = useControlPane()
   const controlEditor = useControlEditor()
 
-  return useCallback(async () => {
+  return async () => {
     if (selectedEventIds.length === 0) {
       return
     }
@@ -83,7 +76,7 @@ export const useCopyControlSelection = () => {
     }
 
     await writeClipboardData(data)
-  }, [selectedEventIds, controlEditor])
+  }
 }
 
 export const usePasteControlSelection = () => {
@@ -92,23 +85,20 @@ export const usePasteControlSelection = () => {
   const { pushHistory } = useHistory()
   const controlEditor = useControlEditor()
 
-  return useCallback(
-    async (e?: ClipboardEvent) => {
-      const obj = e ? readJSONFromClipboard(e) : await readClipboardData()
-      const { data } = ClipboardDataSchema.safeParse(obj)
+  return async (e?: ClipboardEvent) => {
+    const obj = e ? readJSONFromClipboard(e) : await readClipboardData()
+    const { data } = ClipboardDataSchema.safeParse(obj)
 
-      if (
-        !data ||
-        !ValueEventType.equals(data.valueEventType, controlEditor.type)
-      ) {
-        return
-      }
+    if (
+      !data ||
+      !ValueEventType.equals(data.valueEventType, controlEditor.type)
+    ) {
+      return
+    }
 
-      pushHistory()
-      controlEditor.pasteItemsAtPosition(data, position)
-    },
-    [controlEditor, position, pushHistory],
-  )
+    pushHistory()
+    controlEditor.pasteItemsAtPosition(data, position)
+  }
 }
 
 export const useCutControlSelection = () => {
@@ -116,10 +106,10 @@ export const useCutControlSelection = () => {
   const copyControlSelection = useCopyControlSelection()
   const deleteControlSelection = useDeleteControlSelection()
 
-  return useCallback(() => {
+  return () => {
     copyControlSelection()
     deleteControlSelection()
-  }, [copyControlSelection, deleteControlSelection])
+  }
 }
 
 export const useDuplicateControlSelection = () => {
@@ -128,7 +118,7 @@ export const useDuplicateControlSelection = () => {
   const { selectedEventIds, setSelectedEventIds } = useControlPane()
   const controlEditor = useControlEditor()
 
-  return useCallback(() => {
+  return () => {
     if (selectedEventIds.length === 0) {
       return
     }
@@ -138,5 +128,5 @@ export const useDuplicateControlSelection = () => {
     // select the created events
     const addedEventIds = controlEditor.duplicateItems(selectedEventIds)
     setSelectedEventIds([...addedEventIds])
-  }, [selectedEventIds, controlEditor, pushHistory, setSelectedEventIds])
+  }
 }

@@ -4,7 +4,6 @@ import {
   type TrackId,
   UNASSIGNED_TRACK_ID,
 } from "@signal-app/core"
-import { useCallback } from "react"
 import { useArrangeView } from "../features/arrange/hooks/useArrangeView"
 import {
   usePianoRoll,
@@ -45,47 +44,29 @@ export const useSetSong = () => {
 
   const { setSelection: setArrangeSelection } = useArrangeView()
 
-  return useCallback(
-    (newSong: Song) => {
-      setSong(newSong)
-      resetTrackMute()
+  return (newSong: Song) => {
+    setSong(newSong)
+    resetTrackMute()
 
-      setScrollLeftInPixels(0)
-      setNotGhostTrackIds(new Set())
-      setShowTrackList(true)
-      setSelection(null)
-      setSelectedNoteIds([])
-      setSelectedTrackId(
-        newSong.tracks.find((t) => !t.isConductorTrack)?.id ??
-          UNASSIGNED_TRACK_ID,
-      )
+    setScrollLeftInPixels(0)
+    setNotGhostTrackIds(new Set())
+    setShowTrackList(true)
+    setSelection(null)
+    setSelectedNoteIds([])
+    setSelectedTrackId(
+      newSong.tracks.find((t) => !t.isConductorTrack)?.id ??
+        UNASSIGNED_TRACK_ID,
+    )
 
-      setArrangeSelection(null)
+    setArrangeSelection(null)
 
-      clearHistory()
+    clearHistory()
 
-      stop()
-      reset()
-      setLoop(null)
-      setPosition(0)
-    },
-    [
-      setSong,
-      clearHistory,
-      resetTrackMute,
-      stop,
-      reset,
-      setPosition,
-      setLoop,
-      setNotGhostTrackIds,
-      setScrollLeftInPixels,
-      setShowTrackList,
-      setSelection,
-      setSelectedNoteIds,
-      setSelectedTrackId,
-      setArrangeSelection,
-    ],
-  )
+    stop()
+    reset()
+    setLoop(null)
+    setPosition(0)
+  }
 }
 
 export const useCreateSong = () => {
@@ -93,10 +74,10 @@ export const useCreateSong = () => {
   const setSong = useSetSong()
   const { onUserExplicitAction } = useAutoSave()
 
-  return useCallback(() => {
+  return () => {
     onUserExplicitAction()
     setSong(emptySong())
-  }, [onUserExplicitAction, setSong])
+  }
 }
 
 export const useSaveSong = () => {
@@ -105,11 +86,11 @@ export const useSaveSong = () => {
   const { setSaved } = useSong()
   const { onUserExplicitAction } = useAutoSave()
 
-  return useCallback(() => {
+  return () => {
     setSaved(true)
     onUserExplicitAction()
     downloadSongAsMidi(getSong())
-  }, [setSaved, onUserExplicitAction, getSong])
+  }
 }
 
 export const useOpenSong = () => {
@@ -117,17 +98,14 @@ export const useOpenSong = () => {
   const setSong = useSetSong()
   const { onUserExplicitAction } = useAutoSave()
 
-  return useCallback(
-    async (input: HTMLInputElement) => {
-      const song = await openSongFile(input)
-      if (song === null) {
-        return
-      }
-      onUserExplicitAction()
-      setSong(song)
-    },
-    [setSong, onUserExplicitAction],
-  )
+  return async (input: HTMLInputElement) => {
+    const song = await openSongFile(input)
+    if (song === null) {
+      return
+    }
+    onUserExplicitAction()
+    setSong(song)
+  }
 }
 
 export const useRemoveTrack = () => {
@@ -143,36 +121,23 @@ export const useRemoveTrack = () => {
     setSelectedTrackIndex: setArrangeSelectedTrackIndex,
   } = useArrangeView()
 
-  return useCallback(
-    (trackId: TrackId) => {
-      const trackCount = tracks.length
-      if (tracks.filter((t) => !t.isConductorTrack).length <= 1) {
-        // conductor track を除き、最後のトラックの場合
-        // トラックがなくなるとエラーが出るので削除できなくする
-        // For the last track except for Conductor Track
-        // I can not delete it because there is an error when there is no track
-        return
-      }
-      pushHistory()
-      removeTrack(trackId)
-      const maxTrackIndex = trackCount - 2
-      setSelectedTrackIndex(
-        Math.min(pianoRollSelectedTrackIndex, maxTrackIndex),
-      )
-      setArrangeSelectedTrackIndex(
-        Math.min(arrangeSelectedTrackIndex, maxTrackIndex),
-      )
-    },
-    [
-      tracks,
-      pushHistory,
-      removeTrack,
-      pianoRollSelectedTrackIndex,
-      setSelectedTrackIndex,
-      arrangeSelectedTrackIndex,
-      setArrangeSelectedTrackIndex,
-    ],
-  )
+  return (trackId: TrackId) => {
+    const trackCount = tracks.length
+    if (tracks.filter((t) => !t.isConductorTrack).length <= 1) {
+      // conductor track を除き、最後のトラックの場合
+      // トラックがなくなるとエラーが出るので削除できなくする
+      // For the last track except for Conductor Track
+      // I can not delete it because there is an error when there is no track
+      return
+    }
+    pushHistory()
+    removeTrack(trackId)
+    const maxTrackIndex = trackCount - 2
+    setSelectedTrackIndex(Math.min(pianoRollSelectedTrackIndex, maxTrackIndex))
+    setArrangeSelectedTrackIndex(
+      Math.min(arrangeSelectedTrackIndex, maxTrackIndex),
+    )
+  }
 }
 
 export const useSelectTrack = () => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react"
+import { useEffect } from "react"
 import { isRunningInElectron } from "../../../helpers/platform"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
@@ -24,7 +24,7 @@ export function usePianoRollGlobalKeyboardShortcuts() {
   const deleteSelection = useDeleteSelection()
   const pasteSelection = usePasteSelection()
 
-  const onCut = useCallback(() => {
+  const onCut = () => {
     if (path !== "/track") {
       return
     }
@@ -32,23 +32,23 @@ export function usePianoRollGlobalKeyboardShortcuts() {
       copySelection()
       deleteSelection()
     }
-  }, [path, selectedNoteIds, copySelection, deleteSelection])
+  }
 
-  const onCopy = useCallback(() => {
+  const onCopy = () => {
     if (path !== "/track") {
       return
     }
     if (selectedNoteIds.length > 0) {
       copySelection()
     }
-  }, [path, selectedNoteIds, copySelection])
+  }
 
-  const onPaste = useCallback(() => {
+  const onPaste = () => {
     if (path !== "/track") {
       return
     }
     pasteSelection()
-  }, [path, pasteSelection])
+  }
 
   useGlobalClipboardEvents({
     onCut,

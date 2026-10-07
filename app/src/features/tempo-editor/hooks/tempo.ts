@@ -1,5 +1,4 @@
 import { ClipboardDataSchema } from "@signal-app/tempo-editor"
-import { useCallback } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import {
@@ -32,13 +31,13 @@ export const useCopyTempoSelection = () => {
   const tempoEditor = useTempoEditorService()
   const { selectedEventIds } = useTempoEditor()
 
-  return useCallback(async () => {
+  return async () => {
     const data = tempoEditor.getItemsClipboardData(selectedEventIds)
     if (!data) {
       return
     }
     await writeClipboardData(data)
-  }, [tempoEditor, selectedEventIds])
+  }
 }
 
 export const usePasteTempoSelection = () => {
@@ -47,20 +46,17 @@ export const usePasteTempoSelection = () => {
   const { pushHistory } = useHistory()
   const tempoEditor = useTempoEditorService()
 
-  return useCallback(
-    async (e?: ClipboardEvent) => {
-      const obj = e ? readJSONFromClipboard(e) : await readClipboardData()
-      const { data } = ClipboardDataSchema.safeParse(obj)
+  return async (e?: ClipboardEvent) => {
+    const obj = e ? readJSONFromClipboard(e) : await readClipboardData()
+    const { data } = ClipboardDataSchema.safeParse(obj)
 
-      if (!data) {
-        return
-      }
+    if (!data) {
+      return
+    }
 
-      pushHistory()
-      tempoEditor.pasteItemsAtPosition(data, position)
-    },
-    [pushHistory, tempoEditor, position],
-  )
+    pushHistory()
+    tempoEditor.pasteItemsAtPosition(data, position)
+  }
 }
 
 export const useCutTempoSelection = () => {
@@ -68,10 +64,10 @@ export const useCutTempoSelection = () => {
   const copyTempoSelection = useCopyTempoSelection()
   const deleteTempoSelection = useDeleteTempoSelection()
 
-  return useCallback(() => {
+  return () => {
     copyTempoSelection()
     deleteTempoSelection()
-  }, [copyTempoSelection, deleteTempoSelection])
+  }
 }
 
 export const useDuplicateTempoSelection = () => {

@@ -1,7 +1,6 @@
 import { isNotNullOrUndefined, Range } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
 import { type NoteEvent, NotePoint } from "@signal-app/pianoroll-editor"
-import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag2 } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -55,123 +54,107 @@ export const useMoveDraggableGesture = (): MouseDownHandler<
 
   const { pushHistory } = useHistory()
 
-  return useCallback(
-    (e, draggable, subDraggables = [], callback = {}) => {
-      const draggablePosition = getDraggablePosition(draggable)
+  return (e, draggable, subDraggables = [], callback = {}) => {
+    const draggablePosition = getDraggablePosition(draggable)
 
-      if (draggablePosition === null) {
-        return
-      }
+    if (draggablePosition === null) {
+      return
+    }
 
-      let isChanged = false
+    let isChanged = false
 
-      const startPos = getLocal(e)
-      const notePoint = transform.getNotePoint(startPos)
-      const offset = NotePoint.sub(draggablePosition, notePoint)
+    const startPos = getLocal(e)
+    const notePoint = transform.getNotePoint(startPos)
+    const offset = NotePoint.sub(draggablePosition, notePoint)
 
-      const subDraggablePositions = subDraggables.map((subDraggable) =>
-        getDraggablePosition(subDraggable),
-      )
+    const subDraggablePositions = subDraggables.map((subDraggable) =>
+      getDraggablePosition(subDraggable),
+    )
 
-      observeDrag2(e, {
-        onMouseMove: (e2, d) => {
-          const quantize = !e2.shiftKey && isQuantizeEnabled
-          const minLength = quantize ? quantizeUnit : MIN_LENGTH
+    observeDrag2(e, {
+      onMouseMove: (e2, d) => {
+        const quantize = !e2.shiftKey && isQuantizeEnabled
+        const minLength = quantize ? quantizeUnit : MIN_LENGTH
 
-          const draggableArea = getDraggableArea(draggable, minLength)
+        const draggableArea = getDraggableArea(draggable, minLength)
 
-          if (draggableArea === null) {
-            return
-          }
+        if (draggableArea === null) {
+          return
+        }
 
-          const currentPosition = getDraggablePosition(draggable)
+        const currentPosition = getDraggablePosition(draggable)
 
-          if (currentPosition === null) {
-            return
-          }
+        if (currentPosition === null) {
+          return
+        }
 
-          const newPosition = (() => {
-            const local = Point.add(startPos, d)
-            const notePoint = NotePoint.add(
-              transform.getNotePoint(local),
-              offset,
-            )
-            const position = quantize
-              ? {
-                  tick: quantizeRound(notePoint.tick),
-                  noteNumber: notePoint.noteNumber,
-                }
-              : notePoint
-            return constraintToDraggableArea(position, draggableArea)
-          })()
-
-          if (NotePoint.equals(newPosition, currentPosition)) {
-            return
-          }
-
-          const delta = NotePoint.sub(newPosition, draggablePosition)
-
-          const newSubDraggablePositions = subDraggables.map(
-            (subDraggable, i) => {
-              const subDraggablePosition = subDraggablePositions[i]
-
-              if (subDraggablePosition === null) {
-                return null
+        const newPosition = (() => {
+          const local = Point.add(startPos, d)
+          const notePoint = NotePoint.add(transform.getNotePoint(local), offset)
+          const position = quantize
+            ? {
+                tick: quantizeRound(notePoint.tick),
+                noteNumber: notePoint.noteNumber,
               }
+            : notePoint
+          return constraintToDraggableArea(position, draggableArea)
+        })()
 
-              const subDraggableArea = getDraggableArea(subDraggable, minLength)
+        if (NotePoint.equals(newPosition, currentPosition)) {
+          return
+        }
 
-              if (subDraggableArea === null) {
-                return null
-              }
+        const delta = NotePoint.sub(newPosition, draggablePosition)
 
-              const position = NotePoint.add(subDraggablePosition, delta)
-              return constraintToDraggableArea(position, subDraggableArea)
-            },
-          )
+        const newSubDraggablePositions = subDraggables.map(
+          (subDraggable, i) => {
+            const subDraggablePosition = subDraggablePositions[i]
 
-          if (!isChanged) {
-            isChanged = true
-            pushHistory()
-          }
+            if (subDraggablePosition === null) {
+              return null
+            }
 
-          const updates = [
-            { draggable, position: newPosition },
-            ...subDraggables.flatMap((subDraggable, i) => {
-              const position = newSubDraggablePositions[i]
-              if (position === null) {
-                return []
-              }
-              return [{ draggable: subDraggable, position }]
-            }),
-          ]
+            const subDraggableArea = getDraggableArea(subDraggable, minLength)
 
-          const result = updateDraggables(updates) ?? []
+            if (subDraggableArea === null) {
+              return null
+            }
 
-          callback?.onChange?.(e2, {
-            oldPosition: currentPosition,
-            newPosition,
-            updatedNotes: result?.filter(isNotNullOrUndefined) ?? [],
-          })
-        },
-        onMouseUp: (e2) => {
-          callback?.onMouseUp?.(e2)
-        },
-        onClick: (e2) => {
-          callback?.onClick?.(e2)
-        },
-      })
-    },
-    [
-      getDraggablePosition,
-      getDraggableArea,
-      updateDraggables,
-      transform,
-      getLocal,
-      isQuantizeEnabled,
-      quantizeUnit,
-      quantizeRound,
-      pushHistory,
-    ],
-  )
+            const position = NotePoint.add(subDraggablePosition, delta)
+            return constraintToDraggableArea(position, subDraggableArea)
+          },
+        )
+
+        if (!isChanged) {
+          isChanged = true
+          pushHistory()
+        }
+
+        const updates = [
+          { draggable, position: newPosition },
+          ...subDraggables.flatMap((subDraggable, i) => {
+            const position = newSubDraggablePositions[i]
+            if (position === null) {
+              return []
+            }
+            return [{ draggable: subDraggable, position }]
+          }),
+        ]
+
+        const result = updateDraggables(updates) ?? []
+
+        callback?.onChange?.(e2, {
+          oldPosition: currentPosition,
+          newPosition,
+          updatedNotes: result?.filter(isNotNullOrUndefined) ?? [],
+        })
+      },
+      onMouseUp: (e2) => {
+        callback?.onMouseUp?.(e2)
+      },
+      onClick: (e2) => {
+        callback?.onClick?.(e2)
+      },
+    })
+  }
 }

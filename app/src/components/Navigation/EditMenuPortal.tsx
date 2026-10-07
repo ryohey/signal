@@ -5,7 +5,6 @@ import {
   useContext,
   useEffect,
   useId,
-  useMemo,
   useState,
 } from "react"
 
@@ -63,10 +62,7 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
     setEntries((prev) => prev.filter((entry) => entry.id !== id))
   }
 
-  const value = useMemo(
-    () => ({ entries, register, unregister }),
-    [entries, register, unregister],
-  )
+  const value = { entries, register, unregister }
 
   return (
     <EditMenuChildrenContext.Provider value={value}>

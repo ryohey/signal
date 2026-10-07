@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import { isFocusable } from "../helpers/isFocusable"
 
 export interface Action {
@@ -24,42 +23,30 @@ export function useKeyboardShortcut({
   onPaste: _onPaste,
 }: KeyboardShortcutProps) {
   "use memo"
-  const onKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.target !== null && isFocusable(e.target)) {
-        return
-      }
-      const action = actions.find(
-        (action) =>
-          (action.enabled?.() ?? true) &&
-          e.code === action.code &&
-          e.altKey === (action.altKey ?? false) &&
-          e.shiftKey === (action.shiftKey ?? false) &&
-          (e.ctrlKey || e.metaKey) === (action.metaKey ?? false),
-      )
-      if (action !== undefined) {
-        action.run(e.nativeEvent)
-        e.preventDefault()
-        e.stopPropagation()
-      }
-    },
-    [actions],
-  )
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.target !== null && isFocusable(e.target)) {
+      return
+    }
+    const action = actions.find(
+      (action) =>
+        (action.enabled?.() ?? true) &&
+        e.code === action.code &&
+        e.altKey === (action.altKey ?? false) &&
+        e.shiftKey === (action.shiftKey ?? false) &&
+        (e.ctrlKey || e.metaKey) === (action.metaKey ?? false),
+    )
+    if (action !== undefined) {
+      action.run(e.nativeEvent)
+      e.preventDefault()
+      e.stopPropagation()
+    }
+  }
 
-  const onCopy = useCallback(
-    (e: React.ClipboardEvent) => _onCopy?.(e.nativeEvent),
-    [_onCopy],
-  )
+  const onCopy = (e: React.ClipboardEvent) => _onCopy?.(e.nativeEvent)
 
-  const onCut = useCallback(
-    (e: React.ClipboardEvent) => _onCut?.(e.nativeEvent),
-    [_onCut],
-  )
+  const onCut = (e: React.ClipboardEvent) => _onCut?.(e.nativeEvent)
 
-  const onPaste = useCallback(
-    (e: React.ClipboardEvent) => _onPaste?.(e.nativeEvent),
-    [_onPaste],
-  )
+  const onPaste = (e: React.ClipboardEvent) => _onPaste?.(e.nativeEvent)
 
   return {
     onKeyDown,

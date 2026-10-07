@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useSyncExternalStore } from "react"
+import { useEffect, useSyncExternalStore } from "react"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { useEventListEditor } from "./useEventListEditor"
 
@@ -13,6 +13,6 @@ export function useEventListItems() {
 
   return useSyncExternalStore(
     editor.onItemsChanged.subscribe,
-    useCallback(() => editor.items, [editor]),
+    () => editor.items,
   )
 }

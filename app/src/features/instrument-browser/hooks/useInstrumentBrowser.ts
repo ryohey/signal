@@ -5,7 +5,7 @@ import {
 } from "@signal-app/core"
 import { difference, range } from "lodash"
 import type { ProgramChangeEvent } from "midifile-ts"
-import { useCallback, useMemo, useState } from "react"
+import { useState } from "react"
 import { isNotUndefined } from "../../../helpers/array"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
@@ -48,73 +48,58 @@ export function useInstrumentBrowser(
     ? 0
     : getCategoryIndex(programNumber)
 
-  const categoryFirstProgramEvents = useMemo(() => {
-    if (isRhythmTrack) {
-      return [0]
+  const categoryFirstProgramEvents = isRhythmTrack ? [0] : range(0, 127, 8)
+
+  const categoryInstruments = isRhythmTrack
+    ? [0, 8, 16, 24, 25, 32, 40, 48, 56]
+    : range(selectedCategoryIndex * 8, selectedCategoryIndex * 8 + 8)
+
+  const selectInstrument = (programNumber: number) => {
+    setProgramNumber(programNumber)
+    if (channel === undefined) {
+      return
     }
-    return range(0, 127, 8)
-  }, [isRhythmTrack])
-
-  const categoryInstruments = useMemo(() => {
-    if (isRhythmTrack) {
-      return [0, 8, 16, 24, 25, 32, 40, 48, 56]
+    sendEvent(programChangeMidiEvent(0, channel, programNumber))
+    if (!isPlaying) {
+      previewNoteOn(isRhythmTrack ? 38 : 64, 500)
     }
-    const offset = selectedCategoryIndex * 8
-    return range(offset, offset + 8)
-  }, [selectedCategoryIndex, isRhythmTrack])
+  }
 
-  const selectInstrument = useCallback(
-    (programNumber: number) => {
-      setProgramNumber(programNumber)
-      if (channel === undefined) {
-        return
-      }
-      sendEvent(programChangeMidiEvent(0, channel, programNumber))
-      if (!isPlaying) {
-        previewNoteOn(isRhythmTrack ? 38 : 64, 500)
-      }
-    },
-    [channel, previewNoteOn, sendEvent, isPlaying, isRhythmTrack],
-  )
+  const changeRhythmTrack = (newRhythmTrack: boolean) => {
+    if (newRhythmTrack === isRhythmTrack) {
+      return
+    }
+    if (newRhythmTrack) {
+      setChannel(9)
+    } else {
+      // 適当なチャンネルに変える
+      const channels = range(16)
+      const usedChannels = tracks
+        .filter((t) => t.id !== trackId)
+        .map((t) => t.channel)
+      const availableChannel =
+        Math.min(
+          ...difference(channels, usedChannels).filter(isNotUndefined),
+        ) || 0
+      setChannel(availableChannel)
+    }
+    setProgramNumber(0)
+    setTrackInstrumentAction(0)
+  }
 
-  const changeRhythmTrack = useCallback(
-    (newRhythmTrack: boolean) => {
-      if (newRhythmTrack === isRhythmTrack) {
-        return
-      }
-      if (newRhythmTrack) {
-        setChannel(9)
-      } else {
-        // 適当なチャンネルに変える
-        const channels = range(16)
-        const usedChannels = tracks
-          .filter((t) => t.id !== trackId)
-          .map((t) => t.channel)
-        const availableChannel =
-          Math.min(
-            ...difference(channels, usedChannels).filter(isNotUndefined),
-          ) || 0
-        setChannel(availableChannel)
-      }
-      setProgramNumber(0)
-      setTrackInstrumentAction(0)
-    },
-    [isRhythmTrack, trackId, setChannel, tracks, setTrackInstrumentAction],
-  )
-
-  const applyInstrument = useCallback(() => {
+  const applyInstrument = () => {
     setTrackInstrumentAction(programNumber)
-  }, [setTrackInstrumentAction, programNumber])
+  }
 
-  const insertInstrumentAtCurrentPosition = useCallback(() => {
+  const insertInstrumentAtCurrentPosition = () => {
     insertTrackInstrumentAction(programNumber, position)
-  }, [insertTrackInstrumentAction, programNumber, position])
+  }
 
-  const deleteTargetEvent = useCallback(() => {
+  const deleteTargetEvent = () => {
     if (targetEvent !== undefined) {
       removeEvents([targetEvent.id])
     }
-  }, [targetEvent, removeEvents])
+  }
 
   return {
     programNumber,

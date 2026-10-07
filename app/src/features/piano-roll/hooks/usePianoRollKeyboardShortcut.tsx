@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react"
+import { useCallback } from "react"
 import { useKeyboardShortcut } from "../../../hooks/useKeyboardShortcut"
 import { useSong } from "../../../hooks/useSong"
 import { useTrackMute } from "../../../hooks/useTrackMute"
@@ -57,63 +57,51 @@ export const usePianoRollKeyboardShortcut = () => {
   const toggleMute = useToggleMute()
   const toggleGhost = useToggleGhost()
 
-  const actions = useMemo(
-    () => [
-      {
-        code: "ArrowUp",
-        metaKey: true,
-        run: () => scrollBy(0, SCROLL_DELTA),
-      },
-      {
-        code: "ArrowDown",
-        metaKey: true,
-        run: () => scrollBy(0, -SCROLL_DELTA),
-      },
-      {
-        code: "ArrowRight",
-        metaKey: true,
-        run: () => scrollBy(-SCROLL_DELTA, 0),
-      },
-      {
-        code: "ArrowLeft",
-        metaKey: true,
-        run: () => scrollBy(SCROLL_DELTA, 0),
-      },
-      {
-        code: "Digit1",
-        run: () => setMouseMode("pencil"),
-      },
-      {
-        code: "Digit2",
-        run: () => setMouseMode("selection"),
-      },
-      {
-        code: "KeyA",
-        metaKey: true,
-        run: selectAllNotes,
-      },
-      // Next track (S)
-      { code: "KeyS", run: nextTrack },
-      // Previous track (W)
-      { code: "KeyW", run: previousTrack },
-      // Toggle solo (N)
-      { code: "KeyN", run: toggleSolo },
-      // Toggle mute (M)
-      { code: "KeyM", run: toggleMute },
-      // Toggle ghost (,)
-      { code: "Comma", run: toggleGhost },
-    ],
-    [
-      scrollBy,
-      setMouseMode,
-      selectAllNotes,
-      nextTrack,
-      previousTrack,
-      toggleSolo,
-      toggleMute,
-      toggleGhost,
-    ],
-  )
+  const actions = [
+    {
+      code: "ArrowUp",
+      metaKey: true,
+      run: () => scrollBy(0, SCROLL_DELTA),
+    },
+    {
+      code: "ArrowDown",
+      metaKey: true,
+      run: () => scrollBy(0, -SCROLL_DELTA),
+    },
+    {
+      code: "ArrowRight",
+      metaKey: true,
+      run: () => scrollBy(-SCROLL_DELTA, 0),
+    },
+    {
+      code: "ArrowLeft",
+      metaKey: true,
+      run: () => scrollBy(SCROLL_DELTA, 0),
+    },
+    {
+      code: "Digit1",
+      run: () => setMouseMode("pencil"),
+    },
+    {
+      code: "Digit2",
+      run: () => setMouseMode("selection"),
+    },
+    {
+      code: "KeyA",
+      metaKey: true,
+      run: selectAllNotes,
+    },
+    // Next track (S)
+    { code: "KeyS", run: nextTrack },
+    // Previous track (W)
+    { code: "KeyW", run: previousTrack },
+    // Toggle solo (N)
+    { code: "KeyN", run: toggleSolo },
+    // Toggle mute (M)
+    { code: "KeyM", run: toggleMute },
+    // Toggle ghost (,)
+    { code: "Comma", run: toggleGhost },
+  ]
 
   return useKeyboardShortcut({
     actions,

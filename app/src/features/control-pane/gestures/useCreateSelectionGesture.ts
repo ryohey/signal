@@ -1,5 +1,4 @@
 import { Point } from "@signal-app/geometry"
-import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag2 } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
@@ -19,51 +18,45 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
   const { setSelectedEventIds, setSelection } = useControlPane()
   const { quantizeRound } = useQuantizer()
 
-  return useCallback(
-    (e, startPoint, controlTransform, getControllerEventIdsInSelection) => {
-      setSelectedEventIds([])
+  return (
+    e,
+    startPoint,
+    controlTransform,
+    getControllerEventIdsInSelection,
+  ) => {
+    setSelectedEventIds([])
 
-      const startTick = quantizeRound(controlTransform.getTick(startPoint.x))
+    const startTick = quantizeRound(controlTransform.getTick(startPoint.x))
 
-      setPianoRollSelection(null)
-      setSelectedNoteIds([])
+    setPianoRollSelection(null)
+    setSelectedNoteIds([])
 
-      if (!isPlaying) {
-        setPosition(startTick)
-      }
+    if (!isPlaying) {
+      setPosition(startTick)
+    }
 
-      let selection: ControlSelection | null = {
-        fromTick: startTick,
-        toTick: startTick,
-      }
-      setSelection(selection)
+    let selection: ControlSelection | null = {
+      fromTick: startTick,
+      toTick: startTick,
+    }
+    setSelection(selection)
 
-      observeDrag2(e, {
-        onMouseMove: (_e, delta) => {
-          const local = Point.add(startPoint, delta)
-          const endTick = quantizeRound(controlTransform.getTick(local.x))
-          selection = {
-            fromTick: Math.min(startTick, endTick),
-            toTick: Math.max(startTick, endTick),
-          }
-          setSelection(selection)
-        },
-        onMouseUp: () => {
-          setSelectedEventIds(
-            selection ? getControllerEventIdsInSelection(selection) : [],
-          )
-          setSelection(null)
-        },
-      })
-    },
-    [
-      setPianoRollSelection,
-      setSelectedNoteIds,
-      isPlaying,
-      setPosition,
-      setSelectedEventIds,
-      setSelection,
-      quantizeRound,
-    ],
-  )
+    observeDrag2(e, {
+      onMouseMove: (_e, delta) => {
+        const local = Point.add(startPoint, delta)
+        const endTick = quantizeRound(controlTransform.getTick(local.x))
+        selection = {
+          fromTick: Math.min(startTick, endTick),
+          toTick: Math.max(startTick, endTick),
+        }
+        setSelection(selection)
+      },
+      onMouseUp: () => {
+        setSelectedEventIds(
+          selection ? getControllerEventIdsInSelection(selection) : [],
+        )
+        setSelection(null)
+      },
+    })
+  }
 }

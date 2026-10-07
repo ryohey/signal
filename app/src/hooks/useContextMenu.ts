@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react"
+import { useState } from "react"
 
 export interface AbstractMouseEvent {
   preventDefault: () => void
@@ -14,26 +14,23 @@ export const useContextMenu = () => {
     isOpen: false,
   })
 
-  const onContextMenu = useCallback((e: AbstractMouseEvent) => {
+  const onContextMenu = (e: AbstractMouseEvent) => {
     e.preventDefault()
     setState({
       mouseX: e.clientX - 2,
       mouseY: e.clientY - 4,
       isOpen: true,
     })
-  }, [])
+  }
 
-  const handleClose = useCallback(() => {
+  const handleClose = () => {
     setState((state) => ({ ...state, isOpen: false }))
-  }, [])
+  }
 
-  const position = useMemo(
-    () => ({
-      x: state.mouseX,
-      y: state.mouseY,
-    }),
-    [state.mouseX, state.mouseY],
-  )
+  const position = {
+    x: state.mouseX,
+    y: state.mouseY,
+  }
 
   return {
     onContextMenu,

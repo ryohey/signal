@@ -19,19 +19,16 @@ export const useTransposeSelection = () => {
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
 
-  return useCallback(
-    (deltaPitch: number) => {
-      pushHistory()
+  return (deltaPitch: number) => {
+    pushHistory()
 
-      if (selection !== null) {
-        const s = Selection.moved(selection, 0, deltaPitch)
-        setSelection(s)
-      }
+    if (selection !== null) {
+      const s = Selection.moved(selection, 0, deltaPitch)
+      setSelection(s)
+    }
 
-      pianoRollEditor.transposeNotes(selectedNoteIds, deltaPitch)
-    },
-    [pushHistory, selection, setSelection, pianoRollEditor, selectedNoteIds],
-  )
+    pianoRollEditor.transposeNotes(selectedNoteIds, deltaPitch)
+  }
 }
 
 export const useCloneSelection = () => {
@@ -39,14 +36,14 @@ export const useCloneSelection = () => {
   const { selection, selectedNoteIds, setSelectedNoteIds } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
 
-  return useCallback(() => {
+  return () => {
     if (selection === null) {
       return
     }
     // Create a selection that copies notes within selection
     const newNoteIds = pianoRollEditor.cloneNotes(selectedNoteIds)
     setSelectedNoteIds(newNoteIds)
-  }, [selection, selectedNoteIds, pianoRollEditor, setSelectedNoteIds])
+  }
 }
 
 export const useCopySelection = () => {
@@ -54,7 +51,7 @@ export const useCopySelection = () => {
   const { selection, selectedNoteIds } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
 
-  return useCallback(async () => {
+  return async () => {
     if (selectedNoteIds.length === 0) {
       return
     }
@@ -66,7 +63,7 @@ export const useCopySelection = () => {
       return
     }
     await writeClipboardData(data)
-  }, [selection, selectedNoteIds, pianoRollEditor])
+  }
 }
 
 export const useDeleteSelection = () => {
@@ -76,7 +73,7 @@ export const useDeleteSelection = () => {
   const pianoRollEditor = usePianoRollEditor()
   const { pushHistory } = useHistory()
 
-  return useCallback(() => {
+  return () => {
     if (selectedNoteIds.length === 0 && selection === null) {
       return
     }
@@ -88,14 +85,7 @@ export const useDeleteSelection = () => {
     pianoRollEditor.removeNotes(selectedNoteIds)
     setSelection(null)
     setSelectedNoteIds([])
-  }, [
-    selectedNoteIds,
-    selection,
-    pushHistory,
-    pianoRollEditor,
-    setSelection,
-    setSelectedNoteIds,
-  ])
+  }
 }
 
 // Paste notes copied to the current position
@@ -105,31 +95,28 @@ export const usePasteSelection = () => {
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
 
-  return useCallback(
-    async (e?: ClipboardEvent) => {
-      const obj = e ? readJSONFromClipboard(e) : await readClipboardData()
-      const { data } = PianoNotesClipboardDataSchema.safeParse(obj)
+  return async (e?: ClipboardEvent) => {
+    const obj = e ? readJSONFromClipboard(e) : await readClipboardData()
+    const { data } = PianoNotesClipboardDataSchema.safeParse(obj)
 
-      if (!data) {
-        return
-      }
+    if (!data) {
+      return
+    }
 
-      pushHistory()
+    pushHistory()
 
-      pianoRollEditor.addClipboardNotes(data, position)
-    },
-    [pianoRollEditor, position, pushHistory],
-  )
+    pianoRollEditor.addClipboardNotes(data, position)
+  }
 }
 
 export const useCutSelection = () => {
   "use memo"
   const copySelection = useCopySelection()
   const deleteSelection = useDeleteSelection()
-  return useCallback(() => {
+  return () => {
     copySelection()
     deleteSelection()
-  }, [copySelection, deleteSelection])
+  }
 }
 
 export const useDuplicateSelection = () => {
@@ -139,7 +126,7 @@ export const useDuplicateSelection = () => {
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
 
-  return useCallback(() => {
+  return () => {
     if (selection === null && selectedNoteIds.length === 0) {
       return
     }
@@ -155,14 +142,7 @@ export const useDuplicateSelection = () => {
       setSelection(Selection.moved(selection, newDeltaTick, 0))
     }
     setSelectedNoteIds(addedNoteIds)
-  }, [
-    selection,
-    selectedNoteIds,
-    pushHistory,
-    pianoRollEditor,
-    setSelection,
-    setSelectedNoteIds,
-  ])
+  }
 }
 
 export const useSelectNote = () => {
@@ -170,13 +150,10 @@ export const useSelectNote = () => {
   const { setSelectedNoteIds } = usePianoRoll()
   const { setSelectedEventIds } = useControlPane()
 
-  return useCallback(
-    (noteId: number) => {
-      setSelectedEventIds([])
-      setSelectedNoteIds([noteId])
-    },
-    [setSelectedEventIds, setSelectedNoteIds],
-  )
+  return (noteId: number) => {
+    setSelectedEventIds([])
+    setSelectedNoteIds([noteId])
+  }
 }
 
 const useSelectNeighborNote = () => {
@@ -205,13 +182,13 @@ const useSelectNeighborNote = () => {
 export const useSelectNextNote = () => {
   "use memo"
   const selectNeighborNote = useSelectNeighborNote()
-  return useCallback(() => selectNeighborNote(1), [selectNeighborNote])
+  return () => selectNeighborNote(1)
 }
 
 export const useSelectPreviousNote = () => {
   "use memo"
   const selectNeighborNote = useSelectNeighborNote()
-  return useCallback(() => selectNeighborNote(-1), [selectNeighborNote])
+  return () => selectNeighborNote(-1)
 }
 
 export const useQuantizeSelectedNotes = () => {
@@ -221,13 +198,13 @@ export const useQuantizeSelectedNotes = () => {
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
 
-  return useCallback(() => {
+  return () => {
     if (selectedNoteIds.length === 0) {
       return
     }
     pushHistory()
     pianoRollEditor.quantizeNotes(selectedNoteIds, forceQuantizeRound)
-  }, [selectedNoteIds, pushHistory, pianoRollEditor, forceQuantizeRound])
+  }
 }
 
 export const useSelectAllNotes = () => {
@@ -236,8 +213,8 @@ export const useSelectAllNotes = () => {
   const pianoRollEditor = usePianoRollEditor()
   const { setSelectedEventIds } = useControlPane()
 
-  return useCallback(() => {
+  return () => {
     setSelectedNoteIds(pianoRollEditor.getAllNoteIds())
     setSelectedEventIds([])
-  }, [pianoRollEditor, setSelectedNoteIds, setSelectedEventIds])
+  }
 }

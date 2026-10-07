@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import { useSetSong } from "../actions"
 import { useStores } from "./useStores"
 
@@ -9,19 +8,19 @@ export function useAutoSave() {
 
   return {
     onUserExplicitAction: autoSaveService.onUserExplicitAction,
-    shouldShowAutoSaveDialog: useCallback(() => {
+    shouldShowAutoSaveDialog: () => {
       return (
         autoSaveService.getShouldOfferRestore() &&
         autoSaveService.hasAutoSavedSong()
       )
-    }, [autoSaveService]),
-    restoreAutoSave: useCallback(() => {
+    },
+    restoreAutoSave: () => {
       const restoredSong = autoSaveService.restore()
       if (restoredSong) {
         setSong(restoredSong)
         autoSaveService.clearAutoSave()
       }
-    }, [autoSaveService, setSong]),
+    },
     getLastSaveTime: autoSaveService.getLastSaveTime,
   }
 }

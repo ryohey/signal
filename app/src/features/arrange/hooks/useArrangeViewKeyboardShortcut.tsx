@@ -1,4 +1,3 @@
-import { useMemo } from "react"
 import { useKeyboardShortcut } from "../../../hooks/useKeyboardShortcut"
 import {
   useArrangeCopySelection,
@@ -22,57 +21,45 @@ export const useArrangeViewKeyboardShortcut = () => {
   const arrangeDuplicateSelection = useArrangeDuplicateSelection()
   const arrangeCutSelection = useArrangeCutSelection()
 
-  const actions = useMemo(
-    () => [
-      { code: "Escape", run: () => resetSelection() },
-      { code: "Delete", run: () => arrangeDeleteSelection() },
-      { code: "Backspace", run: () => arrangeDeleteSelection() },
-      {
-        code: "ArrowUp",
-        metaKey: true,
-        run: () => scrollBy(0, SCROLL_DELTA),
-      },
-      {
-        code: "ArrowDown",
-        metaKey: true,
-        run: () => scrollBy(0, -SCROLL_DELTA),
-      },
-      {
-        code: "KeyT",
-        run: () => setOpenTransposeDialog(true),
-      },
-      {
-        code: "KeyD",
-        metaKey: true,
-        run: () => arrangeDuplicateSelection(),
-      },
-      {
-        code: "KeyC",
-        metaKey: true,
-        run: () => arrangeCopySelection(),
-      },
-      {
-        code: "KeyV",
-        metaKey: true,
-        run: () => arrangePasteSelection(),
-      },
-      {
-        code: "KeyX",
-        metaKey: true,
-        run: () => arrangeCutSelection(),
-      },
-    ],
-    [
-      resetSelection,
-      scrollBy,
-      setOpenTransposeDialog,
-      arrangeDeleteSelection,
-      arrangeDuplicateSelection,
-      arrangeCopySelection,
-      arrangePasteSelection,
-      arrangeCutSelection,
-    ],
-  )
+  const actions = [
+    { code: "Escape", run: () => resetSelection() },
+    { code: "Delete", run: () => arrangeDeleteSelection() },
+    { code: "Backspace", run: () => arrangeDeleteSelection() },
+    {
+      code: "ArrowUp",
+      metaKey: true,
+      run: () => scrollBy(0, SCROLL_DELTA),
+    },
+    {
+      code: "ArrowDown",
+      metaKey: true,
+      run: () => scrollBy(0, -SCROLL_DELTA),
+    },
+    {
+      code: "KeyT",
+      run: () => setOpenTransposeDialog(true),
+    },
+    {
+      code: "KeyD",
+      metaKey: true,
+      run: () => arrangeDuplicateSelection(),
+    },
+    {
+      code: "KeyC",
+      metaKey: true,
+      run: () => arrangeCopySelection(),
+    },
+    {
+      code: "KeyV",
+      metaKey: true,
+      run: () => arrangePasteSelection(),
+    },
+    {
+      code: "KeyX",
+      metaKey: true,
+      run: () => arrangeCutSelection(),
+    },
+  ]
 
   return useKeyboardShortcut({
     actions,

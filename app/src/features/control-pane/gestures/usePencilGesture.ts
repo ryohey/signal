@@ -40,54 +40,42 @@ export const usePencilGesture = (): MouseDownHandler<
   const { pushHistory } = useHistory()
   const updateValueEvents = useUpdateValueEvents()
 
-  return useCallback(
-    (e, startPoint, transform) => {
-      pushHistory()
+  return (e, startPoint, transform) => {
+    pushHistory()
 
-      setSelectedEventIds([])
-      setSelection(null)
-      setPianoRollSelection(null)
-      setSelectedNoteIds([])
+    setSelectedEventIds([])
+    setSelection(null)
+    setPianoRollSelection(null)
+    setSelectedNoteIds([])
 
-      const startClientPos = getClientPos(e)
-      const pos = transform.fromPosition(startPoint)
+    const startClientPos = getClientPos(e)
+    const pos = transform.fromPosition(startPoint)
 
-      controlEditor.addItem({ tick: pos.tick, value: pos.value })
-      sendEvent(controlEditor.createPreviewEvent(pos.value))
+    controlEditor.addItem({ tick: pos.tick, value: pos.value })
+    sendEvent(controlEditor.createPreviewEvent(pos.value))
 
-      let lastTick = pos.tick
-      let lastValue = pos.value
+    let lastTick = pos.tick
+    let lastValue = pos.value
 
-      observeDrag({
-        onMouseMove: (e) => {
-          const posPx = getClientPos(e)
-          const deltaPx = Point.sub(posPx, startClientPos)
-          const local = Point.add(startPoint, deltaPx)
-          const value = Math.max(
-            0,
-            Math.min(transform.maxValue, transform.fromPosition(local).value),
-          )
-          const tick = transform.getTick(local.x)
+    observeDrag({
+      onMouseMove: (e) => {
+        const posPx = getClientPos(e)
+        const deltaPx = Point.sub(posPx, startClientPos)
+        const local = Point.add(startPoint, deltaPx)
+        const value = Math.max(
+          0,
+          Math.min(transform.maxValue, transform.fromPosition(local).value),
+        )
+        const tick = transform.getTick(local.x)
 
-          updateValueEvents(
-            Range.fromUnordered(lastValue, value),
-            Range.fromUnordered(lastTick, tick),
-          )
+        updateValueEvents(
+          Range.fromUnordered(lastValue, value),
+          Range.fromUnordered(lastTick, tick),
+        )
 
-          lastTick = tick
-          lastValue = value
-        },
-      })
-    },
-    [
-      controlEditor,
-      sendEvent,
-      pushHistory,
-      setPianoRollSelection,
-      setSelectedEventIds,
-      setSelection,
-      setSelectedNoteIds,
-      updateValueEvents,
-    ],
-  )
+        lastTick = tick
+        lastValue = value
+      },
+    })
+  }
 }

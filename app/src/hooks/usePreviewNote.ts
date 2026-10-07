@@ -67,7 +67,7 @@ export function usePreviewNote() {
   } = usePianoRoll()
   const { channel } = useTrack(selectedTrackId)
 
-  const previewNoteOff = useCallback(() => {
+  const previewNoteOff = () => {
     if (channel === undefined || playingNoteRef.current === null) {
       return
     }
@@ -82,36 +82,33 @@ export function usePreviewNote() {
     stopNote({ noteNumber, channel })
     removePreviewingNoteNumbers(noteNumber)
     playingNoteRef.current = null
-  }, [channel, stopNote, removePreviewingNoteNumbers])
+  }
 
-  const previewNoteOn = useCallback(
-    (noteNumber: number = 64, duration?: number) => {
-      if (channel === undefined) {
-        return
+  const previewNoteOn = (noteNumber: number = 64, duration?: number) => {
+    if (channel === undefined) {
+      return
+    }
+
+    // stop current note immediately if playing
+    previewNoteOff()
+
+    // start the new note
+    startNote({ noteNumber, velocity: 100, channel })
+    addPreviewingNoteNumbers(noteNumber)
+
+    // schedule stop if duration is specified
+    if (duration !== undefined) {
+      const timeout = setTimeout(() => {
+        previewNoteOff()
+      }, duration)
+      playingNoteRef.current = {
+        noteNumber,
+        timeout,
       }
-
-      // stop current note immediately if playing
-      previewNoteOff()
-
-      // start the new note
-      startNote({ noteNumber, velocity: 100, channel })
-      addPreviewingNoteNumbers(noteNumber)
-
-      // schedule stop if duration is specified
-      if (duration !== undefined) {
-        const timeout = setTimeout(() => {
-          previewNoteOff()
-        }, duration)
-        playingNoteRef.current = {
-          noteNumber,
-          timeout,
-        }
-      } else {
-        playingNoteRef.current = { noteNumber }
-      }
-    },
-    [channel, startNote, addPreviewingNoteNumbers, previewNoteOff],
-  )
+    } else {
+      playingNoteRef.current = { noteNumber }
+    }
+  }
 
   return { previewNoteOn, previewNoteOff }
 }

@@ -31,32 +31,29 @@ export function useVolumeSlider() {
   const [isDragging, setIsDragging] = useState(false)
   const currentVolume = useCurrentVolume(trackId)
 
-  const setTrackVolume = useCallback(
-    (volume: number) => {
-      if (!isDragging) {
-        // record history for the keyboard event (no dragging)
-        pushHistory()
-      }
+  const setTrackVolume = (volume: number) => {
+    if (!isDragging) {
+      // record history for the keyboard event (no dragging)
+      pushHistory()
+    }
 
-      setVolume(volume, position)
+    setVolume(volume, position)
 
-      if (channel !== undefined) {
-        sendEvent(volumeMidiEvent(0, channel, volume))
-      }
-    },
-    [pushHistory, setVolume, position, sendEvent, channel, isDragging],
-  )
+    if (channel !== undefined) {
+      sendEvent(volumeMidiEvent(0, channel, volume))
+    }
+  }
 
   return {
     value: currentVolume ?? DEFAULT_VOLUME,
     setValue: setTrackVolume,
-    onPointerDown: useCallback(() => {
+    onPointerDown: () => {
       // record history only when dragging starts
       pushHistory()
       setIsDragging(true)
-    }, [pushHistory]),
-    onPointerUp: useCallback(() => {
+    },
+    onPointerUp: () => {
       setIsDragging(false)
-    }, []),
+    },
   }
 }

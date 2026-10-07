@@ -1,6 +1,6 @@
 import { type ArrangePoint, ArrangeSelection } from "@signal-app/arrange-editor"
 import { Point } from "@signal-app/geometry"
-import { type MouseEvent, useCallback } from "react"
+import type { MouseEvent } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
@@ -22,49 +22,34 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
   const { quantizeRound, quantizeFloor, quantizeCeil } = useQuantizer()
   const arrangeEditor = useArrangeEditor()
 
-  const selectionFromPoints = useCallback(
-    (start: ArrangePoint, end: ArrangePoint) =>
-      ArrangeSelection.fromPoints(
-        start,
-        end,
-        { quantizeFloor, quantizeCeil },
-        arrangeEditor.getTrackCount(),
-      ),
-    [quantizeFloor, quantizeCeil, arrangeEditor],
-  )
+  const selectionFromPoints = (start: ArrangePoint, end: ArrangePoint) =>
+    ArrangeSelection.fromPoints(
+      start,
+      end,
+      { quantizeFloor, quantizeCeil },
+      arrangeEditor.getTrackCount(),
+    )
 
-  return useCallback(
-    (_e, startClientPos, startPosPx) => {
-      const startPos = trackTransform.getArrangePoint(startPosPx)
-      resetSelection()
+  return (_e, startClientPos, startPosPx) => {
+    const startPos = trackTransform.getArrangePoint(startPosPx)
+    resetSelection()
 
-      if (!isPlaying) {
-        setPosition(quantizeRound(startPos.tick))
-      }
+    if (!isPlaying) {
+      setPosition(quantizeRound(startPos.tick))
+    }
 
-      setSelectedTrackIndex(Math.floor(startPos.trackIndex))
+    setSelectedTrackIndex(Math.floor(startPos.trackIndex))
 
-      let selection: ArrangeSelection | null = null
+    let selection: ArrangeSelection | null = null
 
-      observeDrag({
-        onMouseMove: (e) => {
-          const deltaPx = Point.sub(getClientPos(e), startClientPos)
-          const selectionToPx = Point.add(startPosPx, deltaPx)
-          const endPos = trackTransform.getArrangePoint(selectionToPx)
-          selection = selectionFromPoints(startPos, endPos)
-          setSelection(selection)
-        },
-      })
-    },
-    [
-      isPlaying,
-      setPosition,
-      quantizeRound,
-      trackTransform,
-      resetSelection,
-      setSelectedTrackIndex,
-      selectionFromPoints,
-      setSelection,
-    ],
-  )
+    observeDrag({
+      onMouseMove: (e) => {
+        const deltaPx = Point.sub(getClientPos(e), startClientPos)
+        const selectionToPx = Point.add(startPosPx, deltaPx)
+        const endPos = trackTransform.getArrangePoint(selectionToPx)
+        selection = selectionFromPoints(startPos, endPos)
+        setSelection(selection)
+      },
+    })
+  }
 }

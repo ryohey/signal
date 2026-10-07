@@ -1,5 +1,4 @@
 import { Point } from "@signal-app/geometry"
-import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag2 } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
@@ -19,51 +18,38 @@ export const useSelectNoteGesture = (): MouseDownHandler => {
   const { isPlaying, setPosition } = usePlayer()
   const { setSelectedEventIds } = useControlPane()
 
-  return useCallback(
-    (e) => {
-      const local = getLocal(e)
-      const start = transform.getNotePoint(local)
-      const startPos = local
+  return (e) => {
+    const local = getLocal(e)
+    const start = transform.getNotePoint(local)
+    const startPos = local
 
-      if (!isPlaying) {
-        setPosition(quantizeRound(start.tick))
-      }
+    if (!isPlaying) {
+      setPosition(quantizeRound(start.tick))
+    }
 
-      setSelectedEventIds([])
-      let selection: Selection | null = Selection.fromPoints(start, start)
-      setSelection(selection)
+    setSelectedEventIds([])
+    let selection: Selection | null = Selection.fromPoints(start, start)
+    setSelection(selection)
 
-      observeDrag2(e, {
-        onMouseMove: (_e, delta) => {
-          const offsetPos = Point.add(startPos, delta)
-          const end = transform.getNotePoint(offsetPos)
-          selection = Selection.fromPoints(start, end)
-          setSelection(selection)
-        },
+    observeDrag2(e, {
+      onMouseMove: (_e, delta) => {
+        const offsetPos = Point.add(startPos, delta)
+        const end = transform.getNotePoint(offsetPos)
+        selection = Selection.fromPoints(start, end)
+        setSelection(selection)
+      },
 
-        onMouseUp: () => {
-          if (selection === null) {
-            return
-          }
+      onMouseUp: () => {
+        if (selection === null) {
+          return
+        }
 
-          // 選択範囲を確定して選択範囲内のノートを選択状態にする
-          // Confirm the selection and select the notes in the selection state
-          setSelectedNoteIds(pianoRollEditor.getNoteIdsInSelection(selection))
+        // 選択範囲を確定して選択範囲内のノートを選択状態にする
+        // Confirm the selection and select the notes in the selection state
+        setSelectedNoteIds(pianoRollEditor.getNoteIdsInSelection(selection))
 
-          setSelection(null)
-        },
-      })
-    },
-    [
-      pianoRollEditor,
-      isPlaying,
-      quantizeRound,
-      setPosition,
-      setSelectedEventIds,
-      setSelection,
-      transform,
-      getLocal,
-      setSelectedNoteIds,
-    ],
-  )
+        setSelection(null)
+      },
+    })
+  }
 }

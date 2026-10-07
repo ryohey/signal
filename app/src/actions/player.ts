@@ -1,5 +1,4 @@
 import { Measure } from "@signal-app/core"
-import { useCallback } from "react"
 import { usePianoRollTickScroll } from "../features/piano-roll/hooks/usePianoRoll"
 import { usePlayer } from "../hooks/usePlayer"
 import { useSong } from "../hooks/useSong"
@@ -9,11 +8,11 @@ export const useStop = () => {
   const { setScrollLeftInTicks } = usePianoRollTickScroll()
   const { stop, setPosition } = usePlayer()
 
-  return useCallback(() => {
+  return () => {
     stop()
     setPosition(0)
     setScrollLeftInTicks(0)
-  }, [stop, setPosition, setScrollLeftInTicks])
+  }
 }
 
 export const useRewindOneBar = () => {
@@ -22,13 +21,10 @@ export const useRewindOneBar = () => {
   const { scrollLeftTicks, setScrollLeftInTicks } = usePianoRollTickScroll()
   const { position, setPosition } = usePlayer()
 
-  const getPreviousMeasureTick = useCallback(
-    (position: number) =>
-      Measure.getPreviousMeasureTick(measures, position, timebase),
-    [measures, timebase],
-  )
+  const getPreviousMeasureTick = (position: number) =>
+    Measure.getPreviousMeasureTick(measures, position, timebase)
 
-  return useCallback(() => {
+  return () => {
     const tick = getPreviousMeasureTick(position)
     setPosition(tick)
 
@@ -36,13 +32,7 @@ export const useRewindOneBar = () => {
     if (tick < scrollLeftTicks) {
       setScrollLeftInTicks(tick)
     }
-  }, [
-    getPreviousMeasureTick,
-    position,
-    scrollLeftTicks,
-    setPosition,
-    setScrollLeftInTicks,
-  ])
+  }
 }
 
 export const useFastForwardOneBar = () => {
@@ -52,13 +42,10 @@ export const useFastForwardOneBar = () => {
   const { measures, timebase } = useSong()
   const { position, setPosition } = usePlayer()
 
-  const getNextMeasureTick = useCallback(
-    (position: number) =>
-      Measure.getNextMeasureTick(measures, position, timebase),
-    [measures, timebase],
-  )
+  const getNextMeasureTick = (position: number) =>
+    Measure.getNextMeasureTick(measures, position, timebase)
 
-  return useCallback(() => {
+  return () => {
     const tick = getNextMeasureTick(position)
     setPosition(tick)
 
@@ -68,13 +55,5 @@ export const useFastForwardOneBar = () => {
     if (screenX > canvasWidth * 0.7) {
       setScrollLeftInPixels(x - canvasWidth * 0.7)
     }
-  }, [
-    getNextMeasureTick,
-    position,
-    transform,
-    scrollLeft,
-    canvasWidth,
-    setPosition,
-    setScrollLeftInPixels,
-  ])
+  }
 }
