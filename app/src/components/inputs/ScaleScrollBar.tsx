@@ -30,6 +30,7 @@ type HorizontalScaleScrollBarProps = Omit<
 const HorizontalScaleScrollBar_: FC<HorizontalScaleScrollBarProps> = (
   props,
 ) => {
+  "use memo"
   const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
 
@@ -66,6 +67,7 @@ type VerticalScaleScrollBarProps = Omit<
 const VerticalScaleScrollBar_: FC<
   React.PropsWithChildren<VerticalScaleScrollBarProps>
 > = (props) => {
+  "use memo"
   const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
 

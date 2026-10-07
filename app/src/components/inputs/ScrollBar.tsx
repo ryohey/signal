@@ -104,6 +104,7 @@ const _ScrollBar: React.ForwardRefRenderFunction<
   },
   ref,
 ) => {
+  "use memo"
   const buttonLength = BUTTON_SIZE
   const maxOffset = contentLength - barLength
   const maxLength = barLength - buttonLength * 2
@@ -272,6 +273,7 @@ type HorizontalScrollBar_Props = VerticalScrollBar_Props
 const VerticalScrollBar_: FC<
   React.PropsWithChildren<VerticalScrollBar_Props>
 > = (props) => {
+  "use memo"
   const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
   return (
@@ -282,6 +284,7 @@ const VerticalScrollBar_: FC<
 const HorizontalScrollBar_: FC<
   React.PropsWithChildren<HorizontalScrollBar_Props>
 > = (props) => {
+  "use memo"
   const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
   return (
