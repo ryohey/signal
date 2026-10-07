@@ -5,9 +5,11 @@ import ts from "typescript"
 
 // Source directories compiled by React Compiler, including workspace packages
 // bundled into the app from their source.
-const sourceDirs = ["src", "../packages/ui/src"].map(
-  (dir) => path.join(import.meta.dirname, dir) + path.sep,
-)
+const sourceDirs = [
+  "src",
+  "../packages/ui/src",
+  "../packages/dialog-hooks/src",
+].map((dir) => path.join(import.meta.dirname, dir) + path.sep)
 
 // The compiler reports errors even for functions with the "use no memo"
 // directive, so check the source to keep those quiet.
