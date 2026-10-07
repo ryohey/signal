@@ -5,6 +5,12 @@
   "main": "dist/index.js",
   "type": "module",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "default": "./src/index.tsx",
+      "types": "./src/index.tsx"
+    }
+  },
   "scripts": {
     "build": "pnpm run copy-assets && tsc",
     "copy-assets": "copyfiles -u 1 src/**/*.svg dist/",
