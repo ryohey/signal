@@ -2,7 +2,7 @@ import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
 import { isEventInRange, Range } from "@signal-app/core"
 import type { Point } from "@signal-app/geometry"
-import { type MouseEventHandler, useCallback, useMemo } from "react"
+import { type MouseEventHandler, useMemo } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
@@ -36,6 +36,7 @@ export const LineGraphCanvas = ({
   lineWidth = 2,
   circleRadius = 4,
 }: LineGraphCanvasProps) => {
+  "use memo"
   const events = useControlValueEvents()
   const { mouseMode } = usePianoRoll()
   const { controlPencilMode, controlCurveType } = useControlPane()
@@ -75,42 +76,30 @@ export const LineGraphCanvas = ({
     [scrollLeft],
   )
 
-  const getLocal = useCallback(
-    (e: MouseEvent): Point => ({
-      x: e.offsetX + scrollLeft,
-      y: e.offsetY,
-    }),
-    [scrollLeft],
-  )
+  const getLocal = (e: MouseEvent): Point => ({
+    x: e.offsetX + scrollLeft,
+    y: e.offsetY,
+  })
 
-  const pencilMouseDown: MouseEventHandler = useCallback(
-    (ev) => {
-      const local = getLocal(ev.nativeEvent)
-      handlePencilMouseDown(ev.nativeEvent, local, controlTransform)
-    },
-    [controlTransform, handlePencilMouseDown, getLocal],
-  )
+  const pencilMouseDown: MouseEventHandler = (ev) => {
+    const local = getLocal(ev.nativeEvent)
+    handlePencilMouseDown(ev.nativeEvent, local, controlTransform)
+  }
 
-  const curveMouseDown: MouseEventHandler = useCallback(
-    (ev) => {
-      const local = getLocal(ev.nativeEvent)
-      curveGesture(ev.nativeEvent, local, controlTransform)
-    },
-    [controlTransform, curveGesture, getLocal],
-  )
+  const curveMouseDown: MouseEventHandler = (ev) => {
+    const local = getLocal(ev.nativeEvent)
+    curveGesture(ev.nativeEvent, local, controlTransform)
+  }
 
-  const selectionMouseDown: MouseEventHandler = useCallback(
-    (ev) => {
-      const local = getLocal(ev.nativeEvent)
+  const selectionMouseDown: MouseEventHandler = (ev) => {
+    const local = getLocal(ev.nativeEvent)
 
-      createSelectionGesture(ev.nativeEvent, local, controlTransform, (s) =>
-        events
-          .filter(isEventInRange(Range.create(s.fromTick, s.toTick)))
-          .map((e) => e.id),
-      )
-    },
-    [controlTransform, events, createSelectionGesture, getLocal],
-  )
+    createSelectionGesture(ev.nativeEvent, local, controlTransform, (s) =>
+      events
+        .filter(isEventInRange(Range.create(s.fromTick, s.toTick)))
+        .map((e) => e.id),
+    )
+  }
 
   const onMouseDown = useMemo(() => {
     if (mouseMode !== "pencil") {
