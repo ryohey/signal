@@ -52,6 +52,7 @@ const FocusFixedDialogContent = forwardRef<
   ElementRef<typeof Content>,
   ComponentPropsWithoutRef<typeof Content>
 >(({ ...props }, ref) => {
+  "use no memo"
   const previousActiveElement = useRef<HTMLElement | null>(null)
 
   return (

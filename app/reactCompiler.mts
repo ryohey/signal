@@ -3,7 +3,11 @@ import path from "node:path"
 import type { PluginOptions } from "babel-plugin-react-compiler"
 import ts from "typescript"
 
-const srcDir = path.join(import.meta.dirname, "src") + path.sep
+// Source directories compiled by React Compiler, including workspace packages
+// bundled into the app from their source.
+const sourceDirs = ["src", "../packages/ui/src"].map(
+  (dir) => path.join(import.meta.dirname, dir) + path.sep,
+)
 
 // The compiler reports errors even for functions with the "use no memo"
 // directive, so check the source to keep those quiet.
@@ -39,12 +43,12 @@ const hasOptOutDirective = (filename: string, fnEnd: number) => {
   return found
 }
 
-// React Compiler compiles every component and hook in app/src (opt-out mode).
-// Add the "use no memo" directive to a component/hook that the compiler cannot
-// handle or that does not follow the Rules of React.
+// React Compiler compiles every component and hook in sourceDirs (opt-out
+// mode). Add the "use no memo" directive to a component/hook that the compiler
+// cannot handle or that does not follow the Rules of React.
 const options: Partial<PluginOptions> = {
   compilationMode: "infer",
-  sources: (filename) => filename.startsWith(srcDir),
+  sources: (filename) => sourceDirs.some((dir) => filename.startsWith(dir)),
   logger: {
     logEvent(filename, event) {
       // Surface bailouts; otherwise they silently stay uncompiled.
