@@ -38,7 +38,7 @@ Each feature in `src/features` should:
 ## React Compiler
 
 React Compiler is enabled in opt-out mode (`compilationMode: "infer"`, configured in `reactCompiler.mts`).
-Every component and hook under `src` is compiled, so do not add `useMemo`, `useCallback`, or `React.memo` for new code.
+Every component and hook under `src` is compiled, and so are the React packages bundled from their source (`@signal-app/ui`, `dialog-hooks`, `@signal-app/firebaseui-web-react`, `@signal-app/community`; listed in `sourceDirs`). Do not add `useMemo`, `useCallback`, or `React.memo` for new code.
 Add the `"use no memo"` directive to a component or hook that the compiler cannot handle or that breaks the Rules of React:
 
 ```tsx
@@ -52,6 +52,7 @@ export const useSong = () => {
 - The compiler only recognizes functions named like components (`Notes`) or hooks (`useNotes`) that contain JSX or hook calls. Add the `"use memo"` directive to compile other functions, such as `_Notes` or a hook that calls no other hook.
 - A component written as an arrow function with an expression body (`() => <div />`) cannot have a directive. Use a block body to opt it out.
 - Hooks that return an object with getters (e.g. `useSong`) are not supported (`Handle get functions in ObjectExpression`) and are opted out.
+- Components wrapped in MobX `observer(...)` (in `@signal-app/community`) are not compiled, because the compiler skips anonymous functions. Keep MobX store reads inside such components; a compiled component reads mutable store values only once per input change.
 - Tagged templates with interpolations inside a component (e.g. emotion's `` css`color: ${theme.textColor};` ``) are not supported yet, and neither are `try` with a `finally` clause or an arrow function as a default parameter value (hoist it to a module-level constant). Move such code out of the component, restructure it, or opt the component out.
 - An `eslint-disable` comment for a `react-hooks` rule inside a component makes the compiler skip it (`CompileError` with category `Suppression`). This project lints with Biome, so such comments have no effect; remove them instead of keeping them.
 - The compiler treats property reads as side-effect free and removes unused ones. Do not rely on bare reads such as `void el.offsetWidth` to force a reflow inside compiled code; call a method such as `el.getBoundingClientRect()` instead.
