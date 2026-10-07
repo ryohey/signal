@@ -13,9 +13,7 @@ import { FocusScope } from "@radix-ui/react-focus-scope"
 import React, {
   type FC,
   type PropsWithChildren,
-  useCallback,
   useContext,
-  useMemo,
   useRef,
 } from "react"
 
@@ -59,31 +57,25 @@ export const Menu: FC<MenuProps> = ({ trigger, children, ...rootProps }) => {
   // focus on document.body and breaks keyboard shortcuts bound to containers.
   const previouslyFocusedRef = useRef<HTMLElement | null>(null)
 
-  const handleOpenChange = useCallback(
-    (open: boolean) => {
-      if (open && document.activeElement instanceof HTMLElement) {
-        previouslyFocusedRef.current = document.activeElement
-      }
-      onOpenChange?.(open)
-    },
-    [onOpenChange],
-  )
+  const handleOpenChange = (open: boolean) => {
+    if (open && document.activeElement instanceof HTMLElement) {
+      previouslyFocusedRef.current = document.activeElement
+    }
+    onOpenChange?.(open)
+  }
 
-  const onCloseAutoFocus = useCallback((e: Event) => {
+  const onCloseAutoFocus = (e: Event) => {
     const element = previouslyFocusedRef.current
     previouslyFocusedRef.current = null
     if (element?.isConnected && element !== document.body) {
       e.preventDefault()
       element.focus()
     }
-  }, [])
+  }
 
-  const contextValue: MenuContextValue = useMemo(
-    () => ({
-      onOpenChange: handleOpenChange,
-    }),
-    [handleOpenChange],
-  )
+  const contextValue: MenuContextValue = {
+    onOpenChange: handleOpenChange,
+  }
 
   return (
     <Root {...rootProps} onOpenChange={handleOpenChange}>

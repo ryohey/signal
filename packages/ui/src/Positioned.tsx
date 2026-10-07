@@ -1,4 +1,4 @@
-import { type CSSProperties, useMemo } from "react"
+import type { CSSProperties } from "react"
 
 // div props and styles for positioned elements
 export type PositionedProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -21,19 +21,16 @@ export const Positioned: React.FC<PositionedProps> = ({
   children,
   ...props
 }) => {
-  const computedStyle: CSSProperties = useMemo(
-    () => ({
-      position: "absolute",
-      top,
-      left,
-      right,
-      bottom,
-      width,
-      height,
-      ...style,
-    }),
-    [top, left, right, bottom, width, height, style],
-  )
+  const computedStyle: CSSProperties = {
+    position: "absolute",
+    top,
+    left,
+    right,
+    bottom,
+    width,
+    height,
+    ...style,
+  }
 
   return (
     <div {...props} style={computedStyle}>

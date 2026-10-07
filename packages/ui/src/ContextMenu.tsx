@@ -1,14 +1,7 @@
 import styled from "@emotion/styled"
 import { FocusScope } from "@radix-ui/react-focus-scope"
 import * as Portal from "@radix-ui/react-portal"
-import {
-  type FC,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react"
+import { type FC, type ReactNode, useEffect, useState } from "react"
 import { MenuContextProvider } from "./Menu"
 import { Positioned } from "./Positioned"
 
@@ -58,16 +51,13 @@ export const ContextMenu: FC<ContextMenuProps> = ({
   children,
 }) => {
   const [menuHeight, setMenuHeight] = useState(0)
-  const listRef = useCallback((list: HTMLUListElement | null) => {
+  const listRef = (list: HTMLUListElement | null) => {
     if (list?.parentElement) {
       setMenuHeight(list.parentElement.offsetHeight)
     }
-  }, [])
+  }
 
-  const onClickContent = useCallback(
-    (e: React.MouseEvent) => e.stopPropagation(),
-    [],
-  )
+  const onClickContent = (e: React.MouseEvent) => e.stopPropagation()
 
   // Menu cannot handle keydown while disabling focus, so we deal with global keydown event
   useEffect(() => {
@@ -83,16 +73,13 @@ export const ContextMenu: FC<ContextMenuProps> = ({
     }
   }, [isOpen, handleClose])
 
-  const contextValue = useMemo(
-    () => ({
-      onOpenChange: (open: boolean) => {
-        if (!open) {
-          handleClose()
-        }
-      },
-    }),
-    [handleClose],
-  )
+  const contextValue = {
+    onOpenChange: (open: boolean) => {
+      if (!open) {
+        handleClose()
+      }
+    },
+  }
 
   if (!isOpen) {
     return <></>
