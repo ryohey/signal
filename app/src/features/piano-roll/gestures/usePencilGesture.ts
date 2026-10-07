@@ -4,6 +4,7 @@ import { useCreateNoteGesture } from "./useCreateNoteGesture"
 import { useSelectNoteGesture } from "./useSelectNoteGesture"
 
 export const usePencilGesture = (): MouseDownHandler => {
+  "use memo"
   const createNoteGesture = useCreateNoteGesture()
   const selectNoteGesture = useSelectNoteGesture()
 

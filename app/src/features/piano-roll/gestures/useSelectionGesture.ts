@@ -3,6 +3,7 @@ import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { useCreateSelectionGesture } from "./useCreateSelectionGesture"
 
 export const useSelectionGesture = (): MouseDownHandler => {
+  "use memo"
   const createSelectionAction = useCreateSelectionGesture()
 
   return useCallback(

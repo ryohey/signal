@@ -6,6 +6,7 @@ import { useTrack } from "../../../hooks/useTrack"
 import { usePianoRoll } from "./usePianoRoll"
 
 export function useNoteColor() {
+  "use memo"
   const { selectedTrackId } = usePianoRoll()
   const { color: trackColor } = useTrack(selectedTrackId)
   const theme = useTheme()

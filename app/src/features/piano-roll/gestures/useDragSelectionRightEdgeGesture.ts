@@ -5,6 +5,7 @@ import { useMoveDraggableGesture } from "./useMoveDraggableGesture"
 export const useDragSelectionRightEdgeGesture = (): MouseDownHandler<
   [readonly number[]]
 > => {
+  "use memo"
   const moveDraggableAction = useMoveDraggableGesture()
 
   return useCallback(

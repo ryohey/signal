@@ -9,6 +9,7 @@ export const useDragScrollGesture = (): MouseDownHandler<
   [],
   React.MouseEvent
 > => {
+  "use memo"
   const { scrollTop, setScrollTop } = useTrackScroll()
   const { scrollLeft, setScrollLeftInPixels, setAutoScroll } = useTickScroll()
 

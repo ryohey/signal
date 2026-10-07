@@ -3,6 +3,7 @@ import { useHistory } from "../../../hooks/useHistory"
 import { useRulerEditor } from "./useRulerEditor"
 
 export const useAddTimeSignature = () => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { getMeasureStartTick, hasTimeSignatureAt, addTimeSignature } =
     useRulerEditor()

@@ -7,6 +7,7 @@ import { useCreateSelectionGesture } from "./useCreateSelectionGesture"
 import { useTrackScroll } from "./useTrackScroll"
 
 export const useSelectionGesture = (): MouseDownHandler<[], MouseEvent> => {
+  "use memo"
   const { scrollTop } = useTrackScroll()
   const { scrollLeft } = useTickScroll()
   const createSelectionGesture = useCreateSelectionGesture()

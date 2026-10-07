@@ -14,6 +14,7 @@ export type PianoNoteItem = Rect & {
 }
 
 export function useNotes(): PianoNoteItem[] {
+  "use memo"
   const { selectedNoteIds } = usePianoRoll()
   const { transform } = useNoteCoordTransform()
   const isRhythmTrack = useIsRhythmTrack()

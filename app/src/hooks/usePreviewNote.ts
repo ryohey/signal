@@ -57,6 +57,7 @@ const useStopNote = () => {
 }
 
 export function usePreviewNote() {
+  "use memo"
   const startNote = useStartNote()
   const stopNote = useStopNote()
   const {

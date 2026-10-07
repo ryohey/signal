@@ -3,6 +3,7 @@ import { useHistory } from "../../../hooks/useHistory"
 import { useSong } from "../../../hooks/useSong"
 
 export const useInsertTrack = () => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { insertNewTrack } = useSong()
 

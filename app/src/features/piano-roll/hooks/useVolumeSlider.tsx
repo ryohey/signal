@@ -23,6 +23,7 @@ function useCurrentVolume(trackId: TrackId) {
 }
 
 export function useVolumeSlider() {
+  "use memo"
   const { selectedTrackId: trackId } = usePianoRoll()
   const { position, sendEvent } = usePlayer()
   const { pushHistory } = useHistory()

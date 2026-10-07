@@ -8,6 +8,7 @@ import {
 } from "./arrangeView"
 
 export function useArrangeViewGlobalKeyboardShortcut() {
+  "use memo"
   const { path } = useRouter()
   const arrangeCopySelection = useArrangeCopySelection()
   const arrangeDeleteSelection = useArrangeDeleteSelection()

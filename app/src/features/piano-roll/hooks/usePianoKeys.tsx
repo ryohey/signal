@@ -7,6 +7,7 @@ import { usePianoRoll } from "./usePianoRoll"
 import { useMidiInputNoteNumbers } from "./usePreviewNoteNumbers"
 
 export function usePianoKeys() {
+  "use memo"
   const { keySignature, previewingNoteNumbers, selectedTrackId } =
     usePianoRoll()
   const {

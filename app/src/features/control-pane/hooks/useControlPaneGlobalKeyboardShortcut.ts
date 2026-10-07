@@ -9,6 +9,7 @@ import {
 import { useControlPane } from "./useControlPane"
 
 export function useControlPaneGlobalKeyboardShortcut() {
+  "use memo"
   const { path } = useRouter()
   const { selectedEventIds: controlSelectedEventIds } = useControlPane()
   const copyControlSelection = useCopyControlSelection()

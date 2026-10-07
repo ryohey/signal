@@ -10,6 +10,7 @@ export function useGlobalClipboardEvents({
   onCut: () => void
   onPaste: () => void
 }) {
+  "use memo"
   useEffect(() => {
     document.addEventListener("cut", onCut)
     return () => {

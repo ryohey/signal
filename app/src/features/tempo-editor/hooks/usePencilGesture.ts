@@ -28,6 +28,7 @@ const useUpdateTempoEventsInRange = () => {
 export const usePencilGesture = (): MouseDownHandler<
   [Point, TempoCoordTransform]
 > => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { quantizeRound } = useQuantizer()
   const tempoEditor = useTempoEditorService()

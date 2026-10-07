@@ -7,6 +7,7 @@ import { useChangeNotesVelocity } from "../hooks/useChangeNotesVelocity"
 export const useDragVelocityGesture = (
   velocityTransform: VelocityTransform,
 ): MouseDownHandler<[number]> => {
+  "use memo"
   const changeNotesVelocity = useChangeNotesVelocity()
 
   return useCallback(

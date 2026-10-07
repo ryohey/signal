@@ -14,6 +14,7 @@ import { usePianoRoll, usePianoRollQuantizer } from "./usePianoRoll"
 import { usePianoRollEditor } from "./usePianoRollEditor"
 
 export const useTransposeSelection = () => {
+  "use memo"
   const { selection, selectedNoteIds, setSelection } = usePianoRoll()
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
@@ -34,6 +35,7 @@ export const useTransposeSelection = () => {
 }
 
 export const useCloneSelection = () => {
+  "use memo"
   const { selection, selectedNoteIds, setSelectedNoteIds } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
 
@@ -48,6 +50,7 @@ export const useCloneSelection = () => {
 }
 
 export const useCopySelection = () => {
+  "use memo"
   const { selection, selectedNoteIds } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
 
@@ -67,6 +70,7 @@ export const useCopySelection = () => {
 }
 
 export const useDeleteSelection = () => {
+  "use memo"
   const { selection, selectedNoteIds, setSelection, setSelectedNoteIds } =
     usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
@@ -96,6 +100,7 @@ export const useDeleteSelection = () => {
 
 // Paste notes copied to the current position
 export const usePasteSelection = () => {
+  "use memo"
   const { position } = usePlayer()
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
@@ -118,6 +123,7 @@ export const usePasteSelection = () => {
 }
 
 export const useCutSelection = () => {
+  "use memo"
   const copySelection = useCopySelection()
   const deleteSelection = useDeleteSelection()
   return useCallback(() => {
@@ -127,6 +133,7 @@ export const useCutSelection = () => {
 }
 
 export const useDuplicateSelection = () => {
+  "use memo"
   const { selection, selectedNoteIds, setSelection, setSelectedNoteIds } =
     usePianoRoll()
   const { pushHistory } = useHistory()
@@ -159,6 +166,7 @@ export const useDuplicateSelection = () => {
 }
 
 export const useSelectNote = () => {
+  "use memo"
   const { setSelectedNoteIds } = usePianoRoll()
   const { setSelectedEventIds } = useControlPane()
 
@@ -195,16 +203,19 @@ const useSelectNeighborNote = () => {
 }
 
 export const useSelectNextNote = () => {
+  "use memo"
   const selectNeighborNote = useSelectNeighborNote()
   return useCallback(() => selectNeighborNote(1), [selectNeighborNote])
 }
 
 export const useSelectPreviousNote = () => {
+  "use memo"
   const selectNeighborNote = useSelectNeighborNote()
   return useCallback(() => selectNeighborNote(-1), [selectNeighborNote])
 }
 
 export const useQuantizeSelectedNotes = () => {
+  "use memo"
   const { selectedNoteIds } = usePianoRoll()
   const { forceQuantizeRound } = usePianoRollQuantizer()
   const { pushHistory } = useHistory()
@@ -220,6 +231,7 @@ export const useQuantizeSelectedNotes = () => {
 }
 
 export const useSelectAllNotes = () => {
+  "use memo"
   const { setSelectedNoteIds } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
   const { setSelectedEventIds } = useControlPane()

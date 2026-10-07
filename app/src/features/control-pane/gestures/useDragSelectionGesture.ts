@@ -12,6 +12,7 @@ export const useDragSelectionGesture = (): MouseDownHandler<
   [number, Point, ControlCoordTransform],
   MouseEvent
 > => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { selectedEventIds: _selectedEventIds, setSelectedEventIds } =
     useControlPane()

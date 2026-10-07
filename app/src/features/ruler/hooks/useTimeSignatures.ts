@@ -22,6 +22,7 @@ export function useTimeSignatures({
 }: {
   selectedTimeSignatureEventIds: Set<number>
 }) {
+  "use memo"
   const timeSignatures = useTimeSignatureItems()
   const { transform, tickRange } = useTickScroll()
 

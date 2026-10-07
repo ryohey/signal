@@ -5,6 +5,7 @@ import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 
 export const useDragScrollGesture = (): MouseDownHandler => {
+  "use memo"
   const { scrollBy } = useNoteCoordTransform()
   const { setAutoScroll } = useTickScroll()
 

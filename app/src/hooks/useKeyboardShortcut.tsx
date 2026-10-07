@@ -23,6 +23,7 @@ export function useKeyboardShortcut({
   onCut: _onCut,
   onPaste: _onPaste,
 }: KeyboardShortcutProps) {
+  "use memo"
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.target !== null && isFocusable(e.target)) {

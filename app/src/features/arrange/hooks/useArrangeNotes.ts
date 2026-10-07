@@ -7,6 +7,7 @@ import { useArrangeTransform } from "./useArrangeTransform"
 const NOTE_RECT_HEIGHT = 1
 
 export function useArrangeNotes() {
+  "use memo"
   const { trackTransform } = useArrangeTransform()
   const { transform } = useArrangeNoteTransform()
   const arrangeEditor = useArrangeEditor()

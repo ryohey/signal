@@ -14,6 +14,7 @@ export const useMoveSelectionGesture = (): MouseDownHandler<
   [Point, Rect],
   MouseEvent
 > => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { selection: _selection, setSelection } = useArrangeView()
   const { trackTransform } = useArrangeTransform()

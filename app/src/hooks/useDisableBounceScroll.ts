@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 
 export function useDisableBounceScroll() {
+  "use memo"
   useEffect(() => {
     // disable bounce scroll (Safari does not support overscroll-behavior CSS)
     const onTouchMove = (e: TouchEvent) => {

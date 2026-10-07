@@ -10,6 +10,7 @@ import { useTempoEditor, useTempoEditorService } from "./useTempoEditor"
 export const useCreateSelectionGesture = (): MouseDownHandler<
   [Point, TempoCoordTransform]
 > => {
+  "use memo"
   const { setSelectedEventIds, setSelection } = useTempoEditor()
   const tempoEditor = useTempoEditorService()
 

@@ -14,6 +14,7 @@ import {
 import { usePianoRoll } from "./usePianoRoll"
 
 export const usePianoNotesKeyboardShortcut = () => {
+  "use memo"
   const selectNextNote = useSelectNextNote()
   const selectPreviousNote = useSelectPreviousNote()
   const copySelection = useCopySelection()

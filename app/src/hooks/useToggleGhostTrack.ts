@@ -5,6 +5,7 @@ import { addedSet, deletedSet } from "../helpers/set"
 import { useHistory } from "./useHistory"
 
 export const useToggleGhostTrack = () => {
+  "use memo"
   const { notGhostTrackIds, setNotGhostTrackIds } = usePianoRoll()
   const { pushHistory } = useHistory()
 

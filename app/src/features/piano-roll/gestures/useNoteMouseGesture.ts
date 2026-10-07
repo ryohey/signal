@@ -10,6 +10,7 @@ export const useNoteMouseGesture = (): MouseDownHandler<
   [],
   React.MouseEvent
 > => {
+  "use memo"
   const { mouseMode } = usePianoRoll()
   const pencilGesture = usePencilGesture()
   const selectionGesture = useSelectionGesture()

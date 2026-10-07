@@ -3,6 +3,7 @@ import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { useEventListEditor } from "./useEventListEditor"
 
 export function useEventListItems() {
+  "use memo"
   const editor = useEventListEditor()
   const { selectedNoteIds } = usePianoRoll()
 

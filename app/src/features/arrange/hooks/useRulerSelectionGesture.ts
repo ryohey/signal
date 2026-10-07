@@ -12,6 +12,7 @@ export const useRulerSelectionGesture = (): MouseDownHandler<
   [],
   MouseEvent
 > => {
+  "use memo"
   const { resetSelection, setSelection } = useArrangeView()
   const { quantizeFloor, quantizeCeil } = useQuantizer()
   const arrangeEditor = useArrangeEditor()

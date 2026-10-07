@@ -5,6 +5,7 @@ import { usePlayer } from "../hooks/usePlayer"
 import { useSong } from "../hooks/useSong"
 
 export const useStop = () => {
+  "use memo"
   const { setScrollLeftInTicks } = usePianoRollTickScroll()
   const { stop, setPosition } = usePlayer()
 
@@ -16,6 +17,7 @@ export const useStop = () => {
 }
 
 export const useRewindOneBar = () => {
+  "use memo"
   const { measures, timebase } = useSong()
   const { scrollLeftTicks, setScrollLeftInTicks } = usePianoRollTickScroll()
   const { position, setPosition } = usePlayer()
@@ -44,6 +46,7 @@ export const useRewindOneBar = () => {
 }
 
 export const useFastForwardOneBar = () => {
+  "use memo"
   const { transform, scrollLeft, canvasWidth, setScrollLeftInPixels } =
     usePianoRollTickScroll()
   const { measures, timebase } = useSong()

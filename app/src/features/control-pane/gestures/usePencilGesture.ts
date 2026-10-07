@@ -31,6 +31,7 @@ const useUpdateValueEvents = () => {
 export const usePencilGesture = (): MouseDownHandler<
   [Point, ControlCoordTransform]
 > => {
+  "use memo"
   const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
     usePianoRoll()
   const { setSelectedEventIds, setSelection } = useControlPane()

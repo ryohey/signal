@@ -23,6 +23,7 @@ function useCurrentPan(trackId: TrackId) {
 }
 
 export function usePanSlider() {
+  "use memo"
   const { selectedTrackId: trackId } = usePianoRoll()
   const { position, sendEvent } = usePlayer()
   const { pushHistory } = useHistory()

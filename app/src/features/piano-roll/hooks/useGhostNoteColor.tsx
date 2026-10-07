@@ -13,6 +13,7 @@ interface NoteStyle {
 }
 
 export const useGhostNoteColor = (trackId: TrackId): NoteStyle => {
+  "use memo"
   const theme = useTheme()
   const { color } = useTrack(trackId)
 

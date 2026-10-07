@@ -42,6 +42,7 @@ const useUpdateValueEventsWithCurve = (curveType: CurveType) => {
 }
 
 export const useCurveGesture = (curveType: CurveType) => {
+  "use memo"
   const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
     usePianoRoll()
   const { setSelectedEventIds, setSelection } = useControlPane()

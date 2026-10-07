@@ -6,6 +6,7 @@ export const ControlEditorContext = createContext<ControlEditor | undefined>(
 )
 
 export function useControlEditor(): ControlEditor {
+  "use memo"
   const controlEditor = useContext(ControlEditorContext)
   if (controlEditor === undefined) {
     throw new Error(

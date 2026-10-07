@@ -27,10 +27,12 @@ export function EventViewProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useProgramChangeEvents() {
+  "use memo"
   return useAtomValue(programChangeEventsAtom)
 }
 
 export function useNoteEvents() {
+  "use memo"
   return useAtomValue(noteEventsAtom)
 }
 

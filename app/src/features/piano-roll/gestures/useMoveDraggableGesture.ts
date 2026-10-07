@@ -47,6 +47,7 @@ const constraintToDraggableArea = (
 export const useMoveDraggableGesture = (): MouseDownHandler<
   [PianoRollDraggable, PianoRollDraggable[]?, MoveDraggableCallback?]
 > => {
+  "use memo"
   const { transform, getLocal } = useNoteCoordTransform()
   const { isQuantizeEnabled, quantizeUnit, quantizeRound } = useQuantizer()
   const { getDraggablePosition, getDraggableArea, updateDraggables } =

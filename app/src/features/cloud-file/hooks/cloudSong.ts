@@ -10,6 +10,7 @@ import {
 } from "../../../services/repositories"
 
 export const useLoadSong = () => {
+  "use memo"
   return async (cloudSong: CloudSong) => {
     const songData = await cloudSongDataRepository.get(cloudSong.songDataId)
     const song = songFromMidi(songData)
@@ -22,6 +23,7 @@ export const useLoadSong = () => {
 }
 
 export const useCreateSong = () => {
+  "use memo"
   const { onUserExplicitAction } = useAutoSave()
 
   return async (song: Song) => {
@@ -40,6 +42,7 @@ export const useCreateSong = () => {
 }
 
 export const useUpdateSong = () => {
+  "use memo"
   const { onUserExplicitAction } = useAutoSave()
 
   return async (song: Song) => {
@@ -63,6 +66,7 @@ export const useUpdateSong = () => {
 }
 
 export const useDeleteSong = () => {
+  "use memo"
   return async (song: CloudSong) => {
     await cloudSongDataRepository.delete(song.songDataId)
     await cloudSongRepository.delete(song.id)
@@ -70,6 +74,7 @@ export const useDeleteSong = () => {
 }
 
 export const useLoadSongFromExternalMidiFile = () => {
+  "use memo"
   return async (midiFileUrl: string) => {
     const id = await cloudMidiRepository.storeMidiFile(midiFileUrl)
     const data = await cloudMidiRepository.get(id)
@@ -81,6 +86,7 @@ export const useLoadSongFromExternalMidiFile = () => {
 }
 
 export const usePublishSong = () => {
+  "use memo"
   return async (song: Song) => {
     const user = await userRepository.getCurrentUser()
     if (user === null) {
@@ -95,6 +101,7 @@ export const usePublishSong = () => {
 }
 
 export const useUnpublishSong = () => {
+  "use memo"
   return async (song: Song) => {
     if (song.cloudSongId === null || song.cloudSongDataId === null) {
       throw new Error("This song is not loaded from the cloud")

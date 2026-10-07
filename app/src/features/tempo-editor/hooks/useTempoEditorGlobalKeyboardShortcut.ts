@@ -8,6 +8,7 @@ import {
 } from "./tempo"
 
 export function useTempoEditorGlobalKeyboardShortcut() {
+  "use memo"
   const { path } = useRouter()
   const copyTempoSelection = useCopyTempoSelection()
   const deleteTempoSelection = useDeleteTempoSelection()

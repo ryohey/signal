@@ -6,6 +6,7 @@ export const ArrangeEditorContext = createContext<ArrangeEditor | undefined>(
 )
 
 export function useArrangeEditor(): ArrangeEditor {
+  "use memo"
   const arrangeEditor = useContext(ArrangeEditorContext)
   if (arrangeEditor === undefined) {
     throw new Error(

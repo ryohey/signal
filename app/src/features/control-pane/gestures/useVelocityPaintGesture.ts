@@ -10,6 +10,7 @@ import { useVelocityEditor } from "../hooks/useVelocityEditor"
 export const useVelocityPaintGesture = (
   velocityTransform: VelocityTransform,
 ): MouseDownHandler<[], React.MouseEvent> => {
+  "use memo"
   const { transform } = useTickScroll()
   const { scrollLeft } = useTickScroll()
   const { selectedNoteIds } = usePianoRoll()

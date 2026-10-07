@@ -12,6 +12,7 @@ import { useArrangeEditor } from "./useArrangeEditor"
 import { useArrangeView } from "./useArrangeView"
 
 export const useArrangeCopySelection = () => {
+  "use memo"
   const { selection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
 
@@ -24,6 +25,7 @@ export const useArrangeCopySelection = () => {
 }
 
 export const useArrangePasteSelection = () => {
+  "use memo"
   const { position } = usePlayer()
   const { pushHistory } = useHistory()
   const { selectedTrackIndex } = useArrangeView()
@@ -45,6 +47,7 @@ export const useArrangePasteSelection = () => {
 }
 
 export const useArrangeDeleteSelection = () => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { setSelection, selection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
@@ -60,6 +63,7 @@ export const useArrangeDeleteSelection = () => {
 }
 
 export const useArrangeCutSelection = () => {
+  "use memo"
   const arrangeCopySelection = useArrangeCopySelection()
   const arrangeDeleteSelection = useArrangeDeleteSelection()
 
@@ -70,6 +74,7 @@ export const useArrangeCutSelection = () => {
 }
 
 export const useArrangeTransposeSelection = () => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { selection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
@@ -87,6 +92,7 @@ export const useArrangeTransposeSelection = () => {
 }
 
 export const useArrangeDuplicateSelection = () => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { selection, setSelection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
@@ -101,6 +107,7 @@ export const useArrangeDuplicateSelection = () => {
 }
 
 export const useArrangeBatchUpdateSelectedNotesVelocity = () => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { selection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()

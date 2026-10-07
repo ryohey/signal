@@ -11,6 +11,7 @@ import { useControlEditor } from "./useControlEditor"
 import { useControlPane } from "./useControlPane"
 
 export const useCreateOrUpdateControlEventsValue = () => {
+  "use memo"
   const controlEditor = useControlEditor()
   const { position } = usePlayer()
   const { pushHistory } = useHistory()
@@ -28,6 +29,7 @@ export const useCreateOrUpdateControlEventsValue = () => {
 
 // value is in display units (e.g. pitch bend center is 0)
 export const useUpdateControlEventsValue = () => {
+  "use memo"
   const controlEditor = useControlEditor()
   const { pushHistory } = useHistory()
 
@@ -49,6 +51,7 @@ export const useUpdateControlEventsValue = () => {
 }
 
 export const useDeleteControlSelection = () => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { selectedEventIds, setSelection } = useControlPane()
   const controlEditor = useControlEditor()
@@ -66,6 +69,7 @@ export const useDeleteControlSelection = () => {
 }
 
 export const useCopyControlSelection = () => {
+  "use memo"
   const { selectedEventIds } = useControlPane()
   const controlEditor = useControlEditor()
 
@@ -83,6 +87,7 @@ export const useCopyControlSelection = () => {
 }
 
 export const usePasteControlSelection = () => {
+  "use memo"
   const { position } = usePlayer()
   const { pushHistory } = useHistory()
   const controlEditor = useControlEditor()
@@ -107,6 +112,7 @@ export const usePasteControlSelection = () => {
 }
 
 export const useCutControlSelection = () => {
+  "use memo"
   const copyControlSelection = useCopyControlSelection()
   const deleteControlSelection = useDeleteControlSelection()
 
@@ -117,6 +123,7 @@ export const useCutControlSelection = () => {
 }
 
 export const useDuplicateControlSelection = () => {
+  "use memo"
   const { pushHistory } = useHistory()
   const { selectedEventIds, setSelectedEventIds } = useControlPane()
   const controlEditor = useControlEditor()

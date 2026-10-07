@@ -17,6 +17,7 @@ import { usePianoRoll } from "./usePianoRoll"
 import { usePianoRollVelocityDialog } from "./usePianoRollVelocityDialog"
 
 export function usePianoRollGlobalKeyboardShortcuts() {
+  "use memo"
   const { selectedNoteIds } = usePianoRoll()
   const { path } = useRouter()
   const copySelection = useCopySelection()

@@ -3,6 +3,7 @@ import { useSong } from "../../../hooks/useSong"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 
 export const useToggleAllGhostTracks = () => {
+  "use memo"
   const { notGhostTrackIds, setNotGhostTrackIds } = usePianoRoll()
   const { tracks } = useSong()
 

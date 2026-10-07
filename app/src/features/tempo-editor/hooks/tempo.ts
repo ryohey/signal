@@ -10,6 +10,7 @@ import {
 import { useTempoEditor, useTempoEditorService } from "./useTempoEditor"
 
 export const useDeleteTempoSelection = () => {
+  "use memo"
   const tempoEditor = useTempoEditorService()
   const { pushHistory } = useHistory()
   const { selectedEventIds, setSelection } = useTempoEditor()
@@ -27,6 +28,7 @@ export const useDeleteTempoSelection = () => {
 }
 
 export const useCopyTempoSelection = () => {
+  "use memo"
   const tempoEditor = useTempoEditorService()
   const { selectedEventIds } = useTempoEditor()
 
@@ -40,6 +42,7 @@ export const useCopyTempoSelection = () => {
 }
 
 export const usePasteTempoSelection = () => {
+  "use memo"
   const { position } = usePlayer()
   const { pushHistory } = useHistory()
   const tempoEditor = useTempoEditorService()
@@ -61,6 +64,7 @@ export const usePasteTempoSelection = () => {
 }
 
 export const useCutTempoSelection = () => {
+  "use memo"
   const copyTempoSelection = useCopyTempoSelection()
   const deleteTempoSelection = useDeleteTempoSelection()
 
@@ -71,6 +75,7 @@ export const useCutTempoSelection = () => {
 }
 
 export const useDuplicateTempoSelection = () => {
+  "use memo"
   const tempoEditor = useTempoEditorService()
   const { pushHistory } = useHistory()
   const { selectedEventIds, setSelectedEventIds } = useTempoEditor()

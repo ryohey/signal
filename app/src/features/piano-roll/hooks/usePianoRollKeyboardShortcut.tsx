@@ -47,6 +47,7 @@ const usePreviousTrack = () => {
 }
 
 export const usePianoRollKeyboardShortcut = () => {
+  "use memo"
   const { setMouseMode } = usePianoRoll()
   const { scrollBy } = useNoteCoordTransform()
   const selectAllNotes = useSelectAllNotes()
