@@ -21,10 +21,12 @@ export interface LinesProps {
 }
 
 export const Lines: FC<LinesProps> = (props) => {
+  "use memo"
   return <GLFallback component={_Lines} fallback={LegacyLines} {...props} />
 }
 
 const _Lines: FC<{ zIndex: number }> = ({ zIndex }) => {
+  "use memo"
   const theme = useTheme()
   const { keySignature } = usePianoRoll()
   const { canvasWidth } = useTickScroll()

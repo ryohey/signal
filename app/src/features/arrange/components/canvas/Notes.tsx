@@ -6,6 +6,7 @@ import { colorToVec4 } from "../../../../gl/color"
 import { useArrangeNotes } from "../../hooks/useArrangeNotes"
 
 export const Notes: FC<{ zIndex: number }> = ({ zIndex }) => {
+  "use memo"
   const notes = useArrangeNotes()
   const theme = useTheme()
 
