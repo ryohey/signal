@@ -22,6 +22,7 @@ export const NoteCircles: FC<NoteCirclesProps> = ({
   activeColor,
   zIndex = 0,
 }) => {
+  "use memo"
   const projectionMatrix = useTransform()
 
   return (

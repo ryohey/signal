@@ -13,6 +13,7 @@ export interface GhostNoteProps {
 }
 
 export const GhostNotes: FC<GhostNoteProps> = (props) => {
+  "use memo"
   return (
     <GLFallback
       component={_GhostNotes}
@@ -23,6 +24,7 @@ export const GhostNotes: FC<GhostNoteProps> = (props) => {
 }
 
 const _GhostNotes: FC<GhostNoteProps> = ({ zIndex, trackId }) => {
+  "use memo"
   const { notes, isRhythmTrack } = useGhostNotes(trackId)
   const style = useGhostNoteColor(trackId)
 
