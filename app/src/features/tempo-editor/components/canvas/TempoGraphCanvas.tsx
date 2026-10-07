@@ -1,5 +1,5 @@
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
-import { type CSSProperties, type FC, useCallback, useMemo } from "react"
+import { type CSSProperties, type FC, useMemo } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
@@ -26,6 +26,7 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   style,
   className,
 }) => {
+  "use memo"
   const { mouseMode } = useTempoEditor()
   const { transform } = useTempoTransform()
   const beats = useBeats()
@@ -35,28 +36,22 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
 
   const scrollLeft = Math.floor(_scrollLeft)
 
-  const getLocal = useCallback(
-    (e: MouseEvent) => ({
-      x: e.offsetX + scrollLeft,
-      y: e.offsetY,
-    }),
-    [scrollLeft],
-  )
+  const getLocal = (e: MouseEvent) => ({
+    x: e.offsetX + scrollLeft,
+    y: e.offsetY,
+  })
 
   const currentGesture =
     mouseMode === "pencil" ? pencilGesture : createSelectionGesture
 
-  const onMouseDownGraph = useCallback(
-    (e: React.MouseEvent) => {
-      if (e.button !== 0) {
-        return
-      }
+  const onMouseDownGraph = (e: React.MouseEvent) => {
+    if (e.button !== 0) {
+      return
+    }
 
-      const local = getLocal(e.nativeEvent)
-      currentGesture(e.nativeEvent, local, transform)
-    },
-    [currentGesture, transform, getLocal],
-  )
+    const local = getLocal(e.nativeEvent)
+    currentGesture(e.nativeEvent, local, transform)
+  }
 
   const scrollXMatrix = useMemo(
     () => matrixFromTranslation(-scrollLeft, 0),
