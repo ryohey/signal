@@ -1,6 +1,6 @@
 import { HitArea } from "@ryohey/webgl-react"
 import { Rect } from "@signal-app/geometry"
-import { type FC, useCallback, useMemo } from "react"
+import { type FC, useMemo } from "react"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { LineGraphItems } from "../../../control-pane/components/LineGraph/LineGraphItems"
 import { transformEvents } from "../../helpers/transformEvents"
@@ -19,6 +19,7 @@ export interface TempoItemsProps {
 }
 
 export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
+  "use memo"
   const { mouseMode, selectedEventIds } = useTempoEditor()
   const tempoItems = useTempoItems()
   const { transform } = useTempoTransform()
@@ -42,25 +43,19 @@ export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
     [items],
   )
 
-  const handleMouseDownItem = useCallback(
-    (e: MouseEvent, itemId: number) => {
-      if (mouseMode !== "selection") {
-        return
-      }
-      e.stopPropagation()
-      dragSelectionGesture(e, itemId)
-    },
-    [mouseMode, dragSelectionGesture],
-  )
+  const handleMouseDownItem = (e: MouseEvent, itemId: number) => {
+    if (mouseMode !== "selection") {
+      return
+    }
+    e.stopPropagation()
+    dragSelectionGesture(e, itemId)
+  }
 
-  const handleWheelItem = useCallback(
-    (e: WheelEvent, item: TempoGraphItem) => {
-      const event = items.filter((ev) => ev.id === item.id)[0]
-      const movement = e.deltaY > 0 ? -1 : 1
-      changeTempo(event.id, Math.max(1, Math.floor(event.bpm + movement)))
-    },
-    [items, changeTempo],
-  )
+  const handleWheelItem = (e: WheelEvent, item: TempoGraphItem) => {
+    const event = items.filter((ev) => ev.id === item.id)[0]
+    const movement = e.deltaY > 0 ? -1 : 1
+    changeTempo(event.id, Math.max(1, Math.floor(event.bpm + movement)))
+  }
 
   return (
     <>
@@ -94,12 +89,10 @@ const TempoItemWheelArea: FC<{
   zIndex: number
   onWheel: (e: WheelEvent, item: TempoGraphItem) => void
 }> = ({ bounds, item, zIndex, onWheel }) => {
-  const handleWheel = useCallback(
-    (e: WheelEvent) => {
-      onWheel(e, item)
-    },
-    [onWheel, item],
-  )
+  "use memo"
+  const handleWheel = (e: WheelEvent) => {
+    onWheel(e, item)
+  }
   const hitBounds = useMemo(
     () => ({
       x: bounds.x,
