@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
-import { type FC, useCallback, useEffect, useRef } from "react"
+import { type FC, useEffect, useRef } from "react"
 import { Layout } from "../../../Constants"
 import {
   BAR_WIDTH,
@@ -38,6 +38,7 @@ const StyledGraphCanvas = styled(TempoGraphCanvas)`
 `
 
 export const TempoGraph: FC = () => {
+  "use memo"
   const { transform, setCanvasHeight } = useTempoTransform()
   const {
     contentWidth,
@@ -50,13 +51,10 @@ export const TempoGraph: FC = () => {
   const ref = useRef(null)
   const size = useComponentSize(ref)
 
-  const setScrollLeft = useCallback(
-    (x: number) => {
-      setScrollLeftInPixels(x)
-      setAutoScroll(false)
-    },
-    [setScrollLeftInPixels, setAutoScroll],
-  )
+  const setScrollLeft = (x: number) => {
+    setScrollLeftInPixels(x)
+    setAutoScroll(false)
+  }
 
   const scrollLeft = Math.floor(_scrollLeft)
 
