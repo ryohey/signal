@@ -43,6 +43,7 @@ const Column = styled.div`
 `
 
 const Routes: FC = () => {
+  "use memo"
   const { path } = useRouter()
   return (
     <>
@@ -54,6 +55,7 @@ const Routes: FC = () => {
 }
 
 export const RootView: FC = () => {
+  "use memo"
   const keyboardShortcutProps = useGlobalKeyboardShortcut()
   useDisableZoom()
   useDisableBounceScroll()
