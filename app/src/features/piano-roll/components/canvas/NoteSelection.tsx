@@ -1,6 +1,6 @@
 import { HitArea } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
-import { type FC, useCallback, useMemo } from "react"
+import { type FC, useMemo } from "react"
 import { Selection } from "../../../../components/GLNodes/Selection"
 import { Selection as SelectionEntity } from "../../entities/Selection"
 import { useDragSelectionLeftEdgeGesture } from "../../gestures/useDragSelectionLeftEdgeGesture"
@@ -10,6 +10,7 @@ import { useNoteCoordTransform } from "../../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
 
 export const NoteSelection: FC<{ zIndex: number }> = ({ zIndex }) => {
+  "use memo"
   const { transform } = useNoteCoordTransform()
   const { selection } = usePianoRoll()
   const selectionBounds = useMemo(() => {
@@ -30,6 +31,7 @@ const NoteSelectionContent: FC<{ rect: Rect; zIndex: number }> = ({
   rect,
   zIndex,
 }) => {
+  "use memo"
   const { selectedNoteIds, activePane } = usePianoRoll()
   const moveSelectionAction = useMoveSelectionGesture()
   const dragSelectionLeftEdgeAction = useDragSelectionLeftEdgeGesture()
@@ -63,27 +65,18 @@ const NoteSelectionContent: FC<{ rect: Rect; zIndex: number }> = ({
     }),
     [rect.x, rect.y, rect.width, rect.height, edgeSize],
   )
-  const onMouseDownLeft = useCallback(
-    (e: MouseEvent) => {
-      e.stopPropagation()
-      dragSelectionLeftEdgeAction(e, selectedNoteIds)
-    },
-    [dragSelectionLeftEdgeAction, selectedNoteIds],
-  )
-  const onMouseDownCenter = useCallback(
-    (e: MouseEvent) => {
-      e.stopPropagation()
-      moveSelectionAction(e)
-    },
-    [moveSelectionAction],
-  )
-  const onMouseDownRight = useCallback(
-    (e: MouseEvent) => {
-      e.stopPropagation()
-      dragSelectionRightEdgeAction(e, selectedNoteIds)
-    },
-    [dragSelectionRightEdgeAction, selectedNoteIds],
-  )
+  const onMouseDownLeft = (e: MouseEvent) => {
+    e.stopPropagation()
+    dragSelectionLeftEdgeAction(e, selectedNoteIds)
+  }
+  const onMouseDownCenter = (e: MouseEvent) => {
+    e.stopPropagation()
+    moveSelectionAction(e)
+  }
+  const onMouseDownRight = (e: MouseEvent) => {
+    e.stopPropagation()
+    dragSelectionRightEdgeAction(e, selectedNoteIds)
+  }
 
   return (
     <>
