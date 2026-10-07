@@ -11,7 +11,7 @@ import {
 } from "@signal-app/ui"
 import { useToast } from "dialog-hooks"
 import OpenInNewIcon from "mdi-react/OpenInNewIcon"
-import { type FC, useCallback, useEffect, useState } from "react"
+import { type FC, useEffect, useState } from "react"
 import {
   usePublishSong,
   useUnpublishSong,
@@ -25,6 +25,7 @@ import { LinkShare } from "../ui/LinkShare"
 type PublishState = "publishable" | "published" | "notPublishable"
 
 export const PublishDialog: FC = () => {
+  "use memo"
   const { openPublishDialog: open, setOpenPublishDialog } = useRootView()
   const { cloudSongId, getSong } = useSong()
   const publishSong = usePublishSong()
@@ -53,10 +54,7 @@ export const PublishDialog: FC = () => {
     })()
   }, [open])
 
-  const onClose = useCallback(
-    () => setOpenPublishDialog(false),
-    [setOpenPublishDialog],
-  )
+  const onClose = () => setOpenPublishDialog(false)
 
   const onClickPublish = async () => {
     try {
@@ -66,9 +64,8 @@ export const PublishDialog: FC = () => {
       toast.success(localized["song-published"])
     } catch (e) {
       toast.error((e as Error).message)
-    } finally {
-      setIsLoading(false)
     }
+    setIsLoading(false)
   }
 
   const onClickUnpublish = async () => {
@@ -79,9 +76,8 @@ export const PublishDialog: FC = () => {
       toast.success(localized["song-unpublished"])
     } catch (e) {
       toast.error((e as Error).message)
-    } finally {
-      setIsLoading(false)
     }
+    setIsLoading(false)
   }
 
   return (
