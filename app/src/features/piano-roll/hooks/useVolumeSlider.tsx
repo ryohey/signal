@@ -14,14 +14,12 @@ import { usePianoRoll } from "../hooks/usePianoRoll"
 const DEFAULT_VOLUME = 100
 
 function useCurrentVolume(trackId: TrackId) {
-  "use memo"
   const { position } = usePlayer()
   const query = (track: Track) => track.getVolume(position)?.value
   return useSyncTrackQuery(trackId, query, isVolumeEvent)
 }
 
 export function useVolumeSlider() {
-  "use memo"
   const { selectedTrackId: trackId } = usePianoRoll()
   const { position, sendEvent } = usePlayer()
   const { pushHistory } = useHistory()

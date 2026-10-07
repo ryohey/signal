@@ -1,16 +1,65 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import type { PluginOptions } from "babel-plugin-react-compiler"
+import ts from "typescript"
 
-// React Compiler runs in opt-in mode: only components/hooks containing the
-// "use memo" directive are compiled. Add the directive per component as it is
-// verified to follow the Rules of React.
+const srcDir = path.join(import.meta.dirname, "src") + path.sep
+
+// The compiler reports errors even for functions with the "use no memo"
+// directive, so check the source to keep those quiet.
+const hasOptOutDirective = (filename: string, fnEnd: number) => {
+  const sourceFile = ts.createSourceFile(
+    filename,
+    readFileSync(filename, "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+  )
+  let found = false
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isFunctionLike(node) &&
+      node.end === fnEnd &&
+      "body" in node &&
+      node.body !== undefined &&
+      ts.isBlock(node.body)
+    ) {
+      const first = node.body.statements[0]
+      if (
+        first !== undefined &&
+        ts.isExpressionStatement(first) &&
+        ts.isStringLiteral(first.expression) &&
+        first.expression.text === "use no memo"
+      ) {
+        found = true
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sourceFile)
+  return found
+}
+
+// React Compiler compiles every component and hook in app/src (opt-out mode).
+// Add the "use no memo" directive to a component/hook that the compiler cannot
+// handle or that does not follow the Rules of React.
 const options: Partial<PluginOptions> = {
-  compilationMode: "annotation",
+  compilationMode: "infer",
+  sources: (filename) => filename.startsWith(srcDir),
   logger: {
     logEvent(filename, event) {
-      // Surface bailouts of opted-in components; otherwise they silently stay uncompiled.
-      if (event.kind === "CompileError" || event.kind === "PipelineError") {
-        console.warn(`[react-compiler] ${filename}:`, event)
+      // Surface bailouts; otherwise they silently stay uncompiled.
+      if (event.kind !== "CompileError" && event.kind !== "PipelineError") {
+        return
       }
+      const fnEnd = event.fnLoc?.end.index
+      if (
+        filename !== null &&
+        fnEnd !== undefined &&
+        hasOptOutDirective(filename, fnEnd)
+      ) {
+        return
+      }
+      console.warn(`[react-compiler] ${filename}:`, event)
     },
   },
 }

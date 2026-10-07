@@ -22,7 +22,6 @@ export const DragPreview = ({
   color,
   easing,
 }: DragPreviewProps) => {
-  "use memo"
   const points = useMemo(() => {
     const sx = start.x
     const sy = start.y

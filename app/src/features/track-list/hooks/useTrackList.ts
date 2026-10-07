@@ -5,6 +5,7 @@ import { useHistory } from "../../../hooks/useHistory"
 import { useSong } from "../../../hooks/useSong"
 
 export function useTrackList() {
+  "use no memo"
   const { tracks, addNewTrack, moveTrack } = useSong()
   const trackIds = tracks
     .filter((track) => !track.isConductorTrack)

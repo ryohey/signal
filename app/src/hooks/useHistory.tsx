@@ -15,6 +15,7 @@ type HistorySnapshot = {
 }
 
 export function useHistory() {
+  "use no memo"
   return {
     get hasUndo() {
       return useAtomValue(hasUndoAtom)
@@ -38,7 +39,6 @@ export function useHistory() {
 // Snapshots the song plus every atom registered via `historyAtom`, so a
 // feature joins history by wrapping its atoms, not by being listed here.
 function useSnapshot() {
-  "use memo"
   const { songStore } = useStores()
 
   return useAtomCallback(
@@ -50,7 +50,6 @@ function useSnapshot() {
 }
 
 function useRestore() {
-  "use memo"
   const { setSong } = useSong()
 
   return useAtomCallback((_get, set, snapshot: HistorySnapshot) => {
@@ -60,7 +59,6 @@ function useRestore() {
 }
 
 function usePushHistory() {
-  "use memo"
   const snapshot = useSnapshot()
 
   return useAtomCallback((_get, set) => {
@@ -69,7 +67,6 @@ function usePushHistory() {
 }
 
 function useUndo() {
-  "use memo"
   const snapshot = useSnapshot()
   const restore = useRestore()
 
@@ -82,7 +79,6 @@ function useUndo() {
 }
 
 function useRedo() {
-  "use memo"
   const snapshot = useSnapshot()
   const restore = useRestore()
 

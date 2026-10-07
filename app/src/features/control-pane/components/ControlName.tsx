@@ -4,7 +4,6 @@ import { Localized } from "../../../localize/useLocalization"
 import type { ControlMode } from "../entities/ControlMode"
 
 export const ControlName: FC<{ mode: ControlMode }> = ({ mode }) => {
-  "use memo"
   switch (mode.type) {
     case "velocity":
       return <Localized name="velocity" />

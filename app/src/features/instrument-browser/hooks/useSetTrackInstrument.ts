@@ -4,7 +4,6 @@ import { usePlayer } from "../../../hooks/usePlayer"
 import { useTrack } from "../../../hooks/useTrack"
 
 export const useSetTrackInstrument = (trackId: TrackId, eventId?: number) => {
-  "use memo"
   const { sendEvent, position } = usePlayer()
   const { pushHistory } = useHistory()
   const {

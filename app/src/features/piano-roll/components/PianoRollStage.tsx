@@ -29,7 +29,6 @@ export const PianoRollStage: FC<PianoRollStageProps> = ({
   height,
   keyWidth,
 }) => {
-  "use memo"
   const { scrollTop } = useKeyScroll()
 
   return (

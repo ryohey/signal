@@ -26,7 +26,6 @@ export const ControlLineGraphItems = ({
   circleRadius: number
   controlTransform: ControlCoordTransform
 }) => {
-  "use memo"
   const { selectedEventIds } = useControlPane()
   const { mouseMode } = usePianoRoll()
   const { scrollLeft } = useTickScroll()

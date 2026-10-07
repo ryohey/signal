@@ -16,7 +16,6 @@ const Container = styled.div`
 `
 
 const Content: FC = () => {
-  "use memo"
   const keyboardShortcutProps = useTempoEditorKeyboardShortcut()
   const ref = useAutoFocus<HTMLDivElement>()
 
@@ -31,7 +30,6 @@ const Content: FC = () => {
 }
 
 export const TempoEditor: FC = () => {
-  "use memo"
   return (
     <TempoEditorScope>
       <Content />

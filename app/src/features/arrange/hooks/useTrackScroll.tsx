@@ -35,7 +35,6 @@ export function TrackScrollProvider({
   scope: Store
   children: React.ReactNode
 }) {
-  "use memo"
   const trackCount = useArrangeTrackCount()
   const setTrackCount = useSetAtom(trackCountAtom, { store: scope })
 
@@ -53,6 +52,7 @@ export function TrackScrollProvider({
 
 // Vertical scroll for ArrangeView
 export function useTrackScroll(store = useContext(TrackScrollContext)) {
+  "use no memo"
   return {
     get canvasHeight() {
       return useAtomValue(canvasHeightAtom, { store })

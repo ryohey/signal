@@ -7,6 +7,7 @@ import { ControlName } from "../ControlName"
 import { ControlValueDialog } from "./ControlValueDialog"
 
 export const ControlEventValueDialog = () => {
+  "use no memo"
   const { selectedEventIds, isValueDialogOpen, setValueDialogOpen } =
     useControlPane()
   const controlEditor = useControlEditor()

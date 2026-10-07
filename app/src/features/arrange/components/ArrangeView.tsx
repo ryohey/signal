@@ -77,7 +77,6 @@ const HeaderList = styled.div`
 `
 
 export const ArrangeView: FC = () => {
-  "use memo"
   const { selectedTrackIndex, setSelectedTrackIndex } = useArrangeView()
   const { transform } = useArrangeNoteTransform()
   const { tracks } = useSong()

@@ -19,7 +19,6 @@ export interface TempoItemsProps {
 }
 
 export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
-  "use memo"
   const { mouseMode, selectedEventIds } = useTempoEditor()
   const tempoItems = useTempoItems()
   const { transform } = useTempoTransform()
@@ -89,7 +88,6 @@ const TempoItemWheelArea: FC<{
   zIndex: number
   onWheel: (e: WheelEvent, item: TempoGraphItem) => void
 }> = ({ bounds, item, zIndex, onWheel }) => {
-  "use memo"
   const handleWheel = (e: WheelEvent) => {
     onWheel(e, item)
   }

@@ -13,7 +13,6 @@ import { Localized } from "../../localize/useLocalization"
 import { userRepository } from "../../services/repositories"
 
 export const DeleteAccountDialog: FC = () => {
-  "use memo"
   const { openDeleteAccountDialog, setOpenDeleteAccountDialog } = useRootView()
 
   const onClickCancel = () => {

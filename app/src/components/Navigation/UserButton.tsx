@@ -9,7 +9,6 @@ import { Localized } from "../../localize/useLocalization"
 import { IconStyle, Tab, TabTitle } from "./Navigation"
 
 export const UserButton: FC = () => {
-  "use memo"
   const { authUser: user, signOut } = useAuth()
   const { setOpenSignInDialog, setOpenUserSettingsDialog } = useRootView()
 

@@ -6,7 +6,6 @@ export const VelocityEditorContext = createContext<VelocityEditor | undefined>(
 )
 
 export function useVelocityEditor(): VelocityEditor {
-  "use memo"
   const velocityEditor = useContext(VelocityEditorContext)
   if (velocityEditor === undefined) {
     throw new Error(

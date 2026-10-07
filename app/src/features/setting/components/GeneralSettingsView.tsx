@@ -22,7 +22,6 @@ interface LanguageItem {
 }
 
 const LanguageSelect: FC = () => {
-  "use memo"
   const { language, setLanguage } = useSettings()
   const currentLanguage = useCurrentLanguage()
   const items: LanguageItem[] = [
@@ -52,7 +51,6 @@ const LanguageSelect: FC = () => {
 }
 
 const ThemeSelect: FC = () => {
-  "use memo"
   const { themeType, setThemeType } = useSettings()
   return (
     <Label>
@@ -73,7 +71,6 @@ const ThemeSelect: FC = () => {
 }
 
 const ShowNoteLabelCheckbox: FC = () => {
-  "use memo"
   const { showNoteLabels, setShowNoteLabels } = useSettings()
   const onCheckedChange = (checked: boolean) => {
     setShowNoteLabels(checked)
@@ -105,7 +102,6 @@ const SectionContent = styled.div`
 `
 
 export const GeneralSettingsView: FC = () => {
-  "use memo"
   return (
     <>
       <DialogSectionTitle>

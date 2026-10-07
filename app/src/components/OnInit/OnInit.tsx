@@ -13,6 +13,7 @@ import { AutoSaveDialog } from "../AutoSaveDialog/AutoSaveDialog"
 import { InitializeErrorDialog } from "./InitializeErrorDialog"
 
 export const OnInit: FC = () => {
+  "use no memo"
   const rootStore = useStores()
   const setSong = useSetSong()
   const loadSongFromExternalMidiFile = useLoadSongFromExternalMidiFile()

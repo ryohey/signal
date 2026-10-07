@@ -22,7 +22,6 @@ const Input = styled.input`
 const Action = styled.div``
 
 export const CopyTextForm: FC<{ text: string }> = ({ text }) => {
-  "use memo"
   const toast = useToast()
   const localized = useLocalization()
 

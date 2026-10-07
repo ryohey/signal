@@ -14,7 +14,6 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
   [Point, Point],
   MouseEvent
 > => {
-  "use memo"
   const { isPlaying, setPosition } = usePlayer()
   const { setSelectedTrackIndex, resetSelection, setSelection } =
     useArrangeView()

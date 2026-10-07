@@ -238,7 +238,6 @@ const DrumKeyLabel: FC<{
   noteNumber: number
   name: string
 }> = ({ noteNumber, name }) => {
-  "use memo"
   const { transform } = useKeyScroll()
   const style = useMemo(
     () => ({
@@ -259,7 +258,6 @@ const DrumKeys: FC<{ width: number; keyNames: Map<number, string> }> = ({
   width,
   keyNames,
 }) => {
-  "use memo"
   const drumKeyNames = Array.from(keyNames.entries())
   const style = useMemo(() => ({ width: width - 1 }), [width])
 
@@ -273,7 +271,6 @@ const DrumKeys: FC<{ width: number; keyNames: Map<number, string> }> = ({
 }
 
 const PianoKeysCanvas: FC<{ style: React.CSSProperties }> = ({ style }) => {
-  "use memo"
   const theme = useTheme()
   const blackKeyWidth = Layout.keyWidth * Layout.blackKeyWidthRatio
   const { keySignature, keyHeight, numberOfKeys, selectedKeys } = usePianoKeys()

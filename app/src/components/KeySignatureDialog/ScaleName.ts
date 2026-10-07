@@ -3,7 +3,6 @@ import type { Scale } from "../../entities/scale/Scale"
 import { useLocalization } from "../../localize/useLocalization"
 
 export const ScaleName: FC<{ scale: Scale }> = ({ scale }) => {
-  "use memo"
   const localized = useLocalization()
   switch (scale) {
     case "major":

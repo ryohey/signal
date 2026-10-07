@@ -36,7 +36,6 @@ export const LineGraphCanvas = ({
   lineWidth = 2,
   circleRadius = 4,
 }: LineGraphCanvasProps) => {
-  "use memo"
   const events = useControlValueEvents()
   const { mouseMode } = usePianoRoll()
   const { controlPencilMode, controlCurveType } = useControlPane()

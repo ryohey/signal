@@ -12,7 +12,6 @@ const Actions = styled.div`
 `
 
 export const SoundFontScanPathList: FC = () => {
-  "use memo"
   const { scanPaths, addScanPath, removeScanPath, scanSoundFonts } =
     useSoundFont()
 
@@ -70,7 +69,6 @@ interface ScanPathRowProps {
 }
 
 const ScanPathRow: FC<ScanPathRowProps> = ({ path, onClickDelete }) => {
-  "use memo"
   return (
     <RowWrapper>
       <ScanPathLabel>{path}</ScanPathLabel>

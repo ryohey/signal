@@ -11,7 +11,6 @@ import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
 
 // 選択範囲外でクリックした場合は選択範囲をリセット
 export const useCreateSelectionGesture = (): MouseDownHandler => {
-  "use memo"
   const { setSelection, setSelectedNoteIds } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound } = useQuantizer()

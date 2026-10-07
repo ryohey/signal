@@ -13,6 +13,7 @@ import { useTrackMute } from "./useTrackMute"
 const noop = () => () => {}
 
 export function useTrack(id: TrackId) {
+  "use no memo"
   const { getTrack } = useSong()
   const track = getTrack(id)
 

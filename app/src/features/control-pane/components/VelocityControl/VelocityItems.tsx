@@ -25,7 +25,6 @@ export const VelocityItems: FC<VelocityItemsProps> = ({
   onMouseDown,
   ...props
 }) => {
-  "use memo"
   const velocityItems = useVelocityItems()
   const { transform } = useTickScroll()
   const { selectedNoteIds } = usePianoRoll()
@@ -111,7 +110,6 @@ const VelocityHitArea = ({
   zIndex: number
   onMouseDown: (e: MouseEvent, noteId: number) => void
 }) => {
-  "use memo"
   const handleMouseDown = (e: MouseEvent) => {
     e.stopPropagation()
     onMouseDown(e, rect.id)

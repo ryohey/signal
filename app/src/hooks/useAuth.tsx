@@ -7,13 +7,13 @@ import { isRunningInElectron } from "../helpers/platform"
 import { userRepository } from "../services/repositories"
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  "use memo"
   useNotifyAuthUserToElectron()
   useAtom(authEffectAtom)
   return children
 }
 
 export function useAuth() {
+  "use no memo"
   return {
     get authUser() {
       return useAtomValue(authUserAtom)
@@ -31,6 +31,7 @@ export function useAuth() {
 }
 
 function useNotifyAuthUserToElectron() {
+  "use no memo"
   useEffect(() => {
     try {
       userRepository.observeAuthUser(async (user) => {

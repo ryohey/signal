@@ -28,7 +28,6 @@ export const LineGraphItems: FC<LineGraphItemsProps> = ({
   zIndex,
   onMouseDownItem,
 }) => {
-  "use memo"
   const theme = useTheme()
   const right = scrollLeft + width
   const values = items.map((i) => ({ ...i, id: i.id }))
@@ -105,7 +104,6 @@ const LineGraphItemHitArea: FC<{
   zIndex: number
   onMouseDown?: ((e: MouseEvent, itemId: number) => void) | undefined
 }> = ({ bounds, itemId, zIndex, onMouseDown }) => {
-  "use memo"
   const handleMouseDown = (e: MouseEvent) => {
     onMouseDown?.(e, itemId)
   }

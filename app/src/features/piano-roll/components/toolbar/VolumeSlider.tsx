@@ -22,7 +22,6 @@ const VolumeIcon = styled(VolumeUp)`
 `
 
 export const VolumeSlider: FC = () => {
-  "use memo"
   const { value, setValue, onPointerDown, onPointerUp } = useVolumeSlider()
 
   return (

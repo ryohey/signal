@@ -4,7 +4,6 @@ import { usePianoRoll } from "../hooks/usePianoRoll"
 import { useMoveDraggableGesture } from "./useMoveDraggableGesture"
 
 export const useMoveSelectionGesture = (): MouseDownHandler => {
-  "use memo"
   const moveDraggableAction = useMoveDraggableGesture()
   const cloneSelection = useCloneSelection()
   const { getSelectedNoteIds } = usePianoRoll()

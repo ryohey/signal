@@ -41,7 +41,6 @@ const HotKeyText = styled.div`
 `
 
 const HotKey: FC<HotKeyProps> = ({ hotKeys, text }) => {
-  "use memo"
   return (
     <HotKeyContainer>
       {hotKeys
@@ -59,7 +58,6 @@ const HotKey: FC<HotKeyProps> = ({ hotKeys, text }) => {
 }
 
 export const HelpDialog: FC = () => {
-  "use memo"
   const { openHelpDialog, setOpenHelpDialog } = useRootView()
   const close = () => setOpenHelpDialog(false)
 

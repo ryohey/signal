@@ -12,7 +12,6 @@ export const Lines: FC<{ width: number; zIndex: number }> = ({
   width,
   zIndex,
 }) => {
-  "use memo"
   const { trackTransform } = useArrangeTransform()
   const theme = useTheme()
 

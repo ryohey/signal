@@ -9,7 +9,6 @@ import type { TempoCoordTransform } from "../entities/TempoCoordTransform"
 import { useTempoEditorService } from "./useTempoEditor"
 
 const useUpdateTempoEventsInRange = () => {
-  "use memo"
   const { quantizeFloor, quantizeUnit } = useQuantizer()
   const tempoEditor = useTempoEditorService()
 
@@ -25,7 +24,6 @@ const useUpdateTempoEventsInRange = () => {
 export const usePencilGesture = (): MouseDownHandler<
   [Point, TempoCoordTransform]
 > => {
-  "use memo"
   const { pushHistory } = useHistory()
   const { quantizeRound } = useQuantizer()
   const tempoEditor = useTempoEditorService()

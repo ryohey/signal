@@ -6,7 +6,6 @@ export const RulerEditorContext = createContext<RulerEditor | undefined>(
 )
 
 export function useRulerEditor(): RulerEditor {
-  "use memo"
   const rulerEditor = useContext(RulerEditorContext)
   if (rulerEditor === undefined) {
     throw new Error("useRulerEditor must be used within a RulerEditorProvider")

@@ -18,6 +18,7 @@ import {
 import { useCreateSong, useUpdateSong } from "./cloudSong"
 
 export const useCloudFile = () => {
+  "use no memo"
   const { setOpenCloudFileDialog, setOpenPublishDialog } = useRootView()
   const { cloudSongId, name, setName, isSaved, getSong } = useSong()
   const toast = useToast()
@@ -254,6 +255,7 @@ const sortedFilesAtom = atom((get) => {
 })
 
 function useDeleteSong() {
+  "use no memo"
   const { songStore } = useStores()
   const loadFiles = useLoadFiles()
 
@@ -270,7 +272,6 @@ function useDeleteSong() {
 }
 
 function useLoadFiles() {
-  "use memo"
   const setIsLoading = useSetAtom(isLoadingAtom)
   const setFiles = useSetAtom(filesAtom)
 

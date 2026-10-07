@@ -24,7 +24,6 @@ const Container = styled.div`
 `
 
 export const SignInPage: FC = () => {
-  "use memo"
   const [isSucceeded, setIsSucceeded] = useState(false)
 
   if (isSucceeded) {

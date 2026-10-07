@@ -5,6 +5,7 @@ import type { Language } from "../../../localize/useLocalization"
 import type { ThemeType } from "../../../theme/Theme"
 
 export function useSettings() {
+  "use no memo"
   return {
     get language() {
       return useAtomValue(languageAtom)

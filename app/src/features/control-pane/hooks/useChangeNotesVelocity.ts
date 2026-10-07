@@ -3,7 +3,6 @@ import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { useVelocityEditor } from "./useVelocityEditor"
 
 export const useChangeNotesVelocity = () => {
-  "use memo"
   const { setNewNoteVelocity } = usePianoRoll()
   const velocityEditor = useVelocityEditor()
   const { pushHistory } = useHistory()

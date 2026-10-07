@@ -14,14 +14,12 @@ import { usePianoRoll } from "./usePianoRoll"
 const PAN_CENTER = 64
 
 function useCurrentPan(trackId: TrackId) {
-  "use memo"
   const { position } = usePlayer()
   const query = (track: Track) => track?.getPan(position)?.value
   return useSyncTrackQuery(trackId, query, isPanEvent)
 }
 
 export function usePanSlider() {
-  "use memo"
   const { selectedTrackId: trackId } = usePianoRoll()
   const { position, sendEvent } = usePlayer()
   const { pushHistory } = useHistory()

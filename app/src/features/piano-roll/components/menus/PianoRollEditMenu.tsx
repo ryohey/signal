@@ -18,7 +18,6 @@ import { usePianoRoll } from "../../hooks/usePianoRoll"
 import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
 
 export const PianoRollEditMenu: FC = () => {
-  "use memo"
   const { selectedNoteIds, setOpenTransposeDialog } = usePianoRoll()
   const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
   const copySelection = useCopySelection()

@@ -5,7 +5,6 @@ import { categoryEmojis, getCategoryIndex } from "../../../midi/GM"
 const NormalInstrumentName: FC<{ programNumber: number | undefined }> = ({
   programNumber,
 }) => {
-  "use memo"
   switch (programNumber) {
     case 0:
       return <Localized name="Acoustic Grand Piano" />
@@ -270,7 +269,6 @@ const NormalInstrumentName: FC<{ programNumber: number | undefined }> = ({
 const RhythmInstrumentName: FC<{ programNumber: number | undefined }> = ({
   programNumber,
 }) => {
-  "use memo"
   switch (programNumber) {
     case 0:
       return <Localized name="Standard Drum Kit" />
@@ -299,7 +297,6 @@ export const InstrumentName: FC<{
   isRhythmTrack: boolean
   programNumber: number
 }> = ({ isRhythmTrack, programNumber }) => {
-  "use memo"
   if (isRhythmTrack) {
     return <RhythmInstrumentName programNumber={programNumber} />
   }

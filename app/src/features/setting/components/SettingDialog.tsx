@@ -15,7 +15,6 @@ import { GeneralSettingsView } from "./GeneralSettingsView"
 import { SettingNavigation, type SettingRoute } from "./SettingNavigation"
 
 const RouteContent: FC<{ route: SettingRoute }> = ({ route }) => {
-  "use memo"
   switch (route) {
     case "general":
       return <GeneralSettingsView />
@@ -31,7 +30,6 @@ const Content = styled.div`
 `
 
 export const SettingDialog: FC = () => {
-  "use memo"
   const { openSettingDialog: open, setOpenSettingDialog } = useRootView()
   const [route, setRoute] = useState<SettingRoute>("general")
 

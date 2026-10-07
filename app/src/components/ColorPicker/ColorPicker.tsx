@@ -37,7 +37,6 @@ export const ColorPicker: FC<ColorPickerProps> = ({
   onSelect,
   onClose,
 }) => {
-  "use memo"
   const _onSelect = (color: string | null) => {
     onSelect(color)
     onClose()

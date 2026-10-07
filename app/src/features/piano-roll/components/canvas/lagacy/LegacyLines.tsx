@@ -8,6 +8,7 @@ import { useKeyScroll } from "../../../hooks/useKeyScroll"
 import { LegacyHorizontalGrid } from "./LegacyHorizontalGrid"
 
 export const LegacyLines: FC<{ zIndex: number }> = ({ zIndex }) => {
+  "use no memo"
   const theme = useTheme()
   const { scrollTop, canvasHeight, scaleY } = useKeyScroll()
   const { canvasWidth } = useTickScroll()

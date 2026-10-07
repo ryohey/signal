@@ -1,7 +1,6 @@
 import { useState } from "react"
 
 export function useRuler() {
-  "use memo"
   const [selectedTimeSignatureEventIds, setSelectedTimeSignatureEventIds] =
     useState<Set<number>>(new Set())
 

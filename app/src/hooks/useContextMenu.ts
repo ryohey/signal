@@ -7,7 +7,6 @@ export interface AbstractMouseEvent {
 }
 
 export const useContextMenu = () => {
-  "use memo"
   const [state, setState] = useState({
     mouseX: 0,
     mouseY: 0,

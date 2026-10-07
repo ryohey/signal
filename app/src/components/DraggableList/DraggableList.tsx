@@ -21,7 +21,6 @@ interface SortableItemProps<ID extends string | number> {
 const SortableItem = <ID extends string | number>(
   props: SortableItemProps<ID>,
 ) => {
-  "use memo"
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({ id: props.id })
 
@@ -56,7 +55,6 @@ export const DraggableList = <T extends object, ID extends string | number>({
   getItemId,
   onItemMoved,
 }: DraggableListProps<T, ID>) => {
-  "use memo"
   const items = _items.map((item) => ({ id: getItemId(item), item }))
 
   const sensors = useSensors(

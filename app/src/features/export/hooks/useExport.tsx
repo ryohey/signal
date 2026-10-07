@@ -9,6 +9,7 @@ import { useLocalization } from "../../../localize/useLocalization"
 import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
 
 export function useExport() {
+  "use no memo"
   return {
     get openExportProgressDialog() {
       return useAtomValue(openExportProgressDialogAtom)
@@ -38,7 +39,6 @@ const waitForAnimationFrame = () =>
   new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
 
 const useExportSong = () => {
-  "use memo"
   const { synth } = useStores()
   const { updateEndOfSong, getSong, timebase } = useSong()
   const localized = useLocalization()

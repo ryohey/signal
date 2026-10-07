@@ -3,6 +3,7 @@ import { useCallback, useSyncExternalStore } from "react"
 import { useStores } from "./useStores"
 
 export const useSong = () => {
+  "use no memo"
   const { songStore } = useStores()
   const song = useSyncExternalStore(
     songStore.onSongChanged.subscribe,

@@ -31,7 +31,6 @@ const LineGraph = ({
   axisWidth,
   axisLabelFormatter = defaultValueFormatter,
 }: LineGraphProps) => {
-  "use memo"
   const createOrUpdateControlEventsValue = useCreateOrUpdateControlEventsValue()
 
   return (

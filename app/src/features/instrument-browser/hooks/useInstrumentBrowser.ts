@@ -21,7 +21,6 @@ export function useInstrumentBrowser(
   trackId: TrackId,
   targetEvent?: TrackEventOf<ProgramChangeEvent>,
 ) {
-  "use memo"
   const {
     isRhythmTrack,
     programNumber: currentProgramNumber,

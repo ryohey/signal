@@ -25,7 +25,6 @@ import { LinkShare } from "../ui/LinkShare"
 type PublishState = "publishable" | "published" | "notPublishable"
 
 export const PublishDialog: FC = () => {
-  "use memo"
   const { openPublishDialog: open, setOpenPublishDialog } = useRootView()
   const { cloudSongId, getSong } = useSong()
   const publishSong = usePublishSong()

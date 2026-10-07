@@ -5,6 +5,7 @@ import { useKeyScroll } from "./useKeyScroll"
 import { usePianoRollTickScroll } from "./usePianoRoll"
 
 export function useNoteCoordTransform() {
+  "use no memo"
   return {
     get transform() {
       const { transform: tickTransform } = usePianoRollTickScroll()

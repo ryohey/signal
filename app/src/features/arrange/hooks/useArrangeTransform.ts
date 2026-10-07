@@ -3,6 +3,7 @@ import { ArrangeCoordTransform } from "../entities/ArrangeCoordTransform"
 import { useArrangeTickScroll, useArrangeTrackScroll } from "./useArrangeView"
 
 export function useArrangeTransform() {
+  "use no memo"
   return {
     get trackTransform() {
       const { transform: tickTransform } = useArrangeTickScroll()

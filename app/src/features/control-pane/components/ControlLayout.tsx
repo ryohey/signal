@@ -67,7 +67,6 @@ const Toolbar = styled.div`
 `
 
 const TabBar: FC<TabBarProps> = React.memo(({ onSelect, selectedMode }) => {
-  "use memo"
   const { setOpenControlSettingDialog } = useRootView()
   const { controlModes } = useControlPane()
 
@@ -147,7 +146,6 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   toolbarTrailing,
   ...props
 }) => {
-  "use memo"
   const ref = useRef(null)
   const containerSize = useComponentSize(ref)
   const { setActivePane } = usePianoRoll()

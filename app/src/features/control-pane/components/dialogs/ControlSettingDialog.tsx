@@ -76,7 +76,6 @@ const InsertButton = styled(Button)`
 `
 
 export const ControlSettingDialog = () => {
-  "use memo"
   const { openControlSettingDialog: open, setOpenControlSettingDialog } =
     useRootView()
   const { controlModes, setControlModes } = useControlPane()

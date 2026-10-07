@@ -5,6 +5,7 @@ import { TempoCoordTransform } from "../entities/TempoCoordTransform"
 import { useTempoTickScroll } from "./useTempoEditor"
 
 export function useTempoTransform() {
+  "use no memo"
   return {
     get transform() {
       // WANTFIX: Use derived atom to create TempoCoordTransform

@@ -21,7 +21,6 @@ export const TransposeDialog: FC<TransposeDialogProps> = ({
   onClickOK,
   onClose,
 }) => {
-  "use memo"
   const [input, setInput] = useState("0")
 
   // reset on open

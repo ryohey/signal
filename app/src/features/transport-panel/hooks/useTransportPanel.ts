@@ -12,6 +12,7 @@ import { useToggleRecording } from "../../../hooks/useToggleRecording"
 import { useCanRecord } from "../../midi-device/hooks/useMIDIDevice"
 
 export function useTransportPanel() {
+  "use no memo"
   const { synthGroup, midiRecorder } = useStores()
   const canRecording = useCanRecord()
   const { isPlaying, loop, playOrPause, toggleEnableLoop } = usePlayer()

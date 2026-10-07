@@ -15,6 +15,7 @@ import { useStores } from "../../../hooks/useStores"
 import { soundFontRepository } from "../../../services/repositories"
 
 export function useSoundFont() {
+  "use no memo"
   const { synth } = useStores()
 
   const _loadSoundFont = useAtomCallback(

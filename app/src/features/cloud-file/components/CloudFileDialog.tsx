@@ -10,7 +10,6 @@ import { Localized } from "../../../localize/useLocalization"
 import { CloudFileList } from "./CloudFileList"
 
 export const CloudFileDialog = () => {
-  "use memo"
   const { openCloudFileDialog, setOpenCloudFileDialog } = useRootView()
 
   const onClose = () => setOpenCloudFileDialog(false)

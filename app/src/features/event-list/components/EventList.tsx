@@ -40,7 +40,6 @@ export const Cell = styled.div`
 `
 
 const EventList: FC = () => {
-  "use memo"
   return (
     <EventListProvider>
       <EventListContent />
@@ -49,7 +48,6 @@ const EventList: FC = () => {
 }
 
 const EventListContent: FC = () => {
-  "use memo"
   const items = useEventListItems()
 
   return (
@@ -85,7 +83,6 @@ const ItemRenderer = ({
   style,
   items,
 }: RowComponentProps<{ items: readonly EventListItemData[] }>) => {
-  "use memo"
   const item = items[index]
   return <EventListItem style={style} item={item} key={item.id} />
 }

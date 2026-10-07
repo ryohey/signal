@@ -38,7 +38,6 @@ const StyledGraphCanvas = styled(TempoGraphCanvas)`
 `
 
 export const TempoGraph: FC = () => {
-  "use memo"
   const { transform, setCanvasHeight } = useTempoTransform()
   const {
     contentWidth,

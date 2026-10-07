@@ -26,7 +26,6 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   style,
   className,
 }) => {
-  "use memo"
   const { mouseMode } = useTempoEditor()
   const { transform } = useTempoTransform()
   const beats = useBeats()

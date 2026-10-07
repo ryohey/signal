@@ -40,7 +40,6 @@ export const ControlValueDialog: FC<ControlValueDialogProps> = ({
   onClickOK,
   onClose,
 }) => {
-  "use memo"
   const [value, setValue] = useState(initialValue)
 
   // reset only when the dialog opens

@@ -5,6 +5,7 @@ import { NoteCoordTransform } from "../../piano-roll/entities/NoteCoordTransform
 import { useArrangeTickScroll, useArrangeTrackScroll } from "./useArrangeView"
 
 export function useArrangeNoteTransform() {
+  "use no memo"
   return {
     get transform() {
       const { transform: tickTransform } = useArrangeTickScroll()

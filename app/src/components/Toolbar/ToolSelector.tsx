@@ -27,7 +27,6 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
   mouseMode,
   onSelect,
 }) => {
-  "use memo"
   return (
     <ButtonGroup>
       <ToolbarButtonGroupItem

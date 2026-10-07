@@ -12,7 +12,6 @@ import { useArrangeView } from "./useArrangeView"
 const SCROLL_DELTA = 24
 
 export const useArrangeViewKeyboardShortcut = () => {
-  "use memo"
   const { resetSelection, setOpenTransposeDialog } = useArrangeView()
   const { scrollBy } = useArrangeTransform()
   const arrangeDeleteSelection = useArrangeDeleteSelection()

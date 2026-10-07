@@ -23,7 +23,6 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
   width,
   onContextMenu,
 }) => {
-  "use memo"
   const beats = useBeats()
   const { scrollTop, contentHeight: height } = useTrackScroll()
   const { cursorX, scrollLeft } = useTickScroll()

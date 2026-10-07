@@ -11,7 +11,6 @@ export const Lines: FC<{ width: number; zIndex: number }> = ({
   width,
   zIndex,
 }) => {
-  "use memo"
   const { transform } = useTempoTransform()
   const theme = useTheme()
 

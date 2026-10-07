@@ -15,6 +15,7 @@ import {
 import { PianoRollEditorProvider } from "../hooks/usePianoRollEditor"
 
 export function PianoRollProvider({ children }: { children: React.ReactNode }) {
+  "use no memo"
   const store = useStore()
 
   const pianoRollStore = useMemo(() => {
@@ -37,6 +38,7 @@ export function PianoRollProvider({ children }: { children: React.ReactNode }) {
 }
 
 function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
+  "use no memo"
   const { songStore, midiMonitor, midiRecorder } = useStores()
   const store = useStore()
   const { selectedTrackId, setSelectedTrackId } = usePianoRoll()

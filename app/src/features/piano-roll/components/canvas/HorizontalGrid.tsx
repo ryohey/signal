@@ -21,7 +21,6 @@ export const HorizontalGrid: FC<HorizontalGridProps> = ({
   height,
   zIndex = 0,
 }) => {
-  "use memo"
   const projectionMatrix = useTransform()
 
   return (

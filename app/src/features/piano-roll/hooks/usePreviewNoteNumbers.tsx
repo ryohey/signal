@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { useStores } from "../../../hooks/useStores"
 
 export function useMidiInputNoteNumbers() {
-  "use memo"
   const [noteNumbers, setNoteNumbers] = useState<Set<number>>(new Set())
   const { midiInput } = useStores()
 

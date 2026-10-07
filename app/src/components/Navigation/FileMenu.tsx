@@ -6,7 +6,6 @@ import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
 
 export const FileMenu: FC = () => {
-  "use memo"
   const { fileHandle } = useSong()
   const { createNewSong, openSong, saveSong, saveAsSong, downloadSong } =
     useSongFile()

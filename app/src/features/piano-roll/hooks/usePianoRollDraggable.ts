@@ -23,7 +23,6 @@ export type PianoRollDraggable =
     }
 
 export function usePianoRollDraggable() {
-  "use memo"
   const { getSelection, getSelectedNoteIds, setSelection } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
 

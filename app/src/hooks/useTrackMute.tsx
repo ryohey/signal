@@ -10,7 +10,6 @@ import { useSong } from "./useSong"
 import { useStores } from "./useStores"
 
 export function TrackMuteProvider({ children }: { children: React.ReactNode }) {
-  "use memo"
   const { synthGroup } = useStores()
   const setSynthGroup = useSetAtom(synthGroupAtom)
 
@@ -24,6 +23,7 @@ export function TrackMuteProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useTrackMute() {
+  "use no memo"
   const { getTrack } = useSong()
   const { allSoundsOffChannel, allSoundsOffExclude } = usePlayer()
 

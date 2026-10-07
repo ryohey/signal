@@ -19,7 +19,6 @@ export const AutoSaveDialog: React.FC<AutoSaveDialogProps> = ({
   open,
   onClose,
 }) => {
-  "use memo"
   const { restoreAutoSave, onUserExplicitAction, getLastSaveTime } =
     useAutoSave()
   const lastSaveTime = getLastSaveTime()

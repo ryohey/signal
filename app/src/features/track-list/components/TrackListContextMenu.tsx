@@ -17,7 +17,6 @@ export const TrackListContextMenu: FC<TrackListContextMenuProps> = ({
   trackId,
   ...props
 }) => {
-  "use memo"
   const { setColor } = useTrack(trackId)
   const { addTrack } = useTrackList()
   const removeTrack = useRemoveTrack()

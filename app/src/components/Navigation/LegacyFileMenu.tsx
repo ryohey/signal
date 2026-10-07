@@ -25,7 +25,6 @@ export const FileInput: FC<
 )
 
 export const LegacyFileMenu: FC = () => {
-  "use memo"
   const { createNewSong, openSongLegacy, downloadSong } = useSongFile()
 
   return (

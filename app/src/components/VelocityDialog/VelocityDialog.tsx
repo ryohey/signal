@@ -39,7 +39,6 @@ export const VelocityDialog: FC<VelocityDialogProps> = ({
   onClickOK,
   onClose,
 }) => {
-  "use memo"
   const [operationType, setOperationType] =
     useState<BatchUpdateOperation["type"]>("set")
   const [value, setValue] = useState(initialValue)

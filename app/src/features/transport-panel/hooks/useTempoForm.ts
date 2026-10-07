@@ -11,6 +11,7 @@ import { useSong } from "../../../hooks/useSong"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
 
 export function useTempoForm() {
+  "use no memo"
   const { conductorTrack } = useSong()
   const { position, setCurrentTempo } = usePlayer()
   const { setTempo } = useConductorTrack()

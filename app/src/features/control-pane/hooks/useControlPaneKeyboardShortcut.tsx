@@ -9,7 +9,6 @@ import {
 import { useControlPane } from "./useControlPane"
 
 export const useControlPaneKeyboardShortcut = () => {
-  "use memo"
   const { resetSelection } = useControlPane()
   const deleteControlSelection = useDeleteControlSelection()
   const copyControlSelection = useCopyControlSelection()

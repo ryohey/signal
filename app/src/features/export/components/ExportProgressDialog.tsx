@@ -11,7 +11,6 @@ import { Localized } from "../../../localize/useLocalization"
 import { useExport } from "../hooks/useExport"
 
 export const ExportProgressDialog: FC = () => {
-  "use memo"
   const {
     openExportProgressDialog: open,
     setOpenExportProgressDialog: setOpen,

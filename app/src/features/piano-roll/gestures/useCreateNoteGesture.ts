@@ -10,7 +10,6 @@ import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
 import { useDragNoteCenterGesture } from "./useDragNoteEdgeGesture"
 
 export const useCreateNoteGesture = (): MouseDownHandler => {
-  "use memo"
   const { selectedTrackId, newNoteVelocity, lastNoteDuration } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound, quantizeFloor, quantizeUnit } = useQuantizer()

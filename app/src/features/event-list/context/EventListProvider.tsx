@@ -10,6 +10,7 @@ import { EventListEditorProvider } from "../hooks/useEventListEditor"
 export const EventListProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
+  "use no memo"
   const { selectedTrackId } = usePianoRoll()
   const { getTrack } = useSong()
   const selectedTrack = getTrack(selectedTrackId)

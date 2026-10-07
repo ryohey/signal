@@ -14,7 +14,6 @@ const Container = styled.div`
 `
 
 export const DropZone: FC<PropsWithChildren> = ({ children }) => {
-  "use memo"
   const { isSaved } = useSong()
   const localized = useLocalization()
   const setSong = useSetSong()

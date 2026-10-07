@@ -20,7 +20,6 @@ const Container = styled.div`
 `
 
 const Content: FC = () => {
-  "use memo"
   const keyboardShortcutProps = useArrangeViewKeyboardShortcut()
   const ref = useAutoFocus<HTMLDivElement>()
 
@@ -39,7 +38,6 @@ const Content: FC = () => {
 }
 
 export const ArrangeEditor: FC = () => {
-  "use memo"
   return (
     <ArrangeEditorProvider>
       <ArrangeViewScope>

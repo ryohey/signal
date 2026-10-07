@@ -37,7 +37,6 @@ export const TempoGraphAxis: FC<TempoGraphAxisProps> = ({
   transform,
   offset,
 }) => {
-  "use memo"
   return (
     <Container width={width} top={offset}>
       <Values>

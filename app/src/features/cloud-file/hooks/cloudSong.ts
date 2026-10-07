@@ -23,7 +23,6 @@ export const useLoadSong = () => {
 }
 
 export const useCreateSong = () => {
-  "use memo"
   const { onUserExplicitAction } = useAutoSave()
 
   return async (song: Song) => {
@@ -42,7 +41,6 @@ export const useCreateSong = () => {
 }
 
 export const useUpdateSong = () => {
-  "use memo"
   const { onUserExplicitAction } = useAutoSave()
 
   return async (song: Song) => {

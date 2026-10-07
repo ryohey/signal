@@ -32,7 +32,6 @@ export const EventListInput: FC<EventListInputProps> = ({
   type,
   onChange,
 }) => {
-  "use memo"
   const [isFocus, setFocus] = useState(false)
   const [inputValue, setInputValue] = useState("")
 

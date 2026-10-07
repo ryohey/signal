@@ -15,7 +15,6 @@ export function QuantizerProvider({
   quantize: number
   children: React.ReactNode
 }) {
-  "use memo"
   useHydrateAtoms([[quantizeAtom, quantize]], { store: scope })
 
   return <ScopeProvider scope={scope}>{children}</ScopeProvider>
@@ -28,7 +27,6 @@ export const createQuantizerScope = (parentStore: Store) =>
   })
 
 function useQuantizeCalc(store: Store, fn: (tick: number) => number) {
-  "use memo"
   const { measures, timebase } = useSong()
   const quantize = useAtomValue(quantizeAtom, { store })
 
@@ -42,6 +40,7 @@ function useQuantizeCalc(store: Store, fn: (tick: number) => number) {
 }
 
 export function useQuantizer(store = useStore()) {
+  "use no memo"
   return {
     get quantize() {
       return useAtomValue(quantizeAtom, { store })

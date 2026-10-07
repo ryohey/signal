@@ -198,7 +198,6 @@ const EaseOutIcon = () => (
 )
 
 export function PencilModeSelector() {
-  "use memo"
   const {
     controlPencilMode,
     setControlPencilMode,
@@ -312,7 +311,6 @@ export function PencilModeSelector() {
 }
 
 function CurveIcon({ type }: { type: CurveType }) {
-  "use memo"
   switch (type) {
     case "easeIn":
       return <EaseInIcon />
@@ -324,7 +322,6 @@ function CurveIcon({ type }: { type: CurveType }) {
 }
 
 function CurveLabel({ type }: { type: CurveType }) {
-  "use memo"
   switch (type) {
     case "easeIn":
       return <Localized name="curve-ease-in" />

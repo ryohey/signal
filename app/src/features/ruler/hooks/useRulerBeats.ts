@@ -7,7 +7,6 @@ export interface RulerBeat {
 }
 
 export function useRulerBeats() {
-  "use memo"
   const beats = useBeats()
 
   const result: RulerBeat[] = []

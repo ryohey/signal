@@ -40,7 +40,6 @@ export const InstrumentMark: FC<{
   event: TrackEventOf<ProgramChangeEvent>
   transform: TickTransform
 }> = ({ event, transform }) => {
-  "use memo"
   const style = useMemo(() => {
     return {
       left: transform.getX(event.tick),

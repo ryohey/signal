@@ -21,7 +21,6 @@ const FlexibleSpacer = styled.div`
 `
 
 export const ArrangeToolbar: FC = () => {
-  "use memo"
   return (
     <Toolbar>
       <Title>

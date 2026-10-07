@@ -14,7 +14,6 @@ import { useSongFile } from "./useSongFile"
 import { useToggleRecording } from "./useToggleRecording"
 
 export const useGlobalKeyboardShortcut = () => {
-  "use memo"
   const { authUser } = useAuth()
   const { setOpenHelpDialog } = useRootView()
   const { setPath } = useRouter()

@@ -7,6 +7,5 @@ const EventListEditorContext = createContext<EventListEditor>(null!)
 export const EventListEditorProvider = EventListEditorContext.Provider
 
 export function useEventListEditor() {
-  "use memo"
   return useContext(EventListEditorContext)
 }

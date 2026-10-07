@@ -45,7 +45,6 @@ const PaneLayout: FC<SplitPaneProps & { isShow: boolean; pane: ReactNode }> = ({
 )
 
 const PianoRollPanes: FC = () => {
-  "use memo"
   const { isOpen: showTrackList } = useTrackList()
   const { isOpen: showEventList } = useEventList()
 
@@ -75,7 +74,6 @@ const PianoRollPanes: FC = () => {
 }
 
 export const PianoRollEditor: FC = () => {
-  "use memo"
   const keyboardShortcutProps = usePianoRollKeyboardShortcut()
   const ref = useAutoFocus<HTMLDivElement>()
 

@@ -3,6 +3,7 @@ import { useCallback, useSyncExternalStore } from "react"
 import { useStores } from "./useStores"
 
 export function usePlayer() {
+  "use no memo"
   const { player } = useStores()
 
   return {

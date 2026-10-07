@@ -28,7 +28,6 @@ const openSongFile = async (input: HTMLInputElement): Promise<Song | null> => {
 }
 
 export const useSetSong = () => {
-  "use memo"
   const { setSong } = useSong()
   const { clear: clearHistory } = useHistory()
   const { reset: resetTrackMute } = useTrackMute()
@@ -70,7 +69,6 @@ export const useSetSong = () => {
 }
 
 export const useCreateSong = () => {
-  "use memo"
   const setSong = useSetSong()
   const { onUserExplicitAction } = useAutoSave()
 
@@ -81,7 +79,6 @@ export const useCreateSong = () => {
 }
 
 export const useSaveSong = () => {
-  "use memo"
   const { getSong } = useSong()
   const { setSaved } = useSong()
   const { onUserExplicitAction } = useAutoSave()
@@ -94,7 +91,6 @@ export const useSaveSong = () => {
 }
 
 export const useOpenSong = () => {
-  "use memo"
   const setSong = useSetSong()
   const { onUserExplicitAction } = useAutoSave()
 
@@ -109,7 +105,6 @@ export const useOpenSong = () => {
 }
 
 export const useRemoveTrack = () => {
-  "use memo"
   const {
     selectedTrackIndex: pianoRollSelectedTrackIndex,
     setSelectedTrackIndex,
@@ -141,7 +136,6 @@ export const useRemoveTrack = () => {
 }
 
 export const useSelectTrack = () => {
-  "use memo"
   const { setSelectedTrackId } = usePianoRoll()
   return setSelectedTrackId
 }

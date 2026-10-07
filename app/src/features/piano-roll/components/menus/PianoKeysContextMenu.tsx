@@ -5,7 +5,6 @@ import { usePianoRoll } from "../../hooks/usePianoRoll"
 import { KeySignatureDialog } from "../dialogs/KeySignatureDialog"
 
 export const PianoKeysContextMenu: FC<ContextMenuProps> = (props) => {
-  "use memo"
   const { keySignature, setKeySignature } = usePianoRoll()
   const [isKeySignatureDialogOpen, setKeySignatureDialogOpen] = useState(false)
 

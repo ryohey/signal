@@ -5,7 +5,6 @@ import { useLocalization } from "../../localize/useLocalization"
 import { SignInDialogContent } from "./SignInDialogContent"
 
 export const SignInDialog: FC = () => {
-  "use memo"
   const { openSignInDialog, setOpenSignInDialog } = useRootView()
   const toast = useToast()
   const localized = useLocalization()

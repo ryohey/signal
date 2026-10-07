@@ -77,7 +77,6 @@ const InstrumentBrowserContent: FC<
     onClose: () => void
   }
 > = ({ trackId, targetEvent, showInsertButton = false, onClose }) => {
-  "use memo"
   const {
     programNumber,
     isRhythmTrack,

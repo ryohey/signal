@@ -161,7 +161,6 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   style,
   className,
 }) => {
-  "use memo"
   const theme = useTheme()
   const { canvasWidth: width, scrollLeft, transform } = useTickScroll()
   const { quantizeRound } = useQuantizer()

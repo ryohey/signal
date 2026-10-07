@@ -12,7 +12,6 @@ const playingNoteRef = {
 }
 
 const useStartNote = () => {
-  "use memo"
   const { synthGroup } = useStores()
   const { sendEvent } = usePlayer()
 
@@ -34,7 +33,6 @@ const useStartNote = () => {
 }
 
 const useStopNote = () => {
-  "use memo"
   const { sendEvent } = usePlayer()
 
   return (
@@ -52,7 +50,6 @@ const useStopNote = () => {
 }
 
 export function usePreviewNote() {
-  "use memo"
   const startNote = useStartNote()
   const stopNote = useStopNote()
   const {

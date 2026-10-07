@@ -5,7 +5,6 @@ import { Localized } from "../../../localize/useLocalization"
 
 // Display the track number if there is no name track name for display
 export const TrackName: FC<{ trackId: TrackId }> = ({ trackId }) => {
-  "use memo"
   const { name, channel } = useTrack(trackId)
 
   if (name && name.length > 0) {

@@ -1,6 +1,7 @@
 import { atom, useAtomValue, useSetAtom } from "jotai"
 
 export function useEventList() {
+  "use no memo"
   return {
     get isOpen() {
       return useAtomValue(showEventListAtom)

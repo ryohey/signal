@@ -12,6 +12,7 @@ import { usePianoRoll } from "./usePianoRoll"
 
 // create shared cache for events in the piano roll
 export function EventViewProvider({ children }: { children: React.ReactNode }) {
+  "use no memo"
   const { selectedTrackId } = usePianoRoll()
   const setEvents = useSetAtom(eventsAtom)
   const song = useSong()
@@ -27,12 +28,10 @@ export function EventViewProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useProgramChangeEvents() {
-  "use memo"
   return useAtomValue(programChangeEventsAtom)
 }
 
 export function useNoteEvents() {
-  "use memo"
   return useAtomValue(noteEventsAtom)
 }
 

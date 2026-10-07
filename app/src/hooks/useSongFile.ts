@@ -7,6 +7,7 @@ import { useAutoSave } from "./useAutoSave"
 import { useSong } from "./useSong"
 
 export const useSongFile = () => {
+  "use no memo"
   const { isSaved, getSong } = useSong()
   const toast = useToast()
   const localized = useLocalization()

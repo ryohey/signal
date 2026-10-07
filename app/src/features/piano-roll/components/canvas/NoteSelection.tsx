@@ -10,7 +10,6 @@ import { useNoteCoordTransform } from "../../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
 
 export const NoteSelection: FC<{ zIndex: number }> = ({ zIndex }) => {
-  "use memo"
   const { transform } = useNoteCoordTransform()
   const { selection } = usePianoRoll()
   const selectionBounds = useMemo(() => {
@@ -31,7 +30,6 @@ const NoteSelectionContent: FC<{ rect: Rect; zIndex: number }> = ({
   rect,
   zIndex,
 }) => {
-  "use memo"
   const { selectedNoteIds, activePane } = usePianoRoll()
   const moveSelectionAction = useMoveSelectionGesture()
   const dragSelectionLeftEdgeAction = useDragSelectionLeftEdgeGesture()

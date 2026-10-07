@@ -8,7 +8,6 @@ import { useTempoEditor, useTempoEditorService } from "./useTempoEditor"
 import { useTempoTransform } from "./useTempoTransform"
 
 export const useDragSelectionGesture = (): MouseDownHandler<[number]> => {
-  "use memo"
   const { pushHistory } = useHistory()
   const { setSelectedEventIds, selectedEventIds: _selectedEventIds } =
     useTempoEditor()

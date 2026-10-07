@@ -20,7 +20,6 @@ const Text = styled.p`
 `
 
 export const SignInSuccessPage: FC = () => {
-  "use memo"
   return (
     <Container>
       <Title>Authentication Successful</Title>

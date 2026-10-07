@@ -31,7 +31,6 @@ const RulerContent: FC<PianoRulerProps> = ({
   style,
   className,
 }) => {
-  "use memo"
   const { onContextMenu, menuProps } = useContextMenu()
   const [timeSignatureDialogState, setTimeSignatureDialogState] =
     useState<TimeSignatureDialogState | null>(null)

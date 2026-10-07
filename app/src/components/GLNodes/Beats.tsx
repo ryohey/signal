@@ -14,7 +14,6 @@ export interface BeatsProps {
 }
 
 export const Beats = (props: BeatsProps) => {
-  "use memo"
   return <GLFallback component={_Beats} fallback={LegacyBeats} {...props} />
 }
 

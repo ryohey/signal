@@ -29,7 +29,6 @@ const Label = styled.div`
 `
 
 export const AddTrackButton: FC = () => {
-  "use memo"
   const { addTrack } = useTrackList()
 
   return (

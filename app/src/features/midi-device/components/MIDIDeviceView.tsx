@@ -20,7 +20,6 @@ interface ListItem {
 }
 
 const DeviceRow: FC<ListItem> = ({ device, onCheck }) => {
-  "use memo"
   return (
     <Label
       style={{
@@ -89,7 +88,6 @@ const Divider = styled.div`
 `
 
 export const MIDIDeviceView: FC = () => {
-  "use memo"
   const {
     inputDevices: midiInputDevices,
     outputDevices,

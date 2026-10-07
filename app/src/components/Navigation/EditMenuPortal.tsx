@@ -23,7 +23,6 @@ const EditMenuChildrenContext =
   createContext<EditMenuChildrenContextValue | null>(null)
 
 const useEditMenuChildrenContext = () => {
-  "use memo"
   const context = useContext(EditMenuChildrenContext)
 
   if (context === null) {
@@ -38,7 +37,6 @@ const useEditMenuChildrenContext = () => {
 export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  "use memo"
   const [entries, setEntries] = useState<EditMenuEntry[]>([])
 
   const register = (id: string, children: ReactNode) => {
@@ -73,13 +71,11 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
 }
 
 export const useEditMenuChildren = () => {
-  "use memo"
   const { entries } = useEditMenuChildrenContext()
   return entries
 }
 
 export const EditMenuPortal: FC<{ children: ReactNode }> = ({ children }) => {
-  "use memo"
   const { register, unregister } = useEditMenuChildrenContext()
   const id = useId()
 

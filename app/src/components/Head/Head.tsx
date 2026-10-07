@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async"
 import { useSong } from "../../hooks/useSong"
 
 export const Head: FC = () => {
-  "use memo"
   const { filepath, name, isSaved } = useSong()
 
   const songName = useMemo(() => {

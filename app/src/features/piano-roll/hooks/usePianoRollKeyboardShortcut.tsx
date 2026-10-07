@@ -9,7 +9,6 @@ import { useToggleGhost } from "./useToggleGhost"
 const SCROLL_DELTA = 24
 
 const useToggleMute = () => {
-  "use memo"
   const { toggleMute } = useTrackMute()
   const { selectedTrackId } = usePianoRoll()
 
@@ -17,7 +16,6 @@ const useToggleMute = () => {
 }
 
 const useToggleSolo = () => {
-  "use memo"
   const { toggleSolo } = useTrackMute()
   const { selectedTrackId } = usePianoRoll()
 
@@ -25,7 +23,6 @@ const useToggleSolo = () => {
 }
 
 const useNextTrack = () => {
-  "use memo"
   const { selectedTrackIndex, setSelectedTrackIndex } = usePianoRoll()
   const { tracks } = useSong()
 
@@ -35,7 +32,6 @@ const useNextTrack = () => {
 }
 
 const usePreviousTrack = () => {
-  "use memo"
   const { selectedTrackIndex, setSelectedTrackIndex } = usePianoRoll()
 
   return () => {
@@ -44,7 +40,6 @@ const usePreviousTrack = () => {
 }
 
 export const usePianoRollKeyboardShortcut = () => {
-  "use memo"
   const { setMouseMode } = usePianoRoll()
   const { scrollBy } = useNoteCoordTransform()
   const selectAllNotes = useSelectAllNotes()

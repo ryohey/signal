@@ -6,7 +6,6 @@ import { useMIDIDevice } from "../../midi-device/hooks/useMIDIDevice"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 
 export const useMIDIActivity = (trackId: TrackId, onActivity: () => void) => {
-  "use memo"
   const { midiInput } = useStores()
   const { channel } = useTrack(trackId)
   const { midiInputRouting } = useMIDIDevice()

@@ -11,7 +11,6 @@ import { useControlPane } from "../hooks/useControlPane"
 export const useCreateSelectionGesture = (): MouseDownHandler<
   [Point, ControlCoordTransform, (selection: ControlSelection) => number[]]
 > => {
-  "use memo"
   const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
     usePianoRoll()
   const { isPlaying, setPosition } = usePlayer()

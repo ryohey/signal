@@ -24,7 +24,6 @@ const SectionTitle = styled.div`
 `
 
 export const SoundFontSettingsView: FC = () => {
-  "use memo"
   const { addSoundFont } = useSoundFont()
 
   // TODO: add open local file dialog and put it to SoundFontStore

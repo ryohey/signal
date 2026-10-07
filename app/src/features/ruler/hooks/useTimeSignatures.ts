@@ -12,7 +12,6 @@ export interface RulerTimeSignature {
 }
 
 function useTimeSignatureItems() {
-  "use memo"
   const { getTimeSignatures, observeTimeSignatures } = useRulerEditor()
   return useDerivedValue(observeTimeSignatures, getTimeSignatures)
 }
@@ -22,7 +21,6 @@ export function useTimeSignatures({
 }: {
   selectedTimeSignatureEventIds: Set<number>
 }) {
-  "use memo"
   const timeSignatures = useTimeSignatureItems()
   const { transform, tickRange } = useTickScroll()
 

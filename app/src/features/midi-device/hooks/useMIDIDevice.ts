@@ -18,13 +18,13 @@ export function MIDIDeviceProvider({
 }: {
   children: React.ReactNode
 }) {
-  "use memo"
   useSyncOutputDevices()
 
   return children
 }
 
 export function useMIDIDevice() {
+  "use no memo"
   const { midiDeviceStore, midiInput } = useStores()
 
   const inputs = useAtomValue(inputsAtom)
@@ -145,7 +145,6 @@ const factorySound = {
 }
 
 export const useCanRecord = () => {
-  "use memo"
   const { midiDeviceStore } = useStores()
   const enabledInputs = useSyncExternalStore(
     midiDeviceStore.onEnabledInputsChanged.subscribe,
@@ -163,6 +162,7 @@ const outputsAtom = atom<readonly MIDIOutput[]>([])
 
 // sync synthGroup.output to enabledOutputIds/isFactorySoundEnabled
 function useSyncOutputDevices() {
+  "use no memo"
   const { allSoundsOff } = usePlayer()
   const { midiDeviceStore, synthGroup, synth } = useStores()
   const outputs = useAtomValue(outputsAtom)

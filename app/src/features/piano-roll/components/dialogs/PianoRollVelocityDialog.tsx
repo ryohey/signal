@@ -4,7 +4,6 @@ import { usePianoRoll } from "../../hooks/usePianoRoll"
 import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
 
 export const PianoRollVelocityDialog = () => {
-  "use memo"
   const { newNoteVelocity } = usePianoRoll()
   const { isOpen, setOpen, updateVelocity } = usePianoRollVelocityDialog()
 

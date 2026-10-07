@@ -10,6 +10,7 @@ export const LegacyGhostNotes: FC<{ zIndex: number; trackId: TrackId }> = ({
   zIndex,
   trackId,
 }) => {
+  "use no memo"
   const style = useGhostNoteColor(trackId)
   const { notes, isRhythmTrack } = useGhostNotes(trackId)
 

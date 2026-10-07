@@ -71,7 +71,6 @@ export function QuantizePopup({
   onChangeDotted,
   trigger,
 }: QuantizePopupProps) {
-  "use memo"
   const prevValue = () => {
     const index = Math.max(values.indexOf(value) - 1, 0)
     return values[index]
@@ -118,6 +117,7 @@ const FocusFixedContent = forwardRef<
   ElementRef<typeof Popover.Content>,
   ComponentPropsWithoutRef<typeof Popover.Content>
 >(({ ...props }, ref) => {
+  "use no memo"
   const previousActiveElement = useRef<HTMLElement | null>(null)
 
   return (

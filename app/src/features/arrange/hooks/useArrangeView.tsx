@@ -35,7 +35,6 @@ export function ArrangeViewProvider({
 }: {
   children: React.ReactNode
 }) {
-  "use memo"
   const store = useStore()
 
   // should match the order in ArrangeViewScope
@@ -58,7 +57,6 @@ export function ArrangeViewProvider({
 }
 
 export function ArrangeViewScope({ children }: { children: React.ReactNode }) {
-  "use memo"
   const { tickScrollScope, trackScrollScope, quantizerScope, beatsScope } =
     useContext(ArrangeViewStoreContext)
 
@@ -74,6 +72,7 @@ export function ArrangeViewScope({ children }: { children: React.ReactNode }) {
 }
 
 export function useArrangeView() {
+  "use no memo"
   return {
     get selectedTrackIndex() {
       return useAtomValue(selectedTrackIndexAtom)
@@ -104,13 +103,11 @@ export function useArrangeView() {
 }
 
 export const useArrangeTickScroll = () => {
-  "use memo"
   const { tickScrollScope } = useContext(ArrangeViewStoreContext)
   return useTickScroll(tickScrollScope)
 }
 
 export const useArrangeTrackScroll = () => {
-  "use memo"
   const { trackScrollScope } = useContext(ArrangeViewStoreContext)
   return useTrackScroll(trackScrollScope)
 }

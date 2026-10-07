@@ -21,7 +21,6 @@ import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDial
 
 export const PianoSelectionContextMenu: FC<ContextMenuProps> = React.memo(
   (props) => {
-    "use memo"
     const { selectedNoteIds, setOpenTransposeDialog } = usePianoRoll()
     const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
     const isNoteSelected = selectedNoteIds.length > 0

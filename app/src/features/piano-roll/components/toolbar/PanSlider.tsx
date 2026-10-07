@@ -21,7 +21,6 @@ const Label = styled.div`
 `
 
 export const PanSlider: FC = () => {
-  "use memo"
   const { value, setValue, defaultValue, onPointerDown, onPointerUp } =
     usePanSlider()
 

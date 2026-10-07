@@ -13,7 +13,6 @@ export const hasFSAccess =
   !disableFileSystem
 
 export const useOpenFile = () => {
-  "use memo"
   const setSong = useSetSong()
 
   return async () => {

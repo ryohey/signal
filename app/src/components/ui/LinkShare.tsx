@@ -34,7 +34,6 @@ const Buttons = styled.div`
 `
 
 export const LinkShare: FC<LinkShareProps> = ({ url, text }) => {
-  "use memo"
   return (
     <>
       <CopyTextForm text={url} />

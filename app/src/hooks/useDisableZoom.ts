@@ -1,7 +1,6 @@
 import { useEffect } from "react"
 
 export function useDisableZoom() {
-  "use memo"
   useEffect(() => {
     // prevent zooming
     const onWheel = (e: WheelEvent) => {

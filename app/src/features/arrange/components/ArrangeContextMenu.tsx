@@ -19,7 +19,6 @@ import { useArrangeEditor } from "../hooks/useArrangeEditor"
 import { useArrangeView } from "../hooks/useArrangeView"
 
 export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
-  "use memo"
   const { selection, setOpenVelocityDialog, setOpenTransposeDialog } =
     useArrangeView()
   const arrangeEditor = useArrangeEditor()

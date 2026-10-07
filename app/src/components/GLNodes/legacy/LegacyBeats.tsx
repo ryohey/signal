@@ -10,6 +10,7 @@ export const LegacyBeats: FC<{
   beats: { x: number; beat: number }[]
   zIndex: number
 }> = ({ height, beats, zIndex }) => {
+  "use no memo"
   const theme = useTheme()
 
   const vline = (x: number): IRect => ({

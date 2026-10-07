@@ -12,6 +12,7 @@ import { RulerEditorContext } from "../hooks/useRulerEditor"
 export const RulerEditorProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
+  "use no memo"
   const { songStore } = useStores()
   const song = useSyncExternalStore(
     songStore.onSongChanged.subscribe,

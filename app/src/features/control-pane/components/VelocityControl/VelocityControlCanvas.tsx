@@ -15,7 +15,6 @@ export const VelocityControlCanvas: FC<{ width: number; height: number }> = ({
   width,
   height,
 }) => {
-  "use memo"
   const beats = useBeats()
   const { cursorX, scrollLeft } = useTickScroll()
   const theme = useTheme()

@@ -21,7 +21,6 @@ const equalEventListItemProps = (
 
 export const EventListItem: FC<EventListItemProps> = React.memo(
   ({ item, style, onClick }) => {
-    "use memo"
     const editor = useEventListEditor()
     const { controller } = item
 

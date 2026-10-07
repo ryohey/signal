@@ -40,7 +40,6 @@ export const SignInDialogContent: FC<SignInDialogContentProps> = ({
   onSuccess,
   onFailure,
 }) => {
-  "use memo"
   return (
     <Dialog open={open} onOpenChange={onClose} style={{ minWidth: "20rem" }}>
       <DialogTitle>

@@ -20,7 +20,6 @@ export const InitializeErrorDialog: FC<InitializeErrorDialogProps> = ({
   message,
   onClose,
 }) => {
-  "use memo"
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogTitle>

@@ -20,7 +20,6 @@ export const TempoEditorStoreContext = createContext<TempoEditorStore>(null!)
 export const TempoEditorContext = createContext<TempoEditor>(null!)
 
 export function TempoEditorScope({ children }: { children: React.ReactNode }) {
-  "use memo"
   const { tickScrollScope, quantizerScope, beatsScope } = useContext(
     TempoEditorStoreContext,
   )
@@ -35,17 +34,16 @@ export function TempoEditorScope({ children }: { children: React.ReactNode }) {
 }
 
 export function useTempoTickScroll() {
-  "use memo"
   const { tickScrollScope } = useContext(TempoEditorStoreContext)
   return useTickScroll(tickScrollScope)
 }
 
 export function useTempoEditorService() {
-  "use memo"
   return useContext(TempoEditorContext)
 }
 
 export function useTempoEditor() {
+  "use no memo"
   return {
     get selection() {
       return useAtomValue(selectionAtom)

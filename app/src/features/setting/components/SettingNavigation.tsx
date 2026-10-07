@@ -25,7 +25,6 @@ const Container = styled.div`
 `
 
 const RouteName: FC<{ route: SettingRoute }> = ({ route }) => {
-  "use memo"
   switch (route) {
     case "general":
       return <Localized name="general" />
@@ -40,7 +39,6 @@ export const SettingNavigation: FC<{
   route: SettingRoute
   onChange: (route: SettingRoute) => void
 }> = ({ route, onChange }) => {
-  "use memo"
   return (
     <Container>
       {routes.map((r) => (

@@ -17,7 +17,6 @@ const ghostNotesQuery =
     track.getEvents().filter(isEventOverlapRange(tickRange)).filter(isNoteEvent)
 
 export function useGhostNotes(trackId: TrackId) {
-  "use memo"
   const { transform } = useNoteCoordTransform()
   const { tickRange } = useTickScroll()
   const { isRhythmTrack } = useTrack(trackId)

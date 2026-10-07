@@ -9,7 +9,6 @@ export function useSyncTrackQueryInternal<T>(
   query: (track: Track) => T,
   predicate: (event: TrackEvent) => boolean,
 ): T | undefined {
-  "use memo"
   const subscribeSource = (listener: () => void) =>
     track?.subscribeEventsChanged(predicate, listener) ?? noopSubscribe
 
@@ -23,6 +22,7 @@ export function useSyncTrackQuery<T>(
   query: (track: Track) => T,
   predicate: (event: TrackEvent) => boolean,
 ): T | undefined {
+  "use no memo"
   const { getTrack } = useSong()
   const track = getTrack(trackId)
   return useSyncTrackQueryInternal(track, query, predicate)

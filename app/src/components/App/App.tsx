@@ -26,6 +26,7 @@ import { LocalizationProvider } from "./LocalizationProvider"
 const rootStore = new RootStore()
 
 export function App() {
+  "use no memo"
   return (
     <React.StrictMode>
       <StoreContext.Provider value={rootStore}>

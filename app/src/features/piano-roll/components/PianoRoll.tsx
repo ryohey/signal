@@ -36,7 +36,6 @@ const Beta = styled.div`
 `
 
 const PianoRollWrapper: FC = () => {
-  "use memo"
   const { transform, scrollBy } = useNoteCoordTransform()
   const { selectedTrackId, setActivePane } = usePianoRoll()
   const { isRhythmTrack } = useTrack(selectedTrackId)

@@ -1,6 +1,7 @@
 import { atom, useAtomValue, useSetAtom } from "jotai"
 
 export function useRootView() {
+  "use no memo"
   return {
     get openHelpDialog() {
       return useAtomValue(openHelpAtom)

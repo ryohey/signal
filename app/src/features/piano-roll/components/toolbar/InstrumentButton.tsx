@@ -7,7 +7,6 @@ import { InstrumentName } from "../../../track-list/components/InstrumentName"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
 
 export const InstrumentButton: FC = () => {
-  "use memo"
   const { selectedTrackId } = usePianoRoll()
   const { isRhythmTrack, programNumber } = useTrack(selectedTrackId)
   const [isOpen, setOpen] = useState(false)

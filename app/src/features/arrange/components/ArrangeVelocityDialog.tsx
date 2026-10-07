@@ -5,7 +5,6 @@ import { useArrangeBatchUpdateSelectedNotesVelocity } from "../hooks/arrangeView
 import { useArrangeView } from "../hooks/useArrangeView"
 
 export const ArrangeVelocityDialog = () => {
-  "use memo"
   const { newNoteVelocity } = usePianoRoll()
   const { openVelocityDialog, setOpenVelocityDialog } = useArrangeView()
   const arrangeBatchUpdateSelectedNotesVelocity =

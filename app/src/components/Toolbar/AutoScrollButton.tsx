@@ -19,7 +19,6 @@ const AutoScrollButtonContent: FC<AutoScrollButtonProps> = ({
   onClick,
   selected,
 }) => {
-  "use memo"
   const onMouseDown = (e: React.MouseEvent) => {
     e.preventDefault()
     onClick()
@@ -34,7 +33,6 @@ const AutoScrollButtonContent: FC<AutoScrollButtonProps> = ({
 }
 
 export const AutoScrollButton: FC = () => {
-  "use memo"
   const { autoScroll, setAutoScroll } = useTickScroll()
 
   const onClickAutoScroll = () => setAutoScroll((prev) => !prev)

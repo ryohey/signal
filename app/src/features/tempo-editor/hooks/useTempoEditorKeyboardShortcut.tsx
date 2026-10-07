@@ -9,7 +9,6 @@ import {
 import { useTempoEditor } from "./useTempoEditor"
 
 export const useTempoEditorKeyboardShortcut = () => {
-  "use memo"
   const { setMouseMode } = useTempoEditor()
   const { resetSelection } = useTempoEditor()
   const deleteTempoSelection = useDeleteTempoSelection()

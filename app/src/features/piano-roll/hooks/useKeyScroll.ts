@@ -7,6 +7,7 @@ const SCALE_Y_MIN = 0.5
 const SCALE_Y_MAX = 4
 
 export function useKeyScroll() {
+  "use no memo"
   return {
     get contentHeight(): number {
       return useAtomValue(contentHeightAtom)

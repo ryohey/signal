@@ -23,7 +23,6 @@ export const curveEasings: Record<CurveType, (t: number) => number> = {
 }
 
 const useUpdateValueEventsWithCurve = (curveType: CurveType) => {
-  "use memo"
   const { quantizeFloor, quantizeUnit } = useQuantizer()
   const controlEditor = useControlEditor()
   const easing = curveEasings[curveType]
@@ -40,7 +39,6 @@ const useUpdateValueEventsWithCurve = (curveType: CurveType) => {
 }
 
 export const useCurveGesture = (curveType: CurveType) => {
-  "use memo"
   const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
     usePianoRoll()
   const { setSelectedEventIds, setSelection } = useControlPane()

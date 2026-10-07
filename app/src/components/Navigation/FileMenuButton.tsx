@@ -15,7 +15,6 @@ import { LegacyFileMenu } from "./LegacyFileMenu"
 import { Tab } from "./Navigation"
 
 export const FileMenuButton: FC = () => {
-  "use memo"
   const { authUser: user } = useAuth()
   const { setOpenSignInDialog } = useRootView()
   const { exportSong } = useExport()

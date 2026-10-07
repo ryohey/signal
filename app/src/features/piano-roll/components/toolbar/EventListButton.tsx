@@ -5,7 +5,6 @@ import { Localized } from "../../../../localize/useLocalization"
 import { useEventList } from "../../../event-list/hooks/useEventList"
 
 export const EventListButton: FC = () => {
-  "use memo"
   const { setOpen, isOpen } = useEventList()
 
   return (

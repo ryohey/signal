@@ -18,7 +18,6 @@ export const VerticalLines: FC<VerticalLinesProps> = ({
   lineWidth,
   zIndex = 0,
 }) => {
-  "use memo"
   const projectionMatrix = useTransform()
 
   return (

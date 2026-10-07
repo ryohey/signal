@@ -23,7 +23,6 @@ export interface NotesProps {
 }
 
 export const Notes: FC<NotesProps> = (props) => {
-  "use memo"
   const { mouseMode } = usePianoRoll()
   const notes = useNotes()
 
@@ -42,7 +41,6 @@ interface NotesContentProps extends NotesProps {
 }
 
 export const NotesContent: FC<NotesContentProps> = (props) => {
-  "use memo"
   return <GLFallback component={_Notes} fallback={LegacyNotes} {...props} />
 }
 
@@ -83,7 +81,6 @@ const _Notes: FC<NotesContentProps> = ({ zIndex, notes }) => {
 }
 
 const NoteHitAreas: FC<NotesContentProps> = ({ zIndex, notes }) => {
-  "use memo"
   const { selectedNoteIds } = usePianoRoll()
   const { removeNote } = usePianoRollEditor()
   const dragNoteCenterGesture = useDragNoteCenterGesture()
@@ -167,7 +164,6 @@ const NoteHitArea = React.memo(
     ) => void
     onMouseMove?: (e: MouseEvent, item: PianoNoteItem) => void
   }) => {
-    "use memo"
     const edgeSize = Math.min(note.width / 3, 8)
     const leftEdgeBounds = useMemo(
       () => ({

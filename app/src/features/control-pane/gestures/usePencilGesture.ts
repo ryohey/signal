@@ -12,7 +12,6 @@ import { useControlEditor } from "../hooks/useControlEditor"
 import { useControlPane } from "../hooks/useControlPane"
 
 const useUpdateValueEvents = () => {
-  "use memo"
   const { quantizeFloor, quantizeUnit } = useQuantizer()
   const controlEditor = useControlEditor()
 
@@ -28,7 +27,6 @@ const useUpdateValueEvents = () => {
 export const usePencilGesture = (): MouseDownHandler<
   [Point, ControlCoordTransform]
 > => {
-  "use memo"
   const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
     usePianoRoll()
   const { setSelectedEventIds, setSelection } = useControlPane()

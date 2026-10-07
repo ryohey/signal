@@ -17,7 +17,6 @@ import {
 import { useControlPane } from "../hooks/useControlPane"
 
 export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
-  "use memo"
   const { handleClose } = props
   const { selectedEventIds, setValueDialogOpen } = useControlPane()
   const isEventSelected = selectedEventIds.length > 0

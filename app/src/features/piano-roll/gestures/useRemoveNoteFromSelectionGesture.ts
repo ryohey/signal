@@ -4,7 +4,6 @@ import { usePianoRoll } from "../hooks/usePianoRoll"
 export const useRemoveNoteFromSelectionGesture = (): MouseDownHandler<
   [number]
 > => {
-  "use memo"
   const { selectedNoteIds, setSelectedNoteIds } = usePianoRoll()
 
   return (_e, noteId) => {

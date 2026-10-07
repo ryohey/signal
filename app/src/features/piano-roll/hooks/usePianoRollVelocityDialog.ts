@@ -5,7 +5,6 @@ import { usePianoRoll } from "./usePianoRoll"
 import { usePianoRollEditor } from "./usePianoRollEditor"
 
 const useBatchUpdateSelectedNotesVelocity = () => {
-  "use memo"
   const { selectedNoteIds } = usePianoRoll()
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
@@ -17,6 +16,7 @@ const useBatchUpdateSelectedNotesVelocity = () => {
 }
 
 export function usePianoRollVelocityDialog() {
+  "use no memo"
   return {
     setOpen: useSetAtom(openVelocityDialogAtom),
     get isOpen() {

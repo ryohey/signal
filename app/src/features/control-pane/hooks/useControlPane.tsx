@@ -6,6 +6,7 @@ import { type ControlMode, defaultControlModes } from "../entities/ControlMode"
 import type { ControlSelection } from "../entities/ControlSelection"
 
 export function useControlPane() {
+  "use no memo"
   return {
     get controlMode() {
       return useAtomValue(controlModeAtom)

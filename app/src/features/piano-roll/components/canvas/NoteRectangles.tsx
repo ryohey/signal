@@ -21,7 +21,6 @@ export const NoteRectangles: FC<NoteRectanglesProps> = ({
   selectedColor,
   zIndex = 0,
 }) => {
-  "use memo"
   const projectionMatrix = useTransform()
 
   return (

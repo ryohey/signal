@@ -10,6 +10,7 @@ export const LegacyNotes: FC<{ zIndex: number; notes: PianoNoteItem[] }> = ({
   zIndex,
   notes,
 }) => {
+  "use no memo"
   const isRhythmTrack = useIsRhythmTrack()
   const { borderColor, selectedColor, baseColor, backgroundColor } =
     useNoteColor()

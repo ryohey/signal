@@ -7,6 +7,5 @@ const PianoRollEditorContext = createContext<PianoRollEditor>(null!)
 export const PianoRollEditorProvider = PianoRollEditorContext.Provider
 
 export function usePianoRollEditor() {
-  "use memo"
   return useContext(PianoRollEditorContext)
 }

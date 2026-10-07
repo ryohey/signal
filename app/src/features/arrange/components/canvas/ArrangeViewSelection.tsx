@@ -9,7 +9,6 @@ import { useArrangeView } from "../../hooks/useArrangeView"
 import { useMoveSelectionGesture } from "../../hooks/useMoveSelectionGesture"
 
 export const ArrangeViewSelection = ({ zIndex }: { zIndex: number }) => {
-  "use memo"
   const { selection } = useArrangeView()
   const { trackTransform } = useArrangeTransform()
   const { transform: tickTransform } = useTickScroll()

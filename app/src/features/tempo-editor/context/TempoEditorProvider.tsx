@@ -15,6 +15,7 @@ export function TempoEditorProvider({
 }: {
   children: React.ReactNode
 }) {
+  "use no memo"
   const store = useStore()
   const { songStore } = useStores()
   const song = useSyncExternalStore(

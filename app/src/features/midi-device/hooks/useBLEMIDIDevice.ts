@@ -6,6 +6,7 @@ import { useStores } from "../../../hooks/useStores"
 import type { Device } from "./useMIDIDevice"
 
 export function useBLEMIDIDevice() {
+  "use no memo"
   const { bluetoothMIDIDeviceStore } = useStores()
 
   const btInputs = useSyncExternalStore(

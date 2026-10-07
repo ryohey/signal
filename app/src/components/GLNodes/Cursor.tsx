@@ -7,7 +7,6 @@ export const Cursor: FC<{ x: number; height: number; zIndex: number }> = ({
   height,
   zIndex,
 }) => {
-  "use memo"
   const color = vec4.fromValues(1, 0, 0, 1)
 
   return (

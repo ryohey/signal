@@ -16,7 +16,6 @@ const Container = styled.div`
 `
 
 export const InstrumentLane: FC<InstrumentLaneProps> = ({ width }) => {
-  "use memo"
   const { scrollLeft, transform } = useTickScroll()
   const programChangeEvents = useProgramChangeEvents()
 

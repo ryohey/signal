@@ -22,6 +22,7 @@ import { useLocalization } from "../../localize/useLocalization"
 import { ElectronCallback } from "./ElectronCallback"
 
 export const ElectronCallbackHandler: FC = () => {
+  "use no memo"
   const { isSaved, filepath, getSong, setSaved, setFilepath } = useSong()
   const { isLoggedIn } = useAuth()
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
