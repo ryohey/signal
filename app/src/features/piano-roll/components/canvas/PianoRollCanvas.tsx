@@ -1,12 +1,6 @@
 import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
-import {
-  type FC,
-  type MouseEventHandler,
-  useCallback,
-  useEffect,
-  useMemo,
-} from "react"
+import { type FC, type MouseEventHandler, useEffect, useMemo } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
@@ -31,6 +25,7 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
   width,
   height,
 }) => {
+  "use memo"
   const { ghostTrackIds, mouseMode } = usePianoRoll()
   const beats = useBeats()
   const { cursorX, setCanvasWidth, scrollLeft } = useTickScroll()
@@ -42,21 +37,18 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
 
   const theme = useTheme()
 
-  const handleContextMenu: MouseEventHandler = useCallback(
-    (e) => {
-      // Ctrl + Click is used to copy the selected notes
-      if (e.ctrlKey) {
-        return
-      }
+  const handleContextMenu: MouseEventHandler = (e) => {
+    // Ctrl + Click is used to copy the selected notes
+    if (e.ctrlKey) {
+      return
+    }
 
-      if (mouseMode === "selection") {
-        e.stopPropagation()
-        onContextMenu(e)
-        return
-      }
-    },
-    [mouseMode, onContextMenu],
-  )
+    if (mouseMode === "selection") {
+      e.stopPropagation()
+      onContextMenu(e)
+      return
+    }
+  }
 
   useEffect(() => {
     setCanvasWidth(width)

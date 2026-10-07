@@ -13,6 +13,7 @@ export interface NoteLabelProps {
 }
 
 export const NoteLabels: FC<NoteLabelProps> = ({ rects, zIndex = 0 }) => {
+  "use memo"
   const renderer = useRenderer()
   const [texture, setTexture] = useState<WebGLTexture | null>(null)
   const projectionMatrix = useTransform()
