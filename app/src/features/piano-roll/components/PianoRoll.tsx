@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
 import { clamp } from "lodash"
-import { type FC, useCallback, useEffect, useRef } from "react"
+import { type FC, useEffect, useRef } from "react"
 import { Layout, WHEEL_SCROLL_RATE } from "../../../Constants"
 import {
   HorizontalScaleScrollBar,
@@ -36,6 +36,7 @@ const Beta = styled.div`
 `
 
 const PianoRollWrapper: FC = () => {
+  "use memo"
   const { transform, scrollBy } = useNoteCoordTransform()
   const { selectedTrackId, setActivePane } = usePianoRoll()
   const { isRhythmTrack } = useTrack(selectedTrackId)
@@ -65,65 +66,44 @@ const PianoRollWrapper: FC = () => {
     ? Layout.keyWidth + Layout.drumKeysWidth
     : Layout.keyWidth
 
-  const onClickScaleUpHorizontal = useCallback(
-    () => scaleAroundPointX(0.2, 0),
-    [scaleAroundPointX],
-  )
-  const onClickScaleDownHorizontal = useCallback(
-    () => scaleAroundPointX(-0.2, 0),
-    [scaleAroundPointX],
-  )
-  const onClickScaleResetHorizontal = useCallback(
-    () => setScaleX(1),
-    [setScaleX],
-  )
+  const onClickScaleUpHorizontal = () => scaleAroundPointX(0.2, 0)
+  const onClickScaleDownHorizontal = () => scaleAroundPointX(-0.2, 0)
+  const onClickScaleResetHorizontal = () => setScaleX(1)
 
-  const onClickScaleUpVertical = useCallback(
-    () => scaleAroundPointY(0.2, 0),
-    [scaleAroundPointY],
-  )
-  const onClickScaleDownVertical = useCallback(
-    () => scaleAroundPointY(-0.2, 0),
-    [scaleAroundPointY],
-  )
-  const onClickScaleResetVertical = useCallback(() => setScaleY(1), [setScaleY])
+  const onClickScaleUpVertical = () => scaleAroundPointY(0.2, 0)
+  const onClickScaleDownVertical = () => scaleAroundPointY(-0.2, 0)
+  const onClickScaleResetVertical = () => setScaleY(1)
 
-  const onWheel = useCallback(
-    (e: React.WheelEvent) => {
-      if (e.shiftKey && (e.altKey || e.ctrlKey)) {
-        // vertical zoom
-        let scaleYDelta = isTouchPadEvent(e.nativeEvent)
-          ? 0.02 * e.deltaY
-          : 0.01 * e.deltaX
-        scaleYDelta = clamp(scaleYDelta, -0.15, 0.15) // prevent acceleration to zoom too fast
-        scaleAroundPointY(scaleYDelta, e.nativeEvent.offsetY)
-      } else if (e.altKey || e.ctrlKey) {
-        // horizontal zoom
-        const scaleFactor = isTouchPadEvent(e.nativeEvent) ? 0.01 : -0.01
-        const scaleXDelta = clamp(e.deltaY * scaleFactor, -0.15, 0.15) // prevent acceleration to zoom too fast
-        scaleAroundPointX(scaleXDelta, e.nativeEvent.offsetX)
-      } else {
-        // scrolling
-        const scaleFactor = isTouchPadEvent(e.nativeEvent)
-          ? 1
-          : transform.pixelsPerKey * WHEEL_SCROLL_RATE
-        const deltaY = e.deltaY * scaleFactor
-        scrollBy(-e.deltaX, -deltaY)
-      }
-    },
-    [scrollBy, transform, scaleAroundPointX, scaleAroundPointY],
-  )
+  const onWheel = (e: React.WheelEvent) => {
+    if (e.shiftKey && (e.altKey || e.ctrlKey)) {
+      // vertical zoom
+      let scaleYDelta = isTouchPadEvent(e.nativeEvent)
+        ? 0.02 * e.deltaY
+        : 0.01 * e.deltaX
+      scaleYDelta = clamp(scaleYDelta, -0.15, 0.15) // prevent acceleration to zoom too fast
+      scaleAroundPointY(scaleYDelta, e.nativeEvent.offsetY)
+    } else if (e.altKey || e.ctrlKey) {
+      // horizontal zoom
+      const scaleFactor = isTouchPadEvent(e.nativeEvent) ? 0.01 : -0.01
+      const scaleXDelta = clamp(e.deltaY * scaleFactor, -0.15, 0.15) // prevent acceleration to zoom too fast
+      scaleAroundPointX(scaleXDelta, e.nativeEvent.offsetX)
+    } else {
+      // scrolling
+      const scaleFactor = isTouchPadEvent(e.nativeEvent)
+        ? 1
+        : transform.pixelsPerKey * WHEEL_SCROLL_RATE
+      const deltaY = e.deltaY * scaleFactor
+      scrollBy(-e.deltaX, -deltaY)
+    }
+  }
 
-  const onChangeSplitPane = useCallback(() => {
+  const onChangeSplitPane = () => {
     setScrollTopInPixels(scrollTop)
-  }, [setScrollTopInPixels, scrollTop])
+  }
 
-  const onFocusNotes = useCallback(
-    () => setActivePane("notes"),
-    [setActivePane],
-  )
+  const onFocusNotes = () => setActivePane("notes")
 
-  const onBlurNotes = useCallback(() => setActivePane(null), [setActivePane])
+  const onBlurNotes = () => setActivePane(null)
 
   useEffect(
     () => () => {
@@ -169,13 +149,10 @@ const PianoRollWrapper: FC = () => {
       <HorizontalScaleScrollBar
         scrollOffset={scrollLeft}
         contentLength={contentWidth}
-        onScroll={useCallback(
-          (v: number) => {
-            setScrollLeftInPixels(v)
-            setAutoScroll(false)
-          },
-          [setScrollLeftInPixels, setAutoScroll],
-        )}
+        onScroll={(v: number) => {
+          setScrollLeftInPixels(v)
+          setAutoScroll(false)
+        }}
         onClickScaleUp={onClickScaleUpHorizontal}
         onClickScaleDown={onClickScaleDownHorizontal}
         onClickScaleReset={onClickScaleResetHorizontal}
