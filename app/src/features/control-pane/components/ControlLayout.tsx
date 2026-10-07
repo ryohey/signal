@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
-import React, { type FC, type HTMLAttributes, useCallback, useRef } from "react"
+import React, { type FC, type HTMLAttributes, useRef } from "react"
 import { useRootView } from "../../../hooks/useRootView"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import {
@@ -67,6 +67,7 @@ const Toolbar = styled.div`
 `
 
 const TabBar: FC<TabBarProps> = React.memo(({ onSelect, selectedMode }) => {
+  "use memo"
   const { setOpenControlSettingDialog } = useRootView()
   const { controlModes } = useControlPane()
 
@@ -146,13 +147,14 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   toolbarTrailing,
   ...props
 }) => {
+  "use memo"
   const ref = useRef(null)
   const containerSize = useComponentSize(ref)
   const { setActivePane } = usePianoRoll()
   const { controlMode: mode, setControlMode } = useControlPane()
 
-  const onFocus = useCallback(() => setActivePane("control"), [setActivePane])
-  const onBlur = useCallback(() => setActivePane(null), [setActivePane])
+  const onFocus = () => setActivePane("control")
+  const onBlur = () => setActivePane(null)
 
   const controlSize = {
     width: containerSize.width - axisWidth - BORDER_WIDTH,
