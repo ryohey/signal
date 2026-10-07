@@ -3,7 +3,7 @@ import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
 import type { TrackId } from "@signal-app/core"
 import { clamp } from "lodash"
-import { type FC, useCallback, useEffect, useRef } from "react"
+import { type FC, useEffect, useRef } from "react"
 import { useSelectTrack } from "../../../actions"
 import { Layout, WHEEL_SCROLL_RATE } from "../../../Constants"
 import {
@@ -77,6 +77,7 @@ const HeaderList = styled.div`
 `
 
 export const ArrangeView: FC = () => {
+  "use memo"
   const { selectedTrackIndex, setSelectedTrackIndex } = useArrangeView()
   const { transform } = useArrangeNoteTransform()
   const { tracks } = useSong()
@@ -104,13 +105,10 @@ export const ArrangeView: FC = () => {
   const ref = useRef(null)
   const size = useComponentSize(ref)
 
-  const setScrollLeft = useCallback(
-    (v: number) => {
-      setScrollLeftInPixels(v)
-      setAutoScroll(false)
-    },
-    [setScrollLeftInPixels, setAutoScroll],
-  )
+  const setScrollLeft = (v: number) => {
+    setScrollLeftInPixels(v)
+    setAutoScroll(false)
+  }
 
   const containerWidth = size.width
 
@@ -124,57 +122,39 @@ export const ArrangeView: FC = () => {
     setCanvasHeight(size.height)
   }, [size.height, setCanvasHeight])
 
-  const onClickScaleUpHorizontal = useCallback(
-    () => scaleAroundPointX(0.2, 0),
-    [scaleAroundPointX],
-  )
-  const onClickScaleDownHorizontal = useCallback(
-    () => scaleAroundPointX(-0.2, 0),
-    [scaleAroundPointX],
-  )
-  const onClickScaleResetHorizontal = useCallback(
-    () => setScaleX(1),
-    [setScaleX],
-  )
+  const onClickScaleUpHorizontal = () => scaleAroundPointX(0.2, 0)
+  const onClickScaleDownHorizontal = () => scaleAroundPointX(-0.2, 0)
+  const onClickScaleResetHorizontal = () => setScaleX(1)
 
-  const onClickScaleUpVertical = useCallback(
-    () => setScaleY(scaleY * (1 + 0.2)),
-    [setScaleY, scaleY],
-  )
-  const onClickScaleDownVertical = useCallback(
-    () => setScaleY(scaleY * (1 - 0.2)),
-    [setScaleY, scaleY],
-  )
-  const onClickScaleResetVertical = useCallback(() => setScaleY(1), [setScaleY])
+  const onClickScaleUpVertical = () => setScaleY(scaleY * (1 + 0.2))
+  const onClickScaleDownVertical = () => setScaleY(scaleY * (1 - 0.2))
+  const onClickScaleResetVertical = () => setScaleY(1)
 
   const { onContextMenu, menuProps } = useContextMenu()
   const { onContextMenu: onTrackContextMenu, menuProps: trackMenuProps } =
     useContextMenu()
 
-  const onWheel = useCallback(
-    (e: React.WheelEvent) => {
-      if (e.shiftKey && (e.altKey || e.ctrlKey)) {
-        // vertical zoom
-        let scaleYDelta = isTouchPadEvent(e.nativeEvent)
-          ? 0.02 * e.deltaY
-          : 0.01 * e.deltaX
-        scaleYDelta = clamp(scaleYDelta, -0.15, 0.15) // prevent acceleration to zoom too fast
-        setScaleY(scaleY * (1 + scaleYDelta))
-      } else if (e.altKey || e.ctrlKey) {
-        // horizontal zoom
-        const scaleFactor = isTouchPadEvent(e.nativeEvent) ? 0.01 : -0.01
-        const scaleXDelta = clamp(e.deltaY * scaleFactor, -0.15, 0.15) // prevent acceleration to zoom too fast
-        scaleAroundPointX(scaleXDelta, e.nativeEvent.offsetX)
-      } else {
-        const scaleFactor = isTouchPadEvent(e.nativeEvent)
-          ? 1
-          : 20 * transform.pixelsPerKey * WHEEL_SCROLL_RATE
-        const deltaY = e.deltaY * scaleFactor
-        scrollBy(-e.deltaX, -deltaY)
-      }
-    },
-    [setScaleY, scaleY, scaleAroundPointX, transform.pixelsPerKey],
-  )
+  const onWheel = (e: React.WheelEvent) => {
+    if (e.shiftKey && (e.altKey || e.ctrlKey)) {
+      // vertical zoom
+      let scaleYDelta = isTouchPadEvent(e.nativeEvent)
+        ? 0.02 * e.deltaY
+        : 0.01 * e.deltaX
+      scaleYDelta = clamp(scaleYDelta, -0.15, 0.15) // prevent acceleration to zoom too fast
+      setScaleY(scaleY * (1 + scaleYDelta))
+    } else if (e.altKey || e.ctrlKey) {
+      // horizontal zoom
+      const scaleFactor = isTouchPadEvent(e.nativeEvent) ? 0.01 : -0.01
+      const scaleXDelta = clamp(e.deltaY * scaleFactor, -0.15, 0.15) // prevent acceleration to zoom too fast
+      scaleAroundPointX(scaleXDelta, e.nativeEvent.offsetX)
+    } else {
+      const scaleFactor = isTouchPadEvent(e.nativeEvent)
+        ? 1
+        : 20 * transform.pixelsPerKey * WHEEL_SCROLL_RATE
+      const deltaY = e.deltaY * scaleFactor
+      scrollBy(-e.deltaX, -deltaY)
+    }
+  }
 
   const openTrack = (trackId: TrackId) => {
     setPath("/track")
