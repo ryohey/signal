@@ -12,6 +12,7 @@ export interface SelectionProps {
 }
 
 export const Selection: FC<SelectionProps> = ({ rect, zIndex, isActive }) => {
+  "use memo"
   const theme = useTheme()
   const fillColor = useMemo(
     () =>

@@ -14,10 +14,12 @@ export interface BeatsProps {
 }
 
 export const Beats = (props: BeatsProps) => {
+  "use memo"
   return <GLFallback component={_Beats} fallback={LegacyBeats} {...props} />
 }
 
 const _Beats: FC<BeatsProps> = ({ height, beats, zIndex }) => {
+  "use memo"
   const theme = useTheme()
 
   const [highlightedBeats, nonHighlightedBeats] = partition(
