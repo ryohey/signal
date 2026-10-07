@@ -38,6 +38,7 @@ const waitForAnimationFrame = () =>
   new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
 
 const useExportSong = () => {
+  "use memo"
   const { synth } = useStores()
   const { updateEndOfSong, getSong, timebase } = useSong()
   const localized = useLocalization()

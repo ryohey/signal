@@ -1,7 +1,6 @@
 import { Song } from "@signal-app/core"
 import { atom, useAtomValue, useSetAtom } from "jotai"
 import { useAtomCallback } from "jotai/utils"
-import { useCallback } from "react"
 import {
   type HistoryAtomsSnapshot,
   restoreHistoryAtoms,
@@ -39,78 +38,60 @@ export function useHistory() {
 // Snapshots the song plus every atom registered via `historyAtom`, so a
 // feature joins history by wrapping its atoms, not by being listed here.
 function useSnapshot() {
+  "use memo"
   const { songStore } = useStores()
 
   return useAtomCallback(
-    useCallback(
-      (get): HistorySnapshot => ({
-        song: songStore.serialize(),
-        atoms: snapshotHistoryAtoms(get),
-      }),
-      [songStore],
-    ),
+    (get): HistorySnapshot => ({
+      song: songStore.serialize(),
+      atoms: snapshotHistoryAtoms(get),
+    }),
   )
 }
 
 function useRestore() {
+  "use memo"
   const { setSong } = useSong()
 
-  return useAtomCallback(
-    useCallback(
-      (_get, set, snapshot: HistorySnapshot) => {
-        setSong(Song.deserialize(snapshot.song))
-        restoreHistoryAtoms(set, snapshot.atoms)
-      },
-      [setSong],
-    ),
-  )
+  return useAtomCallback((_get, set, snapshot: HistorySnapshot) => {
+    setSong(Song.deserialize(snapshot.song))
+    restoreHistoryAtoms(set, snapshot.atoms)
+  })
 }
 
 function usePushHistory() {
+  "use memo"
   const snapshot = useSnapshot()
 
-  return useAtomCallback(
-    useCallback(
-      (_get, set) => {
-        set(pushHistoryAtom, snapshot())
-      },
-      [snapshot],
-    ),
-  )
+  return useAtomCallback((_get, set) => {
+    set(pushHistoryAtom, snapshot())
+  })
 }
 
 function useUndo() {
+  "use memo"
   const snapshot = useSnapshot()
   const restore = useRestore()
 
-  return useAtomCallback(
-    useCallback(
-      (_get, set) => {
-        const state = set(undoAtom, snapshot())
-        if (state) {
-          restore(state)
-        }
-      },
-      [restore, snapshot],
-    ),
-  )
+  return useAtomCallback((_get, set) => {
+    const state = set(undoAtom, snapshot())
+    if (state) {
+      restore(state)
+    }
+  })
 }
 
 function useRedo() {
+  "use memo"
   const snapshot = useSnapshot()
   const restore = useRestore()
 
-  return useAtomCallback(
-    useCallback(
-      (_get, set) => {
-        const state = set(redoAtom, snapshot())
-        if (state) {
-          restore(state)
-        }
-      },
-      [snapshot, restore],
-    ),
-  )
+  return useAtomCallback((_get, set) => {
+    const state = set(redoAtom, snapshot())
+    if (state) {
+      restore(state)
+    }
+  })
 }
 
 // atoms

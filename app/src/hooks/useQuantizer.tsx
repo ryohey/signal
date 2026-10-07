@@ -3,7 +3,7 @@ import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
 import { useHydrateAtoms } from "jotai/utils"
 import type { Store } from "jotai/vanilla/store"
 import { createScope, ScopeProvider } from "jotai-scope"
-import { useCallback, useMemo } from "react"
+import { useMemo } from "react"
 import { useSong } from "./useSong"
 
 export function QuantizerProvider({
@@ -15,6 +15,7 @@ export function QuantizerProvider({
   quantize: number
   children: React.ReactNode
 }) {
+  "use memo"
   useHydrateAtoms([[quantizeAtom, quantize]], { store: scope })
 
   return <ScopeProvider scope={scope}>{children}</ScopeProvider>
@@ -27,19 +28,17 @@ export const createQuantizerScope = (parentStore: Store) =>
   })
 
 function useQuantizeCalc(store: Store, fn: (tick: number) => number) {
+  "use memo"
   const { measures, timebase } = useSong()
   const quantize = useAtomValue(quantizeAtom, { store })
 
-  return useCallback(
-    (tick: number) => {
-      const measureStart = Measure.getMeasureStart(measures, tick, timebase)
-      const beats = quantize === 1 ? (measureStart.numerator ?? 4) : 4
-      const u = (timebase * beats) / quantize
-      const offset = measureStart?.tick ?? 0
-      return fn((tick - offset) / u) * u + offset
-    },
-    [timebase, measures, quantize, fn],
-  )
+  return (tick: number) => {
+    const measureStart = Measure.getMeasureStart(measures, tick, timebase)
+    const beats = quantize === 1 ? (measureStart.numerator ?? 4) : 4
+    const u = (timebase * beats) / quantize
+    const offset = measureStart?.tick ?? 0
+    return fn((tick - offset) / u) * u + offset
+  }
 }
 
 export function useQuantizer(store = useStore()) {

@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import { useKeyboardShortcut } from "../../../hooks/useKeyboardShortcut"
 import { useSong } from "../../../hooks/useSong"
 import { useTrackMute } from "../../../hooks/useTrackMute"
@@ -10,40 +9,38 @@ import { useToggleGhost } from "./useToggleGhost"
 const SCROLL_DELTA = 24
 
 const useToggleMute = () => {
+  "use memo"
   const { toggleMute } = useTrackMute()
   const { selectedTrackId } = usePianoRoll()
 
-  return useCallback(
-    () => toggleMute(selectedTrackId),
-    [toggleMute, selectedTrackId],
-  )
+  return () => toggleMute(selectedTrackId)
 }
 
 const useToggleSolo = () => {
+  "use memo"
   const { toggleSolo } = useTrackMute()
   const { selectedTrackId } = usePianoRoll()
 
-  return useCallback(
-    () => toggleSolo(selectedTrackId),
-    [toggleSolo, selectedTrackId],
-  )
+  return () => toggleSolo(selectedTrackId)
 }
 
 const useNextTrack = () => {
+  "use memo"
   const { selectedTrackIndex, setSelectedTrackIndex } = usePianoRoll()
   const { tracks } = useSong()
 
-  return useCallback(() => {
+  return () => {
     setSelectedTrackIndex(Math.min(selectedTrackIndex + 1, tracks.length - 1))
-  }, [selectedTrackIndex, setSelectedTrackIndex, tracks.length])
+  }
 }
 
 const usePreviousTrack = () => {
+  "use memo"
   const { selectedTrackIndex, setSelectedTrackIndex } = usePianoRoll()
 
-  return useCallback(() => {
+  return () => {
     setSelectedTrackIndex(Math.max(selectedTrackIndex - 1, 1))
-  }, [selectedTrackIndex, setSelectedTrackIndex])
+  }
 }
 
 export const usePianoRollKeyboardShortcut = () => {

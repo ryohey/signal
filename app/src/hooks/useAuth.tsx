@@ -7,6 +7,7 @@ import { isRunningInElectron } from "../helpers/platform"
 import { userRepository } from "../services/repositories"
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  "use memo"
   useNotifyAuthUserToElectron()
   useAtom(authEffectAtom)
   return children

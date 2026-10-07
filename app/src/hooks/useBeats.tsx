@@ -23,6 +23,7 @@ export function BeatsProvider({
   scope: Store
   children: React.ReactNode
 }) {
+  "use memo"
   const { transform, tickRange } = useTickScroll()
   const { measures, timebase } = useSong()
   const setBeats = useSetAtom(beatsAtom, { store: scope })

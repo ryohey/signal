@@ -4,7 +4,7 @@ import {
   type TrackId,
   volumeMidiEvent,
 } from "@signal-app/core"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
@@ -14,11 +14,9 @@ import { usePianoRoll } from "../hooks/usePianoRoll"
 const DEFAULT_VOLUME = 100
 
 function useCurrentVolume(trackId: TrackId) {
+  "use memo"
   const { position } = usePlayer()
-  const query = useCallback(
-    (track: Track) => track.getVolume(position)?.value,
-    [position],
-  )
+  const query = (track: Track) => track.getVolume(position)?.value
   return useSyncTrackQuery(trackId, query, isVolumeEvent)
 }
 

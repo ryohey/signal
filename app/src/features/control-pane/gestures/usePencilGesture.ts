@@ -1,6 +1,5 @@
 import { Range } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
-import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
@@ -13,19 +12,17 @@ import { useControlEditor } from "../hooks/useControlEditor"
 import { useControlPane } from "../hooks/useControlPane"
 
 const useUpdateValueEvents = () => {
+  "use memo"
   const { quantizeFloor, quantizeUnit } = useQuantizer()
   const controlEditor = useControlEditor()
 
-  return useCallback(
-    (valueRange: Range, tickRange: Range) =>
-      controlEditor.updateItemsInRange(
-        valueRange,
-        tickRange,
-        quantizeFloor,
-        quantizeUnit,
-      ),
-    [controlEditor, quantizeFloor, quantizeUnit],
-  )
+  return (valueRange: Range, tickRange: Range) =>
+    controlEditor.updateItemsInRange(
+      valueRange,
+      tickRange,
+      quantizeFloor,
+      quantizeUnit,
+    )
 }
 
 export const usePencilGesture = (): MouseDownHandler<

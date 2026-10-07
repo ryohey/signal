@@ -25,6 +25,7 @@ type PianoRollStore = {
 export const PianoRollStoreContext = createContext<PianoRollStore>(null!)
 
 export function PianoRollScope({ children }: { children: React.ReactNode }) {
+  "use memo"
   const { quantizerScope, tickScrollScope, beatsScope } = useContext(
     PianoRollStoreContext,
   )
@@ -143,11 +144,13 @@ export function usePianoRoll() {
 }
 
 export function usePianoRollTickScroll() {
+  "use memo"
   const { tickScrollScope } = useContext(PianoRollStoreContext)
   return useTickScroll(tickScrollScope)
 }
 
 export function usePianoRollQuantizer() {
+  "use memo"
   const { quantizerScope } = useContext(PianoRollStoreContext)
   return useQuantizer(quantizerScope)
 }

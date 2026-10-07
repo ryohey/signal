@@ -1,6 +1,5 @@
 import { Range } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
-import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
@@ -10,19 +9,17 @@ import type { TempoCoordTransform } from "../entities/TempoCoordTransform"
 import { useTempoEditorService } from "./useTempoEditor"
 
 const useUpdateTempoEventsInRange = () => {
+  "use memo"
   const { quantizeFloor, quantizeUnit } = useQuantizer()
   const tempoEditor = useTempoEditorService()
 
-  return useCallback(
-    (valueRange: Range, tickRange: Range) =>
-      tempoEditor.updateItemsInRange(
-        valueRange,
-        tickRange,
-        quantizeFloor,
-        quantizeUnit,
-      ),
-    [tempoEditor, quantizeFloor, quantizeUnit],
-  )
+  return (valueRange: Range, tickRange: Range) =>
+    tempoEditor.updateItemsInRange(
+      valueRange,
+      tickRange,
+      quantizeFloor,
+      quantizeUnit,
+    )
 }
 
 export const usePencilGesture = (): MouseDownHandler<

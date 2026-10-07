@@ -23,6 +23,7 @@ const EditMenuChildrenContext =
   createContext<EditMenuChildrenContextValue | null>(null)
 
 const useEditMenuChildrenContext = () => {
+  "use memo"
   const context = useContext(EditMenuChildrenContext)
 
   if (context === null) {
@@ -72,6 +73,7 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
 }
 
 export const useEditMenuChildren = () => {
+  "use memo"
   const { entries } = useEditMenuChildrenContext()
   return entries
 }

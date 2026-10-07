@@ -1,5 +1,4 @@
 import { PianoNotesClipboardDataSchema } from "@signal-app/pianoroll-editor"
-import { useCallback } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
@@ -157,26 +156,24 @@ export const useSelectNote = () => {
 }
 
 const useSelectNeighborNote = () => {
+  "use memo"
   const { selectedNoteIds } = usePianoRoll()
   const { previewNoteOn } = usePreviewNote()
   const pianoRollEditor = usePianoRollEditor()
   const selectNote = useSelectNote()
 
-  return useCallback(
-    (deltaIndex: number) => {
-      const nextNote = pianoRollEditor.getNeighborNote(
-        deltaIndex,
-        selectedNoteIds,
-      )
-      if (nextNote === null) {
-        return
-      }
+  return (deltaIndex: number) => {
+    const nextNote = pianoRollEditor.getNeighborNote(
+      deltaIndex,
+      selectedNoteIds,
+    )
+    if (nextNote === null) {
+      return
+    }
 
-      selectNote(nextNote.id)
-      previewNoteOn(nextNote.noteNumber, nextNote.duration)
-    },
-    [selectedNoteIds, pianoRollEditor, selectNote, previewNoteOn],
-  )
+    selectNote(nextNote.id)
+    previewNoteOn(nextNote.noteNumber, nextNote.duration)
+  }
 }
 
 export const useSelectNextNote = () => {

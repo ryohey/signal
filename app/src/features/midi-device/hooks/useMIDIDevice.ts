@@ -18,6 +18,7 @@ export function MIDIDeviceProvider({
 }: {
   children: React.ReactNode
 }) {
+  "use memo"
   useSyncOutputDevices()
 
   return children
@@ -144,10 +145,11 @@ const factorySound = {
 }
 
 export const useCanRecord = () => {
+  "use memo"
   const { midiDeviceStore } = useStores()
   const enabledInputs = useSyncExternalStore(
     midiDeviceStore.onEnabledInputsChanged.subscribe,
-    useCallback(() => midiDeviceStore.enabledInputs, [midiDeviceStore]),
+    () => midiDeviceStore.enabledInputs,
   )
 
   return Object.values(enabledInputs).filter((e) => e).length > 0

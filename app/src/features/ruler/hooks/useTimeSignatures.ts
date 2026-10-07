@@ -12,6 +12,7 @@ export interface RulerTimeSignature {
 }
 
 function useTimeSignatureItems() {
+  "use memo"
   const { getTimeSignatures, observeTimeSignatures } = useRulerEditor()
   return useDerivedValue(observeTimeSignatures, getTimeSignatures)
 }

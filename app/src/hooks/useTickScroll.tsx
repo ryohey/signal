@@ -39,6 +39,7 @@ export function TickScrollProvider({
   scope: TickScrollScopedStore
   children: React.ReactNode
 } & TickScrollConfig) {
+  "use memo"
   const { endOfSong } = useSong()
   const { isPlaying, position } = usePlayer()
   const triggerAutoScroll = useSetAtom(triggerAutoScrollAtom, { store: scope })

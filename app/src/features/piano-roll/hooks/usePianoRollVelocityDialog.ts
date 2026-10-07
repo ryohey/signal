@@ -1,22 +1,19 @@
 import type { BatchUpdateOperation } from "@signal-app/core"
 import { atom, useAtomValue, useSetAtom } from "jotai"
-import { useCallback } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePianoRoll } from "./usePianoRoll"
 import { usePianoRollEditor } from "./usePianoRollEditor"
 
 const useBatchUpdateSelectedNotesVelocity = () => {
+  "use memo"
   const { selectedNoteIds } = usePianoRoll()
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
 
-  return useCallback(
-    (operation: BatchUpdateOperation) => {
-      pushHistory()
-      pianoRollEditor.batchUpdateNotesVelocity(selectedNoteIds, operation)
-    },
-    [selectedNoteIds, pushHistory, pianoRollEditor],
-  )
+  return (operation: BatchUpdateOperation) => {
+    pushHistory()
+    pianoRollEditor.batchUpdateNotesVelocity(selectedNoteIds, operation)
+  }
 }
 
 export function usePianoRollVelocityDialog() {

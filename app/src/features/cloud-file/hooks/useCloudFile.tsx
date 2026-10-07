@@ -270,6 +270,7 @@ function useDeleteSong() {
 }
 
 function useLoadFiles() {
+  "use memo"
   const setIsLoading = useSetAtom(isLoadingAtom)
   const setFiles = useSetAtom(filesAtom)
 

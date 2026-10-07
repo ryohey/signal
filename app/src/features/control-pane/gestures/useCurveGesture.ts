@@ -1,6 +1,6 @@
 import { Range } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
@@ -23,22 +23,20 @@ export const curveEasings: Record<CurveType, (t: number) => number> = {
 }
 
 const useUpdateValueEventsWithCurve = (curveType: CurveType) => {
+  "use memo"
   const { quantizeFloor, quantizeUnit } = useQuantizer()
   const controlEditor = useControlEditor()
   const easing = curveEasings[curveType]
 
-  return useCallback(
-    (valueRange: Range, tickRange: Range) => {
-      controlEditor.updateItemsInRangeWithEasing(
-        valueRange,
-        tickRange,
-        quantizeFloor,
-        quantizeUnit,
-        easing,
-      )
-    },
-    [controlEditor, quantizeFloor, quantizeUnit, easing],
-  )
+  return (valueRange: Range, tickRange: Range) => {
+    controlEditor.updateItemsInRangeWithEasing(
+      valueRange,
+      tickRange,
+      quantizeFloor,
+      quantizeUnit,
+      easing,
+    )
+  }
 }
 
 export const useCurveGesture = (curveType: CurveType) => {

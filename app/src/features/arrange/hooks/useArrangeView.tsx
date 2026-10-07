@@ -35,21 +35,20 @@ export function ArrangeViewProvider({
 }: {
   children: React.ReactNode
 }) {
+  "use memo"
   const store = useStore()
 
-  const arrangeViewStore = useMemo(() => {
-    // should match the order in ArrangeViewScope
-    const tickScrollScope = createTickScrollScope(store)
-    const trackScrollScope = createTrackScrollScope(tickScrollScope)
-    const quantizerScope = createQuantizerScope(trackScrollScope)
-    const beatsScope = createBeatsScope(quantizerScope)
-    return {
-      quantizerScope,
-      tickScrollScope,
-      trackScrollScope,
-      beatsScope,
-    }
-  }, [store])
+  // should match the order in ArrangeViewScope
+  const tickScrollScope = createTickScrollScope(store)
+  const trackScrollScope = createTrackScrollScope(tickScrollScope)
+  const quantizerScope = createQuantizerScope(trackScrollScope)
+  const beatsScope = createBeatsScope(quantizerScope)
+  const arrangeViewStore = {
+    quantizerScope,
+    tickScrollScope,
+    trackScrollScope,
+    beatsScope,
+  }
 
   return (
     <ArrangeViewStoreContext.Provider value={arrangeViewStore}>
@@ -59,6 +58,7 @@ export function ArrangeViewProvider({
 }
 
 export function ArrangeViewScope({ children }: { children: React.ReactNode }) {
+  "use memo"
   const { tickScrollScope, trackScrollScope, quantizerScope, beatsScope } =
     useContext(ArrangeViewStoreContext)
 
@@ -104,11 +104,13 @@ export function useArrangeView() {
 }
 
 export const useArrangeTickScroll = () => {
+  "use memo"
   const { tickScrollScope } = useContext(ArrangeViewStoreContext)
   return useTickScroll(tickScrollScope)
 }
 
 export const useArrangeTrackScroll = () => {
+  "use memo"
   const { trackScrollScope } = useContext(ArrangeViewStoreContext)
   return useTrackScroll(trackScrollScope)
 }

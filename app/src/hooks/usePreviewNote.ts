@@ -1,5 +1,4 @@
 import { noteOffMidiEvent, noteOnMidiEvent } from "@signal-app/core"
-import { useCallback } from "react"
 import { usePianoRoll } from "../features/piano-roll/hooks/usePianoRoll"
 import { usePlayer } from "./usePlayer"
 import { useStores } from "./useStores"
@@ -13,47 +12,43 @@ const playingNoteRef = {
 }
 
 const useStartNote = () => {
+  "use memo"
   const { synthGroup } = useStores()
   const { sendEvent } = usePlayer()
 
-  return useCallback(
-    (
-      {
-        channel,
-        noteNumber,
-        velocity,
-      }: {
-        noteNumber: number
-        velocity: number
-        channel: number
-      },
-      delayTime = 0,
-    ) => {
-      synthGroup.activate()
-      sendEvent(noteOnMidiEvent(0, channel, noteNumber, velocity), delayTime)
+  return (
+    {
+      channel,
+      noteNumber,
+      velocity,
+    }: {
+      noteNumber: number
+      velocity: number
+      channel: number
     },
-    [synthGroup, sendEvent],
-  )
+    delayTime = 0,
+  ) => {
+    synthGroup.activate()
+    sendEvent(noteOnMidiEvent(0, channel, noteNumber, velocity), delayTime)
+  }
 }
 
 const useStopNote = () => {
+  "use memo"
   const { sendEvent } = usePlayer()
 
-  return useCallback(
-    (
-      {
-        channel,
-        noteNumber,
-      }: {
-        noteNumber: number
-        channel: number
-      },
-      delayTime = 0,
-    ) => {
-      sendEvent(noteOffMidiEvent(0, channel, noteNumber, 0), delayTime)
+  return (
+    {
+      channel,
+      noteNumber,
+    }: {
+      noteNumber: number
+      channel: number
     },
-    [sendEvent],
-  )
+    delayTime = 0,
+  ) => {
+    sendEvent(noteOffMidiEvent(0, channel, noteNumber, 0), delayTime)
+  }
 }
 
 export function usePreviewNote() {
