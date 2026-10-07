@@ -12,11 +12,11 @@ import { useControlPane } from "../hooks/useControlPane"
 export const useCreateSelectionGesture = (): MouseDownHandler<
   [Point, ControlCoordTransform, (selection: ControlSelection) => number[]]
 > => {
+  "use memo"
   const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
     usePianoRoll()
   const { isPlaying, setPosition } = usePlayer()
   const { setSelectedEventIds, setSelection } = useControlPane()
-  let { selection } = useControlPane()
   const { quantizeRound } = useQuantizer()
 
   return useCallback(
@@ -32,7 +32,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
         setPosition(startTick)
       }
 
-      selection = {
+      let selection: ControlSelection | null = {
         fromTick: startTick,
         toTick: startTick,
       }
@@ -63,7 +63,6 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
       setPosition,
       setSelectedEventIds,
       setSelection,
-      selection,
       quantizeRound,
     ],
   )

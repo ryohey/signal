@@ -11,10 +11,10 @@ import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
 
 export const useSelectNoteGesture = (): MouseDownHandler => {
+  "use memo"
   const { setSelection, setSelectedNoteIds } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound } = useQuantizer()
-  let { selection } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
   const { isPlaying, setPosition } = usePlayer()
   const { setSelectedEventIds } = useControlPane()
@@ -30,7 +30,7 @@ export const useSelectNoteGesture = (): MouseDownHandler => {
       }
 
       setSelectedEventIds([])
-      selection = Selection.fromPoints(start, start)
+      let selection: Selection | null = Selection.fromPoints(start, start)
       setSelection(selection)
 
       observeDrag2(e, {
@@ -62,7 +62,6 @@ export const useSelectNoteGesture = (): MouseDownHandler => {
       setSelectedEventIds,
       setSelection,
       transform,
-      selection,
       getLocal,
       setSelectedNoteIds,
     ],
