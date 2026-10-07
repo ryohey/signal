@@ -11,6 +11,7 @@ export interface TempoGraphSelectionProps {
 export const TempoGraphSelection: FC<TempoGraphSelectionProps> = ({
   zIndex,
 }) => {
+  "use memo"
   const { selection } = useTempoEditor()
   const { transform } = useTempoTransform()
 

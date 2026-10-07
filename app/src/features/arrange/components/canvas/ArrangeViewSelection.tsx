@@ -1,6 +1,6 @@
 import { HitArea } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
-import { useCallback, useMemo } from "react"
+import { useMemo } from "react"
 import { Selection } from "../../../../components/GLNodes/Selection"
 import { getClientPos } from "../../../../helpers/mouseEvent"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
@@ -9,6 +9,7 @@ import { useArrangeView } from "../../hooks/useArrangeView"
 import { useMoveSelectionGesture } from "../../hooks/useMoveSelectionGesture"
 
 export const ArrangeViewSelection = ({ zIndex }: { zIndex: number }) => {
+  "use memo"
   const { selection } = useArrangeView()
   const { trackTransform } = useArrangeTransform()
   const { transform: tickTransform } = useTickScroll()
@@ -30,17 +31,14 @@ export const ArrangeViewSelection = ({ zIndex }: { zIndex: number }) => {
     }
   }, [selection, trackTransform, tickTransform])
 
-  const onMouseDown = useCallback(
-    (e: MouseEvent) => {
-      if (selectionRect === null || e.button !== 0) {
-        return
-      }
-      e.stopPropagation()
-      const startClientPos = getClientPos(e)
-      moveSelectionGesture(e, startClientPos, selectionRect)
-    },
-    [moveSelectionGesture, selectionRect],
-  )
+  const onMouseDown = (e: MouseEvent) => {
+    if (selectionRect === null || e.button !== 0) {
+      return
+    }
+    e.stopPropagation()
+    const startClientPos = getClientPos(e)
+    moveSelectionGesture(e, startClientPos, selectionRect)
+  }
 
   if (selectionRect === null) {
     return <></>

@@ -13,6 +13,7 @@ export const LineGraphSelection = ({
   zIndex,
   transform,
 }: LineGraphSelectionProps) => {
+  "use memo"
   const { selection } = useControlPane()
   const { activePane } = usePianoRoll()
 
