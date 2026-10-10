@@ -1,7 +1,8 @@
 import type { AuthUser, User } from "@signal-app/api"
-import { atom, useAtom, useAtomValue } from "jotai"
+import { atom, useAtom } from "jotai"
 import { atomEffect } from "jotai-effect"
-import { useCallback, useEffect } from "react"
+import { atomSlice, useAtomSlice } from "jotai-slice"
+import { useEffect } from "react"
 import { auth } from "../firebase/firebase"
 import { isRunningInElectron } from "../helpers/platform"
 import { userRepository } from "../services/repositories"
@@ -12,23 +13,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   return children
 }
 
-export function useAuth() {
-  "use no memo"
-  return {
-    get authUser() {
-      return useAtomValue(authUserAtom)
-    },
-    get user() {
-      return useAtomValue(userAtom)
-    },
-    get isLoggedIn() {
-      return useAtomValue(isLoggedInAtom)
-    },
-    signOut: useCallback(async () => {
-      await auth.signOut()
-    }, []),
-  }
-}
+export const useAuth = () => useAtomSlice(authSlice)
 
 function useNotifyAuthUserToElectron() {
   "use no memo"
@@ -45,11 +30,20 @@ function useNotifyAuthUserToElectron() {
   }, [])
 }
 
-// atoms
-
+// private atoms, written only by authEffectAtom
 const authUserAtom = atom<AuthUser | null>(null)
 const userAtom = atom<User | null>(null)
-const isLoggedInAtom = atom((get) => get(authUserAtom) !== null)
+
+const authSlice = atomSlice({
+  state: {
+    authUser: atom((get) => get(authUserAtom)),
+    user: atom((get) => get(userAtom)),
+    isLoggedIn: atom((get) => get(authUserAtom) !== null),
+  },
+  actions: {
+    signOut: atom(null, () => auth.signOut()),
+  },
+})
 
 // effects
 
