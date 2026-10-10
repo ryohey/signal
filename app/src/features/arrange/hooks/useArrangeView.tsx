@@ -1,7 +1,8 @@
 import type { ArrangeSelection } from "@signal-app/arrange-editor"
-import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
+import { atom, useStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
-import { createContext, useContext, useMemo } from "react"
+import { atomSlice, useAtomSlice } from "jotai-slice"
+import { createContext, useContext } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider, createBeatsScope } from "../../../hooks/useBeats"
 import {
@@ -71,35 +72,12 @@ export function ArrangeViewScope({ children }: { children: React.ReactNode }) {
   )
 }
 
-export function useArrangeView() {
-  "use no memo"
-  return {
-    get selectedTrackIndex() {
-      return useAtomValue(selectedTrackIndexAtom)
-    },
-    get selectedTrackId() {
-      const { tracks } = useSong()
-      const selectedTrackIndex = useAtomValue(selectedTrackIndexAtom)
-      return useMemo(
-        () => tracks[selectedTrackIndex]?.id,
-        [selectedTrackIndex, tracks],
-      )
-    },
-    get selection() {
-      return useAtomValue(selectionAtom)
-    },
-    get openTransposeDialog() {
-      return useAtomValue(openTransposeDialogAtom)
-    },
-    get openVelocityDialog() {
-      return useAtomValue(openVelocityDialogAtom)
-    },
-    setSelectedTrackIndex: useSetAtom(selectedTrackIndexAtom),
-    setSelection: useSetAtom(selectionAtom),
-    resetSelection: useSetAtom(resetSelectionAtom),
-    setOpenTransposeDialog: useSetAtom(openTransposeDialogAtom),
-    setOpenVelocityDialog: useSetAtom(openVelocityDialogAtom),
-  }
+export const useArrangeView = () => useAtomSlice(arrangeViewSlice)
+
+export function useArrangeSelectedTrackId() {
+  const { tracks } = useSong()
+  const { selectedTrackIndex } = useArrangeView()
+  return tracks[selectedTrackIndex]?.id
 }
 
 export const useArrangeTickScroll = () => {
@@ -112,13 +90,18 @@ export const useArrangeTrackScroll = () => {
   return useTrackScroll(trackScrollScope)
 }
 
-// atoms
-const selectionAtom = historyAtom(atom<ArrangeSelection | null>(null))
-const selectedTrackIndexAtom = atom(0)
-const openTransposeDialogAtom = atom(false)
-const openVelocityDialogAtom = atom(false)
+const state = {
+  selection: historyAtom(atom<ArrangeSelection | null>(null)),
+  selectedTrackIndex: atom(0),
+  openTransposeDialog: atom(false),
+  openVelocityDialog: atom(false),
+}
 
-// actions
-const resetSelectionAtom = atom(null, (_get, set) => {
-  set(selectionAtom, null)
+const arrangeViewSlice = atomSlice({
+  state,
+  actions: {
+    resetSelection: atom(null, (_get, set) => {
+      set(state.selection, null)
+    }),
+  },
 })
