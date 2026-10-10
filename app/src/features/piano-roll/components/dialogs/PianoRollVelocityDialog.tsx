@@ -1,11 +1,15 @@
 import type { BatchUpdateOperation } from "@signal-app/core"
 import { VelocityDialog } from "../../../../components/VelocityDialog/VelocityDialog"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
-import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
+import {
+  useBatchUpdateSelectedNotesVelocity,
+  usePianoRollVelocityDialog,
+} from "../../hooks/usePianoRollVelocityDialog"
 
 export const PianoRollVelocityDialog = () => {
   const { newNoteVelocity } = usePianoRoll()
-  const { isOpen, setOpen, updateVelocity } = usePianoRollVelocityDialog()
+  const { open, setOpen } = usePianoRollVelocityDialog()
+  const updateVelocity = useBatchUpdateSelectedNotesVelocity()
 
   const onClose = () => setOpen(false)
 
@@ -22,7 +26,7 @@ export const PianoRollVelocityDialog = () => {
 
   return (
     <VelocityDialog
-      open={isOpen}
+      open={open}
       value={newNoteVelocity}
       onClickOK={onClickOK}
       onClose={onClose}

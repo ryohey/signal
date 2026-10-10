@@ -1,10 +1,11 @@
 import type { BatchUpdateOperation } from "@signal-app/core"
-import { atom, useAtomValue, useSetAtom } from "jotai"
+import { atom } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePianoRoll } from "./usePianoRoll"
 import { usePianoRollEditor } from "./usePianoRollEditor"
 
-const useBatchUpdateSelectedNotesVelocity = () => {
+export const useBatchUpdateSelectedNotesVelocity = () => {
   const { selectedNoteIds } = usePianoRoll()
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
@@ -15,16 +16,11 @@ const useBatchUpdateSelectedNotesVelocity = () => {
   }
 }
 
-export function usePianoRollVelocityDialog() {
-  "use no memo"
-  return {
-    setOpen: useSetAtom(openVelocityDialogAtom),
-    get isOpen() {
-      return useAtomValue(openVelocityDialogAtom)
-    },
-    updateVelocity: useBatchUpdateSelectedNotesVelocity(),
-  }
-}
+const pianoRollVelocityDialogSlice = atomSlice({
+  state: {
+    open: atom<boolean>(false),
+  },
+})
 
-// atoms
-const openVelocityDialogAtom = atom<boolean>(false)
+export const usePianoRollVelocityDialog = () =>
+  useAtomSlice(pianoRollVelocityDialogSlice)
