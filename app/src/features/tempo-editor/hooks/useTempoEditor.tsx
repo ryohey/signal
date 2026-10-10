@@ -1,6 +1,7 @@
 import type { TempoEditor } from "@signal-app/tempo-editor"
-import { atom, useAtomValue, useSetAtom } from "jotai"
+import { atom } from "jotai"
 import type { Store } from "jotai/vanilla/store"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, useContext } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
@@ -42,32 +43,20 @@ export function useTempoEditorService() {
   return useContext(TempoEditorContext)
 }
 
-export function useTempoEditor() {
-  "use no memo"
-  return {
-    get selection() {
-      return useAtomValue(selectionAtom)
-    },
-    get selectedEventIds() {
-      return useAtomValue(selectedEventIdsAtom)
-    },
-    get mouseMode() {
-      return useAtomValue(mouseModeAtom)
-    },
-    setSelection: useSetAtom(selectionAtom),
-    setSelectedEventIds: useSetAtom(selectedEventIdsAtom),
-    setMouseMode: useSetAtom(mouseModeAtom),
-    resetSelection: useSetAtom(resetSelectionAtom),
-  }
+const state = {
+  selection: historyAtom(atom<TempoSelection | null>(null)),
+  selectedEventIds: historyAtom(atom<readonly number[]>([])),
+  mouseMode: atom<"pencil" | "selection">("pencil"),
 }
 
-// atoms
-const mouseModeAtom = atom<"pencil" | "selection">("pencil")
-const selectionAtom = historyAtom(atom<TempoSelection | null>(null))
-const selectedEventIdsAtom = historyAtom(atom<readonly number[]>([]))
-
-// actions
-const resetSelectionAtom = atom(null, (_get, set) => {
-  set(selectionAtom, null)
-  set(selectedEventIdsAtom, [])
+const tempoEditorSlice = atomSlice({
+  state,
+  actions: {
+    resetSelection: atom(null, (_get, set) => {
+      set(state.selection, null)
+      set(state.selectedEventIds, [])
+    }),
+  },
 })
+
+export const useTempoEditor = () => useAtomSlice(tempoEditorSlice)
