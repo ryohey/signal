@@ -8,7 +8,7 @@ import { ControlValueDialog } from "./ControlValueDialog"
 
 export const ControlEventValueDialog = () => {
   "use no memo"
-  const { selectedEventIds, isValueDialogOpen, setValueDialogOpen } =
+  const { selectedEventIds, valueDialogOpen, setValueDialogOpen } =
     useControlPane()
   const controlEditor = useControlEditor()
   const updateControlEventsValue = useUpdateControlEventsValue()
@@ -36,7 +36,7 @@ export const ControlEventValueDialog = () => {
 
   return (
     <ControlValueDialog
-      open={isValueDialogOpen}
+      open={valueDialogOpen}
       title={<ControlName mode={type} />}
       value={initialValue}
       minValue={min}
