@@ -5,12 +5,12 @@ import { Localized } from "../../../../localize/useLocalization"
 import { useEventList } from "../../../event-list/hooks/useEventList"
 
 export const EventListButton: FC = () => {
-  const { setOpen, isOpen } = useEventList()
+  const { setOpen, open } = useEventList()
 
   return (
     <Tooltip title={<Localized name="event-list" />}>
       <ToolbarButton
-        selected={isOpen}
+        selected={open}
         onMouseDown={(e: MouseEvent) => {
           e.preventDefault()
           setOpen((prev) => !prev)

@@ -1,14 +1,10 @@
-import { atom, useAtomValue, useSetAtom } from "jotai"
+import { atom } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 
-export function useEventList() {
-  "use no memo"
-  return {
-    get isOpen() {
-      return useAtomValue(showEventListAtom)
-    },
-    setOpen: useSetAtom(showEventListAtom),
-  }
-}
+const eventListSlice = atomSlice({
+  state: {
+    open: atom<boolean>(false),
+  },
+})
 
-// atoms
-const showEventListAtom = atom<boolean>(false)
+export const useEventList = () => useAtomSlice(eventListSlice)
