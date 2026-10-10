@@ -1,6 +1,7 @@
-import { atom, type SetStateAction, useAtomValue, useSetAtom } from "jotai"
+import { atom, type SetStateAction, useSetAtom } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { createScope } from "jotai-scope"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 import { clamp } from "lodash"
 import { createContext, useContext, useEffect } from "react"
 import { Layout } from "../../../Constants"
@@ -15,11 +16,11 @@ const SCALE_Y_MAX = 4
 export const createTrackScrollScope = (parentStore: Store) =>
   createScope({
     atoms: new Set([
-      canvasHeightAtom,
-      contentHeightAtom,
-      scaleYAtom,
-      scrollTopAtom,
-      trackHeightAtom,
+      state.canvasHeight,
+      state.contentHeight,
+      rawScaleYAtom,
+      rawScrollTopAtom,
+      state.trackHeight,
       trackCountAtom,
     ]),
     parentStore,
@@ -51,63 +52,45 @@ export function TrackScrollProvider({
 }
 
 // Vertical scroll for ArrangeView
-export function useTrackScroll(store = useContext(TrackScrollContext)) {
-  "use no memo"
-  return {
-    get canvasHeight() {
-      return useAtomValue(canvasHeightAtom, { store })
-    },
-    get contentHeight() {
-      return useAtomValue(contentHeightAtom, { store })
-    },
-    get scaleY() {
-      return useAtomValue(scaleYAtom, { store })
-    },
-    get scrollTop() {
-      return useAtomValue(scrollTopAtom, { store })
-    },
-    get trackHeight() {
-      return useAtomValue(trackHeightAtom, { store })
-    },
-    get transform() {
-      return useAtomValue(transformAtom, { store })
-    },
-    setCanvasHeight: useSetAtom(canvasHeightAtom, { store }),
-    setScaleY: useSetAtom(setScaleYAtom, { store }),
-    setScrollTop: useSetAtom(setScrollTopAtom, { store }),
-  }
+export function useTrackScroll(store?: Store) {
+  const contextStore = useContext(TrackScrollContext)
+  return useAtomSlice(trackScrollSlice, { store: store ?? contextStore })
 }
 
-// atoms
-const canvasHeightAtom = atom(0)
-const scaleYAtom = atom(1)
-const scrollTopAtom = atom(0)
+// private atoms; state.scaleY and state.scrollTop keep them in range
+const rawScaleYAtom = atom(1)
+const rawScrollTopAtom = atom(0)
 const trackCountAtom = atom(0) // bridge atom to get track count from SongStore
 
-// derived atoms
-const trackHeightAtom = atom((get) => DEFAULT_TRACK_HEIGHT * get(scaleYAtom))
-const transformAtom = atom((get) => new TrackTransform(get(trackHeightAtom)))
-const contentHeightAtom = atom((get) => {
-  const transform = get(transformAtom)
-  const trackCount = get(trackCountAtom)
-  return transform.getY(trackCount)
-})
+const state = {
+  canvasHeight: atom(0),
+  scaleY: atom(
+    (get) => get(rawScaleYAtom),
+    (get, set, scaleY: number) => {
+      set(rawScaleYAtom, clamp(scaleY, SCALE_Y_MIN, SCALE_Y_MAX))
+      set(state.scrollTop, get(rawScrollTopAtom))
+    },
+  ),
+  scrollTop: atom(
+    (get) => get(rawScrollTopAtom),
+    (get, set, value: SetStateAction<number>) => {
+      const scrollTop =
+        typeof value === "function" ? value(get(rawScrollTopAtom)) : value
+      const maxOffset =
+        get(state.contentHeight) +
+        Layout.rulerHeight +
+        BAR_WIDTH -
+        get(state.canvasHeight)
+      set(rawScrollTopAtom, clamp(scrollTop, 0, maxOffset))
+    },
+  ),
+  trackHeight: atom((get) => DEFAULT_TRACK_HEIGHT * get(rawScaleYAtom)),
+  transform: atom(
+    (get): TrackTransform => new TrackTransform(get(state.trackHeight)),
+  ),
+  contentHeight: atom((get): number =>
+    get(state.transform).getY(get(trackCountAtom)),
+  ),
+}
 
-// actions
-const setScrollTopAtom = atom(
-  null,
-  (get, set, value: SetStateAction<number>) => {
-    const scrollTop =
-      typeof value === "function" ? value(get(scrollTopAtom)) : value
-    const maxOffset =
-      get(contentHeightAtom) +
-      Layout.rulerHeight +
-      BAR_WIDTH -
-      get(canvasHeightAtom)
-    set(scrollTopAtom, clamp(scrollTop, 0, maxOffset))
-  },
-)
-const setScaleYAtom = atom(null, (get, set, scaleY: number) => {
-  set(scaleYAtom, clamp(scaleY, SCALE_Y_MIN, SCALE_Y_MAX))
-  set(setScrollTopAtom, get(scrollTopAtom))
-})
+const trackScrollSlice = atomSlice({ state })
