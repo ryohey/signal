@@ -6,7 +6,7 @@ import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import type { AbstractMouseEvent } from "../../../../hooks/useContextMenu"
-import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
 import { useDragScrollGesture } from "../../hooks/useDragScrollGesture"
 import { useSelectionGesture } from "../../hooks/useSelectionGesture"
 import { useTrackScroll } from "../../hooks/useTrackScroll"
@@ -25,7 +25,8 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
 }) => {
   const beats = useBeats()
   const { scrollTop, contentHeight: height } = useTrackScroll()
-  const { cursorX, scrollLeft } = useTickScroll()
+  const { scrollLeft } = useTickScroll()
+  const cursorX = useCursorX()
   const theme = useTheme()
 
   const selectionGesture = useSelectionGesture()

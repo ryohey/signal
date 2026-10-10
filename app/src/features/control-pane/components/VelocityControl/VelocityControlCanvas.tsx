@@ -5,7 +5,7 @@ import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
-import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
 import { VelocityTransform } from "../../entities/VelocityTransform"
 import { useDragVelocityGesture } from "../../gestures/useDragVelocityGesture"
 import { useVelocityPaintGesture } from "../../gestures/useVelocityPaintGesture"
@@ -16,7 +16,8 @@ export const VelocityControlCanvas: FC<{ width: number; height: number }> = ({
   height,
 }) => {
   const beats = useBeats()
-  const { cursorX, scrollLeft } = useTickScroll()
+  const { scrollLeft } = useTickScroll()
+  const cursorX = useCursorX()
   const theme = useTheme()
   const velocityTransform = useMemo(
     () => new VelocityTransform(height),

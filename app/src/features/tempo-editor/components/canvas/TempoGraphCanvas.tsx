@@ -4,7 +4,7 @@ import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
-import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
 import { useCreateSelectionGesture } from "../../hooks/useCreateSelectionGesture"
 import { usePencilGesture } from "../../hooks/usePencilGesture"
 import { useTempoEditor } from "../../hooks/useTempoEditor"
@@ -29,7 +29,8 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   const { mouseMode } = useTempoEditor()
   const { transform } = useTempoTransform()
   const beats = useBeats()
-  const { cursorX, scrollLeft: _scrollLeft } = useTickScroll()
+  const { scrollLeft: _scrollLeft } = useTickScroll()
+  const cursorX = useCursorX()
   const pencilGesture = usePencilGesture()
   const createSelectionGesture = useCreateSelectionGesture()
 

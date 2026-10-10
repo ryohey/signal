@@ -6,7 +6,7 @@ import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useContextMenu } from "../../../../hooks/useContextMenu"
-import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
 import { useNoteMouseGesture } from "../../gestures/useNoteMouseGesture"
 import { useKeyScroll } from "../../hooks/useKeyScroll"
 import {
@@ -31,7 +31,8 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
   const { mouseMode } = usePianoRoll()
   const ghostTrackIds = usePianoRollGhostTrackIds()
   const beats = useBeats()
-  const { cursorX, setCanvasWidth, scrollLeft } = useTickScroll()
+  const { setCanvasWidth, scrollLeft } = useTickScroll()
+  const cursorX = useCursorX()
   const { scrollTop, setCanvasHeight } = useKeyScroll()
 
   const mouseHandler = useNoteMouseGesture()

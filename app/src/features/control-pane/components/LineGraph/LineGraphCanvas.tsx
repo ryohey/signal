@@ -8,7 +8,7 @@ import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useContextMenu } from "../../../../hooks/useContextMenu"
-import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import { ControlCoordTransform } from "../../entities/ControlCoordTransform"
 import { useCreateSelectionGesture } from "../../gestures/useCreateSelectionGesture"
@@ -41,7 +41,8 @@ export const LineGraphCanvas = ({
   const { controlPencilMode, controlCurveType } = useControlPane()
   const beats = useBeats()
   const theme = useTheme()
-  const { cursorX, transform: tickTransform, scrollLeft } = useTickScroll()
+  const { transform: tickTransform, scrollLeft } = useTickScroll()
+  const cursorX = useCursorX()
   const effectiveCurveType =
     controlPencilMode === "line" ? "linear" : controlCurveType
   const handlePencilMouseDown = usePencilGesture()
