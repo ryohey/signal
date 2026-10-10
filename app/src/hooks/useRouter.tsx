@@ -1,16 +1,12 @@
-import { atom, useAtomValue, useSetAtom } from "jotai"
+import { atom } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 
 export type RoutePath = "/track" | "/arrange" | "/tempo"
 
-export function useRouter() {
-  "use no memo"
-  return {
-    get path() {
-      return useAtomValue(pathAtom)
-    },
-    setPath: useSetAtom(pathAtom),
-  }
-}
+const routerSlice = atomSlice({
+  state: {
+    path: atom<RoutePath>("/track"),
+  },
+})
 
-// atoms
-const pathAtom = atom<RoutePath>("/track")
+export const useRouter = () => useAtomSlice(routerSlice)
