@@ -43,7 +43,7 @@ const PianoRollWrapper: FC = () => {
     contentHeight,
     scrollTop,
     scaleAroundPointY,
-    setScrollTopInPixels,
+    setScrollTop: setScrollTopInPixels,
     setScaleY,
   } = useKeyScroll()
   const {

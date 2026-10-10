@@ -17,7 +17,7 @@ export function useNoteCoordTransform() {
     },
     get scrollBy() {
       const { setScrollLeftInPixels } = usePianoRollTickScroll()
-      const { setScrollTopInPixels } = useKeyScroll()
+      const { setScrollTop: setScrollTopInPixels } = useKeyScroll()
       return useCallback(
         (dx: number, dy: number) => {
           setScrollLeftInPixels((prev) => prev - dx)
