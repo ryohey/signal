@@ -3,7 +3,11 @@ import { useSong } from "../../../hooks/useSong"
 import { useTrackMute } from "../../../hooks/useTrackMute"
 import { useSelectAllNotes } from "./selection"
 import { useNoteCoordTransform } from "./useNoteCoordTransform"
-import { usePianoRoll } from "./usePianoRoll"
+import {
+  usePianoRoll,
+  usePianoRollSelectedTrackIndex,
+  useSetPianoRollSelectedTrackIndex,
+} from "./usePianoRoll"
 import { useToggleGhost } from "./useToggleGhost"
 
 const SCROLL_DELTA = 24
@@ -23,7 +27,8 @@ const useToggleSolo = () => {
 }
 
 const useNextTrack = () => {
-  const { selectedTrackIndex, setSelectedTrackIndex } = usePianoRoll()
+  const selectedTrackIndex = usePianoRollSelectedTrackIndex()
+  const setSelectedTrackIndex = useSetPianoRollSelectedTrackIndex()
   const { tracks } = useSong()
 
   return () => {
@@ -32,7 +37,8 @@ const useNextTrack = () => {
 }
 
 const usePreviousTrack = () => {
-  const { selectedTrackIndex, setSelectedTrackIndex } = usePianoRoll()
+  const selectedTrackIndex = usePianoRollSelectedTrackIndex()
+  const setSelectedTrackIndex = useSetPianoRollSelectedTrackIndex()
 
   return () => {
     setSelectedTrackIndex(Math.max(selectedTrackIndex - 1, 1))

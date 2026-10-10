@@ -9,7 +9,10 @@ import { useContextMenu } from "../../../../hooks/useContextMenu"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useNoteMouseGesture } from "../../gestures/useNoteMouseGesture"
 import { useKeyScroll } from "../../hooks/useKeyScroll"
-import { usePianoRoll } from "../../hooks/usePianoRoll"
+import {
+  usePianoRoll,
+  usePianoRollGhostTrackIds,
+} from "../../hooks/usePianoRoll"
 import { PianoSelectionContextMenu } from "../menus/PianoSelectionContextMenu"
 import { GhostNotes } from "./GhostNotes"
 import { Lines } from "./Lines"
@@ -25,7 +28,8 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
   width,
   height,
 }) => {
-  const { ghostTrackIds, mouseMode } = usePianoRoll()
+  const { mouseMode } = usePianoRoll()
+  const ghostTrackIds = usePianoRollGhostTrackIds()
   const beats = useBeats()
   const { cursorX, setCanvasWidth, scrollLeft } = useTickScroll()
   const { scrollTop, setCanvasHeight } = useKeyScroll()

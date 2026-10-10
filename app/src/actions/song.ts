@@ -7,7 +7,9 @@ import {
 import { useArrangeView } from "../features/arrange/hooks/useArrangeView"
 import {
   usePianoRoll,
+  usePianoRollSelectedTrackIndex,
   usePianoRollTickScroll,
+  useSetPianoRollSelectedTrackIndex,
 } from "../features/piano-roll/hooks/usePianoRoll"
 import { useTrackList } from "../features/track-list/hooks/useTrackList"
 import { useAutoSave } from "../hooks/useAutoSave"
@@ -105,10 +107,8 @@ export const useOpenSong = () => {
 }
 
 export const useRemoveTrack = () => {
-  const {
-    selectedTrackIndex: pianoRollSelectedTrackIndex,
-    setSelectedTrackIndex,
-  } = usePianoRoll()
+  const pianoRollSelectedTrackIndex = usePianoRollSelectedTrackIndex()
+  const setSelectedTrackIndex = useSetPianoRollSelectedTrackIndex()
   const { tracks, removeTrack } = useSong()
   const { pushHistory } = useHistory()
   const {
