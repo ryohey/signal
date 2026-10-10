@@ -55,6 +55,7 @@ catalog:
   jotai-effect: 2.2.3
   jotai-optics: 0.4.0
   jotai-scope: 0.10.0
+  jotai-slice: 0.1.1
   jotai: 2.18.0
   jsdom: 28.1.0
   lodash: 4.17.23

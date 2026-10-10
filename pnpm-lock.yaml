@@ -165,6 +165,9 @@ catalogs:
     jotai-scope:
       specifier: 0.10.0
       version: 0.10.0
+    jotai-slice:
+      specifier: 0.1.1
+      version: 0.1.1
     jsdom:
       specifier: 28.1.0
       version: 28.1.0
@@ -416,6 +419,9 @@ importers:
       jotai-scope:
         specifier: 'catalog:'
         version: 0.10.0(jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4)
+      jotai-slice:
+        specifier: 'catalog:'
+        version: 0.1.1(jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4)
       lodash:
         specifier: 'catalog:'
         version: 4.17.23
@@ -4353,6 +4359,15 @@ packages:
     peerDependencies:
       jotai: '>=2.16.0'
       react: '>=16.0.0'
+
+  jotai-slice@0.1.1:
+    resolution: {integrity: sha512-bfuJhCdU/GEKF+I/xnrzwoC7D3+iSgT1RV+/RiiZapgMcI0Kz6cdkbPcXc/PCIRLY4opGOjhOWGIKSq88ln7/w==}
+    peerDependencies:
+      jotai: '>=2.0.0'
+      react: '>=18.0.0'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   jotai@2.18.0:
     resolution: {integrity: sha512-XI38kGWAvtxAZ+cwHcTgJsd+kJOJGf3OfL4XYaXWZMZ7IIY8e53abpIHvtVn1eAgJ5dlgwlGFnP4psrZ/vZbtA==}
@@ -9476,6 +9491,12 @@ snapshots:
   jotai-scope@0.10.0(jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4):
     dependencies:
       jotai: 2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4)
+      react: 19.2.4
+
+  jotai-slice@0.1.1(jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4):
+    dependencies:
+      jotai: 2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4)
+    optionalDependencies:
       react: 19.2.4
 
   jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4):

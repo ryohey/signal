@@ -71,6 +71,7 @@
     "jotai-effect": "catalog:",
     "jotai-optics": "catalog:",
     "jotai-scope": "catalog:",
+    "jotai-slice": "catalog:",
     "lodash": "catalog:",
     "mdi-react": "catalog:",
     "midifile-ts": "catalog:",
