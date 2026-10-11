@@ -3,7 +3,7 @@ import { GLFallback, GLNode, HitArea, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import type { VelocityItem } from "@signal-app/velocity-editor"
 import Color from "color"
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { colorToVec4, enhanceContrast } from "../../../../gl/color"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
@@ -41,10 +41,7 @@ export const VelocityItems: FC<VelocityItemsProps> = ({
     }
   }
 
-  const items = useMemo(
-    () => velocityItems.map(transformEvent),
-    [velocityItems, transformEvent],
-  )
+  const items = velocityItems.map(transformEvent)
 
   return (
     <>
@@ -78,11 +75,8 @@ const _VelocityItems: FC<{
   const strokeColor = colorToVec4(
     enhanceContrast(baseColor, theme.isLightContent, 0.3),
   )
-  const activeColor = useMemo(() => colorToVec4(baseColor), [baseColor])
-  const selectedColor = useMemo(
-    () => colorToVec4(baseColor.lighten(0.7)),
-    [baseColor],
-  )
+  const activeColor = colorToVec4(baseColor)
+  const selectedColor = colorToVec4(baseColor.lighten(0.7))
 
   return (
     <GLNode
@@ -114,15 +108,12 @@ const VelocityHitArea = ({
     e.stopPropagation()
     onMouseDown(e, rect.id)
   }
-  const bounds = useMemo(
-    () => ({
-      x: rect.x,
-      y: 0,
-      width: rect.width,
-      height: height,
-    }),
-    [rect.x, rect.width, height],
-  )
+  const bounds = {
+    x: rect.x,
+    y: 0,
+    width: rect.width,
+    height: height,
+  }
   return (
     <HitArea bounds={bounds} zIndex={zIndex} onMouseDown={handleMouseDown} />
   )

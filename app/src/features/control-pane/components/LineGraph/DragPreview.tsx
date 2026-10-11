@@ -1,5 +1,5 @@
 import type { Point } from "@signal-app/geometry"
-import { type CSSProperties, useMemo } from "react"
+import type { CSSProperties } from "react"
 
 export interface DragPreviewProps {
   start: Point
@@ -13,6 +13,14 @@ export interface DragPreviewProps {
 
 const NUM_SAMPLES = 32
 
+const getPoints = (start: Point, end: Point, easing: (t: number) => number) =>
+  Array.from({ length: NUM_SAMPLES + 1 }, (_, i) => {
+    const t = i / NUM_SAMPLES
+    const x = start.x + t * (end.x - start.x)
+    const y = start.y + easing(t) * (end.y - start.y)
+    return `${x},${y}`
+  }).join(" ")
+
 export const DragPreview = ({
   start,
   end,
@@ -22,28 +30,14 @@ export const DragPreview = ({
   color,
   easing,
 }: DragPreviewProps) => {
-  const points = useMemo(() => {
-    const sx = start.x
-    const sy = start.y
-    const ex = end.x
-    const ey = end.y
-    return Array.from({ length: NUM_SAMPLES + 1 }, (_, i) => {
-      const t = i / NUM_SAMPLES
-      const x = sx + t * (ex - sx)
-      const y = sy + easing(t) * (ey - sy)
-      return `${x},${y}`
-    }).join(" ")
-  }, [start.x, start.y, end.x, end.y, easing])
+  const points = getPoints(start, end, easing)
 
-  const style: CSSProperties = useMemo(
-    () => ({
-      position: "absolute",
-      top: 0,
-      left: 0,
-      pointerEvents: "none",
-    }),
-    [],
-  )
+  const style: CSSProperties = {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    pointerEvents: "none",
+  }
 
   return (
     <svg style={style} width={width} height={height} aria-hidden="true">

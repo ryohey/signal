@@ -2,7 +2,7 @@ import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
 import { isEventInRange, Range } from "@signal-app/core"
 import type { Point } from "@signal-app/geometry"
-import { type MouseEventHandler, useMemo } from "react"
+import type { MouseEventHandler } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
@@ -51,19 +51,21 @@ export const LineGraphCanvas = ({
   const createSelectionGesture = useCreateSelectionGesture()
   const { onContextMenu, menuProps } = useContextMenu()
 
-  const cursor = useMemo(() => {
-    if (mouseMode !== "pencil") {
-      return "auto"
-    }
-    if (controlPencilMode === "line" || controlPencilMode === "curve") {
-      return "crosshair"
-    }
-    return `url("./cursor-pencil.svg") 0 20, pointer`
-  }, [mouseMode, controlPencilMode])
+  const isLineMode =
+    controlPencilMode === "line" || controlPencilMode === "curve"
 
-  const controlTransform = useMemo(
-    () => new ControlCoordTransform(tickTransform, maxValue, height, lineWidth),
-    [tickTransform, maxValue, height, lineWidth],
+  const cursor =
+    mouseMode !== "pencil"
+      ? "auto"
+      : isLineMode
+        ? "crosshair"
+        : `url("./cursor-pencil.svg") 0 20, pointer`
+
+  const controlTransform = new ControlCoordTransform(
+    tickTransform,
+    maxValue,
+    height,
+    lineWidth,
   )
 
   const items = events.map((e) => ({
@@ -71,10 +73,7 @@ export const LineGraphCanvas = ({
     ...controlTransform.toPosition(e.tick, e.value),
   }))
 
-  const scrollXMatrix = useMemo(
-    () => matrixFromTranslation(-Math.floor(scrollLeft), 0),
-    [scrollLeft],
-  )
+  const scrollXMatrix = matrixFromTranslation(-Math.floor(scrollLeft), 0)
 
   const getLocal = (e: MouseEvent): Point => ({
     x: e.offsetX + scrollLeft,
@@ -101,29 +100,14 @@ export const LineGraphCanvas = ({
     )
   }
 
-  const onMouseDown = useMemo(() => {
-    if (mouseMode !== "pencil") {
-      return selectionMouseDown
-    }
-    switch (controlPencilMode) {
-      case "line":
-      case "curve":
-        return curveMouseDown
-      default:
-        return pencilMouseDown
-    }
-  }, [
-    mouseMode,
-    controlPencilMode,
-    selectionMouseDown,
-    curveMouseDown,
-    pencilMouseDown,
-  ])
+  const onMouseDown =
+    mouseMode !== "pencil"
+      ? selectionMouseDown
+      : isLineMode
+        ? curveMouseDown
+        : pencilMouseDown
 
-  const style = useMemo(
-    () => ({ backgroundColor: theme.editorBackgroundColor }),
-    [theme],
-  )
+  const style = { backgroundColor: theme.editorBackgroundColor }
 
   return (
     <>

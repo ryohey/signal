@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
@@ -19,22 +19,13 @@ export const VelocityControlCanvas: FC<{ width: number; height: number }> = ({
   const { scrollLeft } = useTickScroll()
   const cursorX = useCursorX()
   const theme = useTheme()
-  const velocityTransform = useMemo(
-    () => new VelocityTransform(height),
-    [height],
-  )
+  const velocityTransform = new VelocityTransform(height)
   const velocityPaintGesture = useVelocityPaintGesture(velocityTransform)
   const dragVelocityGesture = useDragVelocityGesture(velocityTransform)
-  const scrollXMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, 0),
-    [scrollLeft],
-  )
-  const style = useMemo(
-    () => ({
-      backgroundColor: theme.editorBackgroundColor,
-    }),
-    [theme],
-  )
+  const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
+  const style = {
+    backgroundColor: theme.editorBackgroundColor,
+  }
 
   return (
     <GLCanvas

@@ -1,5 +1,4 @@
 import { type Point, Rect } from "@signal-app/geometry"
-import { useMemo } from "react"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../../entities/ControlCoordTransform"
@@ -31,14 +30,10 @@ export const ControlLineGraphItems = ({
   const { scrollLeft } = useTickScroll()
   const dragSelectionGesture = useDragSelectionGesture()
 
-  const controlPoints = useMemo(
-    () =>
-      items.map((p) => ({
-        ...Rect.fromPointWithSize(p, circleRadius * 2),
-        id: p.id,
-      })),
-    [items, circleRadius],
-  )
+  const controlPoints = items.map((p) => ({
+    ...Rect.fromPointWithSize(p, circleRadius * 2),
+    id: p.id,
+  }))
 
   const getLocal = (e: MouseEvent): Point => ({
     x: e.offsetX + scrollLeft,

@@ -1,6 +1,6 @@
 import { ValueEventType } from "@signal-app/control-editor"
 import type { Size } from "@signal-app/geometry"
-import React, { type FC, useMemo } from "react"
+import React, { type FC } from "react"
 import LineGraphControl from "../LineGraph/LineGraph"
 
 export type ValueEventGraphProps = Size & {
@@ -33,9 +33,9 @@ const labelFormatterForType =
 
 export const ValueEventGraph: FC<ValueEventGraphProps> = React.memo(
   ({ width, height, type, axisWidth }) => {
-    const axis = useMemo(() => axisForType(type), [type])
-    const maxValue = useMemo(() => maxValueForType(type), [type])
-    const labelFormatter = useMemo(() => labelFormatterForType(type), [type])
+    const axis = axisForType(type)
+    const maxValue = maxValueForType(type)
+    const labelFormatter = labelFormatterForType(type)
 
     return (
       <LineGraphControl
