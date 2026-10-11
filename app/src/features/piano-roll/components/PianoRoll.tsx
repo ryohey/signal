@@ -86,6 +86,10 @@ const PianoRollWrapper: FC = () => {
       const scaleFactor = isTouchPadEvent(e.nativeEvent) ? 0.01 : -0.01
       const scaleXDelta = clamp(e.deltaY * scaleFactor, -0.15, 0.15) // prevent acceleration to zoom too fast
       scaleAroundPointX(scaleXDelta, e.nativeEvent.offsetX)
+    } else if (e.shiftKey) {
+      // horizontal scroll; some browsers report Shift + wheel as deltaY
+      const deltaX = e.deltaX !== 0 ? e.deltaX : e.deltaY
+      scrollBy(-deltaX, 0)
     } else {
       // scrolling
       const scaleFactor = isTouchPadEvent(e.nativeEvent)
