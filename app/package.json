@@ -38,7 +38,6 @@
     "@radix-ui/react-dropdown-menu": "catalog:",
     "@radix-ui/react-focus-scope": "catalog:",
     "@radix-ui/react-popover": "catalog:",
-    "@radix-ui/react-portal": "catalog:",
     "@radix-ui/react-slider": "catalog:",
     "@radix-ui/react-tooltip": "catalog:",
     "@rehooks/component-size": "catalog:",

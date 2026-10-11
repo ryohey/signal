@@ -37,7 +37,6 @@
     "@emotion/styled": "catalog:",
     "@radix-ui/react-dialog": "catalog:",
     "@radix-ui/react-dropdown-menu": "catalog:",
-    "@radix-ui/react-portal": "catalog:",
     "@ryohey/react-svg-spinners": "catalog:",
     "@signal-app/api": "workspace:*",
     "@signal-app/firebaseui-web-react": "workspace:*",

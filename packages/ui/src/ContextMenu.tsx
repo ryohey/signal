@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import { FocusScope } from "@radix-ui/react-focus-scope"
-import * as Portal from "@radix-ui/react-portal"
 import { type FC, type ReactNode, useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 import { MenuContextProvider } from "./Menu"
 import { Positioned } from "./Positioned"
 
@@ -92,17 +92,16 @@ export const ContextMenu: FC<ContextMenuProps> = ({
     Math.min(position.y, window.innerHeight - menuHeight),
   )
 
-  return (
-    <Portal.Root>
-      <Wrapper onClick={handleClose}>
-        <FocusScope>
-          <Content left={fixedX} top={fixedY} onClick={onClickContent}>
-            <MenuContextProvider value={contextValue}>
-              <List ref={listRef}>{children}</List>
-            </MenuContextProvider>
-          </Content>
-        </FocusScope>
-      </Wrapper>
-    </Portal.Root>
+  return createPortal(
+    <Wrapper onClick={handleClose}>
+      <FocusScope>
+        <Content left={fixedX} top={fixedY} onClick={onClickContent}>
+          <MenuContextProvider value={contextValue}>
+            <List ref={listRef}>{children}</List>
+          </MenuContextProvider>
+        </Content>
+      </FocusScope>
+    </Wrapper>,
+    document.body,
   )
 }

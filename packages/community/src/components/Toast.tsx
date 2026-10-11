@@ -1,12 +1,12 @@
 import { keyframes, useTheme } from "@emotion/react"
 import styled from "@emotion/styled"
-import * as Portal from "@radix-ui/react-portal"
 import type { ToastSeverity } from "dialog-hooks"
 import ErrorIcon from "mdi-react/AlertCircleIcon.js"
 import Warning from "mdi-react/AlertIcon.js"
 import CheckCircle from "mdi-react/CheckCircleIcon.js"
 import Info from "mdi-react/InformationIcon.js"
 import { type FC, useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 import type { Theme } from "../theme/Theme.js"
 
 export interface ToastProps {
@@ -37,7 +37,7 @@ const contentHide = keyframes`
   }
 `
 
-const Root = styled(Portal.Root)`
+const Root = styled.div`
   position: fixed;
   bottom: 2rem;
   left: 0;
@@ -88,14 +88,15 @@ export const Toast: FC<ToastProps> = ({ message, severity, onExited }) => {
       clearTimeout(timeout2)
     }
   })
-  return (
+  return createPortal(
     <Root>
       <Content show={show}>
         <SeverityIcon severity={severity} />
         <div style={{ width: "0.5rem" }} />
         {message}
       </Content>
-    </Root>
+    </Root>,
+    document.body,
   )
 }
 
