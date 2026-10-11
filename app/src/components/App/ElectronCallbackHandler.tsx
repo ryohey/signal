@@ -65,7 +65,7 @@ export const ElectronCallbackHandler: FC = () => {
           await cloudSongFile.openSong()
         } else {
           try {
-            if (isSaved || confirm(localized["confirm-open"])) {
+            if (isSaved || window.confirm(localized["confirm-open"])) {
               const res = await window.electronAPI.showOpenDialog()
               if (res === null) {
                 return // canceled
@@ -82,7 +82,7 @@ export const ElectronCallbackHandler: FC = () => {
       }}
       onOpenFile={async ({ filePath }) => {
         try {
-          if (isSaved || confirm(localized["confirm-open"])) {
+          if (isSaved || window.confirm(localized["confirm-open"])) {
             const data = await window.electronAPI.readFile(filePath)
             const song = songFromArrayBuffer(data, filePath)
             setSong(song)

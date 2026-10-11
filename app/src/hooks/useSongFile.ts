@@ -19,13 +19,13 @@ export const useSongFile = () => {
 
   return {
     createNewSong: useCallback(async () => {
-      if (isSaved || confirm(localized["confirm-new"])) {
+      if (isSaved || window.confirm(localized["confirm-new"])) {
         createSong()
       }
     }, [isSaved, localized, createSong]),
     openSong: useCallback(async () => {
       try {
-        if (isSaved || confirm(localized["confirm-open"])) {
+        if (isSaved || window.confirm(localized["confirm-open"])) {
           await openFile()
         }
       } catch (e) {
@@ -35,7 +35,7 @@ export const useSongFile = () => {
     openSongLegacy: useCallback(
       async (e: ChangeEvent<HTMLInputElement>) => {
         try {
-          if (isSaved || confirm(localized["confirm-new"])) {
+          if (isSaved || window.confirm(localized["confirm-new"])) {
             await openSong(e.currentTarget)
           }
         } catch (e) {

@@ -28,7 +28,7 @@ export const DropZone: FC<PropsWithChildren> = ({ children }) => {
     if (file.type !== "audio/midi" && file.type !== "audio/mid") {
       return
     }
-    if (isSaved || confirm(localized["confirm-open"])) {
+    if (isSaved || window.confirm(localized["confirm-open"])) {
       const newSong = await songFromFile(file)
       setSong(newSong)
     }

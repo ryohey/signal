@@ -34,7 +34,7 @@ export const useGlobalKeyboardShortcut = () => {
   const localized = useLocalization()
 
   const openLegacy = async () => {
-    if (isSaved || confirm(localized["confirm-open"])) {
+    if (isSaved || window.confirm(localized["confirm-open"])) {
       document.getElementById(fileInputID)?.click()
     }
   }
