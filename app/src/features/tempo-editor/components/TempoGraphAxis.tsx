@@ -14,16 +14,16 @@ const Container = styled.div`
 
 const Values = styled.div`
   position: relative;
+`
 
-  & > div {
-    position: absolute;
-    text-align: right;
-    width: 100%;
-    padding-right: 1em;
-    box-sizing: border-box;
-    font-size: 90%;
-    margin-top: -0.5em;
-  }
+const Value = styled.div`
+  position: absolute;
+  text-align: right;
+  width: 100%;
+  padding-right: 1em;
+  box-sizing: border-box;
+  font-size: 90%;
+  margin-top: -0.5em;
 `
 
 interface TempoGraphAxisProps {
@@ -43,9 +43,9 @@ export const TempoGraphAxis: FC<TempoGraphAxisProps> = ({
         {range(30, transform.maxBPM, 30).map((t) => {
           const top = Math.round(transform.getY(t))
           return (
-            <div key={t} style={{ top }}>
+            <Value key={t} style={{ top }}>
               {t}
-            </div>
+            </Value>
           )
         })}
       </Values>
