@@ -33,7 +33,7 @@ const state = {
   contentHeight: atom((get): number => get(state.transform).getMaxY()),
 }
 
-const keyScrollSlice = atomSlice({
+export const keyScrollSlice = atomSlice({
   state,
   actions: {
     scaleAroundPointY: atom(
