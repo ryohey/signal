@@ -59,7 +59,7 @@ const ControlPaneWrapper: FC<ControlPaneProps> = (props) => {
       return (
         <ControlEditorProvider type={mode}>
           <ControllerGraph {...props} type={mode} />
-          <ControlEventValueDialog />
+          <ControlEventValueDialog type={mode} />
         </ControlEditorProvider>
       )
   }

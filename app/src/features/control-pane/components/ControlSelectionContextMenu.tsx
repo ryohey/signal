@@ -1,3 +1,4 @@
+import { ValueEventType } from "@signal-app/control-editor"
 import {
   ContextMenu,
   type ContextMenuProps,
@@ -14,11 +15,13 @@ import {
   useDuplicateControlSelection,
   usePasteControlSelection,
 } from "../hooks/control"
+import { useControlEditor } from "../hooks/useControlEditor"
 import { useControlPane } from "../hooks/useControlPane"
 
 export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
   const { handleClose } = props
-  const { selectedEventIds, setValueDialogOpen } = useControlPane()
+  const { selectedEventIds, setValueDialog } = useControlPane()
+  const controlEditor = useControlEditor()
   const isEventSelected = selectedEventIds.length > 0
   const copyControlSelection = useCopyControlSelection()
   const deleteControlSelection = useDeleteControlSelection()
@@ -47,7 +50,14 @@ export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
   }
 
   const onClickSetValue = () => {
-    setValueDialogOpen(true)
+    // start from the value of the first selected point
+    const [item] = controlEditor.getItemsByIds(selectedEventIds)
+    setValueDialog({
+      initialValue:
+        item !== undefined
+          ? ValueEventType.toDisplayValue(controlEditor.type, item.value)
+          : 0,
+    })
     handleClose()
   }
 

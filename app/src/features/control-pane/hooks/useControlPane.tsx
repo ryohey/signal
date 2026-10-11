@@ -22,8 +22,8 @@ const state = {
   selectedEventIds: historyAtom(atom<number[]>([])),
   controlPencilMode: atom<"pencil" | "line" | "curve">("pencil"),
   controlCurveType: atom<"linear" | "easeIn" | "easeOut">("easeIn"),
-  // the value dialog edits the selected events
-  valueDialogOpen: atom(false),
+  // the value dialog edits the selected events; null while it is closed
+  valueDialog: atom<{ initialValue: number } | null>(null),
 }
 
 const controlPaneSlice = atomSlice({
