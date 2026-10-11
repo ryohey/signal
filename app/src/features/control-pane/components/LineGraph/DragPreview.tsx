@@ -1,5 +1,4 @@
 import type { Point } from "@signal-app/geometry"
-import type { CSSProperties } from "react"
 
 export interface DragPreviewProps {
   start: Point
@@ -32,15 +31,18 @@ export const DragPreview = ({
 }: DragPreviewProps) => {
   const points = getPoints(start, end, easing)
 
-  const style: CSSProperties = {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    pointerEvents: "none",
-  }
-
   return (
-    <svg style={style} width={width} height={height} aria-hidden="true">
+    <svg
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        pointerEvents: "none",
+      }}
+      width={width}
+      height={height}
+      aria-hidden="true"
+    >
       <g transform={`translate(${-scrollLeft}, 0)`}>
         <polyline
           points={points}

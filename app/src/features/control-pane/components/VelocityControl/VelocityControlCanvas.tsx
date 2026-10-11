@@ -23,15 +23,14 @@ export const VelocityControlCanvas: FC<{ width: number; height: number }> = ({
   const velocityPaintGesture = useVelocityPaintGesture(velocityTransform)
   const dragVelocityGesture = useDragVelocityGesture(velocityTransform)
   const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
-  const style = {
-    backgroundColor: theme.editorBackgroundColor,
-  }
 
   return (
     <GLCanvas
       width={width}
       height={height}
-      style={style}
+      style={{
+        backgroundColor: theme.editorBackgroundColor,
+      }}
       onMouseDown={velocityPaintGesture}
     >
       <Transform matrix={scrollXMatrix}>

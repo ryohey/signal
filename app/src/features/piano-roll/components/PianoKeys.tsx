@@ -240,13 +240,14 @@ const DrumKeyLabel: FC<{
   name: string
 }> = ({ noteNumber, name }) => {
   const { transform } = useKeyScroll()
-  const style = {
-    top: transform.getY(noteNumber),
-    height: transform.pixelsPerKey,
-  }
-
   return (
-    <DrumKeyLabelBody style={style} data-highlighted={noteNumber % 12 === 0}>
+    <DrumKeyLabelBody
+      style={{
+        top: transform.getY(noteNumber),
+        height: transform.pixelsPerKey,
+      }}
+      data-highlighted={noteNumber % 12 === 0}
+    >
       {name}
     </DrumKeyLabelBody>
   )
@@ -257,10 +258,8 @@ const DrumKeys: FC<{ width: number; keyNames: Map<number, string> }> = ({
   keyNames,
 }) => {
   const drumKeyNames = Array.from(keyNames.entries())
-  const style = { width: width - 1 }
-
   return (
-    <DrumKeysContainer style={style}>
+    <DrumKeysContainer style={{ width: width - 1 }}>
       {drumKeyNames.map(([noteNumber, name]) => (
         <DrumKeyLabel key={noteNumber} noteNumber={noteNumber} name={name} />
       ))}
@@ -361,26 +360,24 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
     })
   }
 
-  const style: React.CSSProperties = { width, height: keyHeight * numberOfKeys }
-
-  const canvasStyle: React.CSSProperties = {
-    position: "absolute",
-    top: 0,
-    left: keyNames ? Layout.drumKeysWidth : 0,
-    pointerEvents: "none",
-  }
-
   return (
     <>
       <Wrapper
         onMouseDown={onMouseDown}
         onContextMenu={onContextMenu}
-        style={style}
+        style={{ width, height: keyHeight * numberOfKeys }}
       >
         {keyNames && (
           <DrumKeys width={Layout.drumKeysWidth} keyNames={keyNames} />
         )}
-        <PianoKeysCanvas style={canvasStyle} />
+        <PianoKeysCanvas
+          style={{
+            position: "absolute",
+            top: 0,
+            left: keyNames ? Layout.drumKeysWidth : 0,
+            pointerEvents: "none",
+          }}
+        />
       </Wrapper>
       <PianoKeysContextMenu {...menuProps} />
     </>

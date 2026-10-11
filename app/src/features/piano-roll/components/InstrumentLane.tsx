@@ -19,12 +19,12 @@ export const InstrumentLane: FC<InstrumentLaneProps> = ({ width }) => {
   const { scrollLeft, transform } = useTickScroll()
   const programChangeEvents = useProgramChangeEvents()
 
-  const style = {
-    width,
-  }
-
   return (
-    <Container style={style}>
+    <Container
+      style={{
+        width,
+      }}
+    >
       <Positioned left={-scrollLeft}>
         {programChangeEvents.map((e) => (
           <InstrumentMark key={e.id} event={e} transform={transform} />

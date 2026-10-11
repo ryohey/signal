@@ -68,17 +68,15 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
 
   const scrollXYMatrix = matrixFromTranslation(-scrollLeft, -scrollTop)
 
-  const style = {
-    backgroundColor: theme.editorBackgroundColor,
-  }
-
   return (
     <>
       <GLCanvas
         width={width}
         height={height}
         cursor={mouseMode === "pencil" ? "auto" : "crosshair"}
-        style={style}
+        style={{
+          backgroundColor: theme.editorBackgroundColor,
+        }}
         onContextMenu={handleContextMenu}
         onMouseDown={mouseHandler}
       >

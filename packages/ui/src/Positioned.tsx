@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react"
-
 // div props and styles for positioned elements
 export type PositionedProps = React.HTMLAttributes<HTMLDivElement> & {
   top?: number
@@ -21,19 +19,20 @@ export const Positioned: React.FC<PositionedProps> = ({
   children,
   ...props
 }) => {
-  const computedStyle: CSSProperties = {
-    position: "absolute",
-    top,
-    left,
-    right,
-    bottom,
-    width,
-    height,
-    ...style,
-  }
-
   return (
-    <div {...props} style={computedStyle}>
+    <div
+      {...props}
+      style={{
+        position: "absolute",
+        top,
+        left,
+        right,
+        bottom,
+        width,
+        height,
+        ...style,
+      }}
+    >
       {children}
     </div>
   )

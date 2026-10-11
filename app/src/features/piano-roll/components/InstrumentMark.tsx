@@ -40,9 +40,6 @@ export const InstrumentMark: FC<{
   event: TrackEventOf<ProgramChangeEvent>
   transform: TickTransform
 }> = ({ event, transform }) => {
-  const style = {
-    left: transform.getX(event.tick),
-  }
   const [isOpenInstrumentBrowser, setIsOpenInstrumentBrowser] = useState(false)
   const { selectedTrackId } = usePianoRoll()
   const { removeEvents, updateEvent } = useTrack(selectedTrackId)
@@ -83,7 +80,9 @@ export const InstrumentMark: FC<{
   return (
     <>
       <Container
-        style={style}
+        style={{
+          left: transform.getX(event.tick),
+        }}
         onMouseDown={handleMouseDown}
         onDoubleClick={handleDoubleClick}
         onContextMenu={handleContextMenu}

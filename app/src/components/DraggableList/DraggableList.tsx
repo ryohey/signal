@@ -24,15 +24,13 @@ const SortableItem = <ID extends string | number>(
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({ id: props.id })
 
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-  }
-
   return (
     <div
       ref={setNodeRef}
-      style={style}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+      }}
       {...attributes}
       {...listeners}
       tabIndex={-1}

@@ -107,8 +107,6 @@ export const LineGraphCanvas = ({
         ? curveMouseDown
         : pencilMouseDown
 
-  const style = { backgroundColor: theme.editorBackgroundColor }
-
   return (
     <>
       <div style={{ position: "relative" }}>
@@ -117,7 +115,7 @@ export const LineGraphCanvas = ({
           height={height}
           onMouseDown={onMouseDown}
           onContextMenu={onContextMenu}
-          style={style}
+          style={{ backgroundColor: theme.editorBackgroundColor }}
           cursor={cursor}
         >
           <Transform matrix={scrollXMatrix}>
