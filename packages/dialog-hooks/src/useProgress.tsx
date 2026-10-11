@@ -32,7 +32,7 @@ export const ProgressProvider: FC<{
     setMessages((arr) => arr.filter((m) => m.key !== key))
 
   return (
-    <ProgressContext.Provider
+    <ProgressContext
       value={{
         addMessage(message) {
           setMessages((arr) => [...arr, message])
@@ -44,7 +44,7 @@ export const ProgressProvider: FC<{
       {messages.map((m) => (
         <Progress key={m.key} open={true} message={m.message} />
       ))}
-    </ProgressContext.Provider>
+    </ProgressContext>
   )
 }
 

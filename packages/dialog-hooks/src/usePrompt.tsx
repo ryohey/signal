@@ -13,14 +13,14 @@ export const PromptProvider: FC<{
   const [prompt, setPrompt] = useState<PromptProps | null>(null)
 
   return (
-    <PromptContext.Provider
+    <PromptContext
       value={{
         setPrompt,
       }}
     >
       {children}
       {prompt !== null && <PromptDialog {...prompt} />}
-    </PromptContext.Provider>
+    </PromptContext>
   )
 }
 

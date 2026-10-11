@@ -10,13 +10,13 @@ import { RootView } from "./RootView.js"
 
 export const App: FC = () => {
   return (
-    <StoreContext.Provider value={new RootStore()}>
+    <StoreContext value={new RootStore()}>
       <ThemeProvider theme={defaultTheme}>
         <ToastProvider component={Toast}>
           <GlobalCSS />
           <RootView />
         </ToastProvider>
       </ThemeProvider>
-    </StoreContext.Provider>
+    </StoreContext>
   )
 }

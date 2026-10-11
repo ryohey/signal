@@ -22,8 +22,8 @@ export const ArrangeEditorProvider: FC<{ children: ReactNode }> = ({
   const arrangeEditor = useMemo(() => createArrangeEditor(song), [song])
 
   return (
-    <ArrangeEditorContext.Provider value={arrangeEditor}>
+    <ArrangeEditorContext value={arrangeEditor}>
       {children}
-    </ArrangeEditorContext.Provider>
+    </ArrangeEditorContext>
   )
 }

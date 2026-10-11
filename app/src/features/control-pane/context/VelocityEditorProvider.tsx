@@ -22,8 +22,8 @@ export const VelocityEditorProvider: FC<{ children: ReactNode }> = ({
   }, [getTrack, selectedTrackId])
 
   return (
-    <VelocityEditorContext.Provider value={velocityEditor}>
+    <VelocityEditorContext value={velocityEditor}>
       {children}
-    </VelocityEditorContext.Provider>
+    </VelocityEditorContext>
   )
 }

@@ -20,10 +20,10 @@ export const DialogProvider = <Keys extends KeyType>({
   const [dialog, setDialog] = useState<DialogProps<Keys> | null>(null)
 
   return (
-    <DialogContext.Provider value={{ setDialog }}>
+    <DialogContext value={{ setDialog }}>
       {children}
       {dialog !== null && <ActionDialog {...dialog} />}
-    </DialogContext.Provider>
+    </DialogContext>
   )
 }
 

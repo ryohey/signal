@@ -28,7 +28,7 @@ export function App() {
   "use no memo"
   return (
     <React.StrictMode>
-      <StoreContext.Provider value={rootStore}>
+      <StoreContext value={rootStore}>
         <ThemeProvider>
           <ToastProvider component={Toast}>
             <PromptProvider component={PromptDialog}>
@@ -58,7 +58,7 @@ export function App() {
             </PromptProvider>
           </ToastProvider>
         </ThemeProvider>
-      </StoreContext.Provider>
+      </StoreContext>
     </React.StrictMode>
   )
 }

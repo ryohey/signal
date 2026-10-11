@@ -44,9 +44,9 @@ export function ArrangeViewProvider({
   }
 
   return (
-    <ArrangeViewStoreContext.Provider value={arrangeViewStore}>
+    <ArrangeViewStoreContext value={arrangeViewStore}>
       {children}
-    </ArrangeViewStoreContext.Provider>
+    </ArrangeViewStoreContext>
   )
 }
 

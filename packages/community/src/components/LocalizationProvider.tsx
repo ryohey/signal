@@ -5,13 +5,13 @@ import { LocalizationContext } from "../localize/useLocalization.js"
 export const LocalizationProvider: FC<PropsWithChildren> = observer(
   ({ children }) => {
     return (
-      <LocalizationContext.Provider
+      <LocalizationContext
         value={{
           language: null, // Use the browser's language
         }}
       >
         {children}
-      </LocalizationContext.Provider>
+      </LocalizationContext>
     )
   },
 )

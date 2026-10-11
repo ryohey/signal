@@ -64,9 +64,7 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
   const value = { entries, register, unregister }
 
   return (
-    <EditMenuChildrenContext.Provider value={value}>
-      {children}
-    </EditMenuChildrenContext.Provider>
+    <EditMenuChildrenContext value={value}>{children}</EditMenuChildrenContext>
   )
 }
 

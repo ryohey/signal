@@ -34,7 +34,7 @@ export const ToastProvider: FC<{
     setMessages((arr) => arr.filter((m) => m.key !== key))
 
   return (
-    <ToastContext.Provider
+    <ToastContext
       value={{
         addMessage(message) {
           setMessages((arr) => [...arr, message])
@@ -50,7 +50,7 @@ export const ToastProvider: FC<{
           onExited={() => removeMessage(m.key)}
         />
       ))}
-    </ToastContext.Provider>
+    </ToastContext>
   )
 }
 

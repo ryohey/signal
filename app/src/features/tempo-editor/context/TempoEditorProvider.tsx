@@ -49,10 +49,10 @@ export function TempoEditorProvider({
   }
 
   return (
-    <TempoEditorContext.Provider value={tempoEditor}>
-      <TempoEditorStoreContext.Provider value={tempoEditorStore}>
+    <TempoEditorContext value={tempoEditor}>
+      <TempoEditorStoreContext value={tempoEditorStore}>
         {children}
-      </TempoEditorStoreContext.Provider>
-    </TempoEditorContext.Provider>
+      </TempoEditorStoreContext>
+    </TempoEditorContext>
   )
 }

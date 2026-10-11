@@ -31,9 +31,5 @@ export const RulerEditorProvider: FC<{ children: ReactNode }> = ({
     return null
   }
 
-  return (
-    <RulerEditorContext.Provider value={rulerEditor}>
-      {children}
-    </RulerEditorContext.Provider>
-  )
+  return <RulerEditorContext value={rulerEditor}>{children}</RulerEditorContext>
 }

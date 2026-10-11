@@ -31,9 +31,9 @@ export function PianoRollProvider({ children }: { children: React.ReactNode }) {
   }, [store])
 
   return (
-    <PianoRollStoreContext.Provider value={pianoRollStore}>
+    <PianoRollStoreContext value={pianoRollStore}>
       <PianoRollProviderInner>{children}</PianoRollProviderInner>
-    </PianoRollStoreContext.Provider>
+    </PianoRollStoreContext>
   )
 }
 

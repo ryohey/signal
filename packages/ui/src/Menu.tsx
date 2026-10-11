@@ -28,7 +28,7 @@ export interface MenuContextValue {
 }
 
 const MenuContext = React.createContext<MenuContextValue | undefined>(undefined)
-export const MenuContextProvider = MenuContext.Provider
+export const MenuContextProvider = MenuContext
 
 export const useMenuContext = () => useContext(MenuContext)
 

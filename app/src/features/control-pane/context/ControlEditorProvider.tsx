@@ -26,8 +26,8 @@ export const ControlEditorProvider: FC<{
   }, [getTrack, selectedTrackId, type])
 
   return (
-    <ControlEditorContext.Provider value={controlEditor}>
+    <ControlEditorContext value={controlEditor}>
       {children}
-    </ControlEditorContext.Provider>
+    </ControlEditorContext>
   )
 }

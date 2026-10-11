@@ -51,11 +51,7 @@ vi.mock("../hooks/usePianoRoll", () => ({
 
 const StoreProvider = ({ children }: { children: ReactNode }) => {
   mockStore = createMockRootStore()
-  return (
-    <StoreContext.Provider value={mockStore as RootStore}>
-      {children}
-    </StoreContext.Provider>
-  )
+  return <StoreContext value={mockStore as RootStore}>{children}</StoreContext>
 }
 
 describe("useVolumeSlider", () => {
