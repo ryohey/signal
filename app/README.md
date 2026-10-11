@@ -38,7 +38,7 @@ Each feature in `src/features` should:
 ## React Compiler
 
 React Compiler is enabled in opt-out mode (`compilationMode: "infer"`, configured in `reactCompiler.mts`).
-Every component and hook under `src` is compiled, and so are the React packages bundled from their source (`@signal-app/ui`, `dialog-hooks`, `@signal-app/firebaseui-web-react`, `@signal-app/community`; listed in `sourceDirs`). Do not add `useMemo`, `useCallback`, or `React.memo` for new code.
+Every component and hook under `src` is compiled, and so are the React packages bundled from their source (`@signal-app/ui`, `dialog-hooks`, `@signal-app/firebaseui-web-react`, `@signal-app/community`; listed in `sourceDirs`). Do not add `useMemo`, `useCallback`, or `React.memo` for new code, except for list items as noted below.
 Add the `"use no memo"` directive to a component or hook that the compiler cannot handle or that breaks the Rules of React:
 
 ```tsx
@@ -56,6 +56,7 @@ export const useSong = () => {
 - Tagged templates with interpolations inside a component (e.g. emotion's `` css`color: ${theme.textColor};` ``) are not supported yet, and neither are `try` with a `finally` clause or an arrow function as a default parameter value (hoist it to a module-level constant). Move such code out of the component, restructure it, or opt the component out.
 - An `eslint-disable` comment for a `react-hooks` rule inside a component makes the compiler skip it (`CompileError` with category `Suppression`). This project lints with Biome, so such comments have no effect; remove them instead of keeping them.
 - The compiler treats property reads as side-effect free and removes unused ones. Do not rely on bare reads such as `void el.offsetWidth` to force a reflow inside compiled code; call a method such as `el.getBoundingClientRect()` instead.
+- Keep `React.memo` on components rendered as list items (e.g. `NoteHitArea`, `TrackListItem`). The compiler caches the array built by `items.map(...)` as a whole, so when one item changes, every element is recreated and every item re-renders. `key` only keeps each item mounted; it does not skip rendering. `React.memo` skips the items whose props are unchanged, which requires unchanged items to keep their object identity.
 - The compiler caches the result of a function call made during render, and recomputes it only when its inputs (the function and its arguments) change. Calls that read mutable external state through a stable reference, such as `editor.getItemsByIds(ids)` on an editor from context, can return stale values. Subscribe to that state through a hook instead, or leave the component uncompiled.
 
 ## Related Documents
