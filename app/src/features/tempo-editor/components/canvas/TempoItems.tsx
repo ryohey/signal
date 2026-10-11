@@ -1,6 +1,6 @@
 import { HitArea } from "@ryohey/webgl-react"
 import { Rect } from "@signal-app/geometry"
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { LineGraphItems } from "../../../control-pane/components/LineGraph/LineGraphItems"
 import { transformEvents } from "../../helpers/transformEvents"
@@ -26,21 +26,14 @@ export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
   const dragSelectionGesture = useDragSelectionGesture()
   const changeTempo = useChangeTempo()
 
-  const items = useMemo(
-    () => transformEvents(tempoItems, transform, contentWidth),
-    [tempoItems, transform, contentWidth],
-  )
+  const items = transformEvents(tempoItems, transform, contentWidth)
 
   // draggable hit areas for each tempo changes
-  const controlPoints = useMemo(
-    () =>
-      items.map((p) => ({
-        ...Rect.fromPointWithSize(p.bounds, CIRCLE_RADIUS * 2),
-        id: p.id,
-        original: p,
-      })),
-    [items],
-  )
+  const controlPoints = items.map((p) => ({
+    ...Rect.fromPointWithSize(p.bounds, CIRCLE_RADIUS * 2),
+    id: p.id,
+    original: p,
+  }))
 
   const handleMouseDownItem = (e: MouseEvent, itemId: number) => {
     if (mouseMode !== "selection") {
@@ -95,14 +88,11 @@ const TempoItemWheelArea: FC<{
   const handleWheel = (e: WheelEvent) => {
     onWheel(e, item)
   }
-  const hitBounds = useMemo(
-    () => ({
-      x: bounds.x,
-      y: 0,
-      width: bounds.width,
-      height: Number.MAX_SAFE_INTEGER, // full height
-    }),
-    [bounds.x, bounds.width],
-  )
+  const hitBounds = {
+    x: bounds.x,
+    y: 0,
+    width: bounds.width,
+    height: Number.MAX_SAFE_INTEGER, // full height
+  }
   return <HitArea bounds={hitBounds} zIndex={zIndex} onWheel={handleWheel} />
 }

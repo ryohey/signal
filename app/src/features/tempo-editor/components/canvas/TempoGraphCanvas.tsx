@@ -1,5 +1,5 @@
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
-import { type CSSProperties, type FC, useMemo } from "react"
+import type { CSSProperties, FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
@@ -59,18 +59,10 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
     }
   }
 
-  const scrollXMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, 0),
-    [scrollLeft],
-  )
+  const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
 
-  const cursor = useMemo(
-    () =>
-      mouseMode === "pencil"
-        ? `url("./cursor-pencil.svg") 0 20, pointer`
-        : "auto",
-    [mouseMode],
-  )
+  const cursor =
+    mouseMode === "pencil" ? `url("./cursor-pencil.svg") 0 20, pointer` : "auto"
 
   return (
     <GLCanvas
