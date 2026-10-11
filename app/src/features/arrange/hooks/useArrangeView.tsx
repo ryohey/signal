@@ -15,16 +15,11 @@ import {
   TickScrollProvider,
   useTickScroll,
 } from "../../../hooks/useTickScroll"
-import {
-  createTrackScrollScope,
-  TrackScrollProvider,
-  useTrackScroll,
-} from "./useTrackScroll"
+import { TrackScrollProvider } from "./useTrackScroll"
 
 type ArrangeViewStore = {
   quantizerScope: Store
   tickScrollScope: Store
-  trackScrollScope: Store
   beatsScope: Store
 }
 
@@ -40,13 +35,11 @@ export function ArrangeViewProvider({
 
   // should match the order in ArrangeViewScope
   const tickScrollScope = createTickScrollScope(store)
-  const trackScrollScope = createTrackScrollScope(tickScrollScope)
-  const quantizerScope = createQuantizerScope(trackScrollScope)
+  const quantizerScope = createQuantizerScope(tickScrollScope)
   const beatsScope = createBeatsScope(quantizerScope)
   const arrangeViewStore = {
     quantizerScope,
     tickScrollScope,
-    trackScrollScope,
     beatsScope,
   }
 
@@ -58,12 +51,13 @@ export function ArrangeViewProvider({
 }
 
 export function ArrangeViewScope({ children }: { children: React.ReactNode }) {
-  const { tickScrollScope, trackScrollScope, quantizerScope, beatsScope } =
-    useContext(ArrangeViewStoreContext)
+  const { tickScrollScope, quantizerScope, beatsScope } = useContext(
+    ArrangeViewStoreContext,
+  )
 
   return (
     <TickScrollProvider scope={tickScrollScope} minScaleX={0.15} maxScaleX={15}>
-      <TrackScrollProvider scope={trackScrollScope}>
+      <TrackScrollProvider>
         <QuantizerProvider scope={quantizerScope} quantize={1}>
           <BeatsProvider scope={beatsScope}>{children}</BeatsProvider>
         </QuantizerProvider>
@@ -83,11 +77,6 @@ export function useArrangeSelectedTrackId() {
 export const useArrangeTickScroll = () => {
   const { tickScrollScope } = useContext(ArrangeViewStoreContext)
   return useTickScroll(tickScrollScope)
-}
-
-export const useArrangeTrackScroll = () => {
-  const { trackScrollScope } = useContext(ArrangeViewStoreContext)
-  return useTrackScroll(trackScrollScope)
 }
 
 const state = {

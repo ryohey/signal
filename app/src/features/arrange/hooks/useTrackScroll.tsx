@@ -1,9 +1,7 @@
 import { atom, type SetStateAction, useSetAtom } from "jotai"
-import type { Store } from "jotai/vanilla/store"
-import { createScope } from "jotai-scope"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { clamp } from "lodash"
-import { createContext, useContext, useEffect } from "react"
+import { useEffect } from "react"
 import { Layout } from "../../../Constants"
 import { BAR_WIDTH } from "../../../components/inputs/ScrollBar"
 import { TrackTransform } from "../entities/TrackTransform"
@@ -13,49 +11,24 @@ const DEFAULT_TRACK_HEIGHT = 64
 const SCALE_Y_MIN = 0.5
 const SCALE_Y_MAX = 4
 
-export const createTrackScrollScope = (parentStore: Store) =>
-  createScope({
-    atoms: new Set([
-      state.canvasHeight,
-      state.contentHeight,
-      rawScaleYAtom,
-      rawScrollTopAtom,
-      state.trackHeight,
-      trackCountAtom,
-    ]),
-    parentStore,
-  })
-
-// biome-ignore lint/style/noNonNullAssertion: we assume the provider is always used
-const TrackScrollContext = createContext<Store>(null!)
-
 export function TrackScrollProvider({
-  scope,
   children,
 }: {
-  scope: Store
   children: React.ReactNode
 }) {
   const trackCount = useArrangeTrackCount()
-  const setTrackCount = useSetAtom(trackCountAtom, { store: scope })
+  const setTrackCount = useSetAtom(trackCountAtom)
 
   // keep trackCountAtom updated
   useEffect(() => {
     setTrackCount(trackCount)
   }, [trackCount, setTrackCount])
 
-  return (
-    <TrackScrollContext.Provider value={scope}>
-      {children}
-    </TrackScrollContext.Provider>
-  )
+  return children
 }
 
 // Vertical scroll for ArrangeView
-export function useTrackScroll(store?: Store) {
-  const contextStore = useContext(TrackScrollContext)
-  return useAtomSlice(trackScrollSlice, { store: store ?? contextStore })
-}
+export const useTrackScroll = () => useAtomSlice(trackScrollSlice)
 
 // private atoms; state.scaleY and state.scrollTop keep them in range
 const rawScaleYAtom = atom(1)

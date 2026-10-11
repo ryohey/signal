@@ -2,14 +2,15 @@ import { useMemo } from "react"
 import { MaxNoteNumber } from "../../../Constants"
 import { KeyTransform } from "../../piano-roll/entities/KeyTransform"
 import { NoteCoordTransform } from "../../piano-roll/entities/NoteCoordTransform"
-import { useArrangeTickScroll, useArrangeTrackScroll } from "./useArrangeView"
+import { useArrangeTickScroll } from "./useArrangeView"
+import { useTrackScroll } from "./useTrackScroll"
 
 export function useArrangeNoteTransform() {
   "use no memo"
   return {
     get transform() {
       const { transform: tickTransform } = useArrangeTickScroll()
-      const { trackHeight } = useArrangeTrackScroll()
+      const { trackHeight } = useTrackScroll()
       const bottomBorderWidth = 1
       const keyTransform = useMemo(
         () =>
