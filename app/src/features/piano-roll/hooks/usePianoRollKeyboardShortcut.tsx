@@ -1,6 +1,9 @@
 import { useKeyboardShortcut } from "../../../hooks/useKeyboardShortcut"
 import { useSong } from "../../../hooks/useSong"
-import { useTrackMute } from "../../../hooks/useTrackMute"
+import {
+  useToggleTrackMute,
+  useToggleTrackSolo,
+} from "../../../hooks/useTrackMute"
 import { useSelectAllNotes } from "./selection"
 import { useNoteCoordTransform } from "./useNoteCoordTransform"
 import {
@@ -13,14 +16,14 @@ import { useToggleGhost } from "./useToggleGhost"
 const SCROLL_DELTA = 24
 
 const useToggleMute = () => {
-  const { toggleMute } = useTrackMute()
+  const toggleMute = useToggleTrackMute()
   const { selectedTrackId } = usePianoRoll()
 
   return () => toggleMute(selectedTrackId)
 }
 
 const useToggleSolo = () => {
-  const { toggleSolo } = useTrackMute()
+  const toggleSolo = useToggleTrackSolo()
   const { selectedTrackId } = usePianoRoll()
 
   return () => toggleSolo(selectedTrackId)

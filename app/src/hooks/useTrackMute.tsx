@@ -1,8 +1,8 @@
 import type { TrackId } from "@signal-app/core"
-import { atom, useAtom, useAtomValue, useSetAtom } from "jotai"
-import { useAtomCallback } from "jotai/utils"
+import { atom, useAtom, useSetAtom, useStore } from "jotai"
 import { atomEffect } from "jotai-effect"
-import { useCallback, useEffect } from "react"
+import { atomSlice, useAtomSlice } from "jotai-slice"
+import { useEffect } from "react"
 import type { GroupOutput } from "../services/GroupOutput"
 import { TrackMute } from "../trackMute/TrackMute"
 import { usePlayer } from "./usePlayer"
@@ -22,77 +22,73 @@ export function TrackMuteProvider({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
-export function useTrackMute() {
-  "use no memo"
+export const useTrackMute = () => useAtomSlice(trackMuteSlice)
+
+export function useToggleTrackMute() {
   const { getTrack } = useSong()
-  const { allSoundsOffChannel, allSoundsOffExclude } = usePlayer()
+  const { allSoundsOffChannel } = usePlayer()
+  const { mute, unmute } = useTrackMute()
+  const store = useStore()
 
-  return {
-    get trackMute() {
-      return useAtomValue(trackMuteAtom)
-    },
-    mute: useSetAtom(muteAtom),
-    unmute: useSetAtom(unmuteAtom),
-    solo: useSetAtom(soloAtom),
-    unsolo: useSetAtom(unsoloAtom),
-    reset: useSetAtom(resetAtom),
-    toggleMute: useAtomCallback(
-      useCallback(
-        (get, set, trackId: TrackId) => {
-          const channel = getTrack(trackId)?.channel
-          if (channel === undefined) {
-            return
-          }
+  return (trackId: TrackId) => {
+    const channel = getTrack(trackId)?.channel
+    if (channel === undefined) {
+      return
+    }
 
-          if (TrackMute.isMuted(trackId)(get(trackMuteAtom))) {
-            set(trackMuteAtom, TrackMute.unmute(trackId))
-          } else {
-            set(trackMuteAtom, TrackMute.mute(trackId))
-            allSoundsOffChannel(channel)
-          }
-        },
-        [getTrack, allSoundsOffChannel],
-      ),
-    ),
-    toggleSolo: useAtomCallback(
-      useCallback(
-        (get, set, trackId: TrackId) => {
-          const channel = getTrack(trackId)?.channel
-          if (channel === undefined) {
-            return
-          }
-
-          if (TrackMute.isSolo(trackId)(get(trackMuteAtom))) {
-            set(trackMuteAtom, TrackMute.unsolo(trackId))
-            allSoundsOffChannel(channel)
-          } else {
-            set(trackMuteAtom, TrackMute.solo(trackId))
-            allSoundsOffExclude(channel)
-          }
-        },
-        [getTrack, allSoundsOffChannel, allSoundsOffExclude],
-      ),
-    ),
+    if (TrackMute.isMuted(trackId)(store.get(state.trackMute))) {
+      unmute(trackId)
+    } else {
+      mute(trackId)
+      allSoundsOffChannel(channel)
+    }
   }
 }
 
-// atoms
-const trackMuteAtom = atom<TrackMute>(TrackMute.empty)
+export function useToggleTrackSolo() {
+  const { getTrack } = useSong()
+  const { allSoundsOffChannel, allSoundsOffExclude } = usePlayer()
+  const { solo, unsolo } = useTrackMute()
+  const store = useStore()
 
-// actions
-const muteAtom = atom(null, (_get, set, trackId: TrackId) =>
-  set(trackMuteAtom, TrackMute.mute(trackId)),
-)
-const unmuteAtom = atom(null, (_get, set, trackId: TrackId) =>
-  set(trackMuteAtom, TrackMute.unmute(trackId)),
-)
-const soloAtom = atom(null, (_get, set, trackId: TrackId) =>
-  set(trackMuteAtom, TrackMute.solo(trackId)),
-)
-const unsoloAtom = atom(null, (_get, set, trackId: TrackId) =>
-  set(trackMuteAtom, TrackMute.unsolo(trackId)),
-)
-const resetAtom = atom(null, (_get, set) => set(trackMuteAtom, TrackMute.empty))
+  return (trackId: TrackId) => {
+    const channel = getTrack(trackId)?.channel
+    if (channel === undefined) {
+      return
+    }
+
+    if (TrackMute.isSolo(trackId)(store.get(state.trackMute))) {
+      unsolo(trackId)
+      allSoundsOffChannel(channel)
+    } else {
+      solo(trackId)
+      allSoundsOffExclude(channel)
+    }
+  }
+}
+
+const state = {
+  trackMute: atom<TrackMute>(TrackMute.empty),
+}
+
+const trackMuteSlice = atomSlice({
+  state,
+  actions: {
+    mute: atom(null, (_get, set, trackId: TrackId) =>
+      set(state.trackMute, TrackMute.mute(trackId)),
+    ),
+    unmute: atom(null, (_get, set, trackId: TrackId) =>
+      set(state.trackMute, TrackMute.unmute(trackId)),
+    ),
+    solo: atom(null, (_get, set, trackId: TrackId) =>
+      set(state.trackMute, TrackMute.solo(trackId)),
+    ),
+    unsolo: atom(null, (_get, set, trackId: TrackId) =>
+      set(state.trackMute, TrackMute.unsolo(trackId)),
+    ),
+    reset: atom(null, (_get, set) => set(state.trackMute, TrackMute.empty)),
+  },
+})
 
 // internal atoms
 const synthGroupAtom = atom<GroupOutput | null>(null)
@@ -100,7 +96,7 @@ const synthGroupAtom = atom<GroupOutput | null>(null)
 // effects
 const syncToSynthEffectAtom = atomEffect((get) => {
   const synthGroup = get(synthGroupAtom)
-  const trackMute = get(trackMuteAtom)
+  const trackMute = get(state.trackMute)
   if (synthGroup !== null) {
     synthGroup.trackMute = trackMute
   }

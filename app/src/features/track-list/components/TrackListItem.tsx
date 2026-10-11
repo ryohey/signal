@@ -11,7 +11,10 @@ import { useContextMenu } from "../../../hooks/useContextMenu"
 import { useRouter } from "../../../hooks/useRouter"
 import { useToggleGhostTrack } from "../../../hooks/useToggleGhostTrack"
 import { useTrack } from "../../../hooks/useTrack"
-import { useTrackMute } from "../../../hooks/useTrackMute"
+import {
+  useToggleTrackMute,
+  useToggleTrackSolo,
+} from "../../../hooks/useTrackMute"
 import { InstrumentBrowser } from "../../instrument-browser"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { useMIDIActivity } from "../hooks/useMIDIActivity"
@@ -184,8 +187,8 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
     isSolo,
   } = useTrack(trackId)
   const { setPath } = useRouter()
-  const { toggleMute: toggleMuteTrack, toggleSolo: toggleSoloTrack } =
-    useTrackMute()
+  const toggleMuteTrack = useToggleTrackMute()
+  const toggleSoloTrack = useToggleTrackSolo()
   const toggleGhostTrack = useToggleGhostTrack()
   const toggleAllGhostTracks = useToggleAllGhostTracks()
   const selectTrack = useSelectTrack()
