@@ -81,7 +81,6 @@
     "react-share": "catalog:",
     "react-window": "catalog:",
     "use-l10n": "catalog:",
-    "use-sync-external-store": "catalog:",
     "wav-encoder": "catalog:",
     "web-ble-midi": "catalog:",
     "zod": "catalog:"
@@ -97,7 +96,6 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@types/use-sync-external-store": "catalog:",
     "@types/wav-encoder": "catalog:",
     "@types/web-bluetooth": "catalog:",
     "@types/wicg-file-system-access": "catalog:",
