@@ -51,6 +51,10 @@ export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
   }
 
   const handleWheelItem = (e: WheelEvent, item: TempoGraphItem) => {
+    // Shift + wheel scrolls the graph horizontally
+    if (e.shiftKey) {
+      return
+    }
     const event = items.filter((ev) => ev.id === item.id)[0]
     const movement = e.deltaY > 0 ? -1 : 1
     changeTempo(event.id, Math.max(1, Math.floor(event.bpm + movement)))

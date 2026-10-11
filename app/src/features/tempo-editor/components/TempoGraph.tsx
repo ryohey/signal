@@ -55,6 +55,16 @@ export const TempoGraph: FC = () => {
     setAutoScroll(false)
   }
 
+  const onWheel = (e: React.WheelEvent) => {
+    if (e.shiftKey) {
+      // horizontal scroll; some browsers report Shift + wheel as deltaY
+      const deltaX = e.deltaX !== 0 ? e.deltaX : e.deltaY
+      setScrollLeftInPixels((prev) => prev + deltaX)
+    } else {
+      setScrollLeftInPixels((prev) => prev + e.deltaX)
+    }
+  }
+
   const scrollLeft = Math.floor(_scrollLeft)
 
   const containerWidth = size.width
@@ -68,7 +78,7 @@ export const TempoGraph: FC = () => {
   }, [containerWidth, contentHeight, setCanvasWidth, setCanvasHeight])
 
   return (
-    <Wrapper ref={ref}>
+    <Wrapper ref={ref} onWheel={onWheel}>
       <StyledRuler />
       <StyledGraphCanvas width={containerWidth} height={contentHeight} />
       <TempoGraphAxis
