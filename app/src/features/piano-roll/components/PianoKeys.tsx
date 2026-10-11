@@ -2,7 +2,8 @@ import { useTheme } from "@emotion/react"
 import styled from "@emotion/styled"
 import { Point } from "@signal-app/geometry"
 import Color from "color"
-import React, { type FC } from "react"
+import type React from "react"
+import type { FC } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import { KeySignature } from "../../../entities/scale/KeySignature"
@@ -301,8 +302,7 @@ export interface PianoKeysProps {
   width: number
 }
 
-const _PianoKeys: FC<PianoKeysProps> = ({ width }) => {
-  "use memo"
+export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
   const blackKeyWidth = Layout.keyWidth * Layout.blackKeyWidthRatio
   const { onContextMenu, menuProps } = useContextMenu()
   const {
@@ -386,5 +386,3 @@ const _PianoKeys: FC<PianoKeysProps> = ({ width }) => {
     </>
   )
 }
-
-export const PianoKeys = React.memo(_PianoKeys)

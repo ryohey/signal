@@ -3,7 +3,7 @@ import { Tooltip } from "@signal-app/ui"
 import Forum from "mdi-react/ForumIcon"
 import Help from "mdi-react/HelpCircleIcon"
 import Settings from "mdi-react/SettingsIcon"
-import React, { type CSSProperties, type FC, type MouseEvent } from "react"
+import type { CSSProperties, FC, MouseEvent } from "react"
 import { getPlatform, isRunningInElectron } from "../../helpers/platform"
 import { useRootView } from "../../hooks/useRootView"
 import { useRouter } from "../../hooks/useRouter"
@@ -83,8 +83,7 @@ export const IconStyle: CSSProperties = {
   fill: "currentColor",
 }
 
-const _Navigation: FC = () => {
-  "use memo"
+export const Navigation: FC = () => {
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
   const { path, setPath } = useRouter()
 
@@ -212,5 +211,3 @@ const _Navigation: FC = () => {
     </Container>
   )
 }
-
-export const Navigation = React.memo(_Navigation)

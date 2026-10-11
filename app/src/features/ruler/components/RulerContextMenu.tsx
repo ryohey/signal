@@ -4,7 +4,7 @@ import {
   ContextMenuHotKey as HotKey,
   MenuItem,
 } from "@signal-app/ui"
-import React, { type FC, useState } from "react"
+import { type FC, useState } from "react"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { envString } from "../../../localize/envString"
 import { Localized } from "../../../localize/useLocalization"
@@ -17,12 +17,11 @@ export interface RulerContextMenuProps extends ContextMenuProps {
   selectedTimeSignatureEventIds: Set<number>
 }
 
-const _RulerContextMenu: FC<RulerContextMenuProps> = ({
+export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   tick,
   selectedTimeSignatureEventIds,
   ...props
 }) => {
-  "use memo"
   const { setLoopBegin, setLoopEnd } = usePlayer()
   const { removeTimeSignatures } = useRulerEditor()
   const addTimeSignature = useAddTimeSignature()
@@ -90,5 +89,3 @@ const _RulerContextMenu: FC<RulerContextMenuProps> = ({
     </>
   )
 }
-
-export const RulerContextMenu = React.memo(_RulerContextMenu)

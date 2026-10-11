@@ -9,8 +9,7 @@ export interface EditMenuProps {
   trigger: React.ReactNode
 }
 
-const _EditMenu: FC<EditMenuProps> = ({ trigger }) => {
-  "use memo"
+export const EditMenu: FC<EditMenuProps> = ({ trigger }) => {
   const { hasUndo, undo, hasRedo, redo } = useHistory()
   const editMenuChildren = useEditMenuChildren()
   const [isOpen, setOpen] = useState(false)
@@ -44,5 +43,3 @@ const _EditMenu: FC<EditMenuProps> = ({ trigger }) => {
     </Menu>
   )
 }
-
-export const EditMenu = React.memo(_EditMenu)

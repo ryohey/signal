@@ -14,7 +14,7 @@ import {
   VisuallyHidden,
 } from "@signal-app/ui"
 import type { ProgramChangeEvent } from "midifile-ts"
-import React, { type FC } from "react"
+import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { InstrumentName } from "../../track-list/components/InstrumentName"
 import { useInstrumentBrowser } from "../hooks/useInstrumentBrowser"
@@ -50,7 +50,7 @@ export interface InstrumentBrowserProps {
   showInsertButton?: boolean
 }
 
-const _InstrumentBrowser: FC<InstrumentBrowserProps> = ({
+export const InstrumentBrowser: FC<InstrumentBrowserProps> = ({
   isOpen,
   onOpenChange,
   ...props
@@ -68,8 +68,6 @@ const _InstrumentBrowser: FC<InstrumentBrowserProps> = ({
     )}
   </Dialog>
 )
-
-export const InstrumentBrowser = React.memo(_InstrumentBrowser)
 
 // Mounted only while open, so the draft state starts from the latest track state
 const InstrumentBrowserContent: FC<

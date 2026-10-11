@@ -1,4 +1,3 @@
-import React from "react"
 import { useCreateOrUpdateControlEventsValue } from "../../hooks/control"
 import { GraphAxis } from "./GraphAxis"
 import { LineGraphCanvas } from "./LineGraphCanvas"
@@ -56,4 +55,4 @@ const LineGraph = ({
   )
 }
 
-export default React.memo(LineGraph)
+export default LineGraph

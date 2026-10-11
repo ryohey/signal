@@ -8,7 +8,7 @@ import {
   Label,
   Select,
 } from "@signal-app/ui"
-import React, { type FC } from "react"
+import type { FC } from "react"
 import { ScaleName } from "../../../../components/KeySignatureDialog/ScaleName"
 import { Scale } from "../../../../entities/scale/Scale"
 import { Localized } from "../../../../localize/useLocalization"
@@ -47,11 +47,10 @@ const Column = styled.div`
   flex-direction: column;
 `
 
-const _KeySignatureDialog: FC<KeySignatureDialogProps> = ({
+export const KeySignatureDialog: FC<KeySignatureDialogProps> = ({
   open,
   onOpenChange,
 }) => {
-  "use memo"
   const { keySignature, setKeySignature } = usePianoRoll()
   const onClose = () => onOpenChange(false)
 
@@ -119,5 +118,3 @@ const _KeySignatureDialog: FC<KeySignatureDialogProps> = ({
     </Dialog>
   )
 }
-
-export const KeySignatureDialog = React.memo(_KeySignatureDialog)

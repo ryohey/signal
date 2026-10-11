@@ -266,7 +266,7 @@ function getPoint(e: MouseEvent | React.MouseEvent): Point {
 type VerticalScrollBar_Props = Omit<ScrollBarProps, "isVertical" | "barLength">
 type HorizontalScrollBar_Props = VerticalScrollBar_Props
 
-const VerticalScrollBar_: FC<
+export const VerticalScrollBar: FC<
   React.PropsWithChildren<VerticalScrollBar_Props>
 > = (props) => {
   const ref = useRef<HTMLDivElement>(null)
@@ -276,7 +276,7 @@ const VerticalScrollBar_: FC<
   )
 }
 
-const HorizontalScrollBar_: FC<
+export const HorizontalScrollBar: FC<
   React.PropsWithChildren<HorizontalScrollBar_Props>
 > = (props) => {
   const ref = useRef<HTMLDivElement>(null)
@@ -288,14 +288,3 @@ const HorizontalScrollBar_: FC<
 
 export type VerticalScrollBarProps = Omit<VerticalScrollBar_Props, "size">
 export type HorizontalScrollBarProps = Omit<HorizontalScrollBar_Props, "size">
-
-const areEqual = (
-  props: VerticalScrollBar_Props,
-  nextProps: VerticalScrollBar_Props,
-) =>
-  props.scrollOffset === nextProps.scrollOffset &&
-  props.contentLength === nextProps.contentLength &&
-  props.onScroll === nextProps.onScroll
-
-export const VerticalScrollBar = React.memo(VerticalScrollBar_, areEqual)
-export const HorizontalScrollBar = React.memo(HorizontalScrollBar_, areEqual)

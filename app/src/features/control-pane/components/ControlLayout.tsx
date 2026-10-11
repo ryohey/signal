@@ -66,7 +66,7 @@ const Toolbar = styled.div`
   }
 `
 
-const TabBar: FC<TabBarProps> = React.memo(({ onSelect, selectedMode }) => {
+const TabBar: FC<TabBarProps> = ({ onSelect, selectedMode }) => {
   const { setOpenControlSettingDialog } = useRootView()
   const { controlModes } = useControlPane()
 
@@ -88,7 +88,7 @@ const TabBar: FC<TabBarProps> = React.memo(({ onSelect, selectedMode }) => {
       </TabButtonBase>
     </Toolbar>
   )
-})
+}
 
 const Parent = styled.div`
   width: 100%;
