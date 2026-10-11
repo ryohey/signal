@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
@@ -32,20 +32,9 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
   const selectionGesture = useSelectionGesture()
   const dragScrollGesture = useDragScrollGesture()
 
-  const scrollXMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, 0),
-    [scrollLeft],
-  )
-
-  const scrollYMatrix = useMemo(
-    () => matrixFromTranslation(0, -scrollTop),
-    [scrollTop],
-  )
-
-  const scrollXYMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, -scrollTop),
-    [scrollLeft, scrollTop],
-  )
+  const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
+  const scrollYMatrix = matrixFromTranslation(0, -scrollTop)
+  const scrollXYMatrix = matrixFromTranslation(-scrollLeft, -scrollTop)
 
   const onMouseDown = (e: React.MouseEvent) => {
     switch (e.button) {

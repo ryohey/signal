@@ -1,12 +1,31 @@
 import { HitArea } from "@ryohey/webgl-react"
+import type { ArrangeSelection } from "@signal-app/arrange-editor"
 import type { Rect } from "@signal-app/geometry"
-import { useMemo } from "react"
 import { Selection } from "../../../../components/GLNodes/Selection"
+import type { TickTransform } from "../../../../entities/transform/TickTransform"
 import { getClientPos } from "../../../../helpers/mouseEvent"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
+import type { ArrangeCoordTransform } from "../../entities/ArrangeCoordTransform"
 import { useArrangeTransform } from "../../hooks/useArrangeTransform"
 import { useArrangeView } from "../../hooks/useArrangeView"
 import { useMoveSelectionGesture } from "../../hooks/useMoveSelectionGesture"
+
+const getSelectionRect = (
+  selection: ArrangeSelection,
+  tickTransform: TickTransform,
+  trackTransform: ArrangeCoordTransform,
+): Rect => {
+  const x = tickTransform.getX(selection.fromTick)
+  const right = tickTransform.getX(selection.toTick)
+  const y = trackTransform.getY(selection.fromTrackIndex)
+  const bottom = trackTransform.getY(selection.toTrackIndex)
+  return {
+    x,
+    width: right - x,
+    y,
+    height: bottom - y,
+  }
+}
 
 export const ArrangeViewSelection = ({ zIndex }: { zIndex: number }) => {
   const { selection } = useArrangeView()
@@ -14,21 +33,10 @@ export const ArrangeViewSelection = ({ zIndex }: { zIndex: number }) => {
   const { transform: tickTransform } = useTickScroll()
   const moveSelectionGesture = useMoveSelectionGesture()
 
-  const selectionRect: Rect | null = useMemo(() => {
-    if (selection === null) {
-      return null
-    }
-    const x = tickTransform.getX(selection.fromTick)
-    const right = tickTransform.getX(selection.toTick)
-    const y = trackTransform.getY(selection.fromTrackIndex)
-    const bottom = trackTransform.getY(selection.toTrackIndex)
-    return {
-      x,
-      width: right - x,
-      y,
-      height: bottom - y,
-    }
-  }, [selection, trackTransform, tickTransform])
+  const selectionRect =
+    selection === null
+      ? null
+      : getSelectionRect(selection, tickTransform, trackTransform)
 
   const onMouseDown = (e: MouseEvent) => {
     if (selectionRect === null || e.button !== 0) {
