@@ -24,7 +24,15 @@ export default defineConfig(({ mode }) => {
       {
         name: "rewrite-path",
         configureServer(server) {
-          server.middlewares.use((req, _res, next) => {
+          server.middlewares.use((req, res, next) => {
+            // In production, / serves the static website and the editor is
+            // at /edit. Redirect so that the URL printed by `vite` opens the
+            // editor.
+            if (req.url === "/" || req.url?.startsWith("/?")) {
+              res.writeHead(302, { Location: `/edit${req.url.slice(1)}` })
+              res.end()
+              return
+            }
             if (req.url === "/home") {
               req.url = "/community"
             }
