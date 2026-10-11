@@ -26,9 +26,9 @@ export function useExport() {
 }
 
 // atoms
-const openExportProgressDialogAtom = atom<boolean>(false)
-const progressAtom = atom<number>(0)
-const isCanceledAtom = atom<boolean>(false)
+const openExportProgressDialogAtom = atom(false)
+const progressAtom = atom(0)
+const isCanceledAtom = atom(false)
 
 // actions
 const cancelExportAtom = atom(null, (_get, set) => {

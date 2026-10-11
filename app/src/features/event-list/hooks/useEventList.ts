@@ -3,7 +3,7 @@ import { atomSlice, useAtomSlice } from "jotai-slice"
 
 const eventListSlice = atomSlice({
   state: {
-    open: atom<boolean>(false),
+    open: atom(false),
   },
 })
 

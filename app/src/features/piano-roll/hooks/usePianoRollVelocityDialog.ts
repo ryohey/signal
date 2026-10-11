@@ -18,7 +18,7 @@ export const useBatchUpdateSelectedNotesVelocity = () => {
 
 const pianoRollVelocityDialogSlice = atomSlice({
   state: {
-    open: atom<boolean>(false),
+    open: atom(false),
   },
 })
 

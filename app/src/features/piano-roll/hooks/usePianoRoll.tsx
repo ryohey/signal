@@ -83,9 +83,9 @@ const state = {
   selectedNoteIds: historyAtom(atom<readonly number[]>([])),
   lastNoteDuration: atom<number | null>(null),
   notGhostTrackIds: atom<ReadonlySet<TrackId>>(new Set<TrackId>()),
-  newNoteVelocity: atom<number>(100),
+  newNoteVelocity: atom(100),
   keySignature: atom<KeySignature | null>(null),
-  openTransposeDialog: atom<boolean>(false),
+  openTransposeDialog: atom(false),
   previewingNoteNumbers: atom<ReadonlySet<number>>(new Set<number>()),
   activePane: atom<"notes" | "control" | null>(null),
 }

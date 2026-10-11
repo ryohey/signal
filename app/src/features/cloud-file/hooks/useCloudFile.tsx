@@ -222,10 +222,10 @@ export const useCloudFile = () => {
 }
 
 // atoms
-const isLoadingAtom = atom<boolean>(false)
+const isLoadingAtom = atom(false)
 const selectedColumnAtom = atom<"name" | "date">("date")
 const dateTypeAtom = atom<"created" | "updated">("created")
-const sortAscendingAtom = atom<boolean>(false)
+const sortAscendingAtom = atom(false)
 const filesAtom = atom<CloudSong[]>([])
 
 // derived atom for sorted files

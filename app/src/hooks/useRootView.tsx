@@ -3,16 +3,16 @@ import { atomSlice, useAtomSlice } from "jotai-slice"
 
 const rootViewSlice = atomSlice({
   state: {
-    openHelpDialog: atom<boolean>(false),
-    openSignInDialog: atom<boolean>(false),
-    openCloudFileDialog: atom<boolean>(false),
-    openSettingDialog: atom<boolean>(false),
-    openControlSettingDialog: atom<boolean>(false),
+    openHelpDialog: atom(false),
+    openSignInDialog: atom(false),
+    openCloudFileDialog: atom(false),
+    openSettingDialog: atom(false),
+    openControlSettingDialog: atom(false),
     initializeError: atom<Error | null>(null),
-    openInitializeErrorDialog: atom<boolean>(false),
-    openPublishDialog: atom<boolean>(false),
-    openUserSettingsDialog: atom<boolean>(false),
-    openDeleteAccountDialog: atom<boolean>(false),
+    openInitializeErrorDialog: atom(false),
+    openPublishDialog: atom(false),
+    openUserSettingsDialog: atom(false),
+    openDeleteAccountDialog: atom(false),
   },
 })
 
