@@ -5,7 +5,7 @@ import CloudOutlined from "mdi-react/CloudOutlineIcon"
 import KeyboardArrowDown from "mdi-react/KeyboardArrowDownIcon"
 import { type FC, useState } from "react"
 import { hasFSAccess } from "../../actions/file"
-import { useExport } from "../../features/export/hooks/useExport"
+import { useExportSong } from "../../features/export/hooks/useExport"
 import { useAuth } from "../../hooks/useAuth"
 import { useRootView } from "../../hooks/useRootView"
 import { Localized } from "../../localize/useLocalization"
@@ -17,7 +17,7 @@ import { Tab } from "./Navigation"
 export const FileMenuButton: FC = () => {
   const { authUser: user } = useAuth()
   const { setOpenSignInDialog } = useRootView()
-  const { exportSong } = useExport()
+  const exportSong = useExportSong()
   const theme = useTheme()
   const [isOpen, setOpen] = useState(false)
 

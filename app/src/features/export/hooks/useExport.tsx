@@ -1,51 +1,41 @@
 import type { Song } from "@signal-app/core"
 import { renderAudio } from "@signal-app/player"
 import { useDialog } from "dialog-hooks"
-import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
+import { atom, useStore } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 import { downloadBlob } from "../../../helpers/Downloader"
 import { useSong } from "../../../hooks/useSong"
 import { useStores } from "../../../hooks/useStores"
 import { useLocalization } from "../../../localize/useLocalization"
 import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
 
-export function useExport() {
-  "use no memo"
-  return {
-    get openExportProgressDialog() {
-      return useAtomValue(openExportProgressDialogAtom)
-    },
-    get progress() {
-      return useAtomValue(progressAtom)
-    },
-    get exportSong() {
-      return useExportSong()
-    },
-    setOpenExportProgressDialog: useSetAtom(openExportProgressDialogAtom),
-    cancelExport: useSetAtom(cancelExportAtom),
-  }
-}
-
-// atoms
-const openExportProgressDialogAtom = atom(false)
-const progressAtom = atom(0)
+// private: read by the running export to stop rendering
 const isCanceledAtom = atom(false)
 
-// actions
-const cancelExportAtom = atom(null, (_get, set) => {
-  set(isCanceledAtom, true)
+const exportSlice = atomSlice({
+  state: {
+    openExportProgressDialog: atom(false),
+    progress: atom(0),
+  },
+  actions: {
+    cancelExport: atom(null, (_get, set) => {
+      set(isCanceledAtom, true)
+    }),
+  },
 })
+
+export const useExport = () => useAtomSlice(exportSlice)
 
 const waitForAnimationFrame = () =>
   new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
 
-const useExportSong = () => {
+export const useExportSong = () => {
   const { synth } = useStores()
   const { updateEndOfSong, getSong, timebase } = useSong()
   const localized = useLocalization()
   const dialog = useDialog()
-  const setOpenDialog = useSetAtom(openExportProgressDialogAtom)
-  const setProgress = useSetAtom(progressAtom)
-  const setCanceled = useSetAtom(isCanceledAtom)
+  const { setOpenExportProgressDialog: setOpenDialog, setProgress } =
+    useExport()
   const store = useStore()
 
   return async (format: "WAV" | "MP3") => {
@@ -67,7 +57,7 @@ const useExportSong = () => {
 
     const sampleRate = 44100
 
-    setCanceled(false)
+    store.set(isCanceledAtom, false)
     setOpenDialog(true)
     setProgress(0)
 

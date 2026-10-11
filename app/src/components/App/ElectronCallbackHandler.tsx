@@ -11,7 +11,7 @@ import type { FirebaseCredential } from "../../../../electron/src/FirebaseCreden
 import { useSetSong } from "../../actions"
 import { songFromArrayBuffer } from "../../actions/file"
 import { useCloudFile } from "../../features/cloud-file/hooks/useCloudFile"
-import { useExport } from "../../features/export/hooks/useExport"
+import { useExportSong } from "../../features/export/hooks/useExport"
 import { auth } from "../.././firebase/firebase"
 import { useAuth } from "../../hooks/useAuth"
 import { useHistory } from "../../hooks/useHistory"
@@ -32,7 +32,7 @@ export const ElectronCallbackHandler: FC = () => {
   const toast = useToast()
   const { undo, redo } = useHistory()
   const setSong = useSetSong()
-  const { exportSong } = useExport()
+  const exportSong = useExportSong()
 
   const saveFileAs = async () => {
     try {
