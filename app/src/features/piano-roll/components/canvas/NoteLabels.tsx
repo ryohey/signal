@@ -2,7 +2,7 @@ import { useTheme } from "@emotion/react"
 import { GLNode, useRenderer, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import Color from "color"
-import { type FC, useEffect, useMemo, useState } from "react"
+import { type FC, useEffect, useState } from "react"
 import fontAtlas from "../../../../assets/font-atlas.png"
 import { colorToVec4 } from "../../../../gl/color"
 import { type INoteLabelData, NoteLabelShader } from "./shaders/NoteLabelShader"
@@ -38,17 +38,10 @@ export const NoteLabels: FC<NoteLabelProps> = ({ rects, zIndex = 0 }) => {
   }, [renderer.gl])
 
   const theme = useTheme()
-  const color = useMemo(
-    () => colorToVec4(Color(theme.onSurfaceColor)),
-    [theme.onSurfaceColor],
-  )
-  const selectedColor = useMemo(
-    () =>
-      theme.isLightContent
-        ? colorToVec4(Color(theme.backgroundColor))
-        : colorToVec4(Color(theme.textColor)),
-    [theme.textColor, theme.backgroundColor, theme.isLightContent],
-  )
+  const color = colorToVec4(Color(theme.onSurfaceColor))
+  const selectedColor = theme.isLightContent
+    ? colorToVec4(Color(theme.backgroundColor))
+    : colorToVec4(Color(theme.textColor))
 
   if (!texture) {
     return null

@@ -1,7 +1,7 @@
-import { useTheme } from "@emotion/react"
+import { type Theme, useTheme } from "@emotion/react"
 import { GLFallback } from "@ryohey/webgl-react"
 import Color from "color"
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { Layout } from "../../../../Constants"
 import { KeySignature } from "../../../../entities/scale/KeySignature"
 import { colorToVec4 } from "../../../../gl/color"
@@ -14,6 +14,40 @@ import { LegacyLines } from "./lagacy/LegacyLines"
 function keySignatureToConditions(keySignature: KeySignature) {
   const intervals = KeySignature.getIntervals(keySignature)
   return new Array(12).fill(false).map((_, i) => intervals.includes(i % 12))
+}
+
+function getLaneColors(theme: Theme, keySignature: KeySignature | null) {
+  const whiteLaneColor = colorToVec4(
+    Color(theme.pianoWhiteKeyLaneColor),
+  ) as number[]
+
+  const blackLaneColor = colorToVec4(
+    Color(theme.pianoBlackKeyLaneColor),
+  ) as number[]
+
+  if (keySignature === null) {
+    return Float32Array.from(
+      Array(12)
+        .fill(0)
+        .flatMap((_, i) =>
+          KeySignature.getIntervals({ scale: "major", key: 0 }).includes(i)
+            ? whiteLaneColor
+            : blackLaneColor,
+        ),
+    )
+  }
+
+  const highlightedKeys = keySignatureToConditions(keySignature)
+
+  const highlightedLaneColor = colorToVec4(
+    Color(theme.pianoHighlightedLaneColor),
+  ) as number[]
+
+  const laneColors = highlightedKeys.map((isHighlighted) =>
+    isHighlighted ? highlightedLaneColor : whiteLaneColor,
+  )
+
+  return Float32Array.from(laneColors.flat())
 }
 
 export interface LinesProps {
@@ -31,49 +65,11 @@ const _Lines: FC<{ zIndex: number }> = ({ zIndex }) => {
   const { canvasWidth } = useTickScroll()
   const { scrollTop, canvasHeight, scaleY } = useKeyScroll()
 
-  const laneColors = useMemo(() => {
-    const whiteLaneColor = colorToVec4(
-      Color(theme.pianoWhiteKeyLaneColor),
-    ) as number[]
+  const laneColors = getLaneColors(theme, keySignature)
 
-    const blackLaneColor = colorToVec4(
-      Color(theme.pianoBlackKeyLaneColor),
-    ) as number[]
+  const color = colorToVec4(Color(theme.pianoLaneEdgeColor))
 
-    if (keySignature === null) {
-      return Float32Array.from(
-        Array(12)
-          .fill(0)
-          .flatMap((_, i) =>
-            KeySignature.getIntervals({ scale: "major", key: 0 }).includes(i)
-              ? whiteLaneColor
-              : blackLaneColor,
-          ),
-      )
-    }
-
-    const highlightedKeys = keySignatureToConditions(keySignature)
-
-    const highlightedLaneColor = colorToVec4(
-      Color(theme.pianoHighlightedLaneColor),
-    ) as number[]
-
-    const laneColors = highlightedKeys.map((isHighlighted) =>
-      isHighlighted ? highlightedLaneColor : whiteLaneColor,
-    )
-
-    return Float32Array.from(laneColors.flat())
-  }, [theme, keySignature])
-
-  const color = useMemo(
-    () => colorToVec4(Color(theme.pianoLaneEdgeColor)),
-    [theme],
-  )
-
-  const hightlightedColor = useMemo(
-    () => colorToVec4(Color(theme.editorGridColor)),
-    [theme],
-  )
+  const hightlightedColor = colorToVec4(Color(theme.editorGridColor))
 
   return (
     <HorizontalGrid

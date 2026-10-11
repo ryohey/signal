@@ -1,5 +1,5 @@
 import { GLFallback, HitArea } from "@ryohey/webgl-react"
-import React, { type FC, useMemo } from "react"
+import React, { type FC } from "react"
 import { useSettings } from "../../../setting/hooks/useSettings"
 import { useAddNoteToSelectionGesture } from "../../gestures/useAddNoteToSelectionGesture"
 import {
@@ -165,33 +165,24 @@ const NoteHitArea = React.memo(
     onMouseMove?: (e: MouseEvent, item: PianoNoteItem) => void
   }) => {
     const edgeSize = Math.min(note.width / 3, 8)
-    const leftEdgeBounds = useMemo(
-      () => ({
-        x: note.x,
-        y: note.y,
-        width: edgeSize,
-        height: note.height,
-      }),
-      [note.x, note.y, note.height, edgeSize],
-    )
-    const rightEdgeBounds = useMemo(
-      () => ({
-        x: note.x + note.width - edgeSize,
-        y: note.y,
-        width: edgeSize,
-        height: note.height,
-      }),
-      [note.x, note.y, note.width, note.height, edgeSize],
-    )
-    const centerBounds = useMemo(
-      () => ({
-        x: note.x + edgeSize,
-        y: note.y,
-        width: note.width - edgeSize * 2,
-        height: note.height,
-      }),
-      [note.x, note.y, note.width, note.height, edgeSize],
-    )
+    const leftEdgeBounds = {
+      x: note.x,
+      y: note.y,
+      width: edgeSize,
+      height: note.height,
+    }
+    const rightEdgeBounds = {
+      x: note.x + note.width - edgeSize,
+      y: note.y,
+      width: edgeSize,
+      height: note.height,
+    }
+    const centerBounds = {
+      x: note.x + edgeSize,
+      y: note.y,
+      width: note.width - edgeSize * 2,
+      height: note.height,
+    }
     const onMouseDownLeft = (e: MouseEvent) => onMouseDown(e, note, "left")
     const onMouseDownCenter = (e: MouseEvent) => onMouseDown(e, note, "center")
     const onMouseDownRight = (e: MouseEvent) => onMouseDown(e, note, "right")

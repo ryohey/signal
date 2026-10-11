@@ -2,7 +2,7 @@ import { useTheme } from "@emotion/react"
 import styled from "@emotion/styled"
 import { Point } from "@signal-app/geometry"
 import Color from "color"
-import React, { type FC, useMemo } from "react"
+import React, { type FC } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import { KeySignature } from "../../../entities/scale/KeySignature"
@@ -239,13 +239,10 @@ const DrumKeyLabel: FC<{
   name: string
 }> = ({ noteNumber, name }) => {
   const { transform } = useKeyScroll()
-  const style = useMemo(
-    () => ({
-      top: transform.getY(noteNumber),
-      height: transform.pixelsPerKey,
-    }),
-    [noteNumber, transform],
-  )
+  const style = {
+    top: transform.getY(noteNumber),
+    height: transform.pixelsPerKey,
+  }
 
   return (
     <DrumKeyLabelBody style={style} data-highlighted={noteNumber % 12 === 0}>
@@ -259,7 +256,7 @@ const DrumKeys: FC<{ width: number; keyNames: Map<number, string> }> = ({
   keyNames,
 }) => {
   const drumKeyNames = Array.from(keyNames.entries())
-  const style = useMemo(() => ({ width: width - 1 }), [width])
+  const style = { width: width - 1 }
 
   return (
     <DrumKeysContainer style={style}>
@@ -364,20 +361,14 @@ const _PianoKeys: FC<PianoKeysProps> = ({ width }) => {
     })
   }
 
-  const style: React.CSSProperties = useMemo(
-    () => ({ width, height: keyHeight * numberOfKeys }),
-    [width, keyHeight, numberOfKeys],
-  )
+  const style: React.CSSProperties = { width, height: keyHeight * numberOfKeys }
 
-  const canvasStyle: React.CSSProperties = useMemo(
-    () => ({
-      position: "absolute",
-      top: 0,
-      left: keyNames ? Layout.drumKeysWidth : 0,
-      pointerEvents: "none",
-    }),
-    [keyNames],
-  )
+  const canvasStyle: React.CSSProperties = {
+    position: "absolute",
+    top: 0,
+    left: keyNames ? Layout.drumKeysWidth : 0,
+    pointerEvents: "none",
+  }
 
   return (
     <>

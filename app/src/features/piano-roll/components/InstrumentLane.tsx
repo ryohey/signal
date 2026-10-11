@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import { Positioned } from "@signal-app/ui"
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useProgramChangeEvents } from "../hooks/useEventView"
 import { InstrumentMark } from "./InstrumentMark"
@@ -19,12 +19,9 @@ export const InstrumentLane: FC<InstrumentLaneProps> = ({ width }) => {
   const { scrollLeft, transform } = useTickScroll()
   const programChangeEvents = useProgramChangeEvents()
 
-  const style = useMemo(
-    () => ({
-      width,
-    }),
-    [width],
-  )
+  const style = {
+    width,
+  }
 
   return (
     <Container style={style}>

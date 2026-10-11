@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
-import { type FC, type MouseEventHandler, useEffect, useMemo } from "react"
+import { type FC, type MouseEventHandler, useEffect } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
@@ -62,27 +62,15 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
     setCanvasHeight(height)
   }, [height, setCanvasHeight])
 
-  const scrollXMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, 0),
-    [scrollLeft],
-  )
+  const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
 
-  const scrollYMatrix = useMemo(
-    () => matrixFromTranslation(0, -scrollTop),
-    [scrollTop],
-  )
+  const scrollYMatrix = matrixFromTranslation(0, -scrollTop)
 
-  const scrollXYMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, -scrollTop),
-    [scrollLeft, scrollTop],
-  )
+  const scrollXYMatrix = matrixFromTranslation(-scrollLeft, -scrollTop)
 
-  const style = useMemo(
-    () => ({
-      backgroundColor: theme.editorBackgroundColor,
-    }),
-    [theme],
-  )
+  const style = {
+    backgroundColor: theme.editorBackgroundColor,
+  }
 
   return (
     <>

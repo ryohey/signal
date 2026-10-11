@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import type { TrackEventOf } from "@signal-app/core"
 import type { ProgramChangeEvent } from "midifile-ts"
-import { type FC, useMemo, useState } from "react"
+import { type FC, useState } from "react"
 import type { TickTransform } from "../../../entities/transform/TickTransform"
 import { observeDrag2 } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -40,11 +40,9 @@ export const InstrumentMark: FC<{
   event: TrackEventOf<ProgramChangeEvent>
   transform: TickTransform
 }> = ({ event, transform }) => {
-  const style = useMemo(() => {
-    return {
-      left: transform.getX(event.tick),
-    }
-  }, [transform, event.tick])
+  const style = {
+    left: transform.getX(event.tick),
+  }
   const [isOpenInstrumentBrowser, setIsOpenInstrumentBrowser] = useState(false)
   const { selectedTrackId } = usePianoRoll()
   const { removeEvents, updateEvent } = useTrack(selectedTrackId)
