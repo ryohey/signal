@@ -1,5 +1,4 @@
 import styled from "@emotion/styled"
-import { Positioned } from "@signal-app/ui"
 import type { FC } from "react"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useProgramChangeEvents } from "../hooks/useEventView"
@@ -25,11 +24,11 @@ export const InstrumentLane: FC<InstrumentLaneProps> = ({ width }) => {
         width,
       }}
     >
-      <Positioned left={-scrollLeft}>
+      <div style={{ position: "absolute", left: -scrollLeft }}>
         {programChangeEvents.map((e) => (
           <InstrumentMark key={e.id} event={e} transform={transform} />
         ))}
-      </Positioned>
+      </div>
     </Container>
   )
 }

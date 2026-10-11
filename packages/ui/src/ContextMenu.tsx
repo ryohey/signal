@@ -3,7 +3,6 @@ import { FocusScope } from "@radix-ui/react-focus-scope"
 import { type FC, type ReactNode, useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { MenuContextProvider } from "./Menu"
-import { Positioned } from "./Positioned"
 
 export const ContextMenuHotKey = styled.div`
   font-size: 0.9em;
@@ -21,7 +20,8 @@ const Wrapper = styled.div`
   bottom: 0;
 `
 
-const Content = styled(Positioned)`
+const Content = styled.div`
+  position: absolute;
   background: var(--color-background-secondary);
   border-radius: 0.5rem;
   box-shadow: 0 1rem 3rem var(--color-shadow);
@@ -95,7 +95,7 @@ export const ContextMenu: FC<ContextMenuProps> = ({
   return createPortal(
     <Wrapper onClick={handleClose}>
       <FocusScope>
-        <Content left={fixedX} top={fixedY} onClick={onClickContent}>
+        <Content style={{ left: fixedX, top: fixedY }} onClick={onClickContent}>
           <MenuContextProvider value={contextValue}>
             <List ref={listRef}>{children}</List>
           </MenuContextProvider>
