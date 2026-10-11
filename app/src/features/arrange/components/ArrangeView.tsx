@@ -146,12 +146,17 @@ export const ArrangeView: FC = () => {
       const scaleFactor = isTouchPadEvent(e.nativeEvent) ? 0.01 : -0.01
       const scaleXDelta = clamp(e.deltaY * scaleFactor, -0.15, 0.15) // prevent acceleration to zoom too fast
       scaleAroundPointX(scaleXDelta, e.nativeEvent.offsetX)
+    } else if (e.shiftKey) {
+      // horizontal scroll; some browsers report Shift + wheel as deltaY
+      const deltaX = e.deltaX !== 0 ? e.deltaX : e.deltaY
+      setScrollLeftInPixels((prev) => prev + deltaX)
     } else {
+      // scrolling
       const scaleFactor = isTouchPadEvent(e.nativeEvent)
         ? 1
         : 20 * transform.pixelsPerKey * WHEEL_SCROLL_RATE
-      const deltaY = e.deltaY * scaleFactor
-      scrollBy(-e.deltaX, -deltaY)
+      setScrollLeftInPixels((prev) => prev + e.deltaX)
+      setScrollTop((prev) => prev + e.deltaY * scaleFactor)
     }
   }
 
