@@ -52,7 +52,6 @@
     "mobx-react-lite": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-helmet-async": "catalog:",
     "react-share": "catalog:",
     "use-l10n": "catalog:",
     "wouter": "catalog:"

@@ -6,7 +6,6 @@ import {
   ToastProvider,
 } from "dialog-hooks"
 import React from "react"
-import { HelmetProvider } from "react-helmet-async"
 import { ArrangeViewProvider } from "../../features/arrange/hooks/useArrangeView"
 import { MIDIDeviceProvider } from "../../features/midi-device/hooks/useMIDIDevice"
 import { PianoRollProvider } from "../../features/piano-roll/context/PianoRollProvider"
@@ -31,35 +30,33 @@ export function App() {
     <React.StrictMode>
       <StoreContext.Provider value={rootStore}>
         <ThemeProvider>
-          <HelmetProvider>
-            <ToastProvider component={Toast}>
-              <PromptProvider component={PromptDialog}>
-                <DialogProvider component={ActionDialog}>
-                  <ProgressProvider component={ProgressDialog}>
-                    <LocalizationProvider>
-                      <AuthProvider>
-                        <MIDIDeviceProvider>
-                          <TrackMuteProvider>
-                            <PianoRollProvider>
-                              <ArrangeViewProvider>
-                                <TempoEditorProvider>
-                                  <GlobalCSS />
-                                  {isRunningInElectron() && (
-                                    <ElectronCallbackHandler />
-                                  )}
-                                  <RootView />
-                                </TempoEditorProvider>
-                              </ArrangeViewProvider>
-                            </PianoRollProvider>
-                          </TrackMuteProvider>
-                        </MIDIDeviceProvider>
-                      </AuthProvider>
-                    </LocalizationProvider>
-                  </ProgressProvider>
-                </DialogProvider>
-              </PromptProvider>
-            </ToastProvider>
-          </HelmetProvider>
+          <ToastProvider component={Toast}>
+            <PromptProvider component={PromptDialog}>
+              <DialogProvider component={ActionDialog}>
+                <ProgressProvider component={ProgressDialog}>
+                  <LocalizationProvider>
+                    <AuthProvider>
+                      <MIDIDeviceProvider>
+                        <TrackMuteProvider>
+                          <PianoRollProvider>
+                            <ArrangeViewProvider>
+                              <TempoEditorProvider>
+                                <GlobalCSS />
+                                {isRunningInElectron() && (
+                                  <ElectronCallbackHandler />
+                                )}
+                                <RootView />
+                              </TempoEditorProvider>
+                            </ArrangeViewProvider>
+                          </PianoRollProvider>
+                        </TrackMuteProvider>
+                      </MIDIDeviceProvider>
+                    </AuthProvider>
+                  </LocalizationProvider>
+                </ProgressProvider>
+              </DialogProvider>
+            </PromptProvider>
+          </ToastProvider>
         </ThemeProvider>
       </StoreContext.Provider>
     </React.StrictMode>
