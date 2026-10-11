@@ -6,6 +6,7 @@ import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
 import { useCreateSelectionGesture } from "../../hooks/useCreateSelectionGesture"
+import { useDragScrollGesture } from "../../hooks/useDragScrollGesture"
 import { usePencilGesture } from "../../hooks/usePencilGesture"
 import { useTempoEditor } from "../../hooks/useTempoEditor"
 import { useTempoTransform } from "../../hooks/useTempoTransform"
@@ -33,6 +34,7 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   const cursorX = useCursorX()
   const pencilGesture = usePencilGesture()
   const createSelectionGesture = useCreateSelectionGesture()
+  const dragScrollGesture = useDragScrollGesture()
 
   const scrollLeft = Math.floor(_scrollLeft)
 
@@ -45,12 +47,16 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
     mouseMode === "pencil" ? pencilGesture : createSelectionGesture
 
   const onMouseDownGraph = (e: React.MouseEvent) => {
-    if (e.button !== 0) {
-      return
+    switch (e.button) {
+      case 0:
+        currentGesture(e.nativeEvent, getLocal(e.nativeEvent), transform)
+        break
+      case 1:
+        dragScrollGesture(e.nativeEvent)
+        break
+      default:
+        break
     }
-
-    const local = getLocal(e.nativeEvent)
-    currentGesture(e.nativeEvent, local, transform)
   }
 
   const scrollXMatrix = useMemo(
