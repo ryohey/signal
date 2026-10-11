@@ -66,4 +66,4 @@ const state = {
   ),
 }
 
-const trackScrollSlice = atomSlice({ state })
+export const trackScrollSlice = atomSlice({ state })
