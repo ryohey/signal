@@ -96,6 +96,7 @@ const areEqual = (
 ) =>
   props.scrollOffset === nextProps.scrollOffset &&
   props.contentLength === nextProps.contentLength &&
+  props.viewportLength === nextProps.viewportLength &&
   props.onScroll === nextProps.onScroll &&
   props.onClickScaleDown === nextProps.onClickScaleDown &&
   props.onClickScaleReset === nextProps.onClickScaleReset &&

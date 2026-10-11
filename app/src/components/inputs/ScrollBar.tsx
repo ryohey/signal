@@ -22,6 +22,8 @@ export interface ScrollBarProps {
   children?: React.ReactNode
   isVertical: boolean
   barLength: number
+  // Length of the visible area; defaults to barLength
+  viewportLength?: number
   scrollOffset?: number
   contentLength?: number
   onScroll?: (scroll: number) => void
@@ -97,6 +99,7 @@ const _ScrollBar: React.ForwardRefRenderFunction<
   {
     isVertical,
     barLength,
+    viewportLength = barLength,
     scrollOffset = 50,
     contentLength = 1000,
     onScroll,
@@ -106,9 +109,9 @@ const _ScrollBar: React.ForwardRefRenderFunction<
 ) => {
   "use memo"
   const buttonLength = BUTTON_SIZE
-  const maxOffset = contentLength - barLength
+  const maxOffset = contentLength - viewportLength
   const maxLength = barLength - buttonLength * 2
-  const valueRatio = normalize(barLength / contentLength)
+  const valueRatio = normalize(viewportLength / contentLength)
   const thumbLength = Math.max(MIN_THUMB_LENGTH, maxLength * valueRatio)
   const disabled = maxOffset <= 0
 

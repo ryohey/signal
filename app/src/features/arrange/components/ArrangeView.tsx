@@ -237,6 +237,7 @@ export const ArrangeView: FC = () => {
           <HorizontalScaleScrollBar
             scrollOffset={scrollLeft}
             contentLength={contentWidth}
+            viewportLength={containerWidth}
             onScroll={setScrollLeft}
             onClickScaleUp={onClickScaleUpHorizontal}
             onClickScaleDown={onClickScaleDownHorizontal}

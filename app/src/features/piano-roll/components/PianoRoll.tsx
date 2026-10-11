@@ -53,6 +53,7 @@ const PianoRollWrapper: FC = () => {
     setAutoScroll,
     setScrollLeftInPixels,
     setScaleX,
+    canvasWidth,
   } = useTickScroll()
   const keyboardShortcutProps = usePianoNotesKeyboardShortcut()
 
@@ -152,6 +153,7 @@ const PianoRollWrapper: FC = () => {
       <HorizontalScaleScrollBar
         scrollOffset={scrollLeft}
         contentLength={contentWidth}
+        viewportLength={canvasWidth}
         onScroll={(v: number) => {
           setScrollLeftInPixels(v)
           setAutoScroll(false)
