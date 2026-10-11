@@ -92,21 +92,16 @@ const Container = styled.div`
   }
 `
 
-const _ScrollBar: React.ForwardRefRenderFunction<
-  HTMLDivElement,
-  ScrollBarProps
-> = (
-  {
-    isVertical,
-    barLength,
-    viewportLength = barLength,
-    scrollOffset = 50,
-    contentLength = 1000,
-    onScroll,
-    children,
-  },
+export const ScrollBar = ({
+  isVertical,
+  barLength,
+  viewportLength = barLength,
+  scrollOffset = 50,
+  contentLength = 1000,
+  onScroll,
+  children,
   ref,
-) => {
+}: ScrollBarProps & { ref?: React.Ref<HTMLDivElement> }) => {
   "use memo"
   const buttonLength = BUTTON_SIZE
   const maxOffset = contentLength - viewportLength
@@ -260,8 +255,6 @@ const _ScrollBar: React.ForwardRefRenderFunction<
     </Container>
   )
 }
-
-export const ScrollBar = React.forwardRef(_ScrollBar)
 
 function getPoint(e: MouseEvent | React.MouseEvent): Point {
   return {
