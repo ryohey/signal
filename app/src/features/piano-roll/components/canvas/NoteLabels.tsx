@@ -1,10 +1,11 @@
 import { useTheme } from "@emotion/react"
-import { GLNode, useRenderer, useTransform } from "@ryohey/webgl-react"
+import { GLNode, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import Color from "color"
-import { type FC, useEffect, useState } from "react"
+import type { FC } from "react"
 import fontAtlas from "../../../../assets/font-atlas.png"
 import { colorToVec4 } from "../../../../gl/color"
+import { useTexture } from "../../hooks/useTexture"
 import { type INoteLabelData, NoteLabelShader } from "./shaders/NoteLabelShader"
 
 export interface NoteLabelProps {
@@ -13,39 +14,8 @@ export interface NoteLabelProps {
 }
 
 export const NoteLabels: FC<NoteLabelProps> = ({ rects, zIndex = 0 }) => {
-  const renderer = useRenderer()
-  const [texture, setTexture] = useState<WebGLTexture | null>(null)
+  const texture = useTexture(fontAtlas)
   const projectionMatrix = useTransform()
-
-  useEffect(() => {
-    const gl = renderer.gl
-
-    if (!(gl instanceof WebGL2RenderingContext)) {
-      return
-    }
-
-    // The texture loads asynchronously, so keep it in the effect scope for
-    // cleanup and delete it on arrival if the effect is already disposed.
-    let loadedTexture: WebGLTexture | null = null
-    let disposed = false
-
-    createTexture(gl, fontAtlas).then((texture) => {
-      if (disposed) {
-        gl.deleteTexture(texture)
-        return
-      }
-      loadedTexture = texture
-      setTexture(texture)
-    })
-
-    return () => {
-      disposed = true
-      if (loadedTexture) {
-        gl.deleteTexture(loadedTexture)
-      }
-      setTexture(null)
-    }
-  }, [renderer.gl])
 
   const theme = useTheme()
   const color = colorToVec4(Color(theme.onSurfaceColor))
@@ -70,26 +40,4 @@ export const NoteLabels: FC<NoteLabelProps> = ({ rects, zIndex = 0 }) => {
       }}
     />
   )
-}
-
-async function createTexture(gl: WebGL2RenderingContext, src: string) {
-  const image = new Image()
-  image.src = src
-  await image.decode()
-
-  const texture = gl.createTexture()
-  if (!texture) {
-    throw new Error("Failed to create texture")
-  }
-
-  gl.bindTexture(gl.TEXTURE_2D, texture)
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
-  gl.generateMipmap(gl.TEXTURE_2D)
-  gl.texParameteri(
-    gl.TEXTURE_2D,
-    gl.TEXTURE_MIN_FILTER,
-    gl.LINEAR_MIPMAP_LINEAR,
-  )
-
-  return texture
 }
