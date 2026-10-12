@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type FC,
-  type ReactNode,
-  useContext,
-  useState,
-} from "react"
+import { createContext, type FC, type ReactNode, use, useState } from "react"
 
 export const PromptProvider: FC<{
   children: ReactNode
@@ -41,7 +35,7 @@ export const PromptContext = createContext<{
 }>(null as never)
 
 export const usePrompt = () => {
-  const { setPrompt } = useContext(PromptContext)
+  const { setPrompt } = use(PromptContext)
 
   return {
     async show(options: PromptOptions): Promise<string | null> {

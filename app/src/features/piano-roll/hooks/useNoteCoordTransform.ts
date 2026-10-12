@@ -1,7 +1,7 @@
 import type { Point } from "@signal-app/geometry"
 import { atom } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { useContext } from "react"
+import { use } from "react"
 import { tickScrollSlice } from "../../../hooks/useTickScroll"
 import { NoteCoordTransform } from "../entities/NoteCoordTransform"
 import { keyScrollSlice } from "./useKeyScroll"
@@ -36,6 +36,6 @@ const noteCoordTransformSlice = atomSlice({
 // Bound to the tick scroll scope like usePianoRollTickScroll, because some
 // callers (e.g. keyboard shortcuts) are outside PianoRollScope.
 export function useNoteCoordTransform() {
-  const { tickScrollScope } = useContext(PianoRollStoreContext)
+  const { tickScrollScope } = use(PianoRollStoreContext)
   return useAtomSlice(noteCoordTransformSlice, { store: tickScrollScope })
 }

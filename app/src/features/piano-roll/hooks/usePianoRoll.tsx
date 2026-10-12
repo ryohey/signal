@@ -3,7 +3,7 @@ import { atom } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { atomEffect } from "jotai-effect"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 import type { KeySignature } from "../../../entities/scale/KeySignature"
 import { addedSet, deletedSet } from "../../../helpers/set"
 import { historyAtom } from "../../../hooks/historyAtom"
@@ -25,7 +25,7 @@ type PianoRollStore = {
 export const PianoRollStoreContext = createContext<PianoRollStore>(null!)
 
 export function PianoRollScope({ children }: { children: React.ReactNode }) {
-  const { quantizerScope, tickScrollScope, beatsScope } = useContext(
+  const { quantizerScope, tickScrollScope, beatsScope } = use(
     PianoRollStoreContext,
   )
   return (
@@ -67,12 +67,12 @@ export function usePianoRollGhostTrackIds() {
 }
 
 export function usePianoRollTickScroll() {
-  const { tickScrollScope } = useContext(PianoRollStoreContext)
+  const { tickScrollScope } = use(PianoRollStoreContext)
   return useTickScroll(tickScrollScope)
 }
 
 export function usePianoRollQuantizer() {
-  const { quantizerScope } = useContext(PianoRollStoreContext)
+  const { quantizerScope } = use(PianoRollStoreContext)
   return useQuantizer(quantizerScope)
 }
 

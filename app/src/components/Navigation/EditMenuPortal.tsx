@@ -2,7 +2,7 @@ import {
   createContext,
   type FC,
   type ReactNode,
-  useContext,
+  use,
   useEffect,
   useId,
   useState,
@@ -23,7 +23,7 @@ const EditMenuChildrenContext =
   createContext<EditMenuChildrenContextValue | null>(null)
 
 const useEditMenuChildrenContext = () => {
-  const context = useContext(EditMenuChildrenContext)
+  const context = use(EditMenuChildrenContext)
 
   if (context === null) {
     throw new Error(

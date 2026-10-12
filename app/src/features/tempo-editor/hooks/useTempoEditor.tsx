@@ -2,7 +2,7 @@ import type { TempoEditor } from "@signal-app/tempo-editor"
 import { atom } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
 import { QuantizerProvider } from "../../../hooks/useQuantizer"
@@ -21,7 +21,7 @@ export const TempoEditorStoreContext = createContext<TempoEditorStore>(null!)
 export const TempoEditorContext = createContext<TempoEditor>(null!)
 
 export function TempoEditorScope({ children }: { children: React.ReactNode }) {
-  const { tickScrollScope, quantizerScope, beatsScope } = useContext(
+  const { tickScrollScope, quantizerScope, beatsScope } = use(
     TempoEditorStoreContext,
   )
 
@@ -35,12 +35,12 @@ export function TempoEditorScope({ children }: { children: React.ReactNode }) {
 }
 
 export function useTempoTickScroll() {
-  const { tickScrollScope } = useContext(TempoEditorStoreContext)
+  const { tickScrollScope } = use(TempoEditorStoreContext)
   return useTickScroll(tickScrollScope)
 }
 
 export function useTempoEditorService() {
-  return useContext(TempoEditorContext)
+  return use(TempoEditorContext)
 }
 
 const state = {

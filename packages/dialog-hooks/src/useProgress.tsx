@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type FC,
-  type ReactNode,
-  useContext,
-  useState,
-} from "react"
+import { createContext, type FC, type ReactNode, use, useState } from "react"
 
 export interface ProgressMessage {
   message: string
@@ -49,7 +43,7 @@ export const ProgressProvider: FC<{
 }
 
 export const useProgress = () => {
-  const { addMessage } = useContext(ProgressContext)
+  const { addMessage } = use(ProgressContext)
 
   return {
     show(message: string) {

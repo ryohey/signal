@@ -10,12 +10,7 @@ import {
   Trigger,
 } from "@radix-ui/react-dropdown-menu"
 import { FocusScope } from "@radix-ui/react-focus-scope"
-import React, {
-  type FC,
-  type PropsWithChildren,
-  useContext,
-  useRef,
-} from "react"
+import React, { type FC, type PropsWithChildren, use, useRef } from "react"
 
 export type MenuProps = PropsWithChildren<{
   open?: boolean
@@ -30,7 +25,7 @@ export interface MenuContextValue {
 const MenuContext = React.createContext<MenuContextValue | undefined>(undefined)
 export const MenuContextProvider = MenuContext
 
-export const useMenuContext = () => useContext(MenuContext)
+export const useMenuContext = () => use(MenuContext)
 
 const StyledContent = styled(Content)`
   min-width: 8rem;

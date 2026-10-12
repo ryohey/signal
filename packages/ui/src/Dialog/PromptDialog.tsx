@@ -1,12 +1,12 @@
 import { PromptContext, type PromptProps } from "dialog-hooks"
-import { type FC, useContext, useState } from "react"
+import { type FC, use, useState } from "react"
 import { Button } from "../Button"
 import { TextField } from "../TextField"
 import { Dialog, DialogActions, DialogContent, DialogTitle } from "./Dialog"
 
 export const PromptDialog: FC<PromptProps> = (props) => {
   const [input, setInput] = useState(props.initialText ?? "")
-  const { setPrompt } = useContext(PromptContext)
+  const { setPrompt } = use(PromptContext)
 
   const close = () => {
     setPrompt(null)

@@ -2,7 +2,7 @@ import type { ArrangeSelection } from "@signal-app/arrange-editor"
 import { atom, useStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider, createBeatsScope } from "../../../hooks/useBeats"
 import {
@@ -51,7 +51,7 @@ export function ArrangeViewProvider({
 }
 
 export function ArrangeViewScope({ children }: { children: React.ReactNode }) {
-  const { tickScrollScope, quantizerScope, beatsScope } = useContext(
+  const { tickScrollScope, quantizerScope, beatsScope } = use(
     ArrangeViewStoreContext,
   )
 
@@ -75,7 +75,7 @@ export function useArrangeSelectedTrackId() {
 }
 
 export const useArrangeTickScroll = () => {
-  const { tickScrollScope } = useContext(ArrangeViewStoreContext)
+  const { tickScrollScope } = use(ArrangeViewStoreContext)
   return useTickScroll(tickScrollScope)
 }
 

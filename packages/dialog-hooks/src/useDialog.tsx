@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type FC,
-  type ReactNode,
-  useContext,
-  useState,
-} from "react"
+import { createContext, type FC, type ReactNode, use, useState } from "react"
 
 type KeyType = string | number | symbol | boolean
 
@@ -48,7 +42,7 @@ export const DialogContext = createContext<{
 }>(null as never)
 
 export const useDialog = () => {
-  const { setDialog } = useContext(DialogContext)
+  const { setDialog } = use(DialogContext)
 
   return {
     async show<Keys extends KeyType>(
