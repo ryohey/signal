@@ -17,7 +17,7 @@
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "noImplicitAny": true,
-    "lib": ["es2019", "ES2023.Array", "dom", "ESNext.Collection"],
+    "lib": ["ES2023", "dom", "ESNext.Collection"],
     "strictNullChecks": true,
     "alwaysStrict": true,
     "useDefineForClassFields": true,
