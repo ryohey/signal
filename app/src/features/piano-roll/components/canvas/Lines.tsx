@@ -9,7 +9,7 @@ import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useKeyScroll } from "../../hooks/useKeyScroll"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
 import { HorizontalGrid } from "./HorizontalGrid"
-import { LegacyLines } from "./lagacy/LegacyLines"
+import { LegacyLines } from "./legacy/LegacyLines"
 
 function keySignatureToConditions(keySignature: KeySignature) {
   const intervals = KeySignature.getIntervals(keySignature)

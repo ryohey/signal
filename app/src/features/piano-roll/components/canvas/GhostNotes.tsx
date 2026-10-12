@@ -3,7 +3,7 @@ import type { TrackId } from "@signal-app/core"
 import type { FC } from "react"
 import { useGhostNoteColor } from "../../hooks/useGhostNoteColor"
 import { useGhostNotes } from "../../hooks/useGhostNotes"
-import { LegacyGhostNotes } from "./lagacy/LegacyGhostNotes"
+import { LegacyGhostNotes } from "./legacy/LegacyGhostNotes"
 import { NoteCircles } from "./NoteCircles"
 import { NoteRectangles } from "./NoteRectangles"
 
