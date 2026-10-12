@@ -1,7 +1,8 @@
 import styled from "@emotion/styled"
-import { Tooltip } from "@signal-app/ui"
+import { Menu, MenuItem, Tooltip } from "@signal-app/ui"
 import ArrowDropDownIcon from "mdi-react/ArrowDropDownIcon"
-import { useEffect, useRef, useState } from "react"
+import CheckIcon from "mdi-react/CheckIcon"
+import { useState } from "react"
 import PencilIcon from "../../../images/icons/pencil.svg"
 import { Localized } from "../../../localize/useLocalization"
 import { type CurveType, curveTypes } from "../gestures/useCurveGesture"
@@ -50,7 +51,6 @@ const CurveSplitButton = styled.div<{ selected: boolean }>`
   flex-direction: row;
   align-items: stretch;
   border-bottom: 1px solid transparent;
-  position: relative;
 
   ${(props) =>
     props.selected &&
@@ -100,42 +100,21 @@ const CurveDropdownButton = styled.button`
   }
 `
 
-const DropdownMenu = styled.div`
-  position: absolute;
-  top: calc(100% + 2px);
-  right: 0;
-  background: var(--color-background);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  z-index: 100;
-  min-width: 9rem;
-  overflow: hidden;
-`
-
-const DropdownItem = styled.button<{ selected: boolean }>`
-  border: none;
-  outline: none;
-  -webkit-appearance: none;
-  width: 100%;
-  padding: 0.4rem 0.6rem;
-  color: ${(props) =>
-    props.selected ? "var(--color-text)" : "var(--color-text-secondary)"};
-  background: ${(props) =>
-    props.selected ? "var(--color-highlight)" : "transparent"};
+const CurveMenuItemContent = styled.div`
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 0.5rem;
-  cursor: pointer;
-  font-size: 0.75rem;
-  text-align: left;
   white-space: nowrap;
+`
 
-  &:hover {
-    background: var(--color-highlight);
-    color: var(--color-text);
-  }
+const CheckMark = styled(CheckIcon)`
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+`
+
+const CheckMarkSpace = styled.div`
+  width: 1rem;
 `
 
 // Straight line icon
@@ -205,7 +184,6 @@ export function PencilModeSelector() {
     setControlCurveType,
   } = useControlPane()
   const [dropdownOpen, setDropdownOpen] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
 
   const onSelectPencilMode = () => setControlPencilMode("pencil")
   const onSelectLineMode = () => setControlPencilMode("line")
@@ -213,7 +191,6 @@ export function PencilModeSelector() {
   const onSelectCurveType = (type: CurveType) => {
     setControlCurveType(type)
     setControlPencilMode("curve")
-    setDropdownOpen(false)
   }
 
   const onWheelCurveButton = (e: React.WheelEvent) => {
@@ -226,22 +203,6 @@ export function PencilModeSelector() {
     setControlCurveType(curveTypes[nextIndex])
     setControlPencilMode("curve")
   }
-
-  useEffect(() => {
-    if (!dropdownOpen) {
-      return
-    }
-    const handleClick = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setDropdownOpen(false)
-      }
-    }
-    document.addEventListener("mousedown", handleClick)
-    return () => document.removeEventListener("mousedown", handleClick)
-  }, [dropdownOpen])
 
   return (
     <Wrapper>
@@ -271,7 +232,6 @@ export function PencilModeSelector() {
       <Tooltip title={<Localized name="control-curve-tool" />}>
         <CurveSplitButton
           selected={controlPencilMode === "curve"}
-          ref={dropdownRef}
           onWheel={onWheelCurveButton}
         >
           <CurveMainButton
@@ -280,30 +240,29 @@ export function PencilModeSelector() {
           >
             <CurveIcon type={controlCurveType} />
           </CurveMainButton>
-          <CurveDropdownButton
-            onMouseDown={(e) => {
-              e.stopPropagation()
-              setDropdownOpen((v) => !v)
-            }}
+          <Menu
+            open={dropdownOpen}
+            onOpenChange={setDropdownOpen}
+            trigger={
+              <CurveDropdownButton>
+                <ArrowDropDownIcon />
+              </CurveDropdownButton>
+            }
           >
-            <ArrowDropDownIcon />
-          </CurveDropdownButton>
-          {dropdownOpen && (
-            <DropdownMenu>
-              {curveTypes.map((type) => {
-                return (
-                  <DropdownItem
-                    key={type}
-                    selected={controlCurveType === type}
-                    onMouseDown={() => onSelectCurveType(type)}
-                  >
-                    <CurveIcon type={type} />
-                    <CurveLabel type={type} />
-                  </DropdownItem>
-                )
-              })}
-            </DropdownMenu>
-          )}
+            {curveTypes.map((type) => (
+              <MenuItem key={type} onClick={() => onSelectCurveType(type)}>
+                <CurveMenuItemContent>
+                  {controlCurveType === type ? (
+                    <CheckMark />
+                  ) : (
+                    <CheckMarkSpace />
+                  )}
+                  <CurveIcon type={type} />
+                  <CurveLabel type={type} />
+                </CurveMenuItemContent>
+              </MenuItem>
+            ))}
+          </Menu>
         </CurveSplitButton>
       </Tooltip>
     </Wrapper>
