@@ -17,23 +17,33 @@ export const NoteLabels: FC<NoteLabelProps> = ({ rects, zIndex = 0 }) => {
   const [texture, setTexture] = useState<WebGLTexture | null>(null)
   const projectionMatrix = useTransform()
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
   useEffect(() => {
     const gl = renderer.gl
 
-    if (texture || !gl || !(gl instanceof WebGL2RenderingContext)) {
+    if (!(gl instanceof WebGL2RenderingContext)) {
       return
     }
 
-    const loadTexture = async () => {
-      const texture = await createTexture(gl, fontAtlas)
-      setTexture(texture)
-    }
-    loadTexture()
-    return () => {
-      if (texture) {
+    // The texture loads asynchronously, so keep it in the effect scope for
+    // cleanup and delete it on arrival if the effect is already disposed.
+    let loadedTexture: WebGLTexture | null = null
+    let disposed = false
+
+    createTexture(gl, fontAtlas).then((texture) => {
+      if (disposed) {
         gl.deleteTexture(texture)
+        return
       }
+      loadedTexture = texture
+      setTexture(texture)
+    })
+
+    return () => {
+      disposed = true
+      if (loadedTexture) {
+        gl.deleteTexture(loadedTexture)
+      }
+      setTexture(null)
     }
   }, [renderer.gl])
 
