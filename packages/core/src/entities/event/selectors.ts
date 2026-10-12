@@ -1,5 +1,4 @@
 import { flow, max, maxBy, min } from "lodash"
-import uniq from "lodash/uniq"
 import { filter, isNotUndefined } from "../../helpers/array"
 import {
   isControllerEvent,
@@ -80,7 +79,9 @@ export const getStatusEvents =
       .filter(isControllerEvent)
       .filter(isTickBefore(tick))
     // remove duplicated control types
-    const recentControlEvents = uniq(controlEvents.map((e) => e.controllerType))
+    const recentControlEvents = [
+      ...new Set(controlEvents.map((e) => e.controllerType)),
+    ]
       .map((type) =>
         getLast(controlEvents.filter(isControllerEventWithType(type))),
       )

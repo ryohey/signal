@@ -1,4 +1,3 @@
-import flatten from "lodash/flatten"
 import type { AnyEvent } from "midifile-ts"
 import {
   type DeltaTimeProvider,
@@ -37,7 +36,7 @@ const fromSignalEvent = (e: TrackEvent): TrackEvent => {
 }
 
 export function toRawEvents(events: readonly TrackEvent[]): AnyEvent[] {
-  const a = flatten(events.map(fromSignalEvent).map(deassembleNote))
+  const a = events.map(fromSignalEvent).flatMap(deassembleNote)
   const c = addDeltaTime(a)
   return c as AnyEvent[]
 }

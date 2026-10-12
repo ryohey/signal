@@ -1,6 +1,5 @@
 import { useTheme } from "@emotion/react"
 import type { LoopSetting } from "@signal-app/player"
-import { findLast } from "lodash"
 import type React from "react"
 import type { FC } from "react"
 import { Layout } from "../../../Constants"
@@ -172,8 +171,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
 
   const timeSignatureHitTest = (offsetX: number) => {
     const x = offsetX + scrollLeft
-    return findLast(
-      timeSignatures,
+    return timeSignatures.findLast(
       (e) => e.x < x && e.x + TIME_SIGNATURE_HIT_WIDTH >= x,
     )
   }
