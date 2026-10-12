@@ -5,7 +5,7 @@ import { TextField } from "../TextField"
 import { Dialog, DialogActions, DialogContent, DialogTitle } from "./Dialog"
 
 export const PromptDialog: FC<PromptProps> = (props) => {
-  const [input, setInput] = useState(props.initialText)
+  const [input, setInput] = useState(props.initialText ?? "")
   const { setPrompt } = useContext(PromptContext)
 
   const close = () => {
@@ -18,7 +18,7 @@ export const PromptDialog: FC<PromptProps> = (props) => {
   }
 
   const onClickOK = () => {
-    props.callback(input ?? null)
+    props.callback(input)
     close()
   }
 
