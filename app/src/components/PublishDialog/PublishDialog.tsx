@@ -11,7 +11,7 @@ import {
 } from "@signal-app/ui"
 import { useToast } from "dialog-hooks"
 import OpenInNewIcon from "mdi-react/OpenInNewIcon"
-import { type FC, useEffect, useState } from "react"
+import { type FC, useEffect, useEffectEvent, useState } from "react"
 import {
   usePublishSong,
   useUnpublishSong,
@@ -36,21 +36,22 @@ export const PublishDialog: FC = () => {
   const theme = useTheme()
   const localized = useLocalization()
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
+  const onOpen = useEffectEvent(async () => {
+    setIsLoading(true)
+    if (cloudSongId === null) {
+      setPublishState("notPublishable")
+      setIsLoading(false)
+      return
+    }
+    const cloudSong = await cloudSongRepository.get(cloudSongId)
+    setPublishState(cloudSong?.isPublic ? "published" : "publishable")
+    setIsLoading(false)
+  })
+
   useEffect(() => {
-    ;(async () => {
-      if (open) {
-        setIsLoading(true)
-        if (cloudSongId === null) {
-          setPublishState("notPublishable")
-          setIsLoading(false)
-          return
-        }
-        const cloudSong = await cloudSongRepository.get(cloudSongId)
-        setPublishState(cloudSong?.isPublic ? "published" : "publishable")
-        setIsLoading(false)
-      }
-    })()
+    if (open) {
+      onOpen()
+    }
   }, [open])
 
   const onClose = () => setOpenPublishDialog(false)

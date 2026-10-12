@@ -1,5 +1,5 @@
 import { useProgress } from "dialog-hooks"
-import { type FC, useEffect, useRef, useState } from "react"
+import { type FC, useEffect, useEffectEvent, useRef, useState } from "react"
 import { useSetSong } from "../../actions"
 import { songFromArrayBuffer } from "../../actions/file"
 import { useLoadSongFromExternalMidiFile } from "../../features/cloud-file/hooks/cloudSong"
@@ -106,19 +106,20 @@ export const OnInit: FC = () => {
     }
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
+  const onMount = useEffectEvent(async () => {
+    await init()
+    await loadExternalMidiIfNeeded()
+    await loadArgumentFileIfNeeded()
+    await checkAutoSave()
+  })
+
   useEffect(() => {
     // StrictMode runs effects twice in development
     if (didInit.current) {
       return
     }
     didInit.current = true
-    ;(async () => {
-      await init()
-      await loadExternalMidiIfNeeded()
-      await loadArgumentFileIfNeeded()
-      await checkAutoSave()
-    })()
+    onMount()
   }, [])
 
   return (

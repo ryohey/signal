@@ -11,7 +11,7 @@ import {
   TextField,
 } from "@signal-app/ui"
 import { range } from "lodash"
-import { type FC, useEffect, useState } from "react"
+import { type FC, useEffect, useEffectEvent, useState } from "react"
 import { useTrack } from "../../../hooks/useTrack"
 import { Localized } from "../../../localize/useLocalization"
 import { useSetTrackName } from "../hooks/useSetTrackName"
@@ -59,13 +59,15 @@ export const TrackDialog: FC<TrackDialogProps> = ({
   const [_name, _setName] = useState(name)
   const [_channel, _setChannel] = useState(channel)
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
-  useEffect(() => {
-    if (!open) {
-      return
-    }
+  const onOpen = useEffectEvent(() => {
     _setName(name)
     _setChannel(channel)
+  })
+
+  useEffect(() => {
+    if (open) {
+      onOpen()
+    }
   }, [trackId, open])
 
   return (
