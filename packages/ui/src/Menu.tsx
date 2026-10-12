@@ -10,7 +10,13 @@ import {
   Trigger,
 } from "@radix-ui/react-dropdown-menu"
 import { FocusScope } from "@radix-ui/react-focus-scope"
-import React, { type FC, type PropsWithChildren, use, useRef } from "react"
+import React, {
+  type FC,
+  type PropsWithChildren,
+  use,
+  useRef,
+  useState,
+} from "react"
 
 export type MenuProps = PropsWithChildren<{
   open?: boolean
@@ -45,8 +51,17 @@ const List = styled.ul`
   outline: none;
 `
 
-export const Menu: FC<MenuProps> = ({ trigger, children, ...rootProps }) => {
-  const { onOpenChange } = rootProps
+export const Menu: FC<MenuProps> = ({
+  trigger,
+  children,
+  open: controlledOpen,
+  onOpenChange,
+}) => {
+  // MenuItem closes the menu through MenuContext rather than Radix, so the
+  // open state must be held here when the caller does not control it.
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false)
+  const isControlled = controlledOpen !== undefined
+  const open = isControlled ? controlledOpen : uncontrolledOpen
   // Element focused before the menu opened. Radix tries to focus the trigger
   // on close, but triggers are often non-focusable elements, which leaves
   // focus on document.body and breaks keyboard shortcuts bound to containers.
@@ -55,6 +70,9 @@ export const Menu: FC<MenuProps> = ({ trigger, children, ...rootProps }) => {
   const handleOpenChange = (open: boolean) => {
     if (open && document.activeElement instanceof HTMLElement) {
       previouslyFocusedRef.current = document.activeElement
+    }
+    if (!isControlled) {
+      setUncontrolledOpen(open)
     }
     onOpenChange?.(open)
   }
@@ -73,7 +91,7 @@ export const Menu: FC<MenuProps> = ({ trigger, children, ...rootProps }) => {
   }
 
   return (
-    <Root {...rootProps} onOpenChange={handleOpenChange}>
+    <Root open={open} onOpenChange={handleOpenChange}>
       <Trigger asChild>{trigger}</Trigger>
 
       <Portal>

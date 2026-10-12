@@ -2,7 +2,6 @@ import styled from "@emotion/styled"
 import { Menu, MenuItem, Tooltip } from "@signal-app/ui"
 import ArrowDropDownIcon from "mdi-react/ArrowDropDownIcon"
 import CheckIcon from "mdi-react/CheckIcon"
-import { useState } from "react"
 import PencilIcon from "../../../images/icons/pencil.svg"
 import { Localized } from "../../../localize/useLocalization"
 import { type CurveType, curveTypes } from "../gestures/useCurveGesture"
@@ -183,7 +182,6 @@ export function PencilModeSelector() {
     controlCurveType,
     setControlCurveType,
   } = useControlPane()
-  const [dropdownOpen, setDropdownOpen] = useState(false)
 
   const onSelectPencilMode = () => setControlPencilMode("pencil")
   const onSelectLineMode = () => setControlPencilMode("line")
@@ -241,8 +239,6 @@ export function PencilModeSelector() {
             <CurveIcon type={controlCurveType} />
           </CurveMainButton>
           <Menu
-            open={dropdownOpen}
-            onOpenChange={setDropdownOpen}
             trigger={
               <CurveDropdownButton>
                 <ArrowDropDownIcon />
