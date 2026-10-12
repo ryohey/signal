@@ -1,4 +1,4 @@
-import { Range } from "@signal-app/core"
+import type { InterpolationPoint } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { getClientPos } from "../../../helpers/mouseEvent"
@@ -15,13 +15,8 @@ const useUpdateValueEvents = () => {
   const { quantizeFloor, quantizeUnit } = useQuantizer()
   const controlEditor = useControlEditor()
 
-  return (valueRange: Range, tickRange: Range) =>
-    controlEditor.updateItemsInRange(
-      valueRange,
-      tickRange,
-      quantizeFloor,
-      quantizeUnit,
-    )
+  return (from: InterpolationPoint, to: InterpolationPoint) =>
+    controlEditor.updateItemsInRange(from, to, quantizeFloor, quantizeUnit)
 }
 
 export const usePencilGesture = (): MouseDownHandler<
@@ -63,10 +58,7 @@ export const usePencilGesture = (): MouseDownHandler<
         )
         const tick = transform.getTick(local.x)
 
-        updateValueEvents(
-          Range.fromUnordered(lastValue, value),
-          Range.fromUnordered(lastTick, tick),
-        )
+        updateValueEvents({ tick: lastTick, value: lastValue }, { tick, value })
 
         lastTick = tick
         lastValue = value

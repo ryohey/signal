@@ -1,4 +1,3 @@
-import { Range } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { getClientPos } from "../../../helpers/mouseEvent"
@@ -12,13 +11,10 @@ const useUpdateTempoEventsInRange = () => {
   const { quantizeFloor, quantizeUnit } = useQuantizer()
   const tempoEditor = useTempoEditorService()
 
-  return (valueRange: Range, tickRange: Range) =>
-    tempoEditor.updateItemsInRange(
-      valueRange,
-      tickRange,
-      quantizeFloor,
-      quantizeUnit,
-    )
+  return (
+    from: { tick: number; bpm: number },
+    to: { tick: number; bpm: number },
+  ) => tempoEditor.updateItemsInRange(from, to, quantizeFloor, quantizeUnit)
 }
 
 export const usePencilGesture = (): MouseDownHandler<
@@ -50,8 +46,8 @@ export const usePencilGesture = (): MouseDownHandler<
         )
         const tick = transform.getTick(local.x)
         updateTempoEventsInRange(
-          Range.fromUnordered(lastValue, value),
-          Range.fromUnordered(lastTick, tick),
+          { tick: lastTick, bpm: lastValue },
+          { tick, bpm: value },
         )
 
         lastTick = tick
