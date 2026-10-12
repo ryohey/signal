@@ -36,44 +36,34 @@ export const useCloudFile = () => {
   const loadFiles = useLoadFiles()
   const deleteSong = useDeleteSong()
 
-  const saveOrCreateSong = async () => {
-    if (cloudSongId !== null) {
-      if (name.length === 0) {
-        const text = await prompt.show({
-          title: localized["save-as"],
-        })
-        if (text !== null && text.length > 0) {
-          setName(text)
-        }
+  // true: saved (or attempted)
+  // false: canceled at the name prompt
+  const saveOrCreateSong = async (): Promise<boolean> => {
+    if (name.length === 0) {
+      const text = await prompt.show({
+        title: localized["save-as"],
+      })
+      if (text === null || text.length === 0) {
+        return false
       }
-      const closeProgress = showProgress(localized["song-saving"])
-      try {
-        await updateSong(getSong())
-        toast.success(localized["song-saved"])
-      } catch (e) {
-        alert((e as Error).message)
-      } finally {
-        closeProgress()
-      }
-    } else {
-      if (name.length === 0) {
-        const text = await prompt.show({
-          title: localized["save-as"],
-        })
-        if (text !== null && text.length > 0) {
-          setName(text)
-        }
-      }
-      const closeProgress = showProgress(localized["song-saving"])
-      try {
+      setName(text)
+    }
+    const isNewSong = cloudSongId === null
+    const closeProgress = showProgress(localized["song-saving"])
+    try {
+      if (isNewSong) {
         await createSong(getSong())
         toast.success(localized["song-created"])
-      } catch (e) {
-        alert((e as Error).message)
-      } finally {
-        closeProgress()
+      } else {
+        await updateSong(getSong())
+        toast.success(localized["song-saved"])
       }
+    } catch (e) {
+      alert((e as Error).message)
+    } finally {
+      closeProgress()
     }
+    return true
   }
 
   // true: saved or not necessary
@@ -93,8 +83,7 @@ export const useCloudFile = () => {
     })
     switch (res) {
       case "yes":
-        await saveOrCreateSong()
-        return true
+        return await saveOrCreateSong()
       case "no":
         return true
       case "cancel":
