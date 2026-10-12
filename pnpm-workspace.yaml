@@ -33,7 +33,7 @@ catalog:
   "@testing-library/user-event": 14.6.1
   "@types/aria-query": 5.0.4
   "@types/color": 4.2.0
-  "@types/lodash": 4.17.23
+  "@types/lodash-es": 4.17.12
   "@types/node": 25.6.0
   "@types/react": 19.2.14
   "@types/react-dom": 19.2.3
@@ -55,7 +55,7 @@ catalog:
   jotai-slice: 0.1.1
   jotai: 2.18.0
   jsdom: 28.1.0
-  lodash: 4.17.23
+  lodash-es: 4.17.23
   mdi-react: 9.4.0
   midifile-ts: 1.5.2
   mobx-react-lite: 4.1.1

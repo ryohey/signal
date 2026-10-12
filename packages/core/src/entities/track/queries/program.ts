@@ -1,4 +1,4 @@
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { some } from "../../../helpers"
 import { isProgramChangeEvent } from "../../event"

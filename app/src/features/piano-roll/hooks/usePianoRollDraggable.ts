@@ -1,6 +1,6 @@
 import { Range } from "@signal-app/core"
 import { NotePoint } from "@signal-app/pianoroll-editor"
-import { max, min } from "lodash"
+import { max, min } from "lodash-es"
 import { MaxNoteNumber } from "../../../Constants"
 import { Selection } from "../entities/Selection"
 import { usePianoRoll } from "./usePianoRoll"

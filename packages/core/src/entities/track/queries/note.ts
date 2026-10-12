@@ -1,4 +1,4 @@
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import { filter } from "../../../helpers"
 import { isNoteEvent, type NoteEvent } from "../../event"
 import { getEventsByIds } from "./composed"

@@ -10,7 +10,7 @@ import {
   Select,
   TextField,
 } from "@signal-app/ui"
-import { range } from "lodash"
+import { range } from "lodash-es"
 import { type FC, useEffect, useEffectEvent, useState } from "react"
 import { useTrack } from "../../../hooks/useTrack"
 import { Localized } from "../../../localize/useLocalization"

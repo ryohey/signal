@@ -1,4 +1,4 @@
-import { flow, max, maxBy, min } from "lodash"
+import { flow, max, maxBy, min } from "lodash-es"
 import { filter, isNotUndefined } from "../../helpers/array"
 import {
   isControllerEvent,

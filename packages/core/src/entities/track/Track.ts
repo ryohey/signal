@@ -5,7 +5,7 @@ import {
   ObservableValue,
   type Unsubscribe,
 } from "@signal-app/observable"
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import type { TimeSignatureEvent } from "midifile-ts"
 import {
   deserializeTickOrderedArray,

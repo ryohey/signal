@@ -17,7 +17,7 @@
     }
   },
   "devDependencies": {
-    "@types/lodash": "catalog:",
+    "@types/lodash-es": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
@@ -25,7 +25,7 @@
   "dependencies": {
     "@signal-app/core": "workspace:*",
     "@signal-app/observable": "workspace:*",
-    "lodash": "catalog:"
+    "lodash-es": "catalog:"
   },
   "peerDependencies": {
     "midifile-ts": "catalog:"

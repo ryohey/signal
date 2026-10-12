@@ -1,6 +1,6 @@
 import { atom, type SetStateAction } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { clamp } from "lodash"
+import { clamp } from "lodash-es"
 import { Layout } from "../../../Constants"
 import { KeyTransform } from "../entities/KeyTransform"
 

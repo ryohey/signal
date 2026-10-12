@@ -1,5 +1,5 @@
 import { type Observable, ObservableValue } from "@signal-app/observable"
-import { range, throttle } from "lodash"
+import { range, throttle } from "lodash-es"
 import { type AnyEvent, MIDIControlEvents } from "midifile-ts"
 import { EventScheduler, type EventSchedulerSource } from "./EventScheduler.js"
 import { controllerMidiEvent, gsResetMidiEvent } from "./MidiEventFactory.js"

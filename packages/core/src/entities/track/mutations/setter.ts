@@ -1,4 +1,4 @@
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import type { SetTempoEvent, TrackNameEvent } from "midifile-ts"
 import { bpmToUSecPerBeat } from "../../../helpers/bpm"
 import { setTempoMidiEvent, trackNameMidiEvent } from "../../../midi/MidiEvent"

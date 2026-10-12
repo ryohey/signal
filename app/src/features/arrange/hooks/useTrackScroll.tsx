@@ -1,6 +1,6 @@
 import { atom, type SetStateAction, useSetAtom } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { clamp } from "lodash"
+import { clamp } from "lodash-es"
 import { useEffect } from "react"
 import { Layout } from "../../../Constants"
 import { BAR_WIDTH } from "../../../components/inputs/ScrollBar"

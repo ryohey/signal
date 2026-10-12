@@ -3,7 +3,7 @@ import {
   type TrackEventOf,
   type TrackId,
 } from "@signal-app/core"
-import { difference, range } from "lodash"
+import { difference, range } from "lodash-es"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { useState } from "react"
 import { isNotUndefined } from "../../../helpers/array"

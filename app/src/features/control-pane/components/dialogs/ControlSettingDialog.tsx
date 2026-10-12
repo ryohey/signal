@@ -7,7 +7,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@signal-app/ui"
-import { range } from "lodash"
+import { range } from "lodash-es"
 import ChevronDoubleLeftIcon from "mdi-react/ChevronDoubleLeftIcon"
 import ChevronDoubleRightIcon from "mdi-react/ChevronDoubleRightIcon"
 import { useState } from "react"

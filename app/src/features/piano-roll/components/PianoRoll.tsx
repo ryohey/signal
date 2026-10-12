@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
-import { clamp } from "lodash"
+import { clamp } from "lodash-es"
 import { type FC, useEffect, useRef } from "react"
 import { Layout, WHEEL_SCROLL_RATE } from "../../../Constants"
 import {

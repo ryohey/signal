@@ -1,6 +1,6 @@
 import type { CloudSong, ICloudSongRepository } from "@signal-app/api"
 import { type Player, SoundFont, type SoundFontSynth } from "@signal-app/player"
-import { debounce } from "lodash"
+import { debounce } from "lodash-es"
 import type RootStore from "../stores/RootStore.js"
 
 const debouncedIncrementPlayCount = debounce(

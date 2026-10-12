@@ -1,4 +1,4 @@
-import { max } from "lodash"
+import { max } from "lodash-es"
 import type { AnyEvent } from "midifile-ts"
 import type { DistributiveOmit } from "../types.js"
 

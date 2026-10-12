@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import { range } from "lodash"
+import { range } from "lodash-es"
 import type { FC } from "react"
 import type { TempoCoordTransform } from "../entities/TempoCoordTransform"
 

@@ -4,7 +4,7 @@ import {
   interpolate,
   Range,
 } from "@signal-app/core"
-import { max, min } from "lodash"
+import { max, min } from "lodash-es"
 import type { ControlItem } from "../entities/ControlItem"
 import type { ClipboardData } from "../entities/clipboardTypes"
 import { moveControlItem } from "../entities/transform"

@@ -24,7 +24,7 @@
   "author": "ryohey",
   "license": "MIT",
   "devDependencies": {
-    "@types/lodash": "catalog:",
+    "@types/lodash-es": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
@@ -44,7 +44,7 @@
     "color": "catalog:",
     "dialog-hooks": "workspace:*",
     "firebase": "catalog:",
-    "lodash": "catalog:",
+    "lodash-es": "catalog:",
     "mdi-react": "catalog:",
     "midifile-ts": "catalog:",
     "mobx": "catalog:",
