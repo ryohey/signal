@@ -36,8 +36,8 @@ export const useCloudFile = () => {
   const loadFiles = useLoadFiles()
   const deleteSong = useDeleteSong()
 
-  // true: saved (or attempted)
-  // false: canceled at the name prompt
+  // true: saved
+  // false: canceled at the name prompt or failed to save
   const saveOrCreateSong = async (): Promise<boolean> => {
     if (name.length === 0) {
       const text = await prompt.show({
@@ -60,6 +60,7 @@ export const useCloudFile = () => {
       }
     } catch (e) {
       alert((e as Error).message)
+      return false
     } finally {
       closeProgress()
     }
