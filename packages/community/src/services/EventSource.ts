@@ -1,5 +1,5 @@
 import type { IEventSource, PlayerEvent } from "@signal-app/player"
-import maxBy from "lodash/maxBy.js"
+import { maxBy } from "lodash"
 import { isNotUndefined } from "../helpers/array.js"
 import {
   isControllerEvent,

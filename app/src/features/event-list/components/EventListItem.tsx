@@ -1,5 +1,5 @@
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
-import isEqual from "lodash/isEqual"
+import { isEqual } from "lodash"
 import React, { type FC } from "react"
 import { useEventListEditor } from "../hooks/useEventListEditor"
 import { Cell, Row } from "./EventList"
