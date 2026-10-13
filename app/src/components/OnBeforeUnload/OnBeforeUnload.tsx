@@ -1,14 +1,14 @@
 import { useEffect, useEffectEvent } from "react"
 import { isRunningInElectron } from "../../helpers/platform"
-import { useSong } from "../../hooks/useSong"
+import { useSongCallback } from "../../hooks/useSongCallback"
 import { useLocalization } from "../../localize/useLocalization"
 
 export const OnBeforeUnload = () => {
-  const { getSong } = useSong()
+  const isSaved = useSongCallback((song) => song.isSaved)
   const localized = useLocalization()
 
   const onBeforeUnload = useEffectEvent((e: BeforeUnloadEvent) => {
-    if (!getSong().isSaved) {
+    if (!isSaved()) {
       const message = localized["confirm-close"]
       if (isRunningInElectron()) {
         // do not close the window immediately

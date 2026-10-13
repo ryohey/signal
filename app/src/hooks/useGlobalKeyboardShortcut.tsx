@@ -9,7 +9,7 @@ import { useKeyboardShortcut } from "./useKeyboardShortcut"
 import { usePlayer } from "./usePlayer"
 import { useRootView } from "./useRootView"
 import { useRouter } from "./useRouter"
-import { useSong } from "./useSong"
+import { useSongCallback } from "./useSongCallback"
 import { useSongFile } from "./useSongFile"
 import { useToggleRecording } from "./useToggleRecording"
 
@@ -18,7 +18,7 @@ export const useGlobalKeyboardShortcut = () => {
   const { setOpenHelpDialog } = useRootView()
   const { setPath } = useRouter()
   const { playOrPause } = usePlayer()
-  const { isSaved } = useSong()
+  const isSaved = useSongCallback((song) => song.isSaved)
   const rewindOneBar = useRewindOneBar()
   const fastForwardOneBar = useFastForwardOneBar()
   const stop = useStop()
@@ -34,7 +34,7 @@ export const useGlobalKeyboardShortcut = () => {
   const localized = useLocalization()
 
   const openLegacy = async () => {
-    if (isSaved || window.confirm(localized["confirm-open"])) {
+    if (isSaved() || window.confirm(localized["confirm-open"])) {
       document.getElementById(fileInputID)?.click()
     }
   }

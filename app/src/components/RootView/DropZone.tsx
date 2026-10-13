@@ -2,7 +2,7 @@ import styled from "@emotion/styled"
 import type { FC, PropsWithChildren } from "react"
 import { useSetSong } from "../../actions"
 import { songFromFile } from "../../actions/file"
-import { useSong } from "../../hooks/useSong"
+import { useSongCallback } from "../../hooks/useSongCallback"
 import { useLocalization } from "../../localize/useLocalization"
 
 const Container = styled.div`
@@ -14,7 +14,7 @@ const Container = styled.div`
 `
 
 export const DropZone: FC<PropsWithChildren> = ({ children }) => {
-  const { isSaved } = useSong()
+  const isSaved = useSongCallback((song) => song.isSaved)
   const localized = useLocalization()
   const setSong = useSetSong()
 
@@ -28,7 +28,7 @@ export const DropZone: FC<PropsWithChildren> = ({ children }) => {
     if (file.type !== "audio/midi" && file.type !== "audio/mid") {
       return
     }
-    if (isSaved || window.confirm(localized["confirm-open"])) {
+    if (isSaved() || window.confirm(localized["confirm-open"])) {
       const newSong = await songFromFile(file)
       setSong(newSong)
     }
