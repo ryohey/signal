@@ -50,9 +50,8 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   )
 
   const pianoRollEditor = useMemo(
-    () =>
-      selectedTrack && createPianoRollEditor(songStore.song, selectedTrack.id),
-    [songStore, selectedTrack],
+    () => selectedTrack && createPianoRollEditor(selectedTrack),
+    [selectedTrack],
   )
 
   useAtom(resetSelectionEffectAtom, { store })
