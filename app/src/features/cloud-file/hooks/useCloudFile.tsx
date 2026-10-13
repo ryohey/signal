@@ -8,7 +8,7 @@ import { useOpenSong, useSaveSong, useSetSong } from "../../../actions"
 import { hasFSAccess, saveFileAs, useOpenFile } from "../../../actions/file"
 import { useAutoSave } from "../../../hooks/useAutoSave"
 import { useRootView } from "../../../hooks/useRootView"
-import { useSong } from "../../../hooks/useSong"
+import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useStores } from "../../../hooks/useStores"
 import { useLocalization } from "../../../localize/useLocalization"
 import {
@@ -20,7 +20,13 @@ import { useCreateSong, useUpdateSong } from "./cloudSong"
 export const useCloudFile = () => {
   "use no memo"
   const { setOpenCloudFileDialog, setOpenPublishDialog } = useRootView()
-  const { cloudSongId, name, setName, isSaved, getSong } = useSong()
+  const getName = useSongCallback((song) => song.name)
+  const setName = useSongCallback((song, name: string) => {
+    song.name = name
+  })
+  const isSaved = useSongCallback((song) => song.isSaved)
+  const isCloudSaved = useSongCallback((song) => song.cloudSongId !== null)
+  const saveSongFileAs = useSongCallback((song) => saveFileAs(song))
   const toast = useToast()
   const prompt = usePrompt()
   const dialog = useDialog()
@@ -39,7 +45,7 @@ export const useCloudFile = () => {
   // true: saved
   // false: canceled at the name prompt or failed to save
   const saveOrCreateSong = async (): Promise<boolean> => {
-    if (name.length === 0) {
+    if (getName().length === 0) {
       const text = await prompt.show({
         title: localized["save-as"],
       })
@@ -48,7 +54,7 @@ export const useCloudFile = () => {
       }
       setName(text)
     }
-    const isNewSong = cloudSongId === null
+    const isNewSong = !isCloudSaved()
     const closeProgress = showProgress(localized["song-saving"])
     try {
       if (isNewSong) {
@@ -72,7 +78,7 @@ export const useCloudFile = () => {
   // true: saved or not necessary
   // false: canceled
   const saveIfNeeded = async (): Promise<boolean> => {
-    if (isSaved) {
+    if (isSaved()) {
       return true
     }
 
@@ -142,7 +148,7 @@ export const useCloudFile = () => {
       try {
         const text = await prompt.show({
           title: localized["save-as"],
-          initialText: name,
+          initialText: getName(),
         })
         if (text !== null && text.length > 0) {
           setName(text)
@@ -166,7 +172,7 @@ export const useCloudFile = () => {
         } else {
           return
         }
-        if (cloudSongId !== null) {
+        if (isCloudSaved()) {
           await updateSong()
           onUserExplicitAction()
         } else {
@@ -200,7 +206,7 @@ export const useCloudFile = () => {
     async exportSong() {
       try {
         if (hasFSAccess) {
-          await saveFileAs(getSong())
+          await saveSongFileAs()
           onUserExplicitAction()
         } else {
           saveSong()
