@@ -3,7 +3,8 @@ import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useSongSelector } from "../../../hooks/useSongSelector"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
+import { useIsRhythmTrack } from "../hooks/useIsRhythmTrack"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
@@ -13,7 +14,8 @@ export const useCreateNoteGesture = (): MouseDownHandler => {
   const { selectedTrackId, newNoteVelocity, lastNoteDuration } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound, quantizeFloor, quantizeUnit } = useQuantizer()
-  const { channel, isRhythmTrack } = useTrack(selectedTrackId)
+  const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
+  const isRhythmTrack = useIsRhythmTrack()
   const pianoRollEditor = usePianoRollEditor()
   const timebase = useSongSelector((song) => song.timebase)
   const { pushHistory } = useHistory()

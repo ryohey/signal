@@ -2,7 +2,7 @@ import { noteOffMidiEvent, noteOnMidiEvent } from "@signal-app/core"
 import { usePianoRoll } from "../features/piano-roll/hooks/usePianoRoll"
 import { usePlayer } from "./usePlayer"
 import { useStores } from "./useStores"
-import { useTrack } from "./useTrack"
+import { useTrackSelector } from "./useTrackSelector"
 
 const playingNoteRef = {
   current: null as {
@@ -57,7 +57,7 @@ export function usePreviewNote() {
     addPreviewingNoteNumbers,
     removePreviewingNoteNumbers,
   } = usePianoRoll()
-  const { channel } = useTrack(selectedTrackId)
+  const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
 
   const previewNoteOff = () => {
     if (channel === undefined || playingNoteRef.current === null) {

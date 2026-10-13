@@ -1,7 +1,7 @@
 import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { useSelectNote } from "../hooks/selection"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { useMoveDraggableGesture } from "./useMoveDraggableGesture"
@@ -11,7 +11,7 @@ const createUseDragNoteEdgeGesture =
   (): MouseDownHandler<[{ id: number; noteNumber: number }]> => {
     const { selectedTrackId, selectedNoteIds, setLastNoteDuration } =
       usePianoRoll()
-    const { channel } = useTrack(selectedTrackId)
+    const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
     const selectNote = useSelectNote()
     const moveDraggableAction = useMoveDraggableGesture()
     const { previewNoteOn, previewNoteOff } = usePreviewNote()
