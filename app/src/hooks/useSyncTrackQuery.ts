@@ -22,7 +22,6 @@ export function useSyncTrackQuery<T>(
   query: (track: Track) => T,
   predicate: (event: TrackEvent) => boolean,
 ): T | undefined {
-  "use no memo"
   const track = useTrackInstance(trackId)
   return useSyncTrackQueryInternal(track, query, predicate)
 }

@@ -12,7 +12,6 @@ import { usePianoRoll } from "./usePianoRoll"
 
 // create shared cache for events in the piano roll
 export function EventViewProvider({ children }: { children: React.ReactNode }) {
-  "use no memo"
   const { selectedTrackId } = usePianoRoll()
   const setEvents = useSetAtom(eventsAtom)
   const track = useTrackInstance(selectedTrackId)
