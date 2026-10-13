@@ -45,4 +45,21 @@ describe("SongStore", () => {
       expect(listener).not.toHaveBeenCalled()
     })
   })
+
+  describe("subscribeTracks", () => {
+    it("notifies when the song is replaced or its track list changes", () => {
+      const store = new SongStore()
+      const listener = vi.fn()
+      store.subscribeTracks(listener)
+
+      store.song.name = "foo"
+      expect(listener).not.toHaveBeenCalled()
+
+      store.song.addNewTrack()
+      expect(listener).toHaveBeenCalledTimes(1)
+
+      store.song = emptySong()
+      expect(listener).toHaveBeenCalledTimes(2)
+    })
+  })
 })

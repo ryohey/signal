@@ -25,6 +25,15 @@ export class SongStore {
     ),
   ])
 
+  // Notifies when the song is replaced or its track list changes.
+  readonly subscribeTracks = combineSubscription([
+    this._onSongChanged.subscribe,
+    switchSubscription(
+      this._onSongChanged.subscribe,
+      () => this._song.onTracksChanged.subscribe,
+    ),
+  ])
+
   get song() {
     return this._song
   }
