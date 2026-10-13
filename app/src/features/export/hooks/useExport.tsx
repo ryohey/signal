@@ -4,7 +4,8 @@ import { useDialog } from "dialog-hooks"
 import { atom, useStore } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { downloadBlob } from "../../../helpers/Downloader"
-import { useSong } from "../../../hooks/useSong"
+import { useSongCallback } from "../../../hooks/useSongCallback"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useStores } from "../../../hooks/useStores"
 import { useLocalization } from "../../../localize/useLocalization"
 import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
@@ -31,7 +32,10 @@ const waitForAnimationFrame = () =>
 
 export const useExportSong = () => {
   const { synth } = useStores()
-  const { updateEndOfSong, getSong, timebase } = useSong()
+  const updateEndOfSong = useSongCallback((song) => song.updateEndOfSong())
+  const canExportSong = useSongCallback((song) => canExport(song))
+  const getAllEvents = useSongCallback((song) => song.allEvents)
+  const timebase = useSongSelector((song) => song.timebase)
   const localized = useLocalization()
   const dialog = useDialog()
   const { setOpenExportProgressDialog: setOpenDialog, setProgress } =
@@ -41,7 +45,7 @@ export const useExportSong = () => {
   return async (format: "WAV" | "MP3") => {
     updateEndOfSong()
 
-    if (!canExport(getSong())) {
+    if (!canExportSong()) {
       await dialog.show({
         title: localized["export"],
         message: localized["export-error-too-short"],
@@ -64,7 +68,7 @@ export const useExportSong = () => {
     try {
       const audioBuffer = await renderAudio(
         soundFontData,
-        getSong().allEvents,
+        getAllEvents(),
         timebase,
         sampleRate,
         {
