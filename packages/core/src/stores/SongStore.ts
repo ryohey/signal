@@ -1,4 +1,9 @@
-import { Emitter, type Observable } from "@signal-app/observable"
+import {
+  combineSubscription,
+  Emitter,
+  type Observable,
+  switchSubscription,
+} from "@signal-app/observable"
 import { emptySong } from "../entities"
 
 export class SongStore {
@@ -10,6 +15,15 @@ export class SongStore {
   constructor() {
     this.onSongChanged = this._onSongChanged
   }
+
+  // Notifies when the song is replaced or any attribute of the current song changes.
+  readonly subscribeSong = combineSubscription([
+    this._onSongChanged.subscribe,
+    switchSubscription(
+      this._onSongChanged.subscribe,
+      () => this._song.subscribe,
+    ),
+  ])
 
   get song() {
     return this._song
