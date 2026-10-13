@@ -164,8 +164,21 @@ export class Song {
     this.insertTrack(t, this.tracks.length)
   }
 
-  removeTrack(id: TrackId) {
+  // The last non-conductor track cannot be removed because the song needs at least one.
+  canRemoveTrack(id: TrackId): boolean {
+    return (
+      this.tracks.some((t) => t.id === id) &&
+      this.tracks.filter((t) => !t.isConductorTrack).length > 1
+    )
+  }
+
+  // Returns null if the track cannot be removed.
+  removeTrack(id: TrackId): { lastTrackIndex: number } | null {
+    if (!this.canRemoveTrack(id)) {
+      return null
+    }
     this.tracks = this.tracks.filter((t) => t.id !== id)
+    return { lastTrackIndex: this.tracks.length - 1 }
   }
 
   // Moves the track to the position of `overId`.
