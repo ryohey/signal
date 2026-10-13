@@ -6,7 +6,6 @@ import { ArrangeEditorContext } from "../hooks/useArrangeEditor"
 export const ArrangeEditorProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  "use no memo"
   const arrangeEditor = useSongEditor(createArrangeEditor)
 
   if (arrangeEditor === undefined) {

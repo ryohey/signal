@@ -16,7 +16,6 @@ export function TempoEditorProvider({
 }: {
   children: React.ReactNode
 }) {
-  "use no memo"
   const store = useStore()
 
   const tempoEditorStore = useMemo(() => {

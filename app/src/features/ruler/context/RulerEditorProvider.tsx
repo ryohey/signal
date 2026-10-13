@@ -6,7 +6,6 @@ import { RulerEditorContext } from "../hooks/useRulerEditor"
 export const RulerEditorProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  "use no memo"
   const rulerEditor = useConductorTrackEditor((conductorTrack, song) =>
     createRulerEditor(song, conductorTrack),
   )

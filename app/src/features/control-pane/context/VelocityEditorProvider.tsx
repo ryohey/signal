@@ -7,7 +7,6 @@ import { VelocityEditorContext } from "../hooks/useVelocityEditor"
 export const VelocityEditorProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  "use no memo"
   const { selectedTrackId } = usePianoRoll()
   const velocityEditor = useTrackEditor(selectedTrackId, createVelocityEditor)
 

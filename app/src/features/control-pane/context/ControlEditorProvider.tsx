@@ -11,7 +11,6 @@ export const ControlEditorProvider: FC<{
   type: ValueEventType
   children: ReactNode
 }> = ({ type, children }) => {
-  "use no memo"
   const { selectedTrackId } = usePianoRoll()
   const controlEditor = useTrackEditor(
     selectedTrackId,
