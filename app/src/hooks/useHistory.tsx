@@ -6,7 +6,7 @@ import {
   restoreHistoryAtoms,
   snapshotHistoryAtoms,
 } from "./historyAtom"
-import { useSong } from "./useSong"
+import { useReplaceSong } from "./useReplaceSong"
 import { useStores } from "./useStores"
 
 type HistorySnapshot = {
@@ -50,10 +50,10 @@ function useSnapshot() {
 }
 
 function useRestore() {
-  const { setSong } = useSong()
+  const replaceSong = useReplaceSong()
 
   return useAtomCallback((_get, set, snapshot: HistorySnapshot) => {
-    setSong(Song.deserialize(snapshot.song))
+    replaceSong(Song.deserialize(snapshot.song))
     restoreHistoryAtoms(set, snapshot.atoms)
   })
 }
