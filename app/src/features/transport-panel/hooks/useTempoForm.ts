@@ -6,13 +6,15 @@ import {
 import { DEFAULT_TEMPO } from "@signal-app/player"
 import { useCallback } from "react"
 import { usePlayer } from "../../../hooks/usePlayer"
-import { useSong } from "../../../hooks/useSong"
 import { useSongCallback } from "../../../hooks/useSongCallback"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
 
 export function useTempoForm() {
   "use no memo"
-  const { conductorTrack } = useSong()
+  const conductorTrackId = useSongSelector(
+    (song) => song.conductorTrack?.id ?? UNASSIGNED_TRACK_ID,
+  )
   const { position, setCurrentTempo } = usePlayer()
   const setTempo = useSongCallback((song, bpm: number, tick: number) => {
     song.conductorTrack?.setTempo(bpm, tick)
@@ -26,11 +28,8 @@ export function useTempoForm() {
         [position],
       )
       return (
-        useSyncTrackQuery(
-          conductorTrack?.id ?? UNASSIGNED_TRACK_ID,
-          query,
-          isSetTempoEvent,
-        ) ?? DEFAULT_TEMPO
+        useSyncTrackQuery(conductorTrackId, query, isSetTempoEvent) ??
+        DEFAULT_TEMPO
       )
     },
     changeTempo: useCallback(
