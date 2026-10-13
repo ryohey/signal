@@ -9,7 +9,7 @@ import { addedSet, deletedSet } from "../../../helpers/set"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
 import { QuantizerProvider, useQuantizer } from "../../../hooks/useQuantizer"
-import { useSong } from "../../../hooks/useSong"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useStores } from "../../../hooks/useStores"
 import { TickScrollProvider, useTickScroll } from "../../../hooks/useTickScroll"
 import type { Selection } from "../entities/Selection"
@@ -42,9 +42,8 @@ export function PianoRollScope({ children }: { children: React.ReactNode }) {
 export const usePianoRoll = () => useAtomSlice(pianoRollSlice)
 
 export function usePianoRollSelectedTrackIndex() {
-  const { tracks } = useSong()
   const { selectedTrackId } = usePianoRoll()
-  return tracks.findIndex((t) => t.id === selectedTrackId)
+  return useSongSelector((song) => song.trackIds.indexOf(selectedTrackId))
 }
 
 export function useSetPianoRollSelectedTrackIndex() {
@@ -59,11 +58,11 @@ export function useSetPianoRollSelectedTrackIndex() {
 }
 
 export function usePianoRollGhostTrackIds() {
-  const { tracks } = useSong()
+  const trackIds = useSongSelector((song) => song.trackIds)
   const { notGhostTrackIds, selectedTrackId } = usePianoRoll()
-  return tracks
-    .map((track) => track.id)
-    .filter((id) => !notGhostTrackIds.has(id) && id !== selectedTrackId)
+  return trackIds.filter(
+    (id) => !notGhostTrackIds.has(id) && id !== selectedTrackId,
+  )
 }
 
 export function usePianoRollTickScroll() {

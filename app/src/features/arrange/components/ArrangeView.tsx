@@ -14,7 +14,7 @@ import { BAR_WIDTH } from "../../../components/inputs/ScrollBar"
 import { isTouchPadEvent } from "../../../helpers/touchpad"
 import { useContextMenu } from "../../../hooks/useContextMenu"
 import { useRouter } from "../../../hooks/useRouter"
-import { useSong } from "../../../hooks/useSong"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { Ruler } from "../../ruler"
 import { TrackName } from "../../track-list/components/TrackName"
@@ -79,7 +79,7 @@ const HeaderList = styled.div`
 export const ArrangeView: FC = () => {
   const { selectedTrackIndex, setSelectedTrackIndex } = useArrangeView()
   const { transform } = useArrangeNoteTransform()
-  const { tracks } = useSong()
+  const trackIds = useSongSelector((song) => song.trackIds)
   const {
     trackHeight,
     contentHeight,
@@ -174,19 +174,19 @@ export const ArrangeView: FC = () => {
             transform: `translateY(${-scrollTop}px)`,
           }}
         >
-          {tracks.map((t, i) => (
+          {trackIds.map((trackId, i) => (
             <TrackHeader
               style={{ height: trackHeight }}
-              key={t.id}
+              key={trackId}
               data-selected={i === selectedTrackIndex}
               onClick={() => setSelectedTrackIndex(i)}
-              onDoubleClick={() => openTrack(t.id)}
+              onDoubleClick={() => openTrack(trackId)}
               onContextMenu={(e) => {
                 setSelectedTrackIndex(i)
                 onTrackContextMenu(e)
               }}
             >
-              <TrackName trackId={t.id} />
+              <TrackName trackId={trackId} />
             </TrackHeader>
           ))}
         </div>

@@ -9,7 +9,7 @@ import {
   createQuantizerScope,
   QuantizerProvider,
 } from "../../../hooks/useQuantizer"
-import { useSong } from "../../../hooks/useSong"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 import {
   createTickScrollScope,
   TickScrollProvider,
@@ -69,9 +69,8 @@ export function ArrangeViewScope({ children }: { children: React.ReactNode }) {
 export const useArrangeView = () => useAtomSlice(arrangeViewSlice)
 
 export function useArrangeSelectedTrackId() {
-  const { tracks } = useSong()
   const { selectedTrackIndex } = useArrangeView()
-  return tracks[selectedTrackIndex]?.id
+  return useSongSelector((song) => song.trackIds[selectedTrackIndex])
 }
 
 export const useArrangeTickScroll = () => {
