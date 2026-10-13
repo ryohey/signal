@@ -3,7 +3,7 @@ import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { createScope, ScopeProvider } from "jotai-scope"
 import { useEffect } from "react"
-import { useSong } from "./useSong"
+import { useSongSelector } from "./useSongSelector"
 import { useTickScroll } from "./useTickScroll"
 
 export type BeatWithX = Beat & {
@@ -24,7 +24,8 @@ export function BeatsProvider({
   children: React.ReactNode
 }) {
   const { transform, tickRange } = useTickScroll()
-  const { measures, timebase } = useSong()
+  const measures = useSongSelector((song) => song.measures)
+  const timebase = useSongSelector((song) => song.timebase)
   const setBeats = useSetAtom(beatsAtom, { store: scope })
 
   // update beats when scroll, measures changed

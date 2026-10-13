@@ -4,7 +4,7 @@ import { useHydrateAtoms } from "jotai/utils"
 import type { Store } from "jotai/vanilla/store"
 import { createScope, ScopeProvider } from "jotai-scope"
 import { useMemo } from "react"
-import { useSong } from "./useSong"
+import { useSongSelector } from "./useSongSelector"
 
 export function QuantizerProvider({
   scope,
@@ -27,7 +27,8 @@ export const createQuantizerScope = (parentStore: Store) =>
   })
 
 function useQuantizeCalc(store: Store, fn: (tick: number) => number) {
-  const { measures, timebase } = useSong()
+  const measures = useSongSelector((song) => song.measures)
+  const timebase = useSongSelector((song) => song.timebase)
   const quantize = useAtomValue(quantizeAtom, { store })
 
   return (tick: number) => {
@@ -46,7 +47,7 @@ export function useQuantizer(store = useStore()) {
       return useAtomValue(quantizeAtom, { store })
     },
     get quantizeUnit() {
-      const { timebase } = useSong()
+      const timebase = useSongSelector((song) => song.timebase)
       const quantize = useAtomValue(quantizeAtom, { store })
       return useMemo(() => (timebase * 4) / quantize, [timebase, quantize])
     },

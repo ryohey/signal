@@ -6,7 +6,7 @@ import {
   useStop,
 } from "../../../actions"
 import { usePlayer } from "../../../hooks/usePlayer"
-import { useSong } from "../../../hooks/useSong"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useStores } from "../../../hooks/useStores"
 import { useToggleRecording } from "../../../hooks/useToggleRecording"
 import { useCanRecord } from "../../midi-device/hooks/useMIDIDevice"
@@ -44,7 +44,8 @@ export function useTransportPanel() {
       )
     },
     get currentMBTTime() {
-      const { measures, timebase } = useSong()
+      const measures = useSongSelector((song) => song.measures)
+      const timebase = useSongSelector((song) => song.timebase)
       const { position } = usePlayer()
 
       return useMemo(

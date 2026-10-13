@@ -8,7 +8,7 @@ import { type SetStateAction, useEffect } from "react"
 import { Layout } from "../Constants"
 import { TickTransform } from "../entities/transform/TickTransform"
 import { usePlayer } from "./usePlayer"
-import { useSong } from "./useSong"
+import { useSongSelector } from "./useSongSelector"
 
 interface TickScrollConfig {
   readonly minScaleX: number
@@ -40,7 +40,7 @@ export function TickScrollProvider({
   scope: TickScrollScopedStore
   children: React.ReactNode
 } & TickScrollConfig) {
-  const { endOfSong } = useSong()
+  const endOfSong = useSongSelector((song) => song.endOfSong)
   const { isPlaying, position } = usePlayer()
   const triggerAutoScroll = useSetAtom(triggerAutoScrollAtom, { store: scope })
   const setEndTick = useSetAtom(endTickAtom, { store: scope })
