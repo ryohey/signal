@@ -75,7 +75,9 @@ export class Song {
         this.onTimebaseChanged.subscribe,
         switchSubscription(this.onTracksChanged.subscribe, () =>
           combineSubscription(
-            this.tracks.map((track) => track.onChanged.subscribe),
+            this.tracks.map(
+              (track) => track.onAnyChangeIncludingEvents.subscribe,
+            ),
           ),
         ),
       ])(() => {
@@ -116,7 +118,9 @@ export class Song {
       }),
       switchSubscription(this.onTracksChanged.subscribe, () =>
         combineSubscription(
-          this.tracks.map((track) => track.onChanged.subscribe),
+          this.tracks.map(
+            (track) => track.onAnyChangeIncludingEvents.subscribe,
+          ),
         ),
       )(() => {
         this.isAllEventsCacheDirty = true

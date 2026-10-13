@@ -140,7 +140,7 @@ export class Track implements TrackEventStore {
     this.setupReactions()
   }
 
-  get onChanged(): Observable {
+  get onAnyChangeIncludingEvents(): Observable {
     return this._onChanged
   }
 

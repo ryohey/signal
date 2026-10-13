@@ -122,7 +122,7 @@ describe("Track", () => {
     const track = new Track()
     let changes = 0
 
-    track.onChanged.subscribe(() => changes++)
+    track.onAnyChangeIncludingEvents.subscribe(() => changes++)
 
     track.id = 1 as Track["id"]
     track.channel = 1
