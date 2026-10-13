@@ -118,6 +118,31 @@ describe("Track", () => {
     expect(rhythmChanges).toBe(2)
   })
 
+  it("getProgramNumberAt returns the program number in effect", () => {
+    const track = new Track()
+    let changes = 0
+    track.onProgramChangeEventsChanged.subscribe(() => changes++)
+
+    expect(track.getProgramNumberAt(0)).toBe(0)
+
+    track.insertProgramChangeAt(0, 10)
+    track.insertProgramChangeAt(480, 20)
+    expect(changes).toBe(2)
+    expect(track.getProgramNumberAt(0)).toBe(10)
+    expect(track.getProgramNumberAt(479)).toBe(10)
+    expect(track.getProgramNumberAt(480)).toBe(20)
+
+    track.addEvent<NoteEvent>({
+      type: "channel",
+      subtype: "note",
+      duration: 120,
+      tick: 0,
+      velocity: 100,
+      noteNumber: 60,
+    })
+    expect(changes).toBe(2)
+  })
+
   it("subscribe notifies attribute changes but not event changes", () => {
     const track = new Track()
     const note = {

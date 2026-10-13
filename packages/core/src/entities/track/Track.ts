@@ -6,7 +6,7 @@ import {
   type Unsubscribe,
 } from "@signal-app/observable"
 import { flow } from "lodash-es"
-import type { TimeSignatureEvent } from "midifile-ts"
+import type { ProgramChangeEvent, TimeSignatureEvent } from "midifile-ts"
 import {
   deserializeTickOrderedArray,
   TickOrderedArray,
@@ -23,6 +23,7 @@ import {
 } from "../event"
 import {
   isNoteEvent,
+  isProgramChangeEvent,
   isTimeSignatureEvent,
   isTrackNameEvent,
 } from "../event/identify"
@@ -63,6 +64,9 @@ export class Track implements TrackEventStore {
   >(undefined)
   private readonly _timeSignatureEvents = new ObservableValue<
     TrackEventOf<TimeSignatureEvent>[]
+  >([])
+  private readonly _programChangeEvents = new ObservableValue<
+    readonly TrackEventOf<ProgramChangeEvent>[]
   >([])
   private readonly _endOfTrack = new ObservableValue<number>(0)
   private readonly _channel = new ObservableValue<number | undefined>(undefined)
@@ -129,6 +133,9 @@ export class Track implements TrackEventStore {
     }
     if (changedEvents.some(isTimeSignatureEvent)) {
       this._timeSignatureEvents.set(this.events.filter(isTimeSignatureEvent))
+    }
+    if (changedEvents.some(isProgramChangeEvent)) {
+      this._programChangeEvents.set(this.events.filter(isProgramChangeEvent))
     }
   }
 
@@ -206,6 +213,14 @@ export class Track implements TrackEventStore {
       this._filteredEventsObservers.delete(observer)
     }
   }
+
+  get onProgramChangeEventsChanged(): Observable {
+    return this._programChangeEvents.onChanged
+  }
+
+  // Program number in effect at `tick`, using the cached program change events
+  getProgramNumberAt = (tick: number): number =>
+    this._programChangeEvents.value.findLast((e) => e.tick <= tick)?.value ?? 0
 
   get timeSignatureEvents() {
     return this._timeSignatureEvents.value

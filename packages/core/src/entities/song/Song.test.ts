@@ -37,6 +37,7 @@ describe("Song", () => {
     expect(getVolume(193)(tracks[2].events)?.value).toBe(100)
     expect(getPan(192)(tracks[2].events)?.value).toBe(1)
     expect(getProgramChangeEvent(189)(tracks[2].events)?.value).toBe(29)
+    expect(tracks[2].getProgramNumberAt(189)).toBe(29)
   })
 
   it("should be serializable", () => {
