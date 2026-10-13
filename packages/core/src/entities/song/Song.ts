@@ -41,6 +41,19 @@ export class Song {
   private readonly _measures = new ObservableValue<Measure[]>([])
   private readonly _onEndOfSongChanged = new Emitter()
 
+  // Notifies when any song-level attribute changes. Track events are not included.
+  readonly subscribe = combineSubscription([
+    this._tracks.onChanged.subscribe,
+    this._conductorTrack.onChanged.subscribe,
+    this._filepath.onChanged.subscribe,
+    this._timebase.onChanged.subscribe,
+    this._name.onChanged.subscribe,
+    this._cloudSongId.onChanged.subscribe,
+    this._isSaved.onChanged.subscribe,
+    this._measures.onChanged.subscribe,
+    this._onEndOfSongChanged.subscribe,
+  ])
+
   private allEventsCache: readonly PlayerEvent[] = []
   private isAllEventsCacheDirty = true
 
