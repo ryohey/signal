@@ -17,7 +17,7 @@ import {
   useUnpublishSong,
 } from "../../features/cloud-file/hooks/cloudSong"
 import { useRootView } from "../../hooks/useRootView"
-import { useSong } from "../../hooks/useSong"
+import { useSongSelector } from "../../hooks/useSongSelector"
 import { Localized, useLocalization } from "../../localize/useLocalization"
 import { cloudSongRepository } from "../../services/repositories"
 import { LinkShare } from "../ui/LinkShare"
@@ -26,7 +26,7 @@ type PublishState = "publishable" | "published" | "notPublishable"
 
 export const PublishDialog: FC = () => {
   const { openPublishDialog: open, setOpenPublishDialog } = useRootView()
-  const { cloudSongId, getSong } = useSong()
+  const cloudSongId = useSongSelector((song) => song.cloudSongId)
   const publishSong = usePublishSong()
   const unpublishSong = useUnpublishSong()
   const [publishState, setPublishState] =
@@ -59,7 +59,7 @@ export const PublishDialog: FC = () => {
   const onClickPublish = async () => {
     try {
       setIsLoading(true)
-      await publishSong(getSong())
+      await publishSong()
       setPublishState("published")
       toast.success(localized["song-published"])
     } catch (e) {
@@ -71,7 +71,7 @@ export const PublishDialog: FC = () => {
   const onClickUnpublish = async () => {
     try {
       setIsLoading(true)
-      await unpublishSong(getSong())
+      await unpublishSong()
       setPublishState("publishable")
       toast.success(localized["song-unpublished"])
     } catch (e) {

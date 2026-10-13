@@ -52,10 +52,12 @@ export const useCloudFile = () => {
     const closeProgress = showProgress(localized["song-saving"])
     try {
       if (isNewSong) {
-        await createSong(getSong())
+        await createSong()
+        onUserExplicitAction()
         toast.success(localized["song-created"])
       } else {
-        await updateSong(getSong())
+        await updateSong()
+        onUserExplicitAction()
         toast.success(localized["song-saved"])
       }
     } catch (e) {
@@ -147,7 +149,8 @@ export const useCloudFile = () => {
         } else {
           return
         }
-        await createSong(getSong())
+        await createSong()
+        onUserExplicitAction()
         toast.success(localized["song-saved"])
       } catch (e) {
         toast.error((e as Error).message)
@@ -164,9 +167,11 @@ export const useCloudFile = () => {
           return
         }
         if (cloudSongId !== null) {
-          await updateSong(getSong())
+          await updateSong()
+          onUserExplicitAction()
         } else {
-          await createSong(getSong())
+          await createSong()
+          onUserExplicitAction()
         }
         toast.success(localized["song-saved"])
       } catch (e) {
