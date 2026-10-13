@@ -4,9 +4,10 @@ import { useAtom, useStore } from "jotai"
 import { useEffect, useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
-import { useSong } from "../../../hooks/useSong"
 import { useStores } from "../../../hooks/useStores"
 import { createTickScrollScope } from "../../../hooks/useTickScroll"
+import { useTrackEditor } from "../../../hooks/useTrackEditor"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import {
   PianoRollStoreContext,
   resetSelectionEffectAtom,
@@ -42,17 +43,8 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   const { songStore, midiMonitor, midiRecorder } = useStores()
   const store = useStore()
   const { selectedTrackId, setSelectedTrackId } = usePianoRoll()
-  const { tracks } = useSong()
-
-  const selectedTrack = useMemo(
-    () => tracks.find((t) => t.id === selectedTrackId),
-    [selectedTrackId, tracks],
-  )
-
-  const pianoRollEditor = useMemo(
-    () => selectedTrack && createPianoRollEditor(selectedTrack),
-    [selectedTrack],
-  )
+  const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
+  const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
   useAtom(resetSelectionEffectAtom, { store })
 
@@ -65,13 +57,9 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   }, [setSelectedTrackId, songStore])
 
   // sync MIDIMonitor channel with selected track
-  useEffect(
-    () =>
-      selectedTrack?.onChannelChanged.subscribe(() => {
-        midiMonitor.channel = selectedTrack?.channel ?? 0
-      }),
-    [midiMonitor, selectedTrack],
-  )
+  useEffect(() => {
+    midiMonitor.channel = channel ?? 0
+  }, [midiMonitor, channel])
 
   // sync MIDIRecorder trackId with selected track
   useEffect(() => {

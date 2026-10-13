@@ -2,8 +2,8 @@ import {
   createControlEditor,
   type ValueEventType,
 } from "@signal-app/control-editor"
-import { type FC, type ReactNode, useMemo } from "react"
-import { useSong } from "../../../hooks/useSong"
+import type { FC, ReactNode } from "react"
+import { useTrackEditor } from "../../../hooks/useTrackEditor"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { ControlEditorContext } from "../hooks/useControlEditor"
 
@@ -12,18 +12,16 @@ export const ControlEditorProvider: FC<{
   children: ReactNode
 }> = ({ type, children }) => {
   "use no memo"
-  const { getTrack } = useSong()
   const { selectedTrackId } = usePianoRoll()
+  const controlEditor = useTrackEditor(
+    selectedTrackId,
+    createControlEditor,
+    type,
+  )
 
-  const controlEditor = useMemo(() => {
-    const track = getTrack(selectedTrackId)
-    if (track === undefined) {
-      throw new Error(
-        `ControlEditorProvider: track ${selectedTrackId} not found`,
-      )
-    }
-    return createControlEditor(track, type)
-  }, [getTrack, selectedTrackId, type])
+  if (controlEditor === undefined) {
+    return null
+  }
 
   return (
     <ControlEditorContext value={controlEditor}>

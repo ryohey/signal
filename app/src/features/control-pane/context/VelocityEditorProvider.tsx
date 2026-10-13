@@ -1,6 +1,6 @@
 import { createVelocityEditor } from "@signal-app/velocity-editor"
-import { type FC, type ReactNode, useMemo } from "react"
-import { useSong } from "../../../hooks/useSong"
+import type { FC, ReactNode } from "react"
+import { useTrackEditor } from "../../../hooks/useTrackEditor"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { VelocityEditorContext } from "../hooks/useVelocityEditor"
 
@@ -8,18 +8,12 @@ export const VelocityEditorProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
   "use no memo"
-  const { getTrack } = useSong()
   const { selectedTrackId } = usePianoRoll()
+  const velocityEditor = useTrackEditor(selectedTrackId, createVelocityEditor)
 
-  const velocityEditor = useMemo(() => {
-    const track = getTrack(selectedTrackId)
-    if (track === undefined) {
-      throw new Error(
-        `VelocityEditorProvider: track ${selectedTrackId} not found`,
-      )
-    }
-    return createVelocityEditor(track)
-  }, [getTrack, selectedTrackId])
+  if (velocityEditor === undefined) {
+    return null
+  }
 
   return (
     <VelocityEditorContext value={velocityEditor}>
