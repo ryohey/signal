@@ -1,8 +1,8 @@
 import styled from "@emotion/styled"
 import type { FC } from "react"
 import { NumberInput } from "../../../components/inputs/NumberInput"
+import { useChangeTempo } from "../hooks/useChangeTempo"
 import { useCurrentTempo } from "../hooks/useCurrentTempo"
-import { useTempoForm } from "../hooks/useTempoForm"
 
 const TempoInput = styled(NumberInput)`
   background: transparent;
@@ -44,7 +44,7 @@ const TempoWrapper = styled.div`
 
 export const TempoForm: FC = () => {
   const tempo = useCurrentTempo()
-  const { changeTempo } = useTempoForm()
+  const changeTempo = useChangeTempo()
 
   return (
     <TempoWrapper>
