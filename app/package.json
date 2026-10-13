@@ -9,7 +9,7 @@
     "serve": "pnpm dlx http-server dist",
     "test": "vitest run",
     "format": "biome format src --write",
-    "lint": "biome lint src",
+    "lint": "biome lint src && node scripts/check-song-callback.mjs",
     "check": "biome check src",
     "typecheck": "tsc --noEmit"
   },

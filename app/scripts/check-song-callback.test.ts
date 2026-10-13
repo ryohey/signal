@@ -1,0 +1,84 @@
+import { mkdtempSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
+import ts from "typescript"
+import { describe, expect, it } from "vitest"
+import { findCallbackCaptures } from "./check-song-callback.mjs"
+
+const header = `
+declare function useSongCallback<A extends unknown[], R>(
+  callback: (song: { name: string; tracks: number[] }, ...args: A) => R,
+): (...args: A) => R
+declare function useStores(): { player: { stop(): void } }
+`
+
+const capturedNames = (source: string) => {
+  const dir = mkdtempSync(path.join(tmpdir(), "check-song-callback-"))
+  const file = path.join(dir, "fixture.ts")
+  writeFileSync(file, header + source)
+  const program = ts.createProgram([file], { strict: true, noEmit: true })
+  return findCallbackCaptures(program).map((r: { name: string }) => r.name)
+}
+
+describe("findCallbackCaptures", () => {
+  it("allows the song, arguments, module scope, and globals", () => {
+    expect(
+      capturedNames(`
+        type Id = number
+        const MODULE_CONST = 1
+        function moduleHelper(name: string) { return name }
+        export function useCase() {
+          return [
+            useSongCallback((song) => moduleHelper(song.name)),
+            useSongCallback((song, id: Id) => song.tracks[id] + MODULE_CONST),
+            useSongCallback((song) => Math.max(...song.tracks)),
+            useSongCallback((song) => {
+              const tracks = song.tracks
+              return { tracks, count: tracks.length }
+            }),
+            useSongCallback(moduleHelper),
+          ]
+        }
+      `),
+    ).toEqual([])
+  })
+
+  it("reports variables from the enclosing function", () => {
+    expect(
+      capturedNames(`
+        export function useCase(trackId: number) {
+          const { player } = useStores()
+          const LOCAL_CONST = 3
+          const local = { x: 1 }
+          return [
+            useSongCallback((song) => song.tracks[trackId]),
+            useSongCallback(() => player.stop()),
+            useSongCallback(() => LOCAL_CONST),
+            useSongCallback(() => ({ local })),
+          ]
+        }
+      `),
+    ).toEqual(["trackId", "player", "LOCAL_CONST", "local"])
+  })
+
+  it("reports a callback declared in the enclosing function", () => {
+    expect(
+      capturedNames(`
+        export function useCase() {
+          const callback = (song: { name: string }) => song.name
+          return useSongCallback(callback)
+        }
+      `),
+    ).toEqual(["callback"])
+  })
+
+  it("reports each captured name once per callback", () => {
+    expect(
+      capturedNames(`
+        export function useCase(n: number) {
+          return useSongCallback(() => n + n)
+        }
+      `),
+    ).toEqual(["n"])
+  })
+})
