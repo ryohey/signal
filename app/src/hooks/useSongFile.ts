@@ -4,11 +4,11 @@ import { useCreateSong, useOpenSong, useSaveSong } from "../actions"
 import { saveFile, saveFileAs, useOpenFile } from "../actions/file"
 import { useLocalization } from "../localize/useLocalization"
 import { useAutoSave } from "./useAutoSave"
-import { useSong } from "./useSong"
+import { useSongCallback } from "./useSongCallback"
 
 export const useSongFile = () => {
   "use no memo"
-  const { isSaved, getSong } = useSong()
+  const isSaved = useSongCallback((song) => song.isSaved)
   const toast = useToast()
   const localized = useLocalization()
   const createSong = useCreateSong()
@@ -16,16 +16,18 @@ export const useSongFile = () => {
   const saveSong = useSaveSong()
   const openFile = useOpenFile()
   const { onUserExplicitAction } = useAutoSave()
+  const saveSongFile = useSongCallback((song) => saveFile(song))
+  const saveSongFileAs = useSongCallback((song) => saveFileAs(song))
 
   return {
     createNewSong: useCallback(async () => {
-      if (isSaved || window.confirm(localized["confirm-new"])) {
+      if (isSaved() || window.confirm(localized["confirm-new"])) {
         createSong()
       }
     }, [isSaved, localized, createSong]),
     openSong: useCallback(async () => {
       try {
-        if (isSaved || window.confirm(localized["confirm-open"])) {
+        if (isSaved() || window.confirm(localized["confirm-open"])) {
           await openFile()
         }
       } catch (e) {
@@ -35,7 +37,7 @@ export const useSongFile = () => {
     openSongLegacy: useCallback(
       async (e: ChangeEvent<HTMLInputElement>) => {
         try {
-          if (isSaved || window.confirm(localized["confirm-new"])) {
+          if (isSaved() || window.confirm(localized["confirm-new"])) {
             await openSong(e.currentTarget)
           }
         } catch (e) {
@@ -45,13 +47,13 @@ export const useSongFile = () => {
       [isSaved, localized, openSong, toast],
     ),
     saveSong: useCallback(async () => {
-      await saveFile(getSong())
+      await saveSongFile()
       onUserExplicitAction()
-    }, [getSong, onUserExplicitAction]),
+    }, [saveSongFile, onUserExplicitAction]),
     saveAsSong: useCallback(async () => {
-      await saveFileAs(getSong())
+      await saveSongFileAs()
       onUserExplicitAction()
-    }, [getSong, onUserExplicitAction]),
+    }, [saveSongFileAs, onUserExplicitAction]),
     downloadSong: useCallback(async () => {
       saveSong()
     }, [saveSong]),
