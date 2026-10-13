@@ -118,6 +118,28 @@ describe("Track", () => {
     expect(rhythmChanges).toBe(2)
   })
 
+  it("subscribe notifies attribute changes but not event changes", () => {
+    const track = new Track()
+    const note = {
+      type: "channel",
+      subtype: "note",
+      duration: 120,
+      velocity: 100,
+      noteNumber: 100,
+    } as const
+    track.addEvent<NoteEvent>({ ...note, tick: 480 })
+
+    let changes = 0
+    track.subscribe(() => changes++)
+
+    // does not extend endOfTrack
+    track.addEvent<NoteEvent>({ ...note, tick: 0 })
+    expect(changes).toBe(0)
+
+    track.channel = 1
+    expect(changes).toBeGreaterThan(0)
+  })
+
   it("should notify onChanged for non-derived state changes", () => {
     const track = new Track()
     let changes = 0

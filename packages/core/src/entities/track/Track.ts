@@ -70,6 +70,18 @@ export class Track implements TrackEventStore {
   private readonly _onEventsChanged = new Emitter()
   private readonly _onIsRhythmTrackChanged = new Emitter()
   private readonly _onIsConductorTrackChanged = new Emitter()
+
+  // Notifies when any track attribute changes. Events are not included.
+  readonly subscribe = combineSubscription([
+    this._id.onChanged.subscribe,
+    this._name.onChanged.subscribe,
+    this._color.onChanged.subscribe,
+    this._channel.onChanged.subscribe,
+    this._endOfTrack.onChanged.subscribe,
+    this._timeSignatureEvents.onChanged.subscribe,
+    this._onIsRhythmTrackChanged.subscribe,
+    this._onIsConductorTrackChanged.subscribe,
+  ])
   private readonly _onChanged: Observable
   private readonly _filteredEventsObservers = new Set<FilteredEventsObserver>()
 
