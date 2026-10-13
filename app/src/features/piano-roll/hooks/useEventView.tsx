@@ -6,7 +6,7 @@ import {
 } from "@signal-app/core"
 import { atom, useAtomValue, useSetAtom } from "jotai"
 import { useEffect } from "react"
-import { useSong } from "../../../hooks/useSong"
+import { useTrackInstance } from "../../../hooks/internal/useTrackInstance"
 import { tickScrollSlice } from "../../../hooks/useTickScroll"
 import { usePianoRoll } from "./usePianoRoll"
 
@@ -15,8 +15,7 @@ export function EventViewProvider({ children }: { children: React.ReactNode }) {
   "use no memo"
   const { selectedTrackId } = usePianoRoll()
   const setEvents = useSetAtom(eventsAtom)
-  const song = useSong()
-  const track = song.getTrack(selectedTrackId)
+  const track = useTrackInstance(selectedTrackId)
 
   useEffect(() => {
     const update = () => setEvents([...(track?.events ?? [])])

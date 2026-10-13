@@ -1,6 +1,6 @@
 import type { Track, TrackEvent, TrackId } from "@signal-app/core"
+import { useTrackInstance } from "./internal/useTrackInstance"
 import { useDerivedValue } from "./useDerivedValue"
-import { useSong } from "./useSong"
 
 const noopSubscribe = () => {}
 
@@ -23,7 +23,6 @@ export function useSyncTrackQuery<T>(
   predicate: (event: TrackEvent) => boolean,
 ): T | undefined {
   "use no memo"
-  const { getTrack } = useSong()
-  const track = getTrack(trackId)
+  const track = useTrackInstance(trackId)
   return useSyncTrackQueryInternal(track, query, predicate)
 }
