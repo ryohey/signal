@@ -6,7 +6,7 @@ import { useEffect } from "react"
 import type { GroupOutput } from "../services/GroupOutput"
 import { TrackMute } from "../trackMute/TrackMute"
 import { usePlayer } from "./usePlayer"
-import { useSong } from "./useSong"
+import { useSongCallback } from "./useSongCallback"
 import { useStores } from "./useStores"
 
 export function TrackMuteProvider({ children }: { children: React.ReactNode }) {
@@ -25,13 +25,15 @@ export function TrackMuteProvider({ children }: { children: React.ReactNode }) {
 export const useTrackMute = () => useAtomSlice(trackMuteSlice)
 
 export function useToggleTrackMute() {
-  const { getTrack } = useSong()
+  const getTrackChannel = useSongCallback(
+    (song, trackId: TrackId) => song.getTrack(trackId)?.channel,
+  )
   const { allSoundsOffChannel } = usePlayer()
   const { mute, unmute } = useTrackMute()
   const store = useStore()
 
   return (trackId: TrackId) => {
-    const channel = getTrack(trackId)?.channel
+    const channel = getTrackChannel(trackId)
     if (channel === undefined) {
       return
     }
@@ -46,13 +48,15 @@ export function useToggleTrackMute() {
 }
 
 export function useToggleTrackSolo() {
-  const { getTrack } = useSong()
+  const getTrackChannel = useSongCallback(
+    (song, trackId: TrackId) => song.getTrack(trackId)?.channel,
+  )
   const { allSoundsOffChannel, allSoundsOffExclude } = usePlayer()
   const { solo, unsolo } = useTrackMute()
   const store = useStore()
 
   return (trackId: TrackId) => {
-    const channel = getTrack(trackId)?.channel
+    const channel = getTrackChannel(trackId)
     if (channel === undefined) {
       return
     }
