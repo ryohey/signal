@@ -8,7 +8,8 @@ import { useState } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 
 const DEFAULT_VOLUME = 100
@@ -23,7 +24,11 @@ export function useVolumeSlider() {
   const { selectedTrackId: trackId } = usePianoRoll()
   const { position, sendEvent } = usePlayer()
   const { pushHistory } = useHistory()
-  const { channel, setVolume } = useTrack(trackId)
+  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const setVolume = useTrackCallback(
+    trackId,
+    (track, volume: number, tick: number) => track.setVolume(volume, tick),
+  )
   const [isDragging, setIsDragging] = useState(false)
   const currentVolume = useCurrentVolume(trackId)
 

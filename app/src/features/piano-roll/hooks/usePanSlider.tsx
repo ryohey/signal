@@ -8,7 +8,8 @@ import { useState } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { usePianoRoll } from "./usePianoRoll"
 
 const PAN_CENTER = 64
@@ -23,7 +24,10 @@ export function usePanSlider() {
   const { selectedTrackId: trackId } = usePianoRoll()
   const { position, sendEvent } = usePlayer()
   const { pushHistory } = useHistory()
-  const { channel, setPan } = useTrack(trackId)
+  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const setPan = useTrackCallback(trackId, (track, pan: number, tick: number) =>
+    track.setPan(pan, tick),
+  )
   const [isDragging, setIsDragging] = useState(false)
   const currentPan = useCurrentPan(trackId)
 

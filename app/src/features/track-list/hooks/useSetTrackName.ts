@@ -1,9 +1,11 @@
 import type { TrackId } from "@signal-app/core"
 import { useHistory } from "../../../hooks/useHistory"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
 
 export const useSetTrackName = (trackId: TrackId) => {
-  const { setName } = useTrack(trackId)
+  const setName = useTrackCallback(trackId, (track, name: string) =>
+    track.setName(name),
+  )
   const { pushHistory } = useHistory()
 
   return (name: string) => {

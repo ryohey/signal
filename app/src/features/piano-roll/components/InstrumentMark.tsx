@@ -6,7 +6,7 @@ import type { TickTransform } from "../../../entities/transform/TickTransform"
 import { observeDrag2 } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { InstrumentBrowser } from "../../instrument-browser"
 import {
   InstrumentEmoji,
@@ -42,7 +42,15 @@ export const InstrumentMark: FC<{
 }> = ({ event, transform }) => {
   const [isOpenInstrumentBrowser, setIsOpenInstrumentBrowser] = useState(false)
   const { selectedTrackId } = usePianoRoll()
-  const { removeEvents, updateEvent } = useTrack(selectedTrackId)
+  const removeEvents = useTrackCallback(
+    selectedTrackId,
+    (track, ids: readonly number[]) => track.removeEvents(ids),
+  )
+  const updateTick = useTrackCallback(
+    selectedTrackId,
+    (track, eventId: number, tick: number) =>
+      track.updateEvent(eventId, { tick }),
+  )
   const { pushHistory } = useHistory()
   const { quantizeRound } = useQuantizer()
 
@@ -72,7 +80,7 @@ export const InstrumentMark: FC<{
         }
         const deltaTick = transform.getTick(delta.x)
         const newTick = Math.max(0, quantizeRound(startTick + deltaTick))
-        updateEvent(event.id, { tick: newTick })
+        updateTick(event.id, newTick)
       },
     })
   }

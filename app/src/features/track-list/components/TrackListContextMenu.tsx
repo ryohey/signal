@@ -1,10 +1,10 @@
-import type { TrackId } from "@signal-app/core"
+import type { TrackColor, TrackId } from "@signal-app/core"
 import { ContextMenu, type ContextMenuProps, MenuItem } from "@signal-app/ui"
 import Color from "color"
 import { type FC, useState } from "react"
 import { useRemoveTrack } from "../../../actions"
 import { ColorPicker } from "../../../components/ColorPicker/ColorPicker"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { Localized } from "../../../localize/useLocalization"
 import { useTrackList } from "../hooks/useTrackList"
 import { TrackDialog } from "./TrackDialog"
@@ -17,7 +17,10 @@ export const TrackListContextMenu: FC<TrackListContextMenuProps> = ({
   trackId,
   ...props
 }) => {
-  const { setColor } = useTrack(trackId)
+  const setColor = useTrackCallback(
+    trackId,
+    (track, color: TrackColor | null) => track.setColor(color),
+  )
   const { addTrack } = useTrackList()
   const removeTrack = useRemoveTrack()
 
