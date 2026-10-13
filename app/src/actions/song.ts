@@ -119,29 +119,26 @@ export const useRemoveTrack = () => {
     setSelectedTrackIndex: setArrangeSelectedTrackIndex,
   } = useArrangeView()
 
-  const getTrackCount = useSongCallback((song) => song.tracks.length)
-  const getNormalTrackCount = useSongCallback(
-    (song) => song.tracks.filter((t) => !t.isConductorTrack).length,
+  const canRemoveTrack = useSongCallback((song, trackId: TrackId) =>
+    song.canRemoveTrack(trackId),
   )
-  const removeTrack = useSongCallback((song, trackId: TrackId) => {
-    song.removeTrack(trackId)
-  })
+  const removeTrack = useSongCallback((song, trackId: TrackId) =>
+    song.removeTrack(trackId),
+  )
 
   return (trackId: TrackId) => {
-    const trackCount = getTrackCount()
-    if (getNormalTrackCount() <= 1) {
-      // conductor track を除き、最後のトラックの場合
-      // トラックがなくなるとエラーが出るので削除できなくする
-      // For the last track except for Conductor Track
-      // I can not delete it because there is an error when there is no track
+    if (!canRemoveTrack(trackId)) {
       return
     }
     pushHistory()
-    removeTrack(trackId)
-    const maxTrackIndex = trackCount - 2
-    setSelectedTrackIndex(Math.min(pianoRollSelectedTrackIndex, maxTrackIndex))
+    const result = removeTrack(trackId)
+    if (result === null) {
+      return
+    }
+    const { lastTrackIndex } = result
+    setSelectedTrackIndex(Math.min(pianoRollSelectedTrackIndex, lastTrackIndex))
     setArrangeSelectedTrackIndex(
-      Math.min(arrangeSelectedTrackIndex, maxTrackIndex),
+      Math.min(arrangeSelectedTrackIndex, lastTrackIndex),
     )
   }
 }
