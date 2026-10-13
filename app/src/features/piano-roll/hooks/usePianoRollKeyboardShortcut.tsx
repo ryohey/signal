@@ -1,5 +1,5 @@
 import { useKeyboardShortcut } from "../../../hooks/useKeyboardShortcut"
-import { useSong } from "../../../hooks/useSong"
+import { useSongCallback } from "../../../hooks/useSongCallback"
 import {
   useToggleTrackMute,
   useToggleTrackSolo,
@@ -32,10 +32,10 @@ const useToggleSolo = () => {
 const useNextTrack = () => {
   const selectedTrackIndex = usePianoRollSelectedTrackIndex()
   const setSelectedTrackIndex = useSetPianoRollSelectedTrackIndex()
-  const { tracks } = useSong()
+  const getTrackCount = useSongCallback((song) => song.tracks.length)
 
   return () => {
-    setSelectedTrackIndex(Math.min(selectedTrackIndex + 1, tracks.length - 1))
+    setSelectedTrackIndex(Math.min(selectedTrackIndex + 1, getTrackCount() - 1))
   }
 }
 

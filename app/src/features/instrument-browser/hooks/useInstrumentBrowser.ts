@@ -9,7 +9,7 @@ import { useState } from "react"
 import { isNotUndefined } from "../../../helpers/array"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
-import { useSong } from "../../../hooks/useSong"
+import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useTrack } from "../../../hooks/useTrack"
 import { getCategoryIndex } from "../../../midi/GM"
 import { useInsertTrackInstrument } from "./useInsertTrackInstrument"
@@ -34,7 +34,9 @@ export function useInstrumentBrowser(
     targetEvent?.id,
   )
   const insertTrackInstrumentAction = useInsertTrackInstrument(trackId)
-  const { tracks } = useSong()
+  const getOtherTrackChannels = useSongCallback((song, trackId: TrackId) =>
+    song.tracks.filter((t) => t.id !== trackId).map((t) => t.channel),
+  )
   const { previewNoteOn } = usePreviewNote()
 
   // Only the program number is a draft until OK.
@@ -73,9 +75,7 @@ export function useInstrumentBrowser(
     } else {
       // 適当なチャンネルに変える
       const channels = range(16)
-      const usedChannels = tracks
-        .filter((t) => t.id !== trackId)
-        .map((t) => t.channel)
+      const usedChannels = getOtherTrackChannels(trackId)
       const availableChannel =
         Math.min(
           ...difference(channels, usedChannels).filter(isNotUndefined),
