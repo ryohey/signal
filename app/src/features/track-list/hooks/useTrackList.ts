@@ -3,13 +3,14 @@ import { atom, useAtomValue, useSetAtom } from "jotai"
 import { useCallback } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { useSong } from "../../../hooks/useSong"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 
 export function useTrackList() {
   "use no memo"
-  const { tracks, addNewTrack, moveTrack } = useSong()
-  const trackIds = tracks
-    .filter((track) => !track.isConductorTrack)
-    .map((track) => track.id)
+  const { addNewTrack, moveTrack } = useSong()
+  const allTrackIds = useSongSelector((song) => song.trackIds)
+  const conductorTrackId = useSongSelector((song) => song.conductorTrack?.id)
+  const trackIds = allTrackIds.filter((id) => id !== conductorTrackId)
   const { pushHistory } = useHistory()
 
   return {
