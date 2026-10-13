@@ -30,6 +30,17 @@
         "useTemplate": "off",
         "useBlockStatements": "error",
         "useExportType": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["**/hooks/internal/*", "./internal/*"],
+                "message": "Core instances are internal. Read values with useSongSelector/useTrackSelector, write with useSongCallback/useTrackCallback, or build editor facades with useSongEditor/useTrackEditor."
+              }
+            ]
+          }
+        },
         "noRestrictedGlobals": {
           "level": "error",
           "options": {
@@ -124,6 +135,22 @@
       "trailingCommas": "all"
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "app/src/hooks/internal/**",
+        "app/src/hooks/useSongEditor.ts",
+        "app/src/hooks/useTrackEditor.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    }
+  ],
   "json": {
     "formatter": {
       "enabled": true
