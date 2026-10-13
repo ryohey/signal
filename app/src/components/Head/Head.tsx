@@ -1,8 +1,10 @@
 import type { FC } from "react"
-import { useSong } from "../../hooks/useSong"
+import { useSongSelector } from "../../hooks/useSongSelector"
 
 export const Head: FC = () => {
-  const { filepath, name, isSaved } = useSong()
+  const filepath = useSongSelector((song) => song.filepath)
+  const name = useSongSelector((song) => song.name)
+  const isSaved = useSongSelector((song) => song.isSaved)
 
   const songName =
     filepath.length > 0 ? filepath : name.length > 0 ? name : "New song"

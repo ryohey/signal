@@ -2,13 +2,13 @@ import { MenuDivider, MenuItem } from "@signal-app/ui"
 import type { FC } from "react"
 import { hasFSAccess } from "../../actions/file"
 import { useCloudFile } from "../../features/cloud-file/hooks/useCloudFile"
-import { useSong } from "../../hooks/useSong"
+import { useSongSelector } from "../../hooks/useSongSelector"
 import { Localized } from "../../localize/useLocalization"
 import { FileInput } from "./LegacyFileMenu"
 
 export const CloudFileMenu: FC = () => {
-  const { cloudSongId, isSaved } = useSong()
-  const isCloudSaved = cloudSongId !== null
+  const isSaved = useSongSelector((song) => song.isSaved)
+  const isCloudSaved = useSongSelector((song) => song.cloudSongId !== null)
   const {
     createNewSong,
     openSong,
