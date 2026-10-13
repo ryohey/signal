@@ -16,14 +16,24 @@ import { auth } from "../.././firebase/firebase"
 import { useAuth } from "../../hooks/useAuth"
 import { useHistory } from "../../hooks/useHistory"
 import { useRootView } from "../../hooks/useRootView"
-import { useSong } from "../../hooks/useSong"
+import { useSongCallback } from "../../hooks/useSongCallback"
 import { useSongFile } from "../../hooks/useSongFile"
 import { useLocalization } from "../../localize/useLocalization"
 import { ElectronCallback } from "./ElectronCallback"
 
 export const ElectronCallbackHandler: FC = () => {
   "use no memo"
-  const { isSaved, filepath, getSong, setSaved, setFilepath } = useSong()
+  const isSaved = useSongCallback((song) => song.isSaved)
+  const getFilepath = useSongCallback((song) => song.filepath)
+  const setFilepath = useSongCallback((song, filepath: string) => {
+    song.filepath = filepath
+  })
+  const markSongAsSaved = useSongCallback((song) => {
+    song.isSaved = true
+  })
+  const getMidiData = useSongCallback(
+    (song) => songToMidi(song).buffer as ArrayBuffer,
+  )
   const { isLoggedIn } = useAuth()
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
   const localized = useLocalization()
@@ -41,9 +51,9 @@ export const ElectronCallbackHandler: FC = () => {
         return // canceled
       }
       const { path } = res
-      const data = songToMidi(getSong()).buffer as ArrayBuffer
+      const data = getMidiData()
       setFilepath(path)
-      setSaved(true)
+      markSongAsSaved()
       await window.electronAPI.saveFile(path, data)
       window.electronAPI.addRecentDocument(path)
     } catch (e) {
@@ -65,7 +75,7 @@ export const ElectronCallbackHandler: FC = () => {
           await cloudSongFile.openSong()
         } else {
           try {
-            if (isSaved || window.confirm(localized["confirm-open"])) {
+            if (isSaved() || window.confirm(localized["confirm-open"])) {
               const res = await window.electronAPI.showOpenDialog()
               if (res === null) {
                 return // canceled
@@ -82,7 +92,7 @@ export const ElectronCallbackHandler: FC = () => {
       }}
       onOpenFile={async ({ filePath }) => {
         try {
-          if (isSaved || window.confirm(localized["confirm-open"])) {
+          if (isSaved() || window.confirm(localized["confirm-open"])) {
             const data = await window.electronAPI.readFile(filePath)
             const song = songFromArrayBuffer(data, filePath)
             setSong(song)
@@ -97,10 +107,11 @@ export const ElectronCallbackHandler: FC = () => {
           await cloudSongFile.saveSong()
         } else {
           try {
+            const filepath = getFilepath()
             if (filepath) {
-              const data = songToMidi(getSong()).buffer as ArrayBuffer
+              const data = getMidiData()
               await window.electronAPI.saveFile(filepath, data)
-              setSaved(true)
+              markSongAsSaved()
             } else {
               await saveFileAs()
             }
