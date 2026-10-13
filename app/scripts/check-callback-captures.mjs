@@ -1,6 +1,7 @@
-// Reports callbacks passed to useSongCallback that capture variables from the
-// enclosing component or hook. Such callbacks must depend only on the song and
-// their own arguments; compose other values outside the callback instead.
+// Reports callbacks passed to CALLBACK_HOOKS (useSongCallback, ...) that
+// capture variables from the enclosing component or hook. Such callbacks must
+// depend only on the object they receive and their own arguments; compose other
+// values outside the callback instead.
 import { createRequire } from "node:module"
 import { pathToFileURL } from "node:url"
 

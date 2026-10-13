@@ -3,7 +3,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import ts from "typescript"
 import { describe, expect, it } from "vitest"
-import { findCallbackCaptures } from "./check-song-callback.mjs"
+import { findCallbackCaptures } from "./check-callback-captures.mjs"
 
 const header = `
 declare function useSongCallback<A extends unknown[], R>(
@@ -13,7 +13,7 @@ declare function useStores(): { player: { stop(): void } }
 `
 
 const capturedNames = (source: string) => {
-  const dir = mkdtempSync(path.join(tmpdir(), "check-song-callback-"))
+  const dir = mkdtempSync(path.join(tmpdir(), "check-callback-captures-"))
   const file = path.join(dir, "fixture.ts")
   writeFileSync(file, header + source)
   const program = ts.createProgram([file], { strict: true, noEmit: true })
