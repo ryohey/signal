@@ -8,7 +8,7 @@ import {
 import type { NoteEvent } from "@signal-app/pianoroll-editor"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
 import { useTickScroll } from "../../../hooks/useTickScroll"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { useNoteCoordTransform } from "./useNoteCoordTransform"
 
 const ghostNotesQuery =
@@ -19,7 +19,8 @@ const ghostNotesQuery =
 export function useGhostNotes(trackId: TrackId) {
   const { transform } = useNoteCoordTransform()
   const { tickRange } = useTickScroll()
-  const { isRhythmTrack } = useTrack(trackId)
+  const isRhythmTrack =
+    useTrackSelector(trackId, (track) => track.isRhythmTrack) ?? false
   const query = ghostNotesQuery(tickRange)
   const noteEvents = useSyncTrackQuery(trackId, query, isNoteEvent) ?? []
 

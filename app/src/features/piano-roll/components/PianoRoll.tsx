@@ -9,8 +9,8 @@ import {
 } from "../../../components/inputs/ScaleScrollBar"
 import { isTouchPadEvent } from "../../../helpers/touchpad"
 import { useTickScroll } from "../../../hooks/useTickScroll"
-import { useTrack } from "../../../hooks/useTrack"
 import ControlPane from "../../control-pane/components/ControlPane"
+import { useIsRhythmTrack } from "../hooks/useIsRhythmTrack"
 import { useKeyScroll } from "../hooks/useKeyScroll"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoNotesKeyboardShortcut } from "../hooks/usePianoNotesKeyboardShortcut"
@@ -37,8 +37,8 @@ const Beta = styled.div`
 
 const PianoRollWrapper: FC = () => {
   const { transform, scrollBy } = useNoteCoordTransform()
-  const { selectedTrackId, setActivePane } = usePianoRoll()
-  const { isRhythmTrack } = useTrack(selectedTrackId)
+  const { setActivePane } = usePianoRoll()
+  const isRhythmTrack = useIsRhythmTrack()
   const {
     contentHeight,
     scrollTop,

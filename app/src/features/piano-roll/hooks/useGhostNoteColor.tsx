@@ -3,7 +3,7 @@ import { type TrackId, trackColorToVec4 } from "@signal-app/core"
 import Color from "color"
 import { vec4 } from "gl-matrix"
 import { colorToVec4 } from "../../../gl/color"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 
 interface NoteStyle {
   inactiveColor: vec4
@@ -14,7 +14,7 @@ interface NoteStyle {
 
 export const useGhostNoteColor = (trackId: TrackId): NoteStyle => {
   const theme = useTheme()
-  const { color } = useTrack(trackId)
+  const color = useTrackSelector(trackId, (track) => track.color)
 
   const ghostNoteColor = colorToVec4(Color(theme.ghostNoteColor))
   const transparentColor = vec4.zero(vec4.create())
