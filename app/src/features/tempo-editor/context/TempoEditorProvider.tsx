@@ -1,9 +1,10 @@
 import { createTempoEditor } from "@signal-app/tempo-editor"
 import { useStore } from "jotai"
-import { useCallback, useMemo, useSyncExternalStore } from "react"
+import { useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
-import { useStores } from "../../../hooks/useStores"
+import { useConductorTrackEditor } from "../../../hooks/useSongEditor"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 import { createTickScrollScope } from "../../../hooks/useTickScroll"
 import {
   TempoEditorContext,
@@ -17,11 +18,6 @@ export function TempoEditorProvider({
 }) {
   "use no memo"
   const store = useStore()
-  const { songStore } = useStores()
-  const song = useSyncExternalStore(
-    songStore.onSongChanged.subscribe,
-    useCallback(() => songStore.song, [songStore]),
-  )
 
   const tempoEditorStore = useMemo(() => {
     // should match the order in TempoEditorScope
@@ -35,17 +31,17 @@ export function TempoEditorProvider({
     }
   }, [store])
 
-  const conductorTrack = song.conductorTrack
-  const tempoEditor = useMemo(
-    () =>
-      conductorTrack !== undefined
-        ? createTempoEditor(conductorTrack)
-        : undefined,
-    [conductorTrack],
+  const hasConductorTrack = useSongSelector(
+    (song) => song.conductorTrack !== undefined,
   )
+  const tempoEditor = useConductorTrackEditor(createTempoEditor)
+
+  if (!hasConductorTrack) {
+    return <div>No conductor track found</div>
+  }
 
   if (tempoEditor === undefined) {
-    return <div>No conductor track found</div>
+    return null
   }
 
   return (
