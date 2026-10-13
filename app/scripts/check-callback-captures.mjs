@@ -8,11 +8,18 @@ import { pathToFileURL } from "node:url"
 const require = createRequire(import.meta.url)
 const ts = require("typescript")
 
-export const CALLBACK_HOOKS = ["useSongCallback", "useTrackCallback"]
+// Hook name -> index of its callback argument
+export const CALLBACK_HOOKS = {
+  useSongCallback: 0,
+  useTrackCallback: 1,
+  useSongEditor: 0,
+  useTrackEditor: 1,
+  useConductorTrackEditor: 0,
+}
 
 export function findCallbackCaptures(program, hookNames = CALLBACK_HOOKS) {
   const checker = program.getTypeChecker()
-  const hooks = new Set(hookNames)
+  const hooks = new Map(Object.entries(hookNames))
   const results = []
 
   for (const sourceFile of program.getSourceFiles()) {
@@ -57,7 +64,7 @@ export function findCallbackCaptures(program, hookNames = CALLBACK_HOOKS) {
         hooks.has(node.expression.text)
       ) {
         const hook = node.expression.text
-        const callback = node.arguments.at(-1)
+        const callback = node.arguments[hooks.get(hook)]
 
         if (callback && ts.isIdentifier(callback)) {
           // A function declared in the component can capture anything

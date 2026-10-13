@@ -10,6 +10,11 @@ declare function useSongCallback<A extends unknown[], R>(
   callback: (song: { name: string; tracks: number[] }, ...args: A) => R,
 ): (...args: A) => R
 declare function useStores(): { player: { stop(): void } }
+declare function useTrackEditor<A extends unknown[], E>(
+  trackId: number,
+  factory: (track: { id: number }, ...args: A) => E,
+  ...args: A
+): E | undefined
 `
 
 const capturedNames = (source: string) => {
@@ -80,5 +85,19 @@ describe("findCallbackCaptures", () => {
         }
       `),
     ).toEqual(["n"])
+  })
+
+  it("checks only the callback argument of each hook", () => {
+    expect(
+      capturedNames(`
+        const createEditor = (track: { id: number }, type: string) => ({ track, type })
+        export function useCase(trackId: number, type: string) {
+          return [
+            useTrackEditor(trackId, createEditor, type),
+            useTrackEditor(trackId, (track) => createEditor(track, type)),
+          ]
+        }
+      `),
+    ).toEqual(["type"])
   })
 })
