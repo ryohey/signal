@@ -1,14 +1,16 @@
 import { ToolbarButton } from "@signal-app/ui"
 import { type FC, useState } from "react"
-import { useTrack } from "../../../../hooks/useTrack"
+import { useTrackProgramNumber } from "../../../../hooks/useTrackProgramNumber"
 import { categoryEmojis, getCategoryIndex } from "../../../../midi/GM"
 import { InstrumentBrowser } from "../../../instrument-browser"
 import { InstrumentName } from "../../../track-list/components/InstrumentName"
+import { useIsRhythmTrack } from "../../hooks/useIsRhythmTrack"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
 
 export const InstrumentButton: FC = () => {
   const { selectedTrackId } = usePianoRoll()
-  const { isRhythmTrack, programNumber } = useTrack(selectedTrackId)
+  const isRhythmTrack = useIsRhythmTrack()
+  const programNumber = useTrackProgramNumber(selectedTrackId)
   const [isOpen, setOpen] = useState(false)
 
   const emoji = isRhythmTrack

@@ -10,11 +10,14 @@ import { useSelectTrack } from "../../../actions"
 import { useContextMenu } from "../../../hooks/useContextMenu"
 import { useRouter } from "../../../hooks/useRouter"
 import { useToggleGhostTrack } from "../../../hooks/useToggleGhostTrack"
-import { useTrack } from "../../../hooks/useTrack"
 import {
   useToggleTrackMute,
   useToggleTrackSolo,
+  useTrackMute,
 } from "../../../hooks/useTrackMute"
+import { useTrackProgramNumber } from "../../../hooks/useTrackProgramNumber"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
+import { TrackMute } from "../../../trackMute/TrackMute"
 import { InstrumentBrowser } from "../../instrument-browser"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { useMIDIActivity } from "../hooks/useMIDIActivity"
@@ -177,15 +180,16 @@ const ControlButton = styled.div`
 const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
   "use memo"
   const { selectedTrackId, notGhostTrackIds } = usePianoRoll()
-  const {
-    channel,
-    isConductorTrack,
-    programNumber,
-    isRhythmTrack,
-    color: trackColor,
-    isMuted,
-    isSolo,
-  } = useTrack(trackId)
+  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const isConductorTrack =
+    useTrackSelector(trackId, (track) => track.isConductorTrack) ?? false
+  const isRhythmTrack =
+    useTrackSelector(trackId, (track) => track.isRhythmTrack) ?? false
+  const trackColor = useTrackSelector(trackId, (track) => track.color)
+  const programNumber = useTrackProgramNumber(trackId)
+  const { trackMute } = useTrackMute()
+  const isMuted = TrackMute.isMuted(trackId)(trackMute)
+  const isSolo = TrackMute.isSolo(trackId)(trackMute)
   const { setPath } = useRouter()
   const toggleMuteTrack = useToggleTrackMute()
   const toggleSoloTrack = useToggleTrackSolo()

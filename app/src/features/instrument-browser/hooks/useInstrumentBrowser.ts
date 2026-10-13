@@ -10,7 +10,9 @@ import { isNotUndefined } from "../../../helpers/array"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useSongCallback } from "../../../hooks/useSongCallback"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
+import { useTrackProgramNumber } from "../../../hooks/useTrackProgramNumber"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { getCategoryIndex } from "../../../midi/GM"
 import { useInsertTrackInstrument } from "./useInsertTrackInstrument"
 import { useSetTrackInstrument } from "./useSetTrackInstrument"
@@ -21,13 +23,20 @@ export function useInstrumentBrowser(
   trackId: TrackId,
   targetEvent?: TrackEventOf<ProgramChangeEvent>,
 ) {
-  const {
-    isRhythmTrack,
-    programNumber: currentProgramNumber,
-    channel,
-    setChannel,
-    removeEvents,
-  } = useTrack(trackId)
+  const isRhythmTrack =
+    useTrackSelector(trackId, (track) => track.isRhythmTrack) ?? false
+  const currentProgramNumber = useTrackProgramNumber(trackId)
+  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const setChannel = useTrackCallback(
+    trackId,
+    (track, channel: number | undefined) => {
+      track.channel = channel
+    },
+  )
+  const removeEvents = useTrackCallback(
+    trackId,
+    (track, ids: readonly number[]) => track.removeEvents(ids),
+  )
   const { isPlaying, sendEvent, position } = usePlayer()
   const setTrackInstrumentAction = useSetTrackInstrument(
     trackId,
