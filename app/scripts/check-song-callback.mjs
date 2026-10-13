@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url"
 const require = createRequire(import.meta.url)
 const ts = require("typescript")
 
-export const CALLBACK_HOOKS = ["useSongCallback"]
+export const CALLBACK_HOOKS = ["useSongCallback", "useTrackCallback"]
 
 export function findCallbackCaptures(program, hookNames = CALLBACK_HOOKS) {
   const checker = program.getTypeChecker()
