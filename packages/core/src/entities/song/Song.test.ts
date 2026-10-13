@@ -129,6 +129,17 @@ describe("Song", () => {
     expect(song.tracks.length).toBe(count)
   })
 
+  it("trackIds keeps its reference until the track list changes", () => {
+    const song = emptySong()
+    const trackIds = song.trackIds
+    expect(trackIds).toEqual(song.tracks.map((t) => t.id))
+    expect(song.trackIds).toBe(trackIds)
+
+    song.addNewTrack()
+    expect(song.trackIds).not.toBe(trackIds)
+    expect(song.trackIds).toEqual(song.tracks.map((t) => t.id))
+  })
+
   it("addNewTrack and insertNewTrack add empty tracks", () => {
     const song = emptySong()
     const count = song.tracks.length
