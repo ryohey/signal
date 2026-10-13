@@ -16,6 +16,7 @@ import { useAutoSave } from "../hooks/useAutoSave"
 import { useHistory } from "../hooks/useHistory"
 import { usePlayer } from "../hooks/usePlayer"
 import { useSong } from "../hooks/useSong"
+import { useSongCallback } from "../hooks/useSongCallback"
 import { useTrackMute } from "../hooks/useTrackMute"
 import { downloadSongAsMidi } from "../midi/downloadSongAsMidi"
 import { songFromFile } from "./file"
@@ -81,14 +82,17 @@ export const useCreateSong = () => {
 }
 
 export const useSaveSong = () => {
-  const { getSong } = useSong()
-  const { setSaved } = useSong()
   const { onUserExplicitAction } = useAutoSave()
 
+  const markSongAsSaved = useSongCallback((song) => {
+    song.isSaved = true
+  })
+  const downloadSong = useSongCallback((song) => downloadSongAsMidi(song))
+
   return () => {
-    setSaved(true)
+    markSongAsSaved()
     onUserExplicitAction()
-    downloadSongAsMidi(getSong())
+    downloadSong()
   }
 }
 
@@ -109,16 +113,23 @@ export const useOpenSong = () => {
 export const useRemoveTrack = () => {
   const pianoRollSelectedTrackIndex = usePianoRollSelectedTrackIndex()
   const setSelectedTrackIndex = useSetPianoRollSelectedTrackIndex()
-  const { tracks, removeTrack } = useSong()
   const { pushHistory } = useHistory()
   const {
     selectedTrackIndex: arrangeSelectedTrackIndex,
     setSelectedTrackIndex: setArrangeSelectedTrackIndex,
   } = useArrangeView()
 
+  const getTrackCount = useSongCallback((song) => song.tracks.length)
+  const getNormalTrackCount = useSongCallback(
+    (song) => song.tracks.filter((t) => !t.isConductorTrack).length,
+  )
+  const removeTrack = useSongCallback((song, trackId: TrackId) => {
+    song.removeTrack(trackId)
+  })
+
   return (trackId: TrackId) => {
-    const trackCount = tracks.length
-    if (tracks.filter((t) => !t.isConductorTrack).length <= 1) {
+    const trackCount = getTrackCount()
+    if (getNormalTrackCount() <= 1) {
       // conductor track を除き、最後のトラックの場合
       // トラックがなくなるとエラーが出るので削除できなくする
       // For the last track except for Conductor Track
