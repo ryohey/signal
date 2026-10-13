@@ -2,12 +2,15 @@ import type { TrackId } from "@signal-app/core"
 import { atom, useAtomValue, useSetAtom } from "jotai"
 import { useCallback } from "react"
 import { useHistory } from "../../../hooks/useHistory"
-import { useSong } from "../../../hooks/useSong"
+import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useSongSelector } from "../../../hooks/useSongSelector"
 
 export function useTrackList() {
   "use no memo"
-  const { addNewTrack, moveTrack } = useSong()
+  const addNewTrack = useSongCallback((song) => song.addNewTrack())
+  const moveTrack = useSongCallback((song, id: TrackId, overId: TrackId) =>
+    song.moveTrack(id, overId),
+  )
   const allTrackIds = useSongSelector((song) => song.trackIds)
   const conductorTrackId = useSongSelector((song) => song.conductorTrack?.id)
   const trackIds = allTrackIds.filter((id) => id !== conductorTrackId)
