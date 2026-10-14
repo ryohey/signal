@@ -12,6 +12,7 @@ const ts = require("typescript")
 export const CALLBACK_HOOKS = {
   useSongCallback: 0,
   useTrackCallback: 1,
+  usePlayerCallback: 0,
   useSongEditor: 0,
   useTrackEditor: 1,
   useConductorTrackEditor: 0,
