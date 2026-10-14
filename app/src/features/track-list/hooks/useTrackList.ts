@@ -1,14 +1,10 @@
-import { atom, useAtomValue, useSetAtom } from "jotai"
+import { atom } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 
-export function useTrackList() {
-  "use no memo"
-  return {
-    get isOpen() {
-      return useAtomValue(isOpenAtom)
-    },
-    setOpen: useSetAtom(isOpenAtom),
-  }
-}
+const trackListSlice = atomSlice({
+  state: {
+    open: atom(false),
+  },
+})
 
-// atoms
-const isOpenAtom = atom(false)
+export const useTrackList = () => useAtomSlice(trackListSlice)

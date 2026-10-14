@@ -32,7 +32,7 @@ const ArrowIcon: FC<ArrowIconProps> = ({ isOpen }) => (
 )
 
 export const TrackListMenuButton: FC = () => {
-  const { isOpen, setOpen } = useTrackList()
+  const { open: isOpen, setOpen } = useTrackList()
   const onClickNavBack = () => setOpen((prev) => !prev)
   const ref = useRef<HTMLButtonElement>(null)
 
