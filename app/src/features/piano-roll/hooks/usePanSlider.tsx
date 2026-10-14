@@ -7,6 +7,7 @@ import {
 import { useState } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer, usePlayerPosition } from "../../../hooks/usePlayer"
+import { usePlayerCallback } from "../../../hooks/usePlayerCallback"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
@@ -23,7 +24,7 @@ function useCurrentPan(trackId: TrackId) {
 export function usePanSlider() {
   const { selectedTrackId: trackId } = usePianoRoll()
   const { sendEvent } = usePlayer()
-  const position = usePlayerPosition()
+  const getPosition = usePlayerCallback((player) => player.position)
   const { pushHistory } = useHistory()
   const channel = useTrackSelector(trackId, (track) => track.channel)
   const setPan = useTrackCallback(trackId, (track, pan: number, tick: number) =>
@@ -38,7 +39,7 @@ export function usePanSlider() {
       pushHistory()
     }
 
-    setPan(pan, position)
+    setPan(pan, getPosition())
 
     if (channel !== undefined) {
       sendEvent(panMidiEvent(0, channel, pan))

@@ -1,6 +1,7 @@
 import { Measure } from "@signal-app/core"
 import { usePianoRollTickScroll } from "../features/piano-roll/hooks/usePianoRoll"
-import { usePlayer, usePlayerPosition } from "../hooks/usePlayer"
+import { usePlayer } from "../hooks/usePlayer"
+import { usePlayerCallback } from "../hooks/usePlayerCallback"
 import { useSongCallback } from "../hooks/useSongCallback"
 
 export const useStop = () => {
@@ -17,14 +18,14 @@ export const useStop = () => {
 export const useRewindOneBar = () => {
   const { scrollLeftTicks, setScrollLeftInTicks } = usePianoRollTickScroll()
   const { setPosition } = usePlayer()
-  const position = usePlayerPosition()
+  const getPosition = usePlayerCallback((player) => player.position)
 
   const getPreviousMeasureTick = useSongCallback((song, position: number) =>
     Measure.getPreviousMeasureTick(song.measures, position, song.timebase),
   )
 
   return () => {
-    const tick = getPreviousMeasureTick(position)
+    const tick = getPreviousMeasureTick(getPosition())
     setPosition(tick)
 
     // make sure player doesn't move out of sight to the left
@@ -38,14 +39,14 @@ export const useFastForwardOneBar = () => {
   const { transform, scrollLeft, canvasWidth, setScrollLeftInPixels } =
     usePianoRollTickScroll()
   const { setPosition } = usePlayer()
-  const position = usePlayerPosition()
+  const getPosition = usePlayerCallback((player) => player.position)
 
   const getNextMeasureTick = useSongCallback((song, position: number) =>
     Measure.getNextMeasureTick(song.measures, position, song.timebase),
   )
 
   return () => {
-    const tick = getNextMeasureTick(position)
+    const tick = getNextMeasureTick(getPosition())
     setPosition(tick)
 
     // make sure player doesn't move out of sight to the right

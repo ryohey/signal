@@ -7,11 +7,8 @@ import { difference, range } from "lodash-es"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { useState } from "react"
 import { isNotUndefined } from "../../../helpers/array"
-import {
-  useIsPlaying,
-  usePlayer,
-  usePlayerPosition,
-} from "../../../hooks/usePlayer"
+import { usePlayer } from "../../../hooks/usePlayer"
+import { usePlayerCallback } from "../../../hooks/usePlayerCallback"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
@@ -42,8 +39,8 @@ export function useInstrumentBrowser(
     (track, ids: readonly number[]) => track.removeEvents(ids),
   )
   const { sendEvent } = usePlayer()
-  const isPlaying = useIsPlaying()
-  const position = usePlayerPosition()
+  const isPlaying = usePlayerCallback((player) => player.isPlaying)
+  const getPosition = usePlayerCallback((player) => player.position)
   const setTrackInstrumentAction = useSetTrackInstrument(
     trackId,
     targetEvent?.id,
@@ -76,7 +73,7 @@ export function useInstrumentBrowser(
       return
     }
     sendEvent(programChangeMidiEvent(0, channel, programNumber))
-    if (!isPlaying) {
+    if (!isPlaying()) {
       previewNoteOn(isRhythmTrack ? 38 : 64, 500)
     }
   }
@@ -106,7 +103,7 @@ export function useInstrumentBrowser(
   }
 
   const insertInstrumentAtCurrentPosition = () => {
-    insertTrackInstrumentAction(programNumber, position)
+    insertTrackInstrumentAction(programNumber, getPosition())
   }
 
   const deleteTargetEvent = () => {
