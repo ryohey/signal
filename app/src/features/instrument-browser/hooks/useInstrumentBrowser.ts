@@ -7,7 +7,11 @@ import { difference, range } from "lodash-es"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { useState } from "react"
 import { isNotUndefined } from "../../../helpers/array"
-import { usePlayer } from "../../../hooks/usePlayer"
+import {
+  useIsPlaying,
+  usePlayer,
+  usePlayerPosition,
+} from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
@@ -37,7 +41,9 @@ export function useInstrumentBrowser(
     trackId,
     (track, ids: readonly number[]) => track.removeEvents(ids),
   )
-  const { isPlaying, sendEvent, position } = usePlayer()
+  const { sendEvent } = usePlayer()
+  const isPlaying = useIsPlaying()
+  const position = usePlayerPosition()
   const setTrackInstrumentAction = useSetTrackInstrument(
     trackId,
     targetEvent?.id,

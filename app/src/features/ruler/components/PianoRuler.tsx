@@ -1,7 +1,7 @@
 import type React from "react"
 import { type FC, useState } from "react"
 import { useContextMenu } from "../../../hooks/useContextMenu"
-import { usePlayer } from "../../../hooks/usePlayer"
+import { usePlayer, usePlayerLoop } from "../../../hooks/usePlayer"
 import { RulerEditorProvider } from "../context/RulerEditorProvider"
 import { useRuler } from "../hooks/useRuler"
 import { useRulerBeats } from "../hooks/useRulerBeats"
@@ -35,7 +35,8 @@ const RulerContent: FC<PianoRulerProps> = ({
   const [timeSignatureDialogState, setTimeSignatureDialogState] =
     useState<TimeSignatureDialogState | null>(null)
   const [rightClickTick, setRightClickTick] = useState(0)
-  const { loop, setLoopBegin, setLoopEnd, setPosition } = usePlayer()
+  const { setLoopBegin, setLoopEnd, setPosition } = usePlayer()
+  const loop = usePlayerLoop()
   const updateTimeSignature = useUpdateTimeSignature()
   const rulerBeats = useRulerBeats()
   const {

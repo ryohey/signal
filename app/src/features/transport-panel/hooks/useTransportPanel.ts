@@ -3,7 +3,11 @@ import {
   useRewindOneBar,
   useStop,
 } from "../../../actions"
-import { usePlayer } from "../../../hooks/usePlayer"
+import {
+  useIsPlaying,
+  usePlayer,
+  usePlayerLoop,
+} from "../../../hooks/usePlayer"
 import { useStores } from "../../../hooks/useStores"
 import { useToggleRecording } from "../../../hooks/useToggleRecording"
 import { useCanRecord } from "../../midi-device/hooks/useMIDIDevice"
@@ -11,7 +15,9 @@ import { useCanRecord } from "../../midi-device/hooks/useMIDIDevice"
 export function useTransportPanel() {
   const { synthGroup } = useStores()
   const canRecording = useCanRecord()
-  const { isPlaying, loop, playOrPause, toggleEnableLoop } = usePlayer()
+  const { playOrPause, toggleEnableLoop } = usePlayer()
+  const isPlaying = useIsPlaying()
+  const loop = usePlayerLoop()
 
   return {
     play: playOrPause,

@@ -6,7 +6,7 @@ import {
 } from "@signal-app/core"
 import { useState } from "react"
 import { useHistory } from "../../../hooks/useHistory"
-import { usePlayer } from "../../../hooks/usePlayer"
+import { usePlayer, usePlayerPosition } from "../../../hooks/usePlayer"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
@@ -15,14 +15,15 @@ import { usePianoRoll } from "./usePianoRoll"
 const PAN_CENTER = 64
 
 function useCurrentPan(trackId: TrackId) {
-  const { position } = usePlayer()
+  const position = usePlayerPosition()
   const query = (track: Track) => track?.getPan(position)?.value
   return useSyncTrackQuery(trackId, query, isPanEvent)
 }
 
 export function usePanSlider() {
   const { selectedTrackId: trackId } = usePianoRoll()
-  const { position, sendEvent } = usePlayer()
+  const { sendEvent } = usePlayer()
+  const position = usePlayerPosition()
   const { pushHistory } = useHistory()
   const channel = useTrackSelector(trackId, (track) => track.channel)
   const setPan = useTrackCallback(trackId, (track, pan: number, tick: number) =>

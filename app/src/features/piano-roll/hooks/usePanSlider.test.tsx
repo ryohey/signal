@@ -17,9 +17,9 @@ vi.mock("../../../hooks/useHistory", () => ({
 const sendEventMock = vi.fn()
 vi.mock("../../../hooks/usePlayer", () => ({
   usePlayer: () => ({
-    position: 0,
     sendEvent: sendEventMock,
   }),
+  usePlayerPosition: () => 0,
 }))
 
 // Create mock rootStore with real songStore for testing value updates

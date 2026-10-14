@@ -1,7 +1,7 @@
 import { Point } from "@signal-app/geometry"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag2 } from "../../../helpers/observeDrag"
-import { usePlayer } from "../../../hooks/usePlayer"
+import { useIsPlaying, usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useControlPane } from "../../control-pane/hooks/useControlPane"
 import { Selection } from "../entities/Selection"
@@ -14,7 +14,8 @@ export const useSelectNoteGesture = (): MouseDownHandler => {
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound } = useQuantizer()
   const pianoRollEditor = usePianoRollEditor()
-  const { isPlaying, setPosition } = usePlayer()
+  const { setPosition } = usePlayer()
+  const isPlaying = useIsPlaying()
   const { setSelectedEventIds } = useControlPane()
 
   return (e) => {

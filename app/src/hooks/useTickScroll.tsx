@@ -7,7 +7,7 @@ import { clamp } from "lodash-es"
 import { type SetStateAction, useEffect } from "react"
 import { Layout } from "../Constants"
 import { TickTransform } from "../entities/transform/TickTransform"
-import { usePlayer } from "./usePlayer"
+import { useIsPlaying, usePlayerPosition } from "./usePlayer"
 import { useSongSelector } from "./useSongSelector"
 
 interface TickScrollConfig {
@@ -41,7 +41,8 @@ export function TickScrollProvider({
   children: React.ReactNode
 } & TickScrollConfig) {
   const endOfSong = useSongSelector((song) => song.endOfSong)
-  const { isPlaying, position } = usePlayer()
+  const isPlaying = useIsPlaying()
+  const position = usePlayerPosition()
   const triggerAutoScroll = useSetAtom(triggerAutoScrollAtom, { store: scope })
   const setEndTick = useSetAtom(endTickAtom, { store: scope })
 
@@ -75,7 +76,7 @@ export function useTickScroll(store?: Store) {
 }
 
 export function useCursorX(store?: Store) {
-  const { position } = usePlayer()
+  const position = usePlayerPosition()
   const { transform } = useTickScroll(store)
   return transform.getX(position)
 }

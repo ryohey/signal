@@ -1,7 +1,7 @@
 import { ArrangeEventsClipboardDataSchema } from "@signal-app/arrange-editor"
 import type { BatchUpdateOperation } from "@signal-app/core"
 import { useHistory } from "../../../hooks/useHistory"
-import { usePlayer } from "../../../hooks/usePlayer"
+import { usePlayerPosition } from "../../../hooks/usePlayer"
 import {
   readClipboardData,
   readJSONFromClipboard,
@@ -23,7 +23,7 @@ export const useArrangeCopySelection = () => {
 }
 
 export const useArrangePasteSelection = () => {
-  const { position } = usePlayer()
+  const position = usePlayerPosition()
   const { pushHistory } = useHistory()
   const { selectedTrackIndex } = useArrangeView()
   const arrangeEditor = useArrangeEditor()

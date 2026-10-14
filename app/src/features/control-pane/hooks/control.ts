@@ -1,6 +1,6 @@
 import { ClipboardDataSchema, ValueEventType } from "@signal-app/control-editor"
 import { useHistory } from "../../../hooks/useHistory"
-import { usePlayer } from "../../../hooks/usePlayer"
+import { usePlayerPosition } from "../../../hooks/usePlayer"
 import {
   readClipboardData,
   readJSONFromClipboard,
@@ -11,7 +11,7 @@ import { useControlPane } from "./useControlPane"
 
 export const useCreateOrUpdateControlEventsValue = () => {
   const controlEditor = useControlEditor()
-  const { position } = usePlayer()
+  const position = usePlayerPosition()
   const { pushHistory } = useHistory()
   const { selectedEventIds } = useControlPane()
 
@@ -76,7 +76,7 @@ export const useCopyControlSelection = () => {
 }
 
 export const usePasteControlSelection = () => {
-  const { position } = usePlayer()
+  const position = usePlayerPosition()
   const { pushHistory } = useHistory()
   const controlEditor = useControlEditor()
 

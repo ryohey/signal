@@ -1,8 +1,9 @@
-import { usePlayer } from "../../../hooks/usePlayer"
+import { usePlayer, usePlayerPosition } from "../../../hooks/usePlayer"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 
 export function useChangeTempo() {
-  const { position, setCurrentTempo } = usePlayer()
+  const { setCurrentTempo } = usePlayer()
+  const position = usePlayerPosition()
   const setTempo = useSongCallback((song, bpm: number, tick: number) => {
     song.conductorTrack?.setTempo(bpm, tick)
   })
