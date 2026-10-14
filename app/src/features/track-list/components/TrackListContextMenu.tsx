@@ -6,7 +6,7 @@ import { useRemoveTrack } from "../../../actions"
 import { ColorPicker } from "../../../components/ColorPicker/ColorPicker"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { Localized } from "../../../localize/useLocalization"
-import { useTrackList } from "../hooks/useTrackList"
+import { useAddTrack } from "../hooks/useAddTrack"
 import { TrackDialog } from "./TrackDialog"
 
 export interface TrackListContextMenuProps extends ContextMenuProps {
@@ -21,7 +21,7 @@ export const TrackListContextMenu: FC<TrackListContextMenuProps> = ({
     trackId,
     (track, color: TrackColor | null) => track.setColor(color),
   )
-  const { addTrack } = useTrackList()
+  const addTrack = useAddTrack()
   const removeTrack = useRemoveTrack()
 
   const [isDialogOpened, setDialogOpened] = useState(false)
