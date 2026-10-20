@@ -1,5 +1,6 @@
 import { SoundFont } from "@signal-app/player"
 import { isRunningInElectron } from "../helpers/platform"
+import { registerReactions } from "../services/reactions"
 import {
   autoSaveService,
   bluetoothMIDIDeviceStore,
@@ -13,7 +14,6 @@ import {
   synth,
   synthGroup,
 } from "../services/services"
-import { registerReactions } from "./reactions"
 
 export default class RootStore {
   readonly songStore = songStore
@@ -29,7 +29,7 @@ export default class RootStore {
   readonly autoSaveService = autoSaveService
 
   constructor() {
-    registerReactions(this)
+    registerReactions()
   }
 
   async init() {

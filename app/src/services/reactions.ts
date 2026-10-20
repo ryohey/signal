@@ -1,12 +1,7 @@
 import { switchSubscription } from "@signal-app/observable"
-import type RootStore from "./RootStore"
+import { autoSaveService, midiRecorder, player, songStore } from "./services"
 
-export const registerReactions = ({
-  songStore,
-  player,
-  midiRecorder,
-  autoSaveService,
-}: RootStore) => {
+export const registerReactions = () => {
   // disable seeking while recording
   midiRecorder.onIsRecordingChanged.subscribe(() => {
     player.disableSeek = midiRecorder.isRecording
