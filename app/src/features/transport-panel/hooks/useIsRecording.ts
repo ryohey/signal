@@ -1,8 +1,7 @@
 import { useSyncExternalStore } from "react"
-import { useStores } from "../../../hooks/useStores"
+import { midiRecorder } from "../../../services/services"
 
 export function useIsRecording() {
-  const { midiRecorder } = useStores()
   return useSyncExternalStore(
     midiRecorder.onIsRecordingChanged.subscribe,
     () => midiRecorder.isRecording,

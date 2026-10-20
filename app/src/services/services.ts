@@ -7,6 +7,7 @@ import {
 import { Player, SoundFontSynth } from "@signal-app/player"
 import { EventSource } from "../player/EventSource"
 import { GroupOutput } from "./GroupOutput"
+import { MIDIRecorder } from "./MIDIRecorder"
 
 // App-wide service instances. Classes keep taking their dependencies through
 // constructors; this module is the single place that wires them together.
@@ -27,3 +28,10 @@ export const midiDeviceStore = new MIDIDeviceStore()
 export const midiInput = new MIDIInput(midiDeviceStore)
 
 export const bluetoothMIDIDeviceStore = new BluetoothMIDIDeviceStore(midiInput)
+
+export const midiRecorder = new MIDIRecorder(
+  songStore,
+  player,
+  midiDeviceStore,
+  midiInput,
+)
