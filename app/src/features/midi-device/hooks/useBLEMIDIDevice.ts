@@ -2,12 +2,11 @@ import { atom, useAtomValue } from "jotai"
 import { useAtomCallback } from "jotai/utils"
 import { useCallback, useSyncExternalStore } from "react"
 import { BLEMIDI } from "web-ble-midi"
-import { useStores } from "../../../hooks/useStores"
+import { bluetoothMIDIDeviceStore } from "../../../services/services"
 import type { Device } from "./useMIDIDevice"
 
 export function useBLEMIDIDevice() {
   "use no memo"
-  const { bluetoothMIDIDeviceStore } = useStores()
 
   const btInputs = useSyncExternalStore(
     bluetoothMIDIDeviceStore.onInputsChanged.subscribe,

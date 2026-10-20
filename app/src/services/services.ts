@@ -1,4 +1,9 @@
-import { MIDIDeviceStore, MIDIInput, SongStore } from "@signal-app/core"
+import {
+  BluetoothMIDIDeviceStore,
+  MIDIDeviceStore,
+  MIDIInput,
+  SongStore,
+} from "@signal-app/core"
 import { Player, SoundFontSynth } from "@signal-app/player"
 import { EventSource } from "../player/EventSource"
 import { GroupOutput } from "./GroupOutput"
@@ -20,3 +25,5 @@ export const player = new Player(synthGroup, new EventSource(songStore))
 export const midiDeviceStore = new MIDIDeviceStore()
 
 export const midiInput = new MIDIInput(midiDeviceStore)
+
+export const bluetoothMIDIDeviceStore = new BluetoothMIDIDeviceStore(midiInput)
