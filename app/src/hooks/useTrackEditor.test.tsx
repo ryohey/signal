@@ -3,7 +3,7 @@ import { act, renderHook } from "@testing-library/react"
 import { type ReactNode, StrictMode } from "react"
 import { describe, expect, it, vi } from "vitest"
 import { songStore } from "../services/services"
-import { useTrackEditor } from "./useTrackEditor"
+import { useDisposableTrackEditor, useTrackEditor } from "./useTrackEditor"
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <StrictMode>{children}</StrictMode>
@@ -36,11 +36,49 @@ describe("useTrackEditor", () => {
     expect(result.current?.track).toBe(newSong.tracks[1])
   })
 
+  it("creates the editor during the first render", () => {
+    songStore.song = emptySong()
+    const trackId = songStore.song.tracks[1].id
+    const labels: (string | undefined)[] = []
+    renderHook(
+      () => {
+        const editor = useTrackEditor(trackId, createEditor, "a")
+        labels.push(editor?.label)
+        return editor
+      },
+      { wrapper },
+    )
+    expect(labels[0]).toBe("a")
+  })
+
+  it("returns the same editor while the track and args are unchanged", () => {
+    songStore.song = emptySong()
+    const trackId = songStore.song.tracks[1].id
+    const { result, rerender } = renderHook(
+      () => useTrackEditor(trackId, createEditor, "a"),
+      { wrapper },
+    )
+    const editor = result.current
+    rerender()
+    expect(result.current).toBe(editor)
+  })
+
+  it("returns undefined when the track does not exist", () => {
+    songStore.song = emptySong()
+    const { result } = renderHook(
+      () => useTrackEditor(999 as Track["id"], createEditor, "a"),
+      { wrapper },
+    )
+    expect(result.current).toBeUndefined()
+  })
+})
+
+describe("useDisposableTrackEditor", () => {
   it("disposes the editor when it is re-created or unmounted", () => {
     songStore.song = emptySong()
     const trackId = songStore.song.tracks[1].id
     const { result, rerender, unmount } = renderHook(
-      ({ label }) => useTrackEditor(trackId, createEditor, label),
+      ({ label }) => useDisposableTrackEditor(trackId, createEditor, label),
       { wrapper, initialProps: { label: "a" } },
     )
     dispose.mockClear()
@@ -51,14 +89,5 @@ describe("useTrackEditor", () => {
 
     unmount()
     expect(dispose).toHaveBeenCalledTimes(2)
-  })
-
-  it("returns undefined when the track does not exist", () => {
-    songStore.song = emptySong()
-    const { result } = renderHook(
-      () => useTrackEditor(999 as Track["id"], createEditor, "a"),
-      { wrapper },
-    )
-    expect(result.current).toBeUndefined()
   })
 })

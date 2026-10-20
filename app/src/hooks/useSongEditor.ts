@@ -1,6 +1,6 @@
 import type { Song, Track } from "@signal-app/core"
 import { useConductorTrackInstance } from "./internal/useConductorTrackInstance"
-import { useDisposableValue } from "./internal/useDisposableValue"
+import { useMemoWithDeps } from "./internal/useMemoWithDeps"
 import { useSongInstance } from "./internal/useSongInstance"
 
 // Creates an editor facade for the current song, and re-creates it when the
@@ -11,7 +11,7 @@ export function useSongEditor<A extends unknown[], E extends object>(
   ...args: A
 ): E | undefined {
   const song = useSongInstance()
-  return useDisposableValue(() => factory(song, ...args), [song, ...args])
+  return useMemoWithDeps(() => factory(song, ...args), [song, ...args])
 }
 
 // Creates an editor facade for the conductor track, and re-creates it when
@@ -22,7 +22,7 @@ export function useConductorTrackEditor<E extends object>(
 ): E | undefined {
   const song = useSongInstance()
   const conductorTrack = useConductorTrackInstance()
-  return useDisposableValue(
+  return useMemoWithDeps(
     () =>
       conductorTrack === undefined ? undefined : factory(conductorTrack, song),
     [song, conductorTrack],

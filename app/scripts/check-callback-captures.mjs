@@ -14,6 +14,7 @@ export const CALLBACK_HOOKS = {
   useTrackCallback: 1,
   useSongEditor: 0,
   useTrackEditor: 1,
+  useDisposableTrackEditor: 1,
   useConductorTrackEditor: 0,
 }
 

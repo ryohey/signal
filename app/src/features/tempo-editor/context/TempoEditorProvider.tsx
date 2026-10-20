@@ -4,7 +4,6 @@ import { useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
 import { useConductorTrackEditor } from "../../../hooks/useSongEditor"
-import { useSongSelector } from "../../../hooks/useSongSelector"
 import { createTickScrollScope } from "../../../hooks/useTickScroll"
 import {
   TempoEditorContext,
@@ -30,17 +29,10 @@ export function TempoEditorProvider({
     }
   }, [store])
 
-  const hasConductorTrack = useSongSelector(
-    (song) => song.conductorTrack !== undefined,
-  )
   const tempoEditor = useConductorTrackEditor(createTempoEditor)
 
-  if (!hasConductorTrack) {
-    return <div>No conductor track found</div>
-  }
-
   if (tempoEditor === undefined) {
-    return null
+    return <div>No conductor track found</div>
   }
 
   return (
