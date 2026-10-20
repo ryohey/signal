@@ -8,7 +8,6 @@ import type { ProgramChangeEvent } from "midifile-ts"
 import { useState } from "react"
 import { isNotUndefined } from "../../../helpers/array"
 import { usePlayer } from "../../../hooks/usePlayer"
-import { usePlayerCallback } from "../../../hooks/usePlayerCallback"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
@@ -38,9 +37,7 @@ export function useInstrumentBrowser(
     trackId,
     (track, ids: readonly number[]) => track.removeEvents(ids),
   )
-  const { sendEvent } = usePlayer()
-  const isPlaying = usePlayerCallback((player) => player.isPlaying)
-  const getPosition = usePlayerCallback((player) => player.position)
+  const { sendEvent, getIsPlaying, getPosition } = usePlayer()
   const setTrackInstrumentAction = useSetTrackInstrument(
     trackId,
     targetEvent?.id,
@@ -73,7 +70,7 @@ export function useInstrumentBrowser(
       return
     }
     sendEvent(programChangeMidiEvent(0, channel, programNumber))
-    if (!isPlaying()) {
+    if (!getIsPlaying()) {
       previewNoteOn(isRhythmTrack ? 38 : 64, 500)
     }
   }

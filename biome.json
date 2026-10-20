@@ -141,6 +141,7 @@
         "app/src/hooks/internal/**",
         "app/src/hooks/useSongEditor.ts",
         "app/src/hooks/useTrackEditor.ts",
+        "app/src/hooks/usePlayer.ts",
         "app/src/hooks/useSyncTrackQuery.ts",
         "app/src/features/piano-roll/hooks/useEventView.tsx"
       ],

@@ -1,6 +1,6 @@
 import { ClipboardDataSchema } from "@signal-app/tempo-editor"
 import { useHistory } from "../../../hooks/useHistory"
-import { usePlayerCallback } from "../../../hooks/usePlayerCallback"
+import { usePlayer } from "../../../hooks/usePlayer"
 import {
   readClipboardData,
   readJSONFromClipboard,
@@ -39,7 +39,7 @@ export const useCopyTempoSelection = () => {
 }
 
 export const usePasteTempoSelection = () => {
-  const getPosition = usePlayerCallback((player) => player.position)
+  const { getPosition } = usePlayer()
   const { pushHistory } = useHistory()
   const tempoEditor = useTempoEditorService()
 

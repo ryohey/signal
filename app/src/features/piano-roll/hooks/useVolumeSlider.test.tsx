@@ -18,6 +18,7 @@ const sendEventMock = vi.fn()
 vi.mock("../../../hooks/usePlayer", () => ({
   usePlayer: () => ({
     sendEvent: sendEventMock,
+    getPosition: () => 0,
   }),
   usePlayerPosition: () => 0,
 }))

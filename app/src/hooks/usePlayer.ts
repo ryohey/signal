@@ -1,12 +1,15 @@
 import type { LoopSetting } from "@signal-app/player"
 import { useSyncExternalStore } from "react"
-import { usePlayerCallback } from "./usePlayerCallback"
+import { usePlayerCallback } from "./internal/usePlayerCallback"
 import { useStores } from "./useStores"
 
 export function usePlayer() {
   const { player } = useStores()
 
   return {
+    // Read at call time in handlers; use usePlayerPosition/useIsPlaying to render them
+    getPosition: usePlayerCallback((player) => player.position),
+    getIsPlaying: usePlayerCallback((player) => player.isPlaying),
     setPosition: usePlayerCallback((player, tick: number) => {
       player.position = tick
     }),

@@ -5,7 +5,6 @@ import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
-import { usePlayerCallback } from "../../../hooks/usePlayerCallback"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useArrangeEditor } from "./useArrangeEditor"
 import { useArrangeTransform } from "./useArrangeTransform"
@@ -15,8 +14,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
   [Point, Point],
   MouseEvent
 > => {
-  const { setPosition } = usePlayer()
-  const isPlaying = usePlayerCallback((player) => player.isPlaying)
+  const { setPosition, getIsPlaying } = usePlayer()
   const { setSelectedTrackIndex, resetSelection, setSelection } =
     useArrangeView()
   const { trackTransform } = useArrangeTransform()
@@ -35,7 +33,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
     const startPos = trackTransform.getArrangePoint(startPosPx)
     resetSelection()
 
-    if (!isPlaying()) {
+    if (!getIsPlaying()) {
       setPosition(quantizeRound(startPos.tick))
     }
 

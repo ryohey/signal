@@ -1,6 +1,6 @@
 import { PianoNotesClipboardDataSchema } from "@signal-app/pianoroll-editor"
 import { useHistory } from "../../../hooks/useHistory"
-import { usePlayerCallback } from "../../../hooks/usePlayerCallback"
+import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import {
   readClipboardData,
@@ -85,7 +85,7 @@ export const useDeleteSelection = () => {
 
 // Paste notes copied to the current position
 export const usePasteSelection = () => {
-  const getPosition = usePlayerCallback((player) => player.position)
+  const { getPosition } = usePlayer()
   const { pushHistory } = useHistory()
   const pianoRollEditor = usePianoRollEditor()
 

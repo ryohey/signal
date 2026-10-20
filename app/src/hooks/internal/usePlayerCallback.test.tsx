@@ -1,9 +1,9 @@
 import { renderHook } from "@testing-library/react"
 import type { ReactNode } from "react"
 import { describe, expect, it } from "vitest"
-import type RootStore from "../stores/RootStore"
+import type RootStore from "../../stores/RootStore"
+import { StoreContext } from "../useStores"
 import { usePlayerCallback } from "./usePlayerCallback"
-import { StoreContext } from "./useStores"
 
 describe("usePlayerCallback", () => {
   it("passes the player and reads its state at call time", () => {

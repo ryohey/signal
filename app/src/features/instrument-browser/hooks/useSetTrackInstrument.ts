@@ -1,13 +1,11 @@
 import { programChangeMidiEvent, type TrackId } from "@signal-app/core"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
-import { usePlayerCallback } from "../../../hooks/usePlayerCallback"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
 
 export const useSetTrackInstrument = (trackId: TrackId, eventId?: number) => {
-  const { sendEvent } = usePlayer()
-  const getPosition = usePlayerCallback((player) => player.position)
+  const { sendEvent, getPosition } = usePlayer()
   const { pushHistory } = useHistory()
   const channel = useTrackSelector(trackId, (track) => track.channel)
   const setProgramNumberAt = useTrackCallback(

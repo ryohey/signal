@@ -1,5 +1,5 @@
 import type { Player } from "@signal-app/player"
-import { useStores } from "./useStores"
+import { useStores } from "../useStores"
 
 // Passes the player at call time, so handlers read the current position and
 // state without subscribing to them during render.
