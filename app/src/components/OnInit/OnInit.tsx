@@ -7,14 +7,13 @@ import { useMIDIDevice } from "../../features/midi-device/hooks/useMIDIDevice"
 import { useSoundFont } from "../../features/soundfont/hooks/useSoundFont"
 import { isRunningInElectron } from "../../helpers/platform"
 import { useAutoSave } from "../../hooks/useAutoSave"
-import { useStores } from "../../hooks/useStores"
 import { useLocalization } from "../../localize/useLocalization"
+import { initServices } from "../../services/initServices"
 import { AutoSaveDialog } from "../AutoSaveDialog/AutoSaveDialog"
 import { InitializeErrorDialog } from "./InitializeErrorDialog"
 
 export const OnInit: FC = () => {
   "use no memo"
-  const rootStore = useStores()
   const setSong = useSetSong()
   const loadSongFromExternalMidiFile = useLoadSongFromExternalMidiFile()
 
@@ -31,7 +30,7 @@ export const OnInit: FC = () => {
   const init = async () => {
     const closeProgress = showProgress(localized["initializing"])
     try {
-      await rootStore.init()
+      await initServices()
       await initSoundFont()
       await initMIDIDevice()
     } catch (e) {

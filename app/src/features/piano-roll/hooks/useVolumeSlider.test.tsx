@@ -1,10 +1,8 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: ignore in test */
-import { SongStore } from "@signal-app/core"
+import { emptySong } from "@signal-app/core"
 import { act, renderHook } from "@testing-library/react"
-import type { ReactNode } from "react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { StoreContext } from "../../../hooks/useStores"
-import type RootStore from "../../../stores/RootStore"
+import { songStore } from "../../../services/services"
 import { useVolumeSlider } from "./useVolumeSlider"
 
 // Mock dependencies that don't need real implementation
@@ -23,55 +21,30 @@ vi.mock("../../../hooks/usePlayer", () => ({
   usePlayerPosition: () => 0,
 }))
 
-// Create mock rootStore with real songStore for testing value updates
-const createMockRootStore = () => {
-  const songStore = new SongStore()
-
-  return {
-    songStore,
-    player: {
-      position: 0,
-    },
-  } as any
-}
-
-// Create a shared mock store instance
-let mockStore: ReturnType<typeof createMockRootStore> | null = null
-
 // Mock usePianoRoll to return the track from the shared mock store
 vi.mock("../hooks/usePianoRoll", () => ({
   usePianoRoll: () => ({
     get selectedTrack() {
-      return mockStore?.songStore?.song?.tracks?.find(
-        (track: any) => track.id === 1,
-      )
+      return songStore.song.tracks?.find((track: any) => track.id === 1)
     },
     selectedTrackId: 1,
   }),
 }))
 
-const StoreProvider = ({ children }: { children: ReactNode }) => {
-  mockStore = createMockRootStore()
-  return <StoreContext value={mockStore as RootStore}>{children}</StoreContext>
-}
-
 describe("useVolumeSlider", () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    songStore.song = emptySong()
   })
 
   it("returns correct default value", () => {
-    const { result } = renderHook(() => useVolumeSlider(), {
-      wrapper: StoreProvider,
-    })
+    const { result } = renderHook(() => useVolumeSlider())
 
     expect(result.current.value).toBe(100) // DEFAULT_VOLUME
   })
 
   it("setValue updates the actual value returned by the hook", () => {
-    const { result } = renderHook(() => useVolumeSlider(), {
-      wrapper: StoreProvider,
-    })
+    const { result } = renderHook(() => useVolumeSlider())
 
     // Initially should be default value
     expect(result.current.value).toBe(100)
@@ -86,9 +59,7 @@ describe("useVolumeSlider", () => {
   })
 
   it("setValue calls sendEvent when channel is set", () => {
-    const { result } = renderHook(() => useVolumeSlider(), {
-      wrapper: StoreProvider,
-    })
+    const { result } = renderHook(() => useVolumeSlider())
 
     act(() => {
       result.current.setValue(90)
@@ -105,9 +76,7 @@ describe("useVolumeSlider", () => {
   })
 
   it("provides onPointerDown and onPointerUp callbacks", () => {
-    const { result } = renderHook(() => useVolumeSlider(), {
-      wrapper: StoreProvider,
-    })
+    const { result } = renderHook(() => useVolumeSlider())
 
     expect(typeof result.current.onPointerDown).toBe("function")
     expect(typeof result.current.onPointerUp).toBe("function")

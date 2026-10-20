@@ -112,7 +112,7 @@ Note: The static website project has been moved to a separate repository and is 
 
 **Audio Pipeline:**
 
-- Web Audio API context management in `RootStore`
+- App-wide services (Web Audio context, player, MIDI I/O) are module singletons in `app/src/services/services.ts`, started by `initServices`
 - SoundFont-based synthesis via `SoundFontSynth`
 - Real-time MIDI input/output through `MIDIInput`/`MIDIDeviceOutput`
 - Audio rendering for export via `renderAudio`
