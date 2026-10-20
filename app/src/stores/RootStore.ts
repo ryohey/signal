@@ -1,8 +1,4 @@
-import {
-  BluetoothMIDIDeviceStore,
-  MIDIDeviceStore,
-  MIDIInput,
-} from "@signal-app/core"
+import { BluetoothMIDIDeviceStore, MIDIInput } from "@signal-app/core"
 import { SoundFont } from "@signal-app/player"
 import { isRunningInElectron } from "../helpers/platform"
 import { AutoSaveService } from "../services/AutoSaveService"
@@ -10,6 +6,7 @@ import { MIDIMonitor } from "../services/MIDIMonitor"
 import { MIDIRecorder } from "../services/MIDIRecorder"
 import {
   metronomeSynth,
+  midiDeviceStore,
   player,
   songStore,
   synth,
@@ -19,7 +16,7 @@ import { registerReactions } from "./reactions"
 
 export default class RootStore {
   readonly songStore = songStore
-  readonly midiDeviceStore: MIDIDeviceStore
+  readonly midiDeviceStore = midiDeviceStore
   readonly player = player
   readonly synth = synth
   readonly metronomeSynth = metronomeSynth
@@ -31,7 +28,6 @@ export default class RootStore {
   readonly autoSaveService: AutoSaveService
 
   constructor() {
-    this.midiDeviceStore = new MIDIDeviceStore()
     this.midiInput = new MIDIInput(this.midiDeviceStore)
     this.bluetoothMIDIDeviceStore = new BluetoothMIDIDeviceStore(this.midiInput)
     this.midiRecorder = new MIDIRecorder(

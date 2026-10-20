@@ -1,4 +1,4 @@
-import { SongStore } from "@signal-app/core"
+import { MIDIDeviceStore, SongStore } from "@signal-app/core"
 import { Player, SoundFontSynth } from "@signal-app/player"
 import { EventSource } from "../player/EventSource"
 import { GroupOutput } from "./GroupOutput"
@@ -16,3 +16,5 @@ export const synthGroup = new GroupOutput(metronomeSynth)
 synthGroup.outputs.push({ synth, isEnabled: true })
 
 export const player = new Player(synthGroup, new EventSource(songStore))
+
+export const midiDeviceStore = new MIDIDeviceStore()
