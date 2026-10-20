@@ -1,8 +1,10 @@
 import { useFastForwardOneBar, useRewindOneBar, useStop } from "../actions"
 import { hasFSAccess } from "../actions/file"
+import { toggleRecording } from "../actions/toggleRecording"
 import { fileInputID } from "../components/Navigation/LegacyFileMenu"
 import { useCloudFile } from "../features/cloud-file/hooks/useCloudFile"
 import { useLocalization } from "../localize/useLocalization"
+import { midiRecorder, player } from "../services/services"
 import { useAuth } from "./useAuth"
 import { useHistory } from "./useHistory"
 import { useKeyboardShortcut } from "./useKeyboardShortcut"
@@ -11,7 +13,6 @@ import { useRootView } from "./useRootView"
 import { useRouter } from "./useRouter"
 import { useSongCallback } from "./useSongCallback"
 import { useSongFile } from "./useSongFile"
-import { useToggleRecording } from "./useToggleRecording"
 
 export const useGlobalKeyboardShortcut = () => {
   const { authUser } = useAuth()
@@ -22,7 +23,6 @@ export const useGlobalKeyboardShortcut = () => {
   const rewindOneBar = useRewindOneBar()
   const fastForwardOneBar = useFastForwardOneBar()
   const stop = useStop()
-  const toggleRecording = useToggleRecording()
   const { undo, redo } = useHistory()
   const { createNewSong, openSong, saveSong, saveAsSong, downloadSong } =
     useSongFile()
@@ -100,7 +100,7 @@ export const useGlobalKeyboardShortcut = () => {
     // Fast forward one bar (D)
     { code: "KeyD", run: fastForwardOneBar },
     // Toggle recording (R)
-    { code: "KeyR", run: toggleRecording },
+    { code: "KeyR", run: () => toggleRecording({ player, midiRecorder }) },
     // Switch to piano roll (Meta-1)
     {
       code: "Digit1",

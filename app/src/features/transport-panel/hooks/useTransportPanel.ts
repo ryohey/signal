@@ -3,13 +3,13 @@ import {
   useRewindOneBar,
   useStop,
 } from "../../../actions"
+import { toggleRecording } from "../../../actions/toggleRecording"
 import {
   useIsPlaying,
   usePlayer,
   usePlayerLoop,
 } from "../../../hooks/usePlayer"
-import { useToggleRecording } from "../../../hooks/useToggleRecording"
-import { synthGroup } from "../../../services/services"
+import { midiRecorder, player, synthGroup } from "../../../services/services"
 import { useCanRecord } from "../../midi-device/hooks/useMIDIDevice"
 
 export function useTransportPanel() {
@@ -23,7 +23,7 @@ export function useTransportPanel() {
     stop: useStop(),
     rewindOneBar: useRewindOneBar(),
     fastForwardOneBar: useFastForwardOneBar(),
-    toggleRecording: useToggleRecording(),
+    toggleRecording: () => toggleRecording({ player, midiRecorder }),
     toggleEnableLoop,
     toggleMetronome: () => {
       synthGroup.setIsMetronomeEnabled(!synthGroup.isMetronomeEnabled)
