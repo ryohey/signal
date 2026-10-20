@@ -15,10 +15,10 @@ import { useTrackList } from "../features/track-list/hooks/useTrackList"
 import { useAutoSave } from "../hooks/useAutoSave"
 import { useHistory } from "../hooks/useHistory"
 import { usePlayer } from "../hooks/usePlayer"
-import { useReplaceSong } from "../hooks/useReplaceSong"
 import { useSongCallback } from "../hooks/useSongCallback"
 import { useTrackMute } from "../hooks/useTrackMute"
 import { downloadSongAsMidi } from "../midi/downloadSongAsMidi"
+import { songStore } from "../services/services"
 import { songFromFile } from "./file"
 
 const openSongFile = async (input: HTMLInputElement): Promise<Song | null> => {
@@ -31,7 +31,6 @@ const openSongFile = async (input: HTMLInputElement): Promise<Song | null> => {
 }
 
 export const useSetSong = () => {
-  const replaceSong = useReplaceSong()
   const { clear: clearHistory } = useHistory()
   const { reset: resetTrackMute } = useTrackMute()
   const { stop, reset, setPosition, setLoop } = usePlayer()
@@ -47,7 +46,7 @@ export const useSetSong = () => {
   const { setSelection: setArrangeSelection } = useArrangeView()
 
   return (newSong: Song) => {
-    replaceSong(newSong)
+    songStore.song = newSong
     resetTrackMute()
 
     setScrollLeftInPixels(0)
