@@ -32,7 +32,7 @@ flowchart LR
 - `app` composes UI and feature state with Jotai.
 - `@signal-app/core` keeps its state implementation private.
 - `app` reads core state through `useSyncExternalStore`-compatible subscriptions.
-- Components read core values through selector hooks (`useSongSelector`, `useTrackSelector`) and touch `Song`/`Track` only in handlers (`useSongCallback`, `useTrackCallback`) or through editor facades. See [app/README.md](app/README.md#reading-and-writing-core-state).
+- Components read core values through selector hooks (`useSongSelector`, `useTrackSelector`) and touch `Song`/`Track` only in handlers (`useSongCallback`, `useTrackCallback`) or through editor facades. See §5.5.
 - App-wide services (song store, player, MIDI, synths) are module singletons in `app/src/services/services.ts`.
 
 Core internals can change without breaking features.
@@ -93,6 +93,41 @@ Most queries scan the full event list on every call. This is fine at current eve
 - **Separate what changes for different reasons.** Keep UI state (scroll, tool, dialogs) apart from domain state (notes, tempo, automation).
 
 These are judgment calls. When a change seems to need more structure or scope, check that the problem really needs it.
+
+### 5.5 Core State in React
+
+App-wide services (`songStore`, `player`, MIDI devices, synths) are module singletons created in `app/src/services/services.ts`. Classes still take their dependencies through constructors; `services.ts` is the only place that wires them. `initServices()` starts them when the app launches.
+
+Core objects (`Song`, `Track`) are mutable. React Compiler assumes that values read during render do not change, so components must not read core objects during render. Use these hooks instead:
+
+| Need | Hook | Notes |
+| --- | --- | --- |
+| A song value for rendering | `useSongSelector((song) => song.name)` | Re-renders only when the selected value changes (`Object.is`). The selector cannot return `Song` or `Track` (`NotCoreObject`); return values or IDs such as `song.trackIds`. |
+| A track value for rendering | `useTrackSelector(trackId, (track) => track.channel)` | Returns `undefined` while the track does not exist. |
+| Read or write the song in a handler | `useSongCallback((song, name: string) => { song.name = name })` | Receives the current song at call time. |
+| Read or write a track in a handler | `useTrackCallback(trackId, (track, ...args) => ...)` | Returns `undefined` without calling the callback if the track does not exist. |
+| Playback position or state for rendering | `usePlayerPosition()`, `useIsPlaying()`, `usePlayerLoop()` | |
+| Player operations, or the position in a handler | `usePlayer()` | `getPosition()` and `getIsPlaying()` read at call time without subscribing. |
+| An editor facade | `useSongEditor`, `useTrackEditor`, `useConductorTrackEditor` | The factory receives the core instance as an argument. Use `useDisposableTrackEditor` for a facade with `dispose`. |
+
+Callbacks passed to `useSongCallback`, `useTrackCallback`, and the editor hooks must depend only on their arguments. Compose other values (`pushHistory`, atoms) outside the callback:
+
+```ts
+export function useAddTrack() {
+  const { pushHistory } = useHistory()
+  const addNewTrack = useSongCallback((song) => song.addNewTrack())
+
+  return () => {
+    pushHistory()
+    addNewTrack()
+  }
+}
+```
+
+These rules are enforced by lint:
+
+- `app/scripts/check-callback-captures.mjs` reports callbacks that capture variables from the enclosing component or hook.
+- Biome's `noRestrictedImports` allows importing `app/src/services/services` only from hooks, actions, services, feature `context`, and tests, and allows `app/src/hooks/internal` (hooks that return core instances) only from the editor hooks, `useSyncTrackQuery`, and `useEventView`.
 
 ## 6. Platform Dependencies
 
