@@ -5,7 +5,7 @@ import ts from "typescript"
 
 // Source directories compiled by React Compiler, including workspace packages
 // bundled into the app from their source.
-const sourceDirs = [
+export const sourceDirs = [
   "src",
   "../packages/ui/src",
   "../packages/dialog-hooks/src",
@@ -15,7 +15,7 @@ const sourceDirs = [
 
 // The compiler reports errors even for functions with the "use no memo"
 // directive, so check the source to keep those quiet.
-const hasOptOutDirective = (filename: string, fnEnd: number) => {
+export const hasOptOutDirective = (filename: string, fnEnd: number) => {
   const sourceFile = ts.createSourceFile(
     filename,
     readFileSync(filename, "utf8"),
@@ -50,27 +50,43 @@ const hasOptOutDirective = (filename: string, fnEnd: number) => {
 // React Compiler compiles every component and hook in sourceDirs (opt-out
 // mode). Add the "use no memo" directive to a component/hook that the compiler
 // cannot handle or that does not follow the Rules of React.
+export const isCompilerSource = (filename: string) =>
+  sourceDirs.some((dir) => filename.startsWith(dir))
+
+type LoggerEvent = Parameters<
+  NonNullable<NonNullable<PluginOptions["logger"]>["logEvent"]>
+>[1]
+
+// A bailout the compiler reports for a function without "use no memo".
+export const isUnexpectedBailout = (
+  filename: string | null,
+  event: LoggerEvent,
+) => {
+  if (event.kind !== "CompileError" && event.kind !== "PipelineError") {
+    return false
+  }
+  const fnEnd = event.fnLoc?.end.index
+  return !(
+    filename !== null &&
+    fnEnd !== undefined &&
+    hasOptOutDirective(filename, fnEnd)
+  )
+}
+
 const options: Partial<PluginOptions> = {
   compilationMode: "infer",
-  sources: (filename) => sourceDirs.some((dir) => filename.startsWith(dir)),
+  sources: isCompilerSource,
   logger: {
     logEvent(filename, event) {
       // Surface bailouts; otherwise they silently stay uncompiled.
-      if (event.kind !== "CompileError" && event.kind !== "PipelineError") {
-        return
+      if (isUnexpectedBailout(filename, event)) {
+        console.warn(`[react-compiler] ${filename}:`, event)
       }
-      const fnEnd = event.fnLoc?.end.index
-      if (
-        filename !== null &&
-        fnEnd !== undefined &&
-        hasOptOutDirective(filename, fnEnd)
-      ) {
-        return
-      }
-      console.warn(`[react-compiler] ${filename}:`, event)
     },
   },
 }
+
+export const reactCompilerOptions = options
 
 export const reactCompilerBabelConfig = {
   plugins: [["babel-plugin-react-compiler", options]],

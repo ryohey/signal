@@ -9,7 +9,7 @@
     "serve": "pnpm dlx http-server dist",
     "test": "vitest run",
     "format": "biome format src --write",
-    "lint": "biome lint src && node scripts/check-callback-captures.mjs",
+    "lint": "biome lint src && node scripts/check-callback-captures.mjs && node scripts/check-react-compiler.mts",
     "check": "biome check src",
     "typecheck": "tsc --noEmit"
   },
@@ -85,6 +85,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@babel/core": "catalog:",
     "@svgr/plugin-svgo": "catalog:",
     "@testing-library/dom": "catalog:",
     "@testing-library/jest-dom": "catalog:",

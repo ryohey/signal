@@ -22,6 +22,7 @@ catalog:
   "@radix-ui/react-visually-hidden": 1.2.3
   "@rehooks/component-size": 1.0.3
   "@ryohey/react-split-pane": 0.1.94
+  "@babel/core": 7.29.7
   "@ryohey/react-svg-spinners": 0.3.2
   "@ryohey/webgl-react": 0.7.1
   "@sentry/browser": 10.39.0
