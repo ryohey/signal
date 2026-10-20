@@ -1,12 +1,11 @@
 import type { MIDIInputEvent, TrackId } from "@signal-app/core"
 import { useEffect } from "react"
-import { useStores } from "../../../hooks/useStores"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
+import { midiInput } from "../../../services/services"
 import { useMIDIDevice } from "../../midi-device/hooks/useMIDIDevice"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 
 export const useMIDIActivity = (trackId: TrackId, onActivity: () => void) => {
-  const { midiInput } = useStores()
   const channel = useTrackSelector(trackId, (track) => track.channel)
   const { midiInputRouting } = useMIDIDevice()
   const { selectedTrackId } = usePianoRoll()

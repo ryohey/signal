@@ -2,9 +2,13 @@ import { atom, useAtomValue } from "jotai"
 import { useAtomCallback } from "jotai/utils"
 import { useCallback, useEffect, useSyncExternalStore } from "react"
 import { usePlayer } from "../../../hooks/usePlayer"
-import { useStores } from "../../../hooks/useStores"
 import MIDIDeviceOutput from "../../../services/MIDIDeviceOutput"
-import { midiDeviceStore, synth, synthGroup } from "../../../services/services"
+import {
+  midiDeviceStore,
+  midiInput,
+  synth,
+  synthGroup,
+} from "../../../services/services"
 
 export interface Device {
   id: string
@@ -26,7 +30,6 @@ export function MIDIDeviceProvider({
 
 export function useMIDIDevice() {
   "use no memo"
-  const { midiInput } = useStores()
 
   const inputs = useAtomValue(inputsAtom)
   const outputs = useAtomValue(outputsAtom)
