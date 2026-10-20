@@ -1,19 +1,13 @@
-import { emptySong, SongStore, type Track } from "@signal-app/core"
+import { emptySong, type Track } from "@signal-app/core"
 import { act, renderHook } from "@testing-library/react"
 import { type ReactNode, StrictMode } from "react"
 import { describe, expect, it, vi } from "vitest"
-import type RootStore from "../stores/RootStore"
-import { StoreContext } from "./useStores"
+import { songStore } from "../services/services"
 import { useTrackEditor } from "./useTrackEditor"
 
-const createWrapper = (songStore: SongStore) => {
-  const rootStore = { songStore } as unknown as RootStore
-  return ({ children }: { children: ReactNode }) => (
-    <StrictMode>
-      <StoreContext value={rootStore}>{children}</StoreContext>
-    </StrictMode>
-  )
-}
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <StrictMode>{children}</StrictMode>
+)
 
 const dispose = vi.fn()
 const createEditor = (track: Track, label: string) => ({
@@ -25,11 +19,11 @@ const createEditor = (track: Track, label: string) => ({
 describe("useTrackEditor", () => {
   it("creates an editor for the track and re-creates it when the song is replaced", () => {
     dispose.mockClear()
-    const songStore = new SongStore()
+    songStore.song = emptySong()
     const trackId = songStore.song.tracks[1].id
     const { result } = renderHook(
       () => useTrackEditor(trackId, createEditor, "a"),
-      { wrapper: createWrapper(songStore) },
+      { wrapper },
     )
 
     expect(result.current?.track).toBe(songStore.song.tracks[1])
@@ -43,11 +37,11 @@ describe("useTrackEditor", () => {
   })
 
   it("disposes the editor when it is re-created or unmounted", () => {
-    const songStore = new SongStore()
+    songStore.song = emptySong()
     const trackId = songStore.song.tracks[1].id
     const { result, rerender, unmount } = renderHook(
       ({ label }) => useTrackEditor(trackId, createEditor, label),
-      { wrapper: createWrapper(songStore), initialProps: { label: "a" } },
+      { wrapper, initialProps: { label: "a" } },
     )
     dispose.mockClear()
 
@@ -60,10 +54,10 @@ describe("useTrackEditor", () => {
   })
 
   it("returns undefined when the track does not exist", () => {
-    const songStore = new SongStore()
+    songStore.song = emptySong()
     const { result } = renderHook(
       () => useTrackEditor(999 as Track["id"], createEditor, "a"),
-      { wrapper: createWrapper(songStore) },
+      { wrapper },
     )
     expect(result.current).toBeUndefined()
   })

@@ -1,28 +1,20 @@
-import { emptySong, SongStore, type TrackId } from "@signal-app/core"
+import { emptySong, type TrackId } from "@signal-app/core"
 import { act, renderHook } from "@testing-library/react"
-import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
-import type RootStore from "../stores/RootStore"
-import { StoreContext } from "./useStores"
+import { songStore } from "../services/services"
 import { useTrackCallback } from "./useTrackCallback"
 import { useTrackSelector } from "./useTrackSelector"
 
-const createWrapper = (songStore: SongStore) => {
-  const rootStore = { songStore } as unknown as RootStore
-  return ({ children }: { children: ReactNode }) => (
-    <StoreContext value={rootStore}>{children}</StoreContext>
-  )
-}
-
-const firstTrackId = (songStore: SongStore) => songStore.song.tracks[1].id
+const firstTrackId = (
+  songStore: typeof import("../services/services").songStore,
+) => songStore.song.tracks[1].id
 
 describe("useTrackSelector", () => {
   it("returns the selected value and updates when it changes", () => {
-    const songStore = new SongStore()
+    songStore.song = emptySong()
     const trackId = firstTrackId(songStore)
-    const { result } = renderHook(
-      () => useTrackSelector(trackId, (t) => t.channel),
-      { wrapper: createWrapper(songStore) },
+    const { result } = renderHook(() =>
+      useTrackSelector(trackId, (t) => t.channel),
     )
 
     expect(result.current).toBe(0)
@@ -33,11 +25,10 @@ describe("useTrackSelector", () => {
   })
 
   it("follows the track after the song is replaced", () => {
-    const songStore = new SongStore()
+    songStore.song = emptySong()
     const trackId = firstTrackId(songStore)
-    const { result } = renderHook(
-      () => useTrackSelector(trackId, (t) => t.channel),
-      { wrapper: createWrapper(songStore) },
+    const { result } = renderHook(() =>
+      useTrackSelector(trackId, (t) => t.channel),
     )
 
     const newSong = emptySong()
@@ -54,25 +45,21 @@ describe("useTrackSelector", () => {
   })
 
   it("returns undefined when the track does not exist", () => {
-    const songStore = new SongStore()
-    const { result } = renderHook(
-      () => useTrackSelector(999 as TrackId, (t) => t.channel),
-      { wrapper: createWrapper(songStore) },
+    songStore.song = emptySong()
+    const { result } = renderHook(() =>
+      useTrackSelector(999 as TrackId, (t) => t.channel),
     )
     expect(result.current).toBeUndefined()
   })
 
   it("does not re-render on event changes", () => {
-    const songStore = new SongStore()
+    songStore.song = emptySong()
     const trackId = firstTrackId(songStore)
     const render = vi.fn()
-    renderHook(
-      () => {
-        render()
-        return useTrackSelector(trackId, (t) => t.channel)
-      },
-      { wrapper: createWrapper(songStore) },
-    )
+    renderHook(() => {
+      render()
+      return useTrackSelector(trackId, (t) => t.channel)
+    })
 
     render.mockClear()
     act(() => {
@@ -84,14 +71,12 @@ describe("useTrackSelector", () => {
 
 describe("useTrackCallback", () => {
   it("passes the current track at call time", () => {
-    const songStore = new SongStore()
+    songStore.song = emptySong()
     const trackId = firstTrackId(songStore)
-    const { result } = renderHook(
-      () =>
-        useTrackCallback(trackId, (track, channel: number) => {
-          track.channel = channel
-        }),
-      { wrapper: createWrapper(songStore) },
+    const { result } = renderHook(() =>
+      useTrackCallback(trackId, (track, channel: number) => {
+        track.channel = channel
+      }),
     )
 
     const newSong = emptySong()

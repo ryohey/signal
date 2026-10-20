@@ -1,25 +1,14 @@
-import { emptySong, SongStore } from "@signal-app/core"
+import { emptySong } from "@signal-app/core"
 import { act, renderHook } from "@testing-library/react"
-import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
-import type RootStore from "../stores/RootStore"
+import { songStore } from "../services/services"
 import { useSongCallback } from "./useSongCallback"
 import { useSongSelector } from "./useSongSelector"
-import { StoreContext } from "./useStores"
-
-const createWrapper = (songStore: SongStore) => {
-  const rootStore = { songStore } as unknown as RootStore
-  return ({ children }: { children: ReactNode }) => (
-    <StoreContext value={rootStore}>{children}</StoreContext>
-  )
-}
 
 describe("useSongSelector", () => {
   it("returns the selected value and updates when it changes", () => {
-    const songStore = new SongStore()
-    const { result } = renderHook(() => useSongSelector((s) => s.name), {
-      wrapper: createWrapper(songStore),
-    })
+    songStore.song = emptySong()
+    const { result } = renderHook(() => useSongSelector((s) => s.name), {})
 
     expect(result.current).toBe("")
     act(() => {
@@ -29,10 +18,8 @@ describe("useSongSelector", () => {
   })
 
   it("follows the replaced song", () => {
-    const songStore = new SongStore()
-    const { result } = renderHook(() => useSongSelector((s) => s.name), {
-      wrapper: createWrapper(songStore),
-    })
+    songStore.song = emptySong()
+    const { result } = renderHook(() => useSongSelector((s) => s.name), {})
 
     const newSong = emptySong()
     newSong.name = "new"
@@ -43,15 +30,12 @@ describe("useSongSelector", () => {
   })
 
   it("does not re-render when an unselected attribute changes", () => {
-    const songStore = new SongStore()
+    songStore.song = emptySong()
     const render = vi.fn()
-    renderHook(
-      () => {
-        render()
-        return useSongSelector((s) => s.name)
-      },
-      { wrapper: createWrapper(songStore) },
-    )
+    renderHook(() => {
+      render()
+      return useSongSelector((s) => s.name)
+    })
 
     render.mockClear()
     act(() => {
@@ -63,13 +47,11 @@ describe("useSongSelector", () => {
 
 describe("useSongCallback", () => {
   it("passes the current song at call time", () => {
-    const songStore = new SongStore()
-    const { result } = renderHook(
-      () =>
-        useSongCallback((song, name: string) => {
-          song.name = name
-        }),
-      { wrapper: createWrapper(songStore) },
+    songStore.song = emptySong()
+    const { result } = renderHook(() =>
+      useSongCallback((song, name: string) => {
+        song.name = name
+      }),
     )
 
     const newSong = emptySong()

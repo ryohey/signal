@@ -10,8 +10,8 @@ import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
 import { QuantizerProvider, useQuantizer } from "../../../hooks/useQuantizer"
 import { useSongSelector } from "../../../hooks/useSongSelector"
-import { useStores } from "../../../hooks/useStores"
 import { TickScrollProvider, useTickScroll } from "../../../hooks/useTickScroll"
+import { songStore } from "../../../services/services"
 import type { Selection } from "../entities/Selection"
 import { EventViewProvider } from "./useEventView"
 
@@ -47,7 +47,6 @@ export function usePianoRollSelectedTrackIndex() {
 }
 
 export function useSetPianoRollSelectedTrackIndex() {
-  const { songStore } = useStores()
   const { setSelectedTrackId } = usePianoRoll()
   return (index: number) => {
     const trackId = songStore.song.tracks[index]?.id

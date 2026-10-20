@@ -1,13 +1,13 @@
 import { Song } from "@signal-app/core"
 import { atom, useAtomValue, useSetAtom } from "jotai"
 import { useAtomCallback } from "jotai/utils"
+import { songStore } from "../services/services"
 import {
   type HistoryAtomsSnapshot,
   restoreHistoryAtoms,
   snapshotHistoryAtoms,
 } from "./historyAtom"
 import { useReplaceSong } from "./useReplaceSong"
-import { useStores } from "./useStores"
 
 type HistorySnapshot = {
   song: ReturnType<Song["serialize"]>
@@ -39,8 +39,6 @@ export function useHistory() {
 // Snapshots the song plus every atom registered via `historyAtom`, so a
 // feature joins history by wrapping its atoms, not by being listed here.
 function useSnapshot() {
-  const { songStore } = useStores()
-
   return useAtomCallback(
     (get): HistorySnapshot => ({
       song: songStore.serialize(),

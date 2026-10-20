@@ -9,12 +9,12 @@ import { hasFSAccess, saveFileAs, useOpenFile } from "../../../actions/file"
 import { useAutoSave } from "../../../hooks/useAutoSave"
 import { useRootView } from "../../../hooks/useRootView"
 import { useSongCallback } from "../../../hooks/useSongCallback"
-import { useStores } from "../../../hooks/useStores"
 import { useLocalization } from "../../../localize/useLocalization"
 import {
   cloudSongDataRepository,
   cloudSongRepository,
 } from "../../../services/repositories"
+import { songStore } from "../../../services/services"
 import { useCreateSong, useUpdateSong } from "./cloudSong"
 
 export const useCloudFile = () => {
@@ -257,7 +257,6 @@ const sortedFilesAtom = atom((get) => {
 
 function useDeleteSong() {
   "use no memo"
-  const { songStore } = useStores()
   const loadFiles = useLoadFiles()
 
   return async (song: CloudSong) => {

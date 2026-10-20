@@ -1,5 +1,5 @@
 import type { Song } from "@signal-app/core"
-import { useStores } from "./useStores"
+import { songStore } from "../services/services"
 
 // Passes the current song at call time, so the callback never holds a stale song.
 // The callback should depend only on the song and its arguments. Do not capture
@@ -9,6 +9,5 @@ import { useStores } from "./useStores"
 export function useSongCallback<A extends unknown[], R>(
   callback: (song: Song, ...args: A) => R,
 ): (...args: A) => R {
-  const { songStore } = useStores()
   return (...args) => callback(songStore.song, ...args)
 }

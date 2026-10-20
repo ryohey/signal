@@ -1,8 +1,9 @@
-import { SongStore } from "@signal-app/core"
+import { emptySong } from "@signal-app/core"
 import { Emitter } from "@signal-app/observable"
 import { act, renderHook } from "@testing-library/react"
 import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
+import { songStore } from "../services/services"
 import type RootStore from "../stores/RootStore"
 import { StoreContext } from "./useStores"
 import { useTrackProgramNumber } from "./useTrackProgramNumber"
@@ -23,7 +24,7 @@ const createFakePlayer = () => {
 }
 
 const setup = () => {
-  const songStore = new SongStore()
+  songStore.song = emptySong()
   const player = createFakePlayer()
   const rootStore = { songStore, player } as unknown as RootStore
   const wrapper = ({ children }: { children: ReactNode }) => (
