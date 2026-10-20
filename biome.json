@@ -37,6 +37,10 @@
               {
                 "group": ["**/hooks/internal/*", "./internal/*"],
                 "message": "Core instances are internal. Read values with useSongSelector/useTrackSelector, write with useSongCallback/useTrackCallback, or build editor facades with useSongEditor/useTrackEditor."
+              },
+              {
+                "group": ["**/services/services"],
+                "message": "Components must not touch app services directly. Use hooks (useSongSelector, usePlayer, ...) so render reads stay subscribed."
               }
             ]
           }
@@ -136,6 +140,34 @@
     }
   },
   "overrides": [
+    {
+      "includes": [
+        "app/src/hooks/**",
+        "app/src/actions/**",
+        "app/src/services/**",
+        "app/src/features/*/hooks/**",
+        "app/src/features/*/context/**",
+        "app/src/**/*.test.ts",
+        "app/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/hooks/internal/*", "./internal/*"],
+                    "message": "Core instances are internal. Read values with useSongSelector/useTrackSelector, write with useSongCallback/useTrackCallback, or build editor facades with useSongEditor/useTrackEditor."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     {
       "includes": [
         "app/src/hooks/internal/**",
