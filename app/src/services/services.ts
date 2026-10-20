@@ -1,5 +1,6 @@
 import { SongStore } from "@signal-app/core"
-import { SoundFontSynth } from "@signal-app/player"
+import { Player, SoundFontSynth } from "@signal-app/player"
+import { EventSource } from "../player/EventSource"
 import { GroupOutput } from "./GroupOutput"
 
 // App-wide service instances. Classes keep taking their dependencies through
@@ -13,3 +14,5 @@ export const metronomeSynth = new SoundFontSynth(audioContext)
 
 export const synthGroup = new GroupOutput(metronomeSynth)
 synthGroup.outputs.push({ synth, isEnabled: true })
+
+export const player = new Player(synthGroup, new EventSource(songStore))
