@@ -8,12 +8,11 @@ import {
   usePlayer,
   usePlayerLoop,
 } from "../../../hooks/usePlayer"
-import { useStores } from "../../../hooks/useStores"
 import { useToggleRecording } from "../../../hooks/useToggleRecording"
+import { synthGroup } from "../../../services/services"
 import { useCanRecord } from "../../midi-device/hooks/useMIDIDevice"
 
 export function useTransportPanel() {
-  const { synthGroup } = useStores()
   const canRecording = useCanRecord()
   const { playOrPause, toggleEnableLoop } = usePlayer()
   const isPlaying = useIsPlaying()

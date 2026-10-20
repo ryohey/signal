@@ -4,13 +4,12 @@ import { atomEffect } from "jotai-effect"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { useEffect } from "react"
 import type { GroupOutput } from "../services/GroupOutput"
+import { synthGroup } from "../services/services"
 import { TrackMute } from "../trackMute/TrackMute"
 import { usePlayer } from "./usePlayer"
 import { useSongCallback } from "./useSongCallback"
-import { useStores } from "./useStores"
 
 export function TrackMuteProvider({ children }: { children: React.ReactNode }) {
-  const { synthGroup } = useStores()
   const setSynthGroup = useSetAtom(synthGroupAtom)
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { noteOffMidiEvent, noteOnMidiEvent } from "@signal-app/core"
 import { usePianoRoll } from "../features/piano-roll/hooks/usePianoRoll"
+import { synthGroup } from "../services/services"
 import { usePlayer } from "./usePlayer"
-import { useStores } from "./useStores"
 import { useTrackSelector } from "./useTrackSelector"
 
 const playingNoteRef = {
@@ -12,7 +12,6 @@ const playingNoteRef = {
 }
 
 const useStartNote = () => {
-  const { synthGroup } = useStores()
   const { sendEvent } = usePlayer()
 
   return (
