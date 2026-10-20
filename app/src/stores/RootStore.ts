@@ -10,14 +10,14 @@ import { AutoSaveService } from "../services/AutoSaveService"
 import { GroupOutput } from "../services/GroupOutput"
 import { MIDIMonitor } from "../services/MIDIMonitor"
 import { MIDIRecorder } from "../services/MIDIRecorder"
-import { songStore } from "../services/services"
+import { audioContext, songStore, synth } from "../services/services"
 import { registerReactions } from "./reactions"
 
 export default class RootStore {
   readonly songStore = songStore
   readonly midiDeviceStore: MIDIDeviceStore
   readonly player: Player
-  readonly synth: SoundFontSynth
+  readonly synth = synth
   readonly metronomeSynth: SoundFontSynth
   readonly synthGroup: GroupOutput
   readonly midiInput: MIDIInput
@@ -27,9 +27,7 @@ export default class RootStore {
   readonly autoSaveService: AutoSaveService
 
   constructor() {
-    const context = new (window.AudioContext || window.webkitAudioContext)()
-    this.synth = new SoundFontSynth(context)
-    this.metronomeSynth = new SoundFontSynth(context)
+    this.metronomeSynth = new SoundFontSynth(audioContext)
     this.synthGroup = new GroupOutput(this.metronomeSynth)
     this.synthGroup.outputs.push({ synth: this.synth, isEnabled: true })
 

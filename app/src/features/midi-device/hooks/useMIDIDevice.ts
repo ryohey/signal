@@ -4,6 +4,7 @@ import { useCallback, useEffect, useSyncExternalStore } from "react"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useStores } from "../../../hooks/useStores"
 import MIDIDeviceOutput from "../../../services/MIDIDeviceOutput"
+import { synth } from "../../../services/services"
 
 export interface Device {
   id: string
@@ -164,7 +165,7 @@ const outputsAtom = atom<readonly MIDIOutput[]>([])
 function useSyncOutputDevices() {
   "use no memo"
   const { allSoundsOff } = usePlayer()
-  const { midiDeviceStore, synthGroup, synth } = useStores()
+  const { midiDeviceStore, synthGroup } = useStores()
   const outputs = useAtomValue(outputsAtom)
   const enabledOutputs = useSyncExternalStore(
     midiDeviceStore.onEnabledOutputsChanged.subscribe,

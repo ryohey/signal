@@ -6,8 +6,8 @@ import { atomSlice, useAtomSlice } from "jotai-slice"
 import { downloadBlob } from "../../../helpers/Downloader"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useSongSelector } from "../../../hooks/useSongSelector"
-import { useStores } from "../../../hooks/useStores"
 import { useLocalization } from "../../../localize/useLocalization"
+import { synth } from "../../../services/services"
 import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
 
 // private: read by the running export to stop rendering
@@ -31,7 +31,6 @@ const waitForAnimationFrame = () =>
   new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
 
 export const useExportSong = () => {
-  const { synth } = useStores()
   const updateEndOfSong = useSongCallback((song) => song.updateEndOfSong())
   const canExportSong = useSongCallback((song) => canExport(song))
   const getAllEvents = useSongCallback((song) => song.allEvents)

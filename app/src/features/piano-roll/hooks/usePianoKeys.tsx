@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
-import { useStores } from "../../../hooks/useStores"
 import { useTrackProgramNumber } from "../../../hooks/useTrackProgramNumber"
+import { synth } from "../../../services/services"
 import { useIsRhythmTrack } from "./useIsRhythmTrack"
 import { useKeyScroll } from "./useKeyScroll"
 import { usePianoRoll } from "./usePianoRoll"
@@ -16,7 +16,6 @@ export function usePianoKeys() {
   const [touchingKeys, setTouchingKeys] = useState<Set<number>>(new Set())
   const { previewNoteOn, previewNoteOff } = usePreviewNote()
   const midiInputKeys = useMidiInputNoteNumbers()
-  const { synth } = useStores()
   const isRhythmTrack = useIsRhythmTrack()
   const programNumber = useTrackProgramNumber(selectedTrackId)
   const selectedKeys = new Set([
@@ -58,7 +57,7 @@ export function usePianoKeys() {
   }
 }
 
-type LoadedSoundFont = ReturnType<typeof useStores>["synth"]["loadedSoundFont"]
+type LoadedSoundFont = typeof synth.loadedSoundFont
 
 function getDrumKeyNames(
   soundFont: LoadedSoundFont,
