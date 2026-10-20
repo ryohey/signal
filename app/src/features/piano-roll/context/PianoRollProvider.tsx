@@ -20,7 +20,6 @@ import {
 import { PianoRollEditorProvider } from "../hooks/usePianoRollEditor"
 
 export function PianoRollProvider({ children }: { children: React.ReactNode }) {
-  "use no memo"
   const store = useStore()
 
   const pianoRollStore = useMemo(() => {
@@ -43,7 +42,6 @@ export function PianoRollProvider({ children }: { children: React.ReactNode }) {
 }
 
 function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
-  "use no memo"
   const store = useStore()
   const { selectedTrackId, setSelectedTrackId } = usePianoRoll()
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
@@ -57,17 +55,17 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
       songStore.song.tracks.find((t) => !t.isConductorTrack)?.id ??
         UNASSIGNED_TRACK_ID,
     )
-  }, [setSelectedTrackId, songStore])
+  }, [setSelectedTrackId])
 
   // sync MIDIMonitor channel with selected track
   useEffect(() => {
     midiMonitor.channel = channel ?? 0
-  }, [midiMonitor, channel])
+  }, [channel])
 
   // sync MIDIRecorder trackId with selected track
   useEffect(() => {
     midiRecorder.trackId = selectedTrackId ?? UNASSIGNED_TRACK_ID
-  }, [midiRecorder, selectedTrackId])
+  }, [selectedTrackId])
 
   if (pianoRollEditor === undefined) {
     return null
