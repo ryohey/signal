@@ -1,12 +1,12 @@
 import { SoundFont } from "@signal-app/player"
 import { isRunningInElectron } from "../helpers/platform"
 import { AutoSaveService } from "../services/AutoSaveService"
-import { MIDIMonitor } from "../services/MIDIMonitor"
 import {
   bluetoothMIDIDeviceStore,
   metronomeSynth,
   midiDeviceStore,
   midiInput,
+  midiMonitor,
   midiRecorder,
   player,
   songStore,
@@ -24,17 +24,11 @@ export default class RootStore {
   readonly synthGroup = synthGroup
   readonly midiInput = midiInput
   readonly midiRecorder = midiRecorder
-  readonly midiMonitor: MIDIMonitor
+  readonly midiMonitor = midiMonitor
   readonly bluetoothMIDIDeviceStore = bluetoothMIDIDeviceStore
   readonly autoSaveService: AutoSaveService
 
   constructor() {
-    this.midiMonitor = new MIDIMonitor(this.player, this.midiDeviceStore)
-
-    this.midiInput.on("midiMessage", (e) => {
-      this.midiMonitor.onMessage(e)
-    })
-
     this.autoSaveService = new AutoSaveService(this.songStore)
 
     registerReactions(this)

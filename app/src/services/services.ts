@@ -7,6 +7,7 @@ import {
 import { Player, SoundFontSynth } from "@signal-app/player"
 import { EventSource } from "../player/EventSource"
 import { GroupOutput } from "./GroupOutput"
+import { MIDIMonitor } from "./MIDIMonitor"
 import { MIDIRecorder } from "./MIDIRecorder"
 
 // App-wide service instances. Classes keep taking their dependencies through
@@ -35,3 +36,8 @@ export const midiRecorder = new MIDIRecorder(
   midiDeviceStore,
   midiInput,
 )
+
+export const midiMonitor = new MIDIMonitor(player, midiDeviceStore)
+midiInput.on("midiMessage", (e) => {
+  midiMonitor.onMessage(e)
+})
