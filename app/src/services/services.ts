@@ -6,6 +6,7 @@ import {
 } from "@signal-app/core"
 import { Player, SoundFontSynth } from "@signal-app/player"
 import { EventSource } from "../player/EventSource"
+import { AutoSaveService } from "./AutoSaveService"
 import { GroupOutput } from "./GroupOutput"
 import { MIDIMonitor } from "./MIDIMonitor"
 import { MIDIRecorder } from "./MIDIRecorder"
@@ -41,3 +42,5 @@ export const midiMonitor = new MIDIMonitor(player, midiDeviceStore)
 midiInput.on("midiMessage", (e) => {
   midiMonitor.onMessage(e)
 })
+
+export const autoSaveService = new AutoSaveService(songStore)

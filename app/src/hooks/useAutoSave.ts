@@ -1,8 +1,7 @@
 import { useSetSong } from "../actions"
-import { useStores } from "./useStores"
+import { autoSaveService } from "../services/services"
 
 export function useAutoSave() {
-  const { autoSaveService } = useStores()
   const setSong = useSetSong()
 
   return {
