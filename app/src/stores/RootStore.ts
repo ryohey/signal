@@ -3,14 +3,14 @@ import {
   MIDIDeviceStore,
   MIDIInput,
 } from "@signal-app/core"
-import { Player, SoundFont, SoundFontSynth } from "@signal-app/player"
+import { Player, SoundFont } from "@signal-app/player"
 import { isRunningInElectron } from "../helpers/platform"
 import { EventSource } from "../player/EventSource"
 import { AutoSaveService } from "../services/AutoSaveService"
 import { GroupOutput } from "../services/GroupOutput"
 import { MIDIMonitor } from "../services/MIDIMonitor"
 import { MIDIRecorder } from "../services/MIDIRecorder"
-import { audioContext, songStore, synth } from "../services/services"
+import { metronomeSynth, songStore, synth } from "../services/services"
 import { registerReactions } from "./reactions"
 
 export default class RootStore {
@@ -18,7 +18,7 @@ export default class RootStore {
   readonly midiDeviceStore: MIDIDeviceStore
   readonly player: Player
   readonly synth = synth
-  readonly metronomeSynth: SoundFontSynth
+  readonly metronomeSynth = metronomeSynth
   readonly synthGroup: GroupOutput
   readonly midiInput: MIDIInput
   readonly midiRecorder: MIDIRecorder
@@ -27,7 +27,6 @@ export default class RootStore {
   readonly autoSaveService: AutoSaveService
 
   constructor() {
-    this.metronomeSynth = new SoundFontSynth(audioContext)
     this.synthGroup = new GroupOutput(this.metronomeSynth)
     this.synthGroup.outputs.push({ synth: this.synth, isEnabled: true })
 

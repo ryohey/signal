@@ -5,8 +5,7 @@ import { SoundFontSynth } from "@signal-app/player"
 // constructors; this module is the single place that wires them together.
 export const songStore = new SongStore()
 
-export const audioContext = new (
-  window.AudioContext || window.webkitAudioContext
-)()
+const audioContext = new (window.AudioContext || window.webkitAudioContext)()
 
 export const synth = new SoundFontSynth(audioContext)
+export const metronomeSynth = new SoundFontSynth(audioContext)
