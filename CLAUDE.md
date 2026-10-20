@@ -60,6 +60,7 @@ Signal is a web-based music sequencer built with React and TypeScript, with cros
 
 - Core keeps its internal state implementation private
 - App synchronization is done via `useSyncExternalStore`-compatible subscriptions
+- In components, read core values with `useSongSelector`/`useTrackSelector` and mutate in handlers with `useSongCallback`/`useTrackCallback` (see `app/README.md`)
 
 Representative core modules:
 

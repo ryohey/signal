@@ -32,6 +32,8 @@ flowchart LR
 - `app` composes UI and feature state with Jotai.
 - `@signal-app/core` keeps its state implementation private.
 - `app` reads core state through `useSyncExternalStore`-compatible subscriptions.
+- Components read core values through selector hooks (`useSongSelector`, `useTrackSelector`) and touch `Song`/`Track` only in handlers (`useSongCallback`, `useTrackCallback`) or through editor facades. See [app/README.md](app/README.md#reading-and-writing-core-state).
+- App-wide services (song store, player, MIDI, synths) are module singletons in `app/src/services/services.ts`.
 
 Core internals can change without breaking features.
 
