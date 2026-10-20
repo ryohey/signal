@@ -14,7 +14,7 @@ export function TrackMuteProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setSynthGroup(synthGroup)
-  }, [setSynthGroup, synthGroup])
+  }, [setSynthGroup])
 
   useAtom(syncToSynthEffectAtom)
 

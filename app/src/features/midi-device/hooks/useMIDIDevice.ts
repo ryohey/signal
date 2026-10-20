@@ -36,16 +36,16 @@ export function useMIDIDevice() {
 
   const enabledInputs = useSyncExternalStore(
     midiDeviceStore.onEnabledInputsChanged.subscribe,
-    useCallback(() => midiDeviceStore.enabledInputs, [midiDeviceStore]),
+    useCallback(() => midiDeviceStore.enabledInputs, []),
   )
   const enabledOutputs = useSyncExternalStore(
     midiDeviceStore.onEnabledOutputsChanged.subscribe,
-    useCallback(() => midiDeviceStore.enabledOutputs, [midiDeviceStore]),
+    useCallback(() => midiDeviceStore.enabledOutputs, []),
   )
 
   const isFactorySoundEnabled = useSyncExternalStore(
     midiDeviceStore.onIsFactorySoundEnabledChanged.subscribe,
-    useCallback(() => midiDeviceStore.isFactorySoundEnabled, [midiDeviceStore]),
+    useCallback(() => midiDeviceStore.isFactorySoundEnabled, []),
   )
 
   const inputDevices: Device[] = inputs.map((device) => ({
@@ -114,7 +114,7 @@ export function useMIDIDevice() {
     get midiInputRouting() {
       return useSyncExternalStore(
         midiDeviceStore.onMidiInputRoutingChanged.subscribe,
-        useCallback(() => midiDeviceStore.midiInputRouting, [midiDeviceStore]),
+        useCallback(() => midiDeviceStore.midiInputRouting, []),
       )
     },
     initMIDIDevice: requestMIDIAccess,
@@ -170,11 +170,11 @@ function useSyncOutputDevices() {
   const outputs = useAtomValue(outputsAtom)
   const enabledOutputs = useSyncExternalStore(
     midiDeviceStore.onEnabledOutputsChanged.subscribe,
-    useCallback(() => midiDeviceStore.enabledOutputs, [midiDeviceStore]),
+    useCallback(() => midiDeviceStore.enabledOutputs, []),
   )
   const isFactorySoundEnabled = useSyncExternalStore(
     midiDeviceStore.onIsFactorySoundEnabledChanged.subscribe,
-    useCallback(() => midiDeviceStore.isFactorySoundEnabled, [midiDeviceStore]),
+    useCallback(() => midiDeviceStore.isFactorySoundEnabled, []),
   )
 
   return useEffect(() => {
@@ -192,12 +192,5 @@ function useSyncOutputDevices() {
       },
       ...midiDeviceEntries,
     ]
-  }, [
-    outputs,
-    enabledOutputs,
-    isFactorySoundEnabled,
-    allSoundsOff,
-    synthGroup,
-    synth,
-  ])
+  }, [outputs, enabledOutputs, isFactorySoundEnabled, allSoundsOff])
 }
