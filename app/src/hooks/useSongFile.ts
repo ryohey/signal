@@ -1,5 +1,5 @@
 import { useToast } from "dialog-hooks"
-import { type ChangeEvent, useCallback } from "react"
+import type { ChangeEvent } from "react"
 import { useCreateSong, useOpenSong } from "../actions"
 import { saveFile, saveFileAs, useOpenFile } from "../actions/file"
 import { saveSong } from "../actions/saveSong"
@@ -9,7 +9,6 @@ import { useAutoSave } from "./useAutoSave"
 import { useSongCallback } from "./useSongCallback"
 
 export const useSongFile = () => {
-  "use no memo"
   const isSaved = useSongCallback((song) => song.isSaved)
   const toast = useToast()
   const localized = useLocalization()
@@ -20,43 +19,46 @@ export const useSongFile = () => {
   const saveSongFile = useSongCallback((song) => saveFile(song))
   const saveSongFileAs = useSongCallback((song) => saveFileAs(song))
 
+  // Ask before discarding unsaved changes
+  const confirmDiscard = (message: string) =>
+    isSaved() || window.confirm(message)
+
   return {
-    createNewSong: useCallback(async () => {
-      if (isSaved() || window.confirm(localized["confirm-new"])) {
+    createNewSong: async () => {
+      if (confirmDiscard(localized["confirm-new"])) {
         createSong()
       }
-    }, [isSaved, localized, createSong]),
-    openSong: useCallback(async () => {
+    },
+    openSong: async () => {
+      if (!confirmDiscard(localized["confirm-open"])) {
+        return
+      }
       try {
-        if (isSaved() || window.confirm(localized["confirm-open"])) {
-          await openFile()
-        }
+        await openFile()
       } catch (e) {
         toast.error((e as Error).message)
       }
-    }, [isSaved, localized, openFile, toast]),
-    openSongLegacy: useCallback(
-      async (e: ChangeEvent<HTMLInputElement>) => {
-        try {
-          if (isSaved() || window.confirm(localized["confirm-new"])) {
-            await openSong(e.currentTarget)
-          }
-        } catch (e) {
-          toast.error((e as Error).message)
-        }
-      },
-      [isSaved, localized, openSong, toast],
-    ),
-    saveSong: useCallback(async () => {
+    },
+    openSongLegacy: async (e: ChangeEvent<HTMLInputElement>) => {
+      if (!confirmDiscard(localized["confirm-new"])) {
+        return
+      }
+      try {
+        await openSong(e.currentTarget)
+      } catch (e) {
+        toast.error((e as Error).message)
+      }
+    },
+    saveSong: async () => {
       await saveSongFile()
       onUserExplicitAction()
-    }, [saveSongFile, onUserExplicitAction]),
-    saveAsSong: useCallback(async () => {
+    },
+    saveAsSong: async () => {
       await saveSongFileAs()
       onUserExplicitAction()
-    }, [saveSongFileAs, onUserExplicitAction]),
-    downloadSong: useCallback(async () => {
+    },
+    downloadSong: async () => {
       saveSong({ songStore, autoSaveService })
-    }, []),
+    },
   }
 }
