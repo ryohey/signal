@@ -1,9 +1,8 @@
 import type { ArrangeSelection } from "@signal-app/arrange-editor"
-import { atom, useAtom, useStore } from "jotai"
+import { atom, useStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
-import { atomEffect } from "jotai-effect"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { createContext, use } from "react"
+import { createContext, use, useEffect } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider, createBeatsScope } from "../../../hooks/useBeats"
 import {
@@ -34,8 +33,18 @@ export function ArrangeViewProvider({
 }) {
   const store = useStore()
 
-  useAtom(clampSelectedTrackOnTrackRemovedEffectAtom, { store })
-  useAtom(resetSelectionOnSongLoadedEffectAtom, { store })
+  const { resetSelection, clampSelectedTrackIndex } = useArrangeView()
+
+  useEffect(
+    () => songStore.subscribeSongLoaded(() => resetSelection()),
+    [resetSelection],
+  )
+
+  // keep the selected track index within the track list when a track is removed
+  useEffect(
+    () => songStore.subscribeTrackRemoved(() => clampSelectedTrackIndex()),
+    [clampSelectedTrackIndex],
+  )
 
   // should match the order in ArrangeViewScope
   const tickScrollScope = createTickScrollScope(store)
@@ -90,21 +99,11 @@ const arrangeViewSlice = atomSlice({
     resetSelection: atom(null, (_get, set) => {
       set(state.selection, null)
     }),
+    clampSelectedTrackIndex: atom(null, (get, set) => {
+      const lastTrackIndex = songStore.song.tracks.length - 1
+      if (get(state.selectedTrackIndex) > lastTrackIndex) {
+        set(state.selectedTrackIndex, lastTrackIndex)
+      }
+    }),
   },
 })
-
-const resetSelectionOnSongLoadedEffectAtom = atomEffect((_get, set) =>
-  songStore.subscribeSongLoaded(() => {
-    set(state.selection, null)
-  }),
-)
-
-// keep the selected track index within the track list when a track is removed
-const clampSelectedTrackOnTrackRemovedEffectAtom = atomEffect((get, set) =>
-  songStore.subscribeTrackRemoved(() => {
-    const lastTrackIndex = songStore.song.tracks.length - 1
-    if (get.peek(state.selectedTrackIndex) > lastTrackIndex) {
-      set(state.selectedTrackIndex, lastTrackIndex)
-    }
-  }),
-)
