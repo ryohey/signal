@@ -8,10 +8,11 @@ import {
   createTickScrollScope,
   useTickScroll,
 } from "../../../hooks/useTickScroll"
-import { player } from "../../../services/services"
+import { player, songStore } from "../../../services/services"
 import {
   TempoEditorContext,
   TempoEditorStoreContext,
+  useTempoEditor,
 } from "../hooks/useTempoEditor"
 
 export function TempoEditorProvider({
@@ -39,6 +40,14 @@ export function TempoEditorProvider({
   useEffect(
     () => player.onSeek.subscribe(({ tick }) => scrollToShowTick(tick)),
     [scrollToShowTick],
+  )
+
+  const { resetSelection } = useTempoEditor()
+
+  // event ids belong to the conductor track of the previous song
+  useEffect(
+    () => songStore.subscribeSongLoaded(() => resetSelection()),
+    [resetSelection],
   )
 
   const tempoEditor = useConductorTrackEditor(createTempoEditor)
