@@ -50,7 +50,6 @@ catalog:
   firebase: 12.9.0
   firebaseui: 6.1.0
   gl-matrix: 3.4.4
-  jotai-effect: 2.2.3
   jotai-optics: 0.4.0
   jotai-scope: 0.10.0
   jotai-slice: 0.1.1

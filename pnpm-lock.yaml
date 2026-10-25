@@ -150,9 +150,6 @@ catalogs:
     jotai:
       specifier: 2.18.0
       version: 2.18.0
-    jotai-effect:
-      specifier: 2.2.3
-      version: 2.2.3
     jotai-optics:
       specifier: 0.4.0
       version: 0.4.0
@@ -395,9 +392,6 @@ importers:
       jotai:
         specifier: 'catalog:'
         version: 2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4)
-      jotai-effect:
-        specifier: 'catalog:'
-        version: 2.2.3(jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4))
       jotai-optics:
         specifier: 'catalog:'
         version: 0.4.0(jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4))(optics-ts@2.4.1)
@@ -4291,12 +4285,6 @@ packages:
     resolution: {integrity: sha512-wpHYzhxiVQL+IV05BLE2Xn34zW1S223hvjtqk0+gsPrwd/8JNLXJgZZM/iPFsYc1xyphF+6M6EvdE5E9MBGkDA==}
     engines: {node: '>=10'}
     hasBin: true
-
-  jotai-effect@2.2.3:
-    resolution: {integrity: sha512-MKw5eUydU6aL+fGtrMbdWLB+KFHc4R1AfQcCnXYpvc2AN+tiE/qS0yZwuL2HEBQoEm6quGPb5M1Uib6viK2Eeg==}
-    engines: {node: '>=12.20.0'}
-    peerDependencies:
-      jotai: '>=2.16.0'
 
   jotai-optics@0.4.0:
     resolution: {integrity: sha512-osbEt9AgS55hC4YTZDew2urXKZkaiLmLqkTS/wfW5/l0ib8bmmQ7kBXSFaosV6jDDWSp00IipITcJARFHdp42g==}
@@ -9400,10 +9388,6 @@ snapshots:
       async: 3.2.6
       filelist: 1.0.6
       picocolors: 1.1.1
-
-  jotai-effect@2.2.3(jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4)):
-    dependencies:
-      jotai: 2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4)
 
   jotai-optics@0.4.0(jotai@2.18.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.14)(react@19.2.4))(optics-ts@2.4.1):
     dependencies:
