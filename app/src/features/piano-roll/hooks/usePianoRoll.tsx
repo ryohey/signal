@@ -146,22 +146,28 @@ const pianoRollSlice = atomSlice({
   },
 })
 
-// reset selection when change track or mouse mode
-export function useResetSelectionOnTrackOrToolChange() {
+// reset selection when the selected track changes
+export function useResetSelectionOnTrackChange() {
   const store = useStore()
 
-  useEffect(() => {
-    const resetSelection = () => {
-      store.set(pianoRollSlice.actions.resetSelection)
-    }
-    const unsubscribes = [
-      store.sub(state.selectedTrackId, resetSelection),
-      store.sub(state.mouseMode, resetSelection),
-    ]
-    return () => {
-      for (const unsubscribe of unsubscribes) {
-        unsubscribe()
-      }
-    }
-  }, [store])
+  useEffect(
+    () =>
+      store.sub(state.selectedTrackId, () =>
+        store.set(pianoRollSlice.actions.resetSelection),
+      ),
+    [store],
+  )
+}
+
+// reset selection when the mouse mode changes
+export function useResetSelectionOnToolChange() {
+  const store = useStore()
+
+  useEffect(
+    () =>
+      store.sub(state.mouseMode, () =>
+        store.set(pianoRollSlice.actions.resetSelection),
+      ),
+    [store],
+  )
 }

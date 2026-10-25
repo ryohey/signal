@@ -15,7 +15,8 @@ import {
 import {
   PianoRollStoreContext,
   usePianoRoll,
-  useResetSelectionOnTrackOrToolChange,
+  useResetSelectionOnToolChange,
+  useResetSelectionOnTrackChange,
 } from "../hooks/usePianoRoll"
 import { PianoRollEditorProvider } from "../hooks/usePianoRollEditor"
 
@@ -49,7 +50,8 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
   const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
-  useResetSelectionOnTrackOrToolChange()
+  useResetSelectionOnTrackChange()
+  useResetSelectionOnToolChange()
 
   // select the first track initially and reset the view state when a new song is loaded
   useEffect(() => {
