@@ -4,12 +4,16 @@ import { useStore } from "jotai"
 import { use, useEffect, useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
-import { createTickScrollScope } from "../../../hooks/useTickScroll"
+import {
+  createTickScrollScope,
+  useTickScroll,
+} from "../../../hooks/useTickScroll"
 import { useTrackEditor } from "../../../hooks/useTrackEditor"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import {
   midiMonitor,
   midiRecorder,
+  player,
   songStore,
 } from "../../../services/services"
 import {
@@ -51,6 +55,7 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
     selectNeighborOfRemovedTrack,
     removeNotGhostTrackId,
   } = usePianoRoll(tickScrollScope)
+  const { scrollToShowTick } = useTickScroll(tickScrollScope)
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
   const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
@@ -76,6 +81,12 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
         removeNotGhostTrackId(trackId),
       ),
     [removeNotGhostTrackId],
+  )
+
+  // keep the playhead in sight when the player seeks
+  useEffect(
+    () => player.onSeek.subscribe(({ tick }) => scrollToShowTick(tick)),
+    [scrollToShowTick],
   )
 
   // sync MIDIMonitor channel with selected track

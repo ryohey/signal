@@ -170,6 +170,19 @@ export const tickScrollSlice = atomSlice({
     setScrollLeftInPixels: setScrollLeftInPixelsAtom,
     // Unlike setting scrollLeftTicks, this keeps the scroll position within the content area
     setScrollLeftInTicks: setScrollLeftInTicksAtom,
+    // Scrolls so that the tick is visible: to the tick when it is left of the view,
+    // or so that it is at 70% of the width when it is right of the view
+    scrollToShowTick: atom(null, (get, set, tick: number) => {
+      const transform = get(state.transform)
+      const scrollLeft = get(state.scrollLeft)
+      const canvasWidth = get(state.canvasWidth)
+      const x = transform.getX(tick)
+      if (x < scrollLeft) {
+        set(setScrollLeftInPixelsAtom, x)
+      } else if (x > scrollLeft + canvasWidth) {
+        set(setScrollLeftInPixelsAtom, x - canvasWidth * 0.7)
+      }
+    }),
     scaleAroundPointX: atom(
       null,
       (get, set, scaleXDelta: number, pixelX: number) => {
