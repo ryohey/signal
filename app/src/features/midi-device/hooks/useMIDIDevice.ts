@@ -1,6 +1,5 @@
-import { atom, useAtomValue } from "jotai"
-import { useAtomCallback } from "jotai/utils"
-import { useCallback, useEffect, useSyncExternalStore } from "react"
+import { atom, useAtomValue, useSetAtom } from "jotai"
+import { useEffect, useSyncExternalStore } from "react"
 import { usePlayer } from "../../../hooks/usePlayer"
 import MIDIDeviceOutput from "../../../services/MIDIDeviceOutput"
 import {
@@ -29,24 +28,11 @@ export function MIDIDeviceProvider({
 }
 
 export function useMIDIDevice() {
-  "use no memo"
-
   const inputs = useAtomValue(inputsAtom)
   const outputs = useAtomValue(outputsAtom)
-
-  const enabledInputs = useSyncExternalStore(
-    midiDeviceStore.onEnabledInputsChanged.subscribe,
-    useCallback(() => midiDeviceStore.enabledInputs, []),
-  )
-  const enabledOutputs = useSyncExternalStore(
-    midiDeviceStore.onEnabledOutputsChanged.subscribe,
-    useCallback(() => midiDeviceStore.enabledOutputs, []),
-  )
-
-  const isFactorySoundEnabled = useSyncExternalStore(
-    midiDeviceStore.onIsFactorySoundEnabledChanged.subscribe,
-    useCallback(() => midiDeviceStore.isFactorySoundEnabled, []),
-  )
+  const enabledInputs = useEnabledInputs()
+  const enabledOutputs = useEnabledOutputs()
+  const isFactorySoundEnabled = useIsFactorySoundEnabled()
 
   const inputDevices: Device[] = inputs.map((device) => ({
     id: device.id,
@@ -70,72 +56,53 @@ export function useMIDIDevice() {
     })),
   ]
 
-  const requestMIDIAccess = useAtomCallback(
-    useCallback(
-      async (_get, set) => {
-        try {
-          set(isLoadingAtom, true)
-          set(inputsAtom, [])
-          set(outputsAtom, [])
-
-          if (navigator.requestMIDIAccess === undefined) {
-            throw new Error("Web MIDI API is not supported by your browser")
-          }
-
-          const midiAccess = await navigator.requestMIDIAccess({
-            sysex: true,
-          })
-
-          midiAccess.onstatechange = () => {
-            set(inputsAtom, Array.from(midiAccess.inputs.values()))
-            set(outputsAtom, Array.from(midiAccess.outputs.values()))
-          }
-
-          midiInput.connect(midiAccess)
-        } catch (error) {
-          set(requestErrorAtom, error as Error)
-        } finally {
-          set(isLoadingAtom, false)
-        }
-      },
-      [midiInput],
-    ),
-  )
-
   return {
     inputDevices,
     outputDevices,
-    get isLoading() {
-      return useAtomValue(isLoadingAtom)
+    isLoading: useAtomValue(isLoadingAtom),
+    requestError: useAtomValue(requestErrorAtom),
+    midiInputRouting: useMidiInputRouting(),
+    initMIDIDevice: useSetAtom(requestMIDIAccessAtom),
+    setInputEnable: (deviceId: string, isEnabled: boolean) => {
+      midiDeviceStore.setInputEnable(deviceId, isEnabled)
     },
-    get requestError() {
-      return useAtomValue(requestErrorAtom)
-    },
-    get midiInputRouting() {
-      return useSyncExternalStore(
-        midiDeviceStore.onMidiInputRoutingChanged.subscribe,
-        useCallback(() => midiDeviceStore.midiInputRouting, []),
-      )
-    },
-    initMIDIDevice: requestMIDIAccess,
-    setInputEnable: useCallback(
-      (deviceId: string, isEnabled: boolean) => {
-        midiDeviceStore.setInputEnable(deviceId, isEnabled)
-      },
-      [midiDeviceStore],
-    ),
     setMidiInputRouting: midiDeviceStore.setMidiInputRouting,
-    setOutputEnable: useCallback(
-      (deviceId: string, isEnabled: boolean) => {
-        if (deviceId === factorySound.id) {
-          midiDeviceStore.isFactorySoundEnabled = isEnabled
-        } else {
-          midiDeviceStore.setOutputEnable(deviceId, isEnabled)
-        }
-      },
-      [midiDeviceStore],
-    ),
+    setOutputEnable: (deviceId: string, isEnabled: boolean) => {
+      if (deviceId === factorySound.id) {
+        midiDeviceStore.isFactorySoundEnabled = isEnabled
+      } else {
+        midiDeviceStore.setOutputEnable(deviceId, isEnabled)
+      }
+    },
   }
+}
+
+function useEnabledInputs() {
+  return useSyncExternalStore(
+    midiDeviceStore.onEnabledInputsChanged.subscribe,
+    () => midiDeviceStore.enabledInputs,
+  )
+}
+
+function useEnabledOutputs() {
+  return useSyncExternalStore(
+    midiDeviceStore.onEnabledOutputsChanged.subscribe,
+    () => midiDeviceStore.enabledOutputs,
+  )
+}
+
+function useIsFactorySoundEnabled() {
+  return useSyncExternalStore(
+    midiDeviceStore.onIsFactorySoundEnabledChanged.subscribe,
+    () => midiDeviceStore.isFactorySoundEnabled,
+  )
+}
+
+function useMidiInputRouting() {
+  return useSyncExternalStore(
+    midiDeviceStore.onMidiInputRoutingChanged.subscribe,
+    () => midiDeviceStore.midiInputRouting,
+  )
 }
 
 const formatName = (device: MIDIPort) =>
@@ -149,11 +116,7 @@ const factorySound = {
 }
 
 export const useCanRecord = () => {
-  const enabledInputs = useSyncExternalStore(
-    midiDeviceStore.onEnabledInputsChanged.subscribe,
-    () => midiDeviceStore.enabledInputs,
-  )
-
+  const enabledInputs = useEnabledInputs()
   return Object.values(enabledInputs).filter((e) => e).length > 0
 }
 
@@ -163,19 +126,40 @@ const requestErrorAtom = atom<Error | null>(null)
 const inputsAtom = atom<readonly MIDIInput[]>([])
 const outputsAtom = atom<readonly MIDIOutput[]>([])
 
+// actions
+const requestMIDIAccessAtom = atom(null, async (_get, set) => {
+  try {
+    set(isLoadingAtom, true)
+    set(inputsAtom, [])
+    set(outputsAtom, [])
+
+    if (navigator.requestMIDIAccess === undefined) {
+      throw new Error("Web MIDI API is not supported by your browser")
+    }
+
+    const midiAccess = await navigator.requestMIDIAccess({
+      sysex: true,
+    })
+
+    midiAccess.onstatechange = () => {
+      set(inputsAtom, Array.from(midiAccess.inputs.values()))
+      set(outputsAtom, Array.from(midiAccess.outputs.values()))
+    }
+
+    midiInput.connect(midiAccess)
+  } catch (error) {
+    set(requestErrorAtom, error as Error)
+  } finally {
+    set(isLoadingAtom, false)
+  }
+})
+
 // sync synthGroup.output to enabledOutputIds/isFactorySoundEnabled
 function useSyncOutputDevices() {
-  "use no memo"
   const { allSoundsOff } = usePlayer()
   const outputs = useAtomValue(outputsAtom)
-  const enabledOutputs = useSyncExternalStore(
-    midiDeviceStore.onEnabledOutputsChanged.subscribe,
-    useCallback(() => midiDeviceStore.enabledOutputs, []),
-  )
-  const isFactorySoundEnabled = useSyncExternalStore(
-    midiDeviceStore.onIsFactorySoundEnabledChanged.subscribe,
-    useCallback(() => midiDeviceStore.isFactorySoundEnabled, []),
-  )
+  const enabledOutputs = useEnabledOutputs()
+  const isFactorySoundEnabled = useIsFactorySoundEnabled()
 
   return useEffect(() => {
     allSoundsOff()
