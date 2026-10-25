@@ -62,4 +62,25 @@ describe("SongStore", () => {
       expect(listener).toHaveBeenCalledTimes(2)
     })
   })
+
+  describe("subscribeSongLoaded", () => {
+    it("notifies the loaded song after load replaces the song", () => {
+      const store = new SongStore()
+      const song = emptySong()
+      const listener = vi.fn(() => expect(store.song).toBe(song))
+      store.subscribeSongLoaded(listener)
+
+      store.load(song)
+      expect(listener).toHaveBeenCalledExactlyOnceWith(song)
+    })
+
+    it("does not notify when the song is replaced by assignment", () => {
+      const store = new SongStore()
+      const listener = vi.fn()
+      store.subscribeSongLoaded(listener)
+
+      store.song = emptySong()
+      expect(listener).not.toHaveBeenCalled()
+    })
+  })
 })

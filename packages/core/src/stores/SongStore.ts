@@ -4,13 +4,14 @@ import {
   type Observable,
   switchSubscription,
 } from "@signal-app/observable"
-import { emptySong } from "../entities"
+import { emptySong, type Song } from "../entities"
 
 export class SongStore {
   _song = emptySong()
 
   readonly onSongChanged: Observable
   private readonly _onSongChanged = new Emitter()
+  private readonly _onSongLoaded = new Emitter<Song>()
 
   constructor() {
     this.onSongChanged = this._onSongChanged
@@ -40,6 +41,10 @@ export class SongStore {
     () => this._song.onTrackRemoved.subscribe,
   )
 
+  // Notifies when a new song is loaded with `load`, not when the song is
+  // replaced by other means such as undo.
+  readonly subscribeSongLoaded = this._onSongLoaded.subscribe
+
   get song() {
     return this._song
   }
@@ -50,6 +55,12 @@ export class SongStore {
     }
     this._song = song
     this._onSongChanged.emit()
+  }
+
+  // Replaces the song as a newly opened document.
+  load(song: Song) {
+    this.song = song
+    this._onSongLoaded.emit(song)
   }
 
   serialize() {
