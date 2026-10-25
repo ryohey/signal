@@ -1,27 +1,12 @@
-import { atom, useAtomValue } from "jotai"
-import { useAtomCallback } from "jotai/utils"
+import { atom, useAtomValue, useSetAtom } from "jotai"
 import { useCallback, useSyncExternalStore } from "react"
 import { BLEMIDI } from "web-ble-midi"
 import { bluetoothMIDIDeviceStore } from "../../../services/services"
 import type { Device } from "./useMIDIDevice"
 
 export function useBLEMIDIDevice() {
-  "use no memo"
-
-  const btInputs = useSyncExternalStore(
-    bluetoothMIDIDeviceStore.onInputsChanged.subscribe,
-    useCallback(
-      () => bluetoothMIDIDeviceStore.inputs,
-      [bluetoothMIDIDeviceStore],
-    ),
-  )
-  const btEnabledInputs = useSyncExternalStore(
-    bluetoothMIDIDeviceStore.onEnabledInputsChanged.subscribe,
-    useCallback(
-      () => bluetoothMIDIDeviceStore.enabledInputs,
-      [bluetoothMIDIDeviceStore],
-    ),
-  )
+  const btInputs = useBTInputs()
+  const btEnabledInputs = useBTEnabledInputs()
   const inputDevices: Device[] = btInputs.map((d) => ({
     id: d.id,
     name: d.name ?? "Bluetooth MIDI Device",
@@ -30,35 +15,12 @@ export function useBLEMIDIDevice() {
     isBluetooth: true,
   }))
 
-  const requestBluetoothMIDIDevice = useAtomCallback(
-    useCallback(
-      async (_get, set) => {
-        set(isLoadingAtom, true)
-        set(requestErrorAtom, null)
-        try {
-          const device = await BLEMIDI.scan()
-          bluetoothMIDIDeviceStore.registerDevice(device)
-          await bluetoothMIDIDeviceStore.setInputEnable(device.id, true)
-        } catch (e) {
-          set(requestErrorAtom, e as Error)
-        } finally {
-          set(isLoadingAtom, false)
-        }
-      },
-      [bluetoothMIDIDeviceStore],
-    ),
-  )
-
   return {
     inputDevices,
     isBluetoothSupported: BLEMIDI.isSupported(),
-    get isLoading() {
-      return useAtomValue(isLoadingAtom)
-    },
-    get requestError() {
-      return useAtomValue(requestErrorAtom)
-    },
-    requestBluetoothMIDIDevice,
+    isLoading: useAtomValue(isLoadingAtom),
+    requestError: useAtomValue(requestErrorAtom),
+    requestBluetoothMIDIDevice: useSetAtom(requestBluetoothMIDIDeviceAtom),
     setInputEnable: useCallback(
       (deviceId: string, isEnabled: boolean) => {
         bluetoothMIDIDeviceStore.setInputEnable(deviceId, isEnabled)
@@ -68,6 +30,35 @@ export function useBLEMIDIDevice() {
   }
 }
 
+function useBTInputs() {
+  return useSyncExternalStore(
+    bluetoothMIDIDeviceStore.onInputsChanged.subscribe,
+    () => bluetoothMIDIDeviceStore.inputs,
+  )
+}
+
+function useBTEnabledInputs() {
+  return useSyncExternalStore(
+    bluetoothMIDIDeviceStore.onEnabledInputsChanged.subscribe,
+    () => bluetoothMIDIDeviceStore.enabledInputs,
+  )
+}
+
 // atoms
 const isLoadingAtom = atom(false)
 const requestErrorAtom = atom<Error | null>(null)
+
+// actions
+const requestBluetoothMIDIDeviceAtom = atom(null, async (_get, set) => {
+  set(isLoadingAtom, true)
+  set(requestErrorAtom, null)
+  try {
+    const device = await BLEMIDI.scan()
+    bluetoothMIDIDeviceStore.registerDevice(device)
+    await bluetoothMIDIDeviceStore.setInputEnable(device.id, true)
+  } catch (e) {
+    set(requestErrorAtom, e as Error)
+  } finally {
+    set(isLoadingAtom, false)
+  }
+})
