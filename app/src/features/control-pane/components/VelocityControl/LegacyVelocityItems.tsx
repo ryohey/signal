@@ -9,7 +9,6 @@ import type { IVelocityData } from "./VelocityShader"
 export const LegacyVelocityItems: FC<{ rects: (Rect & IVelocityData)[] }> = ({
   rects,
 }) => {
-  "use no memo"
   const theme = useTheme()
   const color = colorToVec4(Color(theme.themeColor))
   return <Rectangles rects={rects} color={color} />

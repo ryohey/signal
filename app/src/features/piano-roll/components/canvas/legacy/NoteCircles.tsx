@@ -16,7 +16,6 @@ export const NoteCircles: FC<NoteCirclesProps> = ({
   strokeColor,
   zIndex = 0,
 }) => {
-  "use no memo"
   const projectionMatrix = useTransform()
 
   return (

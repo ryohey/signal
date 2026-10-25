@@ -21,7 +21,6 @@ export const LegacyHorizontalGrid: FC<LegacyHorizontalGridProps> = ({
   height,
   zIndex = 0,
 }) => {
-  "use no memo"
   const projectionMatrix = useTransform()
 
   return (
