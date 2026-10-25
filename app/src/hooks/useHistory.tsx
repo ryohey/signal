@@ -13,20 +13,17 @@ type HistorySnapshot = {
 }
 
 export function useHistory() {
-  "use no memo"
   return {
-    get hasUndo() {
-      return useAtomValue(hasUndoAtom)
-    },
-    get hasRedo() {
-      return useAtomValue(hasRedoAtom)
-    },
     pushHistory: useSetAtom(pushHistoryAtom),
     undo: useSetAtom(undoAtom),
     redo: useSetAtom(redoAtom),
     clear: useSetAtom(clearHistoryAtom),
   }
 }
+
+export const useHasUndo = () => useAtomValue(hasUndoAtom)
+
+export const useHasRedo = () => useAtomValue(hasRedoAtom)
 
 // Snapshots the song plus every atom registered via `historyAtom`, so a
 // feature joins history by wrapping its atoms, not by being listed here.

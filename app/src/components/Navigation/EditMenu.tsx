@@ -1,6 +1,6 @@
 import { MenuHotKey as HotKey, Menu, MenuItem } from "@signal-app/ui"
 import React, { type FC, useState } from "react"
-import { useHistory } from "../../hooks/useHistory"
+import { useHasRedo, useHasUndo, useHistory } from "../../hooks/useHistory"
 import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
 import { useEditMenuChildren } from "./EditMenuPortal"
@@ -10,7 +10,9 @@ export interface EditMenuProps {
 }
 
 export const EditMenu: FC<EditMenuProps> = ({ trigger }) => {
-  const { hasUndo, undo, hasRedo, redo } = useHistory()
+  const { undo, redo } = useHistory()
+  const hasUndo = useHasUndo()
+  const hasRedo = useHasRedo()
   const editMenuChildren = useEditMenuChildren()
   const [isOpen, setOpen] = useState(false)
   const close = () => setOpen(false)
