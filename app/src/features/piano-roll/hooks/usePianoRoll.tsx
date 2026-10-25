@@ -122,3 +122,17 @@ export const resetSelectionEffectAtom = atomEffect((get, set) => {
   set(state.selection, null)
   set(state.selectedNoteIds, [])
 })
+
+// select the neighboring track when the selected track is removed
+export const selectNeighborOnTrackRemovedEffectAtom = atomEffect((get, set) =>
+  songStore.subscribeTrackRemoved(({ trackId, index }) => {
+    if (get.peek(state.selectedTrackId) !== trackId) {
+      return
+    }
+    const { tracks } = songStore.song
+    const neighbor = tracks[Math.min(index, tracks.length - 1)]
+    if (neighbor !== undefined) {
+      set(state.selectedTrackId, neighbor.id)
+    }
+  }),
+)

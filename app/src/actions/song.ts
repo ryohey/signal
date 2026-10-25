@@ -7,9 +7,7 @@ import {
 import { useArrangeView } from "../features/arrange/hooks/useArrangeView"
 import {
   usePianoRoll,
-  usePianoRollSelectedTrackIndex,
   usePianoRollTickScroll,
-  useSetPianoRollSelectedTrackIndex,
 } from "../features/piano-roll/hooks/usePianoRoll"
 import { useTrackList } from "../features/track-list/hooks/useTrackList"
 import { useAutoSave } from "../hooks/useAutoSave"
@@ -94,35 +92,20 @@ export const useOpenSong = () => {
 }
 
 export const useRemoveTrack = () => {
-  const pianoRollSelectedTrackIndex = usePianoRollSelectedTrackIndex()
-  const setSelectedTrackIndex = useSetPianoRollSelectedTrackIndex()
   const { pushHistory } = useHistory()
-  const {
-    selectedTrackIndex: arrangeSelectedTrackIndex,
-    setSelectedTrackIndex: setArrangeSelectedTrackIndex,
-  } = useArrangeView()
-
   const canRemoveTrack = useSongCallback((song, trackId: TrackId) =>
     song.canRemoveTrack(trackId),
   )
-  const removeTrack = useSongCallback((song, trackId: TrackId) =>
-    song.removeTrack(trackId),
-  )
+  const removeTrack = useSongCallback((song, trackId: TrackId) => {
+    song.removeTrack(trackId)
+  })
 
   return (trackId: TrackId) => {
     if (!canRemoveTrack(trackId)) {
       return
     }
     pushHistory()
-    const result = removeTrack(trackId)
-    if (result === null) {
-      return
-    }
-    const { lastTrackIndex } = result
-    setSelectedTrackIndex(Math.min(pianoRollSelectedTrackIndex, lastTrackIndex))
-    setArrangeSelectedTrackIndex(
-      Math.min(arrangeSelectedTrackIndex, lastTrackIndex),
-    )
+    removeTrack(trackId)
   }
 }
 

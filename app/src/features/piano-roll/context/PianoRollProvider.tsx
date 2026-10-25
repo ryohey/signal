@@ -15,6 +15,7 @@ import {
 import {
   PianoRollStoreContext,
   resetSelectionEffectAtom,
+  selectNeighborOnTrackRemovedEffectAtom,
   usePianoRoll,
 } from "../hooks/usePianoRoll"
 import { PianoRollEditorProvider } from "../hooks/usePianoRollEditor"
@@ -48,6 +49,7 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
   useAtom(resetSelectionEffectAtom, { store })
+  useAtom(selectNeighborOnTrackRemovedEffectAtom, { store })
 
   // Initially select the first track that is not a conductor track
   useEffect(() => {

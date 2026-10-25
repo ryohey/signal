@@ -1,6 +1,7 @@
 import type { ArrangeSelection } from "@signal-app/arrange-editor"
-import { atom, useStore } from "jotai"
+import { atom, useAtom, useStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
+import { atomEffect } from "jotai-effect"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
@@ -15,6 +16,7 @@ import {
   TickScrollProvider,
   useTickScroll,
 } from "../../../hooks/useTickScroll"
+import { songStore } from "../../../services/services"
 import { TrackScrollProvider } from "./useTrackScroll"
 
 type ArrangeViewStore = {
@@ -32,6 +34,8 @@ export function ArrangeViewProvider({
   children: React.ReactNode
 }) {
   const store = useStore()
+
+  useAtom(clampSelectedTrackOnTrackRemovedEffectAtom, { store })
 
   // should match the order in ArrangeViewScope
   const tickScrollScope = createTickScrollScope(store)
@@ -93,3 +97,13 @@ const arrangeViewSlice = atomSlice({
     }),
   },
 })
+
+// keep the selected track index within the track list when a track is removed
+const clampSelectedTrackOnTrackRemovedEffectAtom = atomEffect((get, set) =>
+  songStore.subscribeTrackRemoved(() => {
+    const lastTrackIndex = songStore.song.tracks.length - 1
+    if (get.peek(state.selectedTrackIndex) > lastTrackIndex) {
+      set(state.selectedTrackIndex, lastTrackIndex)
+    }
+  }),
+)
