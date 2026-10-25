@@ -1,7 +1,3 @@
-export function isNotUndefined<T>(a: T | undefined): a is T {
-  return a !== undefined
-}
-
 export const joinObjects = <T extends object>(
   list: T[],
   separator: (prev: T, next: T) => T,

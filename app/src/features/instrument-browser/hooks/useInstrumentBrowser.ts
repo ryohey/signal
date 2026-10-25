@@ -1,4 +1,5 @@
 import {
+  isNotUndefined,
   programChangeMidiEvent,
   type TrackEventOf,
   type TrackId,
@@ -6,7 +7,6 @@ import {
 import { difference, range } from "lodash-es"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { useState } from "react"
-import { isNotUndefined } from "../../../helpers/array"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useSongCallback } from "../../../hooks/useSongCallback"
