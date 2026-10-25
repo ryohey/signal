@@ -45,8 +45,12 @@ export function PianoRollProvider({ children }: { children: React.ReactNode }) {
 function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   const { tickScrollScope } = use(PianoRollStoreContext)
   // read through the tick scroll scope so that resetForLoadedSong also resets the scroll position
-  const { selectedTrackId, resetForLoadedSong, selectNeighborOfRemovedTrack } =
-    usePianoRoll(tickScrollScope)
+  const {
+    selectedTrackId,
+    resetForLoadedSong,
+    selectNeighborOfRemovedTrack,
+    removeNotGhostTrackId,
+  } = usePianoRoll(tickScrollScope)
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
   const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
@@ -63,6 +67,15 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   useEffect(
     () => songStore.subscribeTrackRemoved(selectNeighborOfRemovedTrack),
     [selectNeighborOfRemovedTrack],
+  )
+
+  // forget the ghost track setting of a removed track
+  useEffect(
+    () =>
+      songStore.subscribeTrackRemoved(({ trackId }) =>
+        removeNotGhostTrackId(trackId),
+      ),
+    [removeNotGhostTrackId],
   )
 
   // sync MIDIMonitor channel with selected track

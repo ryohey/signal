@@ -131,6 +131,10 @@ const pianoRollSlice = atomSlice({
         }
       },
     ),
+    // forget the ghost track setting of a removed track
+    removeNotGhostTrackId: atom(null, (_get, set, trackId: TrackId) =>
+      set(state.notGhostTrackIds, deletedSet(trackId)),
+    ),
     // select the first non-conductor track and reset the view state for a newly loaded song.
     // Call it through the tick scroll scope so that it also resets the piano roll's scroll position.
     resetForLoadedSong: atom(null, (_get, set, song: Song) => {
