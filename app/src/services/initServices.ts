@@ -1,5 +1,5 @@
+import { isRunningInElectron } from "@signal-app/core"
 import { SoundFont } from "@signal-app/player"
-import { isRunningInElectron } from "../helpers/platform"
 import { registerReactions } from "./reactions"
 import {
   autoSaveService,

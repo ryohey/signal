@@ -1,5 +1,5 @@
+import { isRunningInElectron } from "@signal-app/core"
 import { useEffect } from "react"
-import { isRunningInElectron } from "../helpers/platform"
 
 export function useGlobalClipboardEvents({
   onCopy,

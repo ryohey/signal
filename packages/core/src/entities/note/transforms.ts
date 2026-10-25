@@ -5,8 +5,8 @@ import { NoteNumber } from "../unit"
 export type NoteTransform = (note: NoteEvent) => NoteEvent
 
 export const transposeNote =
-  (deltaPitch: number): NoteTransform =>
-  (note) => ({
+  (deltaPitch: number) =>
+  <T extends Pick<NoteEvent, "noteNumber">>(note: T): T => ({
     ...note,
     noteNumber: NoteNumber.clamp(note.noteNumber + deltaPitch),
   })

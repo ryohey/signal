@@ -1,5 +1,6 @@
 import {
   defaultSoundFontId,
+  isRunningInElectron,
   type Metadata,
   type SoundFontFile,
   type SoundFontItem,
@@ -10,7 +11,6 @@ import { atomWithStorage } from "jotai/utils"
 import { focusAtom } from "jotai-optics"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { basename } from "../../../helpers/path"
-import { isRunningInElectron } from "../../../helpers/platform"
 import { soundFontRepository } from "../../../services/repositories"
 import { synth } from "../../../services/services"
 

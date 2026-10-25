@@ -1,5 +1,5 @@
+import { isRunningInElectron } from "@signal-app/core"
 import { useEffect } from "react"
-import { isRunningInElectron } from "../../../helpers/platform"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
 import {

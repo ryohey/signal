@@ -1,9 +1,9 @@
 import type { AuthUser, User } from "@signal-app/api"
+import { isRunningInElectron } from "@signal-app/core"
 import { atom, useStore } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { useEffect } from "react"
 import { auth } from "../firebase/firebase"
-import { isRunningInElectron } from "../helpers/platform"
 import { userRepository } from "../services/repositories"
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {

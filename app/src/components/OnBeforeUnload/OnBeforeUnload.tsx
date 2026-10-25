@@ -1,5 +1,5 @@
+import { isRunningInElectron } from "@signal-app/core"
 import { useEffect, useEffectEvent } from "react"
-import { isRunningInElectron } from "../../helpers/platform"
 import { useSongCallback } from "../../hooks/useSongCallback"
 import { useLocalization } from "../../localize/useLocalization"
 

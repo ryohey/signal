@@ -1,3 +1,4 @@
+import { isRunningInElectron } from "@signal-app/core"
 import { ActionDialog, ProgressDialog, PromptDialog } from "@signal-app/ui"
 import {
   DialogProvider,
@@ -11,7 +12,6 @@ import { MIDIDeviceProvider } from "../../features/midi-device/hooks/useMIDIDevi
 import { PianoRollProvider } from "../../features/piano-roll/context/PianoRollProvider"
 import { TempoEditorProvider } from "../../features/tempo-editor/context/TempoEditorProvider"
 import { TrackListProvider } from "../../features/track-list/hooks/useTrackList"
-import { isRunningInElectron } from "../../helpers/platform"
 import { AuthProvider } from "../../hooks/useAuth"
 import { TrackMuteProvider } from "../../hooks/useTrackMute"
 import { ThemeProvider } from "../../theme/ThemeProvider"
