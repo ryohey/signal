@@ -11,7 +11,7 @@ import { useSetSong } from "../../../actions"
 import { useRootView } from "../../../hooks/useRootView"
 import { Localized, useLocalization } from "../../../localize/useLocalization"
 import { useLoadSong } from "../hooks/cloudSong"
-import { useCloudFile } from "../hooks/useCloudFile"
+import { useCloudFileList } from "../hooks/useCloudFile"
 import { CloudFileRow } from "./CloudFileRow"
 
 const ArrowUp = styled(ArrowUpward)`
@@ -83,7 +83,7 @@ export const CloudFileList = () => {
     setDateType,
     setSelectedColumn,
     setSortAscending,
-  } = useCloudFile()
+  } = useCloudFileList()
   const { setOpenCloudFileDialog } = useRootView()
   const setSong = useSetSong()
   const loadSong = useLoadSong()

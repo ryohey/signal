@@ -1,7 +1,8 @@
 import type { CloudSong } from "@signal-app/api"
 import { emptySong } from "@signal-app/core"
 import { useDialog, useProgress, usePrompt, useToast } from "dialog-hooks"
-import { atom, useAtomValue, useSetAtom } from "jotai"
+import { atom } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 import { orderBy } from "lodash-es"
 import type { ChangeEvent } from "react"
 import { useOpenSong, useSetSong } from "../../../actions"
@@ -19,7 +20,6 @@ import { autoSaveService, songStore } from "../../../services/services"
 import { useCreateSong, useUpdateSong } from "./cloudSong"
 
 export const useCloudFile = () => {
-  "use no memo"
   const { setOpenCloudFileDialog, setOpenPublishDialog } = useRootView()
   const getName = useSongCallback((song) => song.name)
   const setName = useSongCallback((song, name: string) => {
@@ -39,8 +39,6 @@ export const useCloudFile = () => {
   const updateSong = useUpdateSong()
   const createSong = useCreateSong()
   const { onUserExplicitAction } = useAutoSave()
-  const loadFiles = useLoadFiles()
-  const deleteSong = useDeleteSong()
 
   // true: saved
   // false: canceled at the name prompt or failed to save
@@ -55,23 +53,18 @@ export const useCloudFile = () => {
       setName(text)
     }
     const isNewSong = !isCloudSaved()
+    const save = isNewSong ? createSong : updateSong
     const closeProgress = showProgress(localized["song-saving"])
     try {
-      if (isNewSong) {
-        await createSong()
-        onUserExplicitAction()
-        toast.success(localized["song-created"])
-      } else {
-        await updateSong()
-        onUserExplicitAction()
-        toast.success(localized["song-saved"])
-      }
+      await save()
     } catch (e) {
+      closeProgress()
       alert((e as Error).message)
       return false
-    } finally {
-      closeProgress()
     }
+    closeProgress()
+    onUserExplicitAction()
+    toast.success(localized[isNewSong ? "song-created" : "song-saved"])
     return true
   }
 
@@ -100,127 +93,90 @@ export const useCloudFile = () => {
     }
   }
 
+  // Shows a toast when the action fails instead of letting the error escape
+  const withErrorToast = async (action: () => Promise<void>) => {
+    try {
+      await action()
+    } catch (e) {
+      toast.error((e as Error).message)
+    }
+  }
+
+  // Asks for a name and applies it; false when canceled or left empty
+  const promptName = async (title: string, initialText = "") => {
+    const text = await prompt.show({ title, initialText })
+    if (text === null || text.length === 0) {
+      return false
+    }
+    setName(text)
+    return true
+  }
+
   return {
-    get isLoading() {
-      return useAtomValue(isLoadingAtom)
-    },
-    get dateType() {
-      return useAtomValue(dateTypeAtom)
-    },
-    get files() {
-      return useAtomValue(sortedFilesAtom)
-    },
-    get selectedColumn() {
-      return useAtomValue(selectedColumnAtom)
-    },
-    get sortAscending() {
-      return useAtomValue(sortAscendingAtom)
-    },
-    setDateType: useSetAtom(dateTypeAtom),
-    setSelectedColumn: useSetAtom(selectedColumnAtom),
-    setSortAscending: useSetAtom(sortAscendingAtom),
-    loadFiles: loadFiles,
-    async createNewSong() {
-      try {
+    createNewSong: () =>
+      withErrorToast(async () => {
         if (!(await saveIfNeeded())) {
           return
         }
-        const newSong = emptySong()
-        setSong(newSong)
-      } catch (e) {
-        toast.error((e as Error).message)
-      }
-    },
-    async openSong() {
-      try {
+        setSong(emptySong())
+      }),
+    openSong: () =>
+      withErrorToast(async () => {
         if (!(await saveIfNeeded())) {
           return
         }
         setOpenCloudFileDialog(true)
-      } catch (e) {
-        toast.error((e as Error).message)
-      }
-    },
+      }),
     async saveSong() {
       await saveOrCreateSong()
     },
-    async saveAsSong() {
-      try {
-        const text = await prompt.show({
-          title: localized["save-as"],
-          initialText: getName(),
-        })
-        if (text !== null && text.length > 0) {
-          setName(text)
-        } else {
+    saveAsSong: () =>
+      withErrorToast(async () => {
+        if (!(await promptName(localized["save-as"], getName()))) {
           return
         }
         await createSong()
         onUserExplicitAction()
         toast.success(localized["song-saved"])
-      } catch (e) {
-        toast.error((e as Error).message)
-      }
-    },
-    async renameSong() {
-      try {
-        const text = await prompt.show({
-          title: localized["rename"],
-        })
-        if (text !== null && text.length > 0) {
-          setName(text)
-        } else {
+      }),
+    renameSong: () =>
+      withErrorToast(async () => {
+        if (!(await promptName(localized["rename"]))) {
           return
         }
-        if (isCloudSaved()) {
-          await updateSong()
-          onUserExplicitAction()
-        } else {
-          await createSong()
-          onUserExplicitAction()
-        }
+        await (isCloudSaved() ? updateSong() : createSong())
+        onUserExplicitAction()
         toast.success(localized["song-saved"])
-      } catch (e) {
-        toast.error((e as Error).message)
-      }
-    },
-    async importSong() {
-      try {
+      }),
+    importSong: () =>
+      withErrorToast(async () => {
         if (!(await saveIfNeeded())) {
           return
         }
         await openFile()
         await saveOrCreateSong()
-      } catch (e) {
-        toast.error((e as Error).message)
-      }
-    },
-    async importSongLegacy(e: ChangeEvent<HTMLInputElement>) {
-      try {
+      }),
+    importSongLegacy: (e: ChangeEvent<HTMLInputElement>) =>
+      withErrorToast(async () => {
         await openSong(e.currentTarget)
         await saveOrCreateSong()
-      } catch (e) {
-        toast.error((e as Error).message)
-      }
-    },
-    async exportSong() {
-      try {
+      }),
+    exportSong: () =>
+      withErrorToast(async () => {
         if (hasFSAccess) {
           await saveSongFileAs()
           onUserExplicitAction()
         } else {
           saveSong({ songStore, autoSaveService })
         }
-      } catch (e) {
-        toast.error((e as Error).message)
-      }
-    },
+      }),
     async publishSong() {
       setOpenPublishDialog(true)
     },
-    deleteSong,
   }
 }
+
+export const useCloudFileList = () => useAtomSlice(cloudFileListSlice)
 
 // atoms
 const isLoadingAtom = atom(false)
@@ -255,30 +211,35 @@ const sortedFilesAtom = atom((get) => {
   )
 })
 
-function useDeleteSong() {
-  "use no memo"
-  const loadFiles = useLoadFiles()
+// actions
+const loadFilesAtom = atom(null, async (_get, set) => {
+  set(isLoadingAtom, true)
+  const files = await cloudSongRepository.getMySongs()
+  set(filesAtom, files)
+  set(isLoadingAtom, false)
+})
 
-  return async (song: CloudSong) => {
-    await cloudSongDataRepository.delete(song.songDataId)
-    await cloudSongRepository.delete(song.id)
+const deleteSongAtom = atom(null, async (_get, set, song: CloudSong) => {
+  await cloudSongDataRepository.delete(song.songDataId)
+  await cloudSongRepository.delete(song.id)
 
-    if (songStore.song.cloudSongId === song.id) {
-      songStore.song.cloudSongId = null
-      songStore.song.cloudSongDataId = null
-    }
-    await loadFiles()
+  if (songStore.song.cloudSongId === song.id) {
+    songStore.song.cloudSongId = null
+    songStore.song.cloudSongDataId = null
   }
-}
+  await set(loadFilesAtom)
+})
 
-function useLoadFiles() {
-  const setIsLoading = useSetAtom(isLoadingAtom)
-  const setFiles = useSetAtom(filesAtom)
-
-  return async () => {
-    setIsLoading(true)
-    const files = await cloudSongRepository.getMySongs()
-    setFiles(files)
-    setIsLoading(false)
-  }
-}
+const cloudFileListSlice = atomSlice({
+  state: {
+    isLoading: atom((get) => get(isLoadingAtom)),
+    files: sortedFilesAtom,
+    dateType: dateTypeAtom,
+    selectedColumn: selectedColumnAtom,
+    sortAscending: sortAscendingAtom,
+  },
+  actions: {
+    loadFiles: loadFilesAtom,
+    deleteSong: deleteSongAtom,
+  },
+})
