@@ -2,7 +2,10 @@ import { atom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
 import { focusAtom } from "jotai-optics"
 import { atomSlice, useAtomSlice } from "jotai-slice"
+import { useEffect } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
+import { songStore } from "../../../services/services"
+import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { type ControlMode, defaultControlModes } from "../entities/ControlMode"
 import type { ControlSelection } from "../entities/ControlSelection"
 
@@ -37,3 +40,25 @@ const controlPaneSlice = atomSlice({
 })
 
 export const useControlPane = () => useAtomSlice(controlPaneSlice)
+
+export function ControlPaneProvider({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  const { resetSelection } = useControlPane()
+  const { selectedTrackId } = usePianoRoll()
+
+  // event ids are per track, so a selection must not outlive its track
+  useEffect(() => {
+    void selectedTrackId
+    resetSelection()
+  }, [selectedTrackId, resetSelection])
+
+  useEffect(
+    () => songStore.subscribeSongLoaded(() => resetSelection()),
+    [resetSelection],
+  )
+
+  return <>{children}</>
+}
