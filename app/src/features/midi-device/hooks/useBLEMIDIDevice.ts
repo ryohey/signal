@@ -1,5 +1,5 @@
 import { atom, useAtomValue, useSetAtom } from "jotai"
-import { useCallback, useSyncExternalStore } from "react"
+import { useSyncExternalStore } from "react"
 import { BLEMIDI } from "web-ble-midi"
 import { bluetoothMIDIDeviceStore } from "../../../services/services"
 import type { Device } from "./useMIDIDevice"
@@ -21,12 +21,9 @@ export function useBLEMIDIDevice() {
     isLoading: useAtomValue(isLoadingAtom),
     requestError: useAtomValue(requestErrorAtom),
     requestBluetoothMIDIDevice: useSetAtom(requestBluetoothMIDIDeviceAtom),
-    setInputEnable: useCallback(
-      (deviceId: string, isEnabled: boolean) => {
-        bluetoothMIDIDeviceStore.setInputEnable(deviceId, isEnabled)
-      },
-      [bluetoothMIDIDeviceStore],
-    ),
+    setInputEnable: (deviceId: string, isEnabled: boolean) => {
+      bluetoothMIDIDeviceStore.setInputEnable(deviceId, isEnabled)
+    },
   }
 }
 
