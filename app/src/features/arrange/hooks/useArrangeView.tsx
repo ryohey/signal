@@ -14,7 +14,6 @@ import { useSongSelector } from "../../../hooks/useSongSelector"
 import {
   createTickScrollScope,
   TickScrollProvider,
-  useTickScroll,
 } from "../../../hooks/useTickScroll"
 import { songStore } from "../../../services/services"
 import { TrackScrollProvider } from "./useTrackScroll"
@@ -75,11 +74,6 @@ export const useArrangeView = () => useAtomSlice(arrangeViewSlice)
 export function useArrangeSelectedTrackId() {
   const { selectedTrackIndex } = useArrangeView()
   return useSongSelector((song) => song.trackIds[selectedTrackIndex])
-}
-
-export const useArrangeTickScroll = () => {
-  const { tickScrollScope } = use(ArrangeViewStoreContext)
-  return useTickScroll(tickScrollScope)
 }
 
 const state = {
