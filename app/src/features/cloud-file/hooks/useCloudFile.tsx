@@ -4,8 +4,9 @@ import { useDialog, useProgress, usePrompt, useToast } from "dialog-hooks"
 import { atom, useAtomValue, useSetAtom } from "jotai"
 import { orderBy } from "lodash-es"
 import type { ChangeEvent } from "react"
-import { useOpenSong, useSaveSong, useSetSong } from "../../../actions"
+import { useOpenSong, useSetSong } from "../../../actions"
 import { hasFSAccess, saveFileAs, useOpenFile } from "../../../actions/file"
+import { saveSong } from "../../../actions/saveSong"
 import { useAutoSave } from "../../../hooks/useAutoSave"
 import { useRootView } from "../../../hooks/useRootView"
 import { useSongCallback } from "../../../hooks/useSongCallback"
@@ -14,7 +15,7 @@ import {
   cloudSongDataRepository,
   cloudSongRepository,
 } from "../../../services/repositories"
-import { songStore } from "../../../services/services"
+import { autoSaveService, songStore } from "../../../services/services"
 import { useCreateSong, useUpdateSong } from "./cloudSong"
 
 export const useCloudFile = () => {
@@ -34,7 +35,6 @@ export const useCloudFile = () => {
   const localized = useLocalization()
   const setSong = useSetSong()
   const openSong = useOpenSong()
-  const saveSong = useSaveSong()
   const openFile = useOpenFile()
   const updateSong = useUpdateSong()
   const createSong = useCreateSong()
@@ -209,7 +209,7 @@ export const useCloudFile = () => {
           await saveSongFileAs()
           onUserExplicitAction()
         } else {
-          saveSong()
+          saveSong({ songStore, autoSaveService })
         }
       } catch (e) {
         toast.error((e as Error).message)

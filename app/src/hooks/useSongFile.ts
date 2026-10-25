@@ -1,8 +1,10 @@
 import { useToast } from "dialog-hooks"
 import { type ChangeEvent, useCallback } from "react"
-import { useCreateSong, useOpenSong, useSaveSong } from "../actions"
+import { useCreateSong, useOpenSong } from "../actions"
 import { saveFile, saveFileAs, useOpenFile } from "../actions/file"
+import { saveSong } from "../actions/saveSong"
 import { useLocalization } from "../localize/useLocalization"
+import { autoSaveService, songStore } from "../services/services"
 import { useAutoSave } from "./useAutoSave"
 import { useSongCallback } from "./useSongCallback"
 
@@ -13,7 +15,6 @@ export const useSongFile = () => {
   const localized = useLocalization()
   const createSong = useCreateSong()
   const openSong = useOpenSong()
-  const saveSong = useSaveSong()
   const openFile = useOpenFile()
   const { onUserExplicitAction } = useAutoSave()
   const saveSongFile = useSongCallback((song) => saveFile(song))
@@ -55,7 +56,7 @@ export const useSongFile = () => {
       onUserExplicitAction()
     }, [saveSongFileAs, onUserExplicitAction]),
     downloadSong: useCallback(async () => {
-      saveSong()
-    }, [saveSong]),
+      saveSong({ songStore, autoSaveService })
+    }, []),
   }
 }

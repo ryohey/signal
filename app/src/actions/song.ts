@@ -17,7 +17,6 @@ import { useHistory } from "../hooks/useHistory"
 import { usePlayer } from "../hooks/usePlayer"
 import { useSongCallback } from "../hooks/useSongCallback"
 import { useTrackMute } from "../hooks/useTrackMute"
-import { downloadSongAsMidi } from "../midi/downloadSongAsMidi"
 import { songStore } from "../services/services"
 import { songFromFile } from "./file"
 
@@ -77,21 +76,6 @@ export const useCreateSong = () => {
   return () => {
     onUserExplicitAction()
     setSong(emptySong())
-  }
-}
-
-export const useSaveSong = () => {
-  const { onUserExplicitAction } = useAutoSave()
-
-  const markSongAsSaved = useSongCallback((song) => {
-    song.isSaved = true
-  })
-  const downloadSong = useSongCallback((song) => downloadSongAsMidi(song))
-
-  return () => {
-    markSongAsSaved()
-    onUserExplicitAction()
-    downloadSong()
   }
 }
 
