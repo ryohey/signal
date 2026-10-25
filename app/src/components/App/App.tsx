@@ -10,6 +10,7 @@ import { ArrangeViewProvider } from "../../features/arrange/hooks/useArrangeView
 import { MIDIDeviceProvider } from "../../features/midi-device/hooks/useMIDIDevice"
 import { PianoRollProvider } from "../../features/piano-roll/context/PianoRollProvider"
 import { TempoEditorProvider } from "../../features/tempo-editor/context/TempoEditorProvider"
+import { TrackListProvider } from "../../features/track-list/hooks/useTrackList"
 import { isRunningInElectron } from "../../helpers/platform"
 import { AuthProvider } from "../../hooks/useAuth"
 import { TrackMuteProvider } from "../../hooks/useTrackMute"
@@ -32,17 +33,19 @@ export function App() {
                   <AuthProvider>
                     <MIDIDeviceProvider>
                       <TrackMuteProvider>
-                        <PianoRollProvider>
-                          <ArrangeViewProvider>
-                            <TempoEditorProvider>
-                              <GlobalCSS />
-                              {isRunningInElectron() && (
-                                <ElectronCallbackHandler />
-                              )}
-                              <RootView />
-                            </TempoEditorProvider>
-                          </ArrangeViewProvider>
-                        </PianoRollProvider>
+                        <TrackListProvider>
+                          <PianoRollProvider>
+                            <ArrangeViewProvider>
+                              <TempoEditorProvider>
+                                <GlobalCSS />
+                                {isRunningInElectron() && (
+                                  <ElectronCallbackHandler />
+                                )}
+                                <RootView />
+                              </TempoEditorProvider>
+                            </ArrangeViewProvider>
+                          </PianoRollProvider>
+                        </TrackListProvider>
                       </TrackMuteProvider>
                     </MIDIDeviceProvider>
                   </AuthProvider>

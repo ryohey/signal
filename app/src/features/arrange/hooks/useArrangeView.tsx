@@ -35,6 +35,7 @@ export function ArrangeViewProvider({
   const store = useStore()
 
   useAtom(clampSelectedTrackOnTrackRemovedEffectAtom, { store })
+  useAtom(resetSelectionOnSongLoadedEffectAtom, { store })
 
   // should match the order in ArrangeViewScope
   const tickScrollScope = createTickScrollScope(store)
@@ -91,6 +92,12 @@ const arrangeViewSlice = atomSlice({
     }),
   },
 })
+
+const resetSelectionOnSongLoadedEffectAtom = atomEffect((_get, set) =>
+  songStore.subscribeSongLoaded(() => {
+    set(state.selection, null)
+  }),
+)
 
 // keep the selected track index within the track list when a track is removed
 const clampSelectedTrackOnTrackRemovedEffectAtom = atomEffect((get, set) =>

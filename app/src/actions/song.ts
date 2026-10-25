@@ -1,15 +1,5 @@
-import {
-  emptySong,
-  type Song,
-  type TrackId,
-  UNASSIGNED_TRACK_ID,
-} from "@signal-app/core"
-import { useArrangeView } from "../features/arrange/hooks/useArrangeView"
-import {
-  usePianoRoll,
-  usePianoRollTickScroll,
-} from "../features/piano-roll/hooks/usePianoRoll"
-import { useTrackList } from "../features/track-list/hooks/useTrackList"
+import { emptySong, type Song, type TrackId } from "@signal-app/core"
+import { usePianoRoll } from "../features/piano-roll/hooks/usePianoRoll"
 import { useAutoSave } from "../hooks/useAutoSave"
 import { useHistory } from "../hooks/useHistory"
 import { usePlayer } from "../hooks/usePlayer"
@@ -31,33 +21,10 @@ export const useSetSong = () => {
   const { clear: clearHistory } = useHistory()
   const { reset: resetTrackMute } = useTrackMute()
   const { stop, reset, setPosition, setLoop } = usePlayer()
-  const { setOpen: setShowTrackList } = useTrackList()
-  const {
-    setNotGhostTrackIds,
-    setSelection,
-    setSelectedNoteIds,
-    setSelectedTrackId,
-  } = usePianoRoll()
-  const { setScrollLeftInPixels } = usePianoRollTickScroll()
-
-  const { setSelection: setArrangeSelection } = useArrangeView()
 
   return (newSong: Song) => {
-    songStore.song = newSong
+    songStore.load(newSong)
     resetTrackMute()
-
-    setScrollLeftInPixels(0)
-    setNotGhostTrackIds(new Set())
-    setShowTrackList(true)
-    setSelection(null)
-    setSelectedNoteIds([])
-    setSelectedTrackId(
-      newSong.tracks.find((t) => !t.isConductorTrack)?.id ??
-        UNASSIGNED_TRACK_ID,
-    )
-
-    setArrangeSelection(null)
-
     clearHistory()
 
     stop()
