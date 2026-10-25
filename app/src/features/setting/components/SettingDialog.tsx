@@ -26,6 +26,7 @@ const RouteContent: FC<{ route: SettingRoute }> = ({ route }) => {
 }
 const Content = styled.div`
   flex-grow: 1;
+  min-width: 0;
   min-height: 24rem;
 `
 
