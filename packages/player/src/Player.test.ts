@@ -377,6 +377,40 @@ describe("Player", () => {
     })
   })
 
+  describe("onSeek", () => {
+    it("notifies the clamped position when the position is set", () => {
+      const player = createPlayer([], { endOfSong: 1000 })
+      const listener = vi.fn()
+      player.onSeek.subscribe(listener)
+
+      player.position = 5000
+
+      expect(listener).toHaveBeenCalledExactlyOnceWith({ tick: 1000 })
+    })
+
+    it("does not notify while the position advances during playback", () => {
+      const player = createPlayer(notesEvery100Ticks(100))
+      const listener = vi.fn()
+      player.onSeek.subscribe(listener)
+
+      player.play()
+      timer.advance(500)
+
+      expect(listener).not.toHaveBeenCalled()
+    })
+
+    it("does not notify when seeking is disabled", () => {
+      const player = createPlayer([])
+      const listener = vi.fn()
+      player.onSeek.subscribe(listener)
+
+      player.disableSeek = true
+      player.position = 500
+
+      expect(listener).not.toHaveBeenCalled()
+    })
+  })
+
   describe("seek while playing", () => {
     it("jumps to the new position seamlessly", () => {
       const notes = notesEvery100Ticks(30)

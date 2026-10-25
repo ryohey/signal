@@ -1,4 +1,8 @@
-import { type Observable, ObservableValue } from "@signal-app/observable"
+import {
+  Emitter,
+  type Observable,
+  ObservableValue,
+} from "@signal-app/observable"
 import { range, throttle } from "lodash-es"
 import { type AnyEvent, MIDIControlEvents } from "midifile-ts"
 import { EventScheduler, type EventSchedulerSource } from "./EventScheduler.js"
@@ -19,6 +23,11 @@ export const DEFAULT_TEMPO = 120
 
 export type IEventSource = EventSchedulerSource<PlayerEvent>
 
+export interface SeekEvent {
+  // Position after the seek, clamped to the song
+  tick: number
+}
+
 export class Player {
   private scheduler: EventScheduler<PlayerEvent> | null = null
   private interval: ReturnType<typeof setInterval> | null = null
@@ -27,12 +36,15 @@ export class Player {
   private readonly _currentTick = new ObservableValue(0)
   private readonly _isPlaying = new ObservableValue(false)
   private readonly _loop = new ObservableValue<LoopSetting | null>(null)
+  private readonly _onSeek = new Emitter<SeekEvent>()
 
   disableSeek: boolean = false
 
   readonly onPositionChanged: Observable
   readonly onIsPlayingChanged: Observable
   readonly onLoopChanged: Observable
+  // Notifies when the position is set explicitly, not when it advances during playback
+  readonly onSeek: Observable<SeekEvent>
 
   constructor(
     private readonly output: SynthOutput,
@@ -41,6 +53,7 @@ export class Player {
     this.onPositionChanged = this._currentTick.onChanged
     this.onIsPlayingChanged = this._isPlaying.onChanged
     this.onLoopChanged = this._loop.onChanged
+    this.onSeek = this._onSeek
   }
 
   play = () => {
@@ -72,6 +85,7 @@ export class Player {
     tick = Math.min(Math.max(Math.floor(tick), 0), this.eventSource.endOfSong)
     this.scheduler?.scheduleSeek(tick)
     this._currentTick.set(tick)
+    this._onSeek.emit({ tick })
   }
 
   get position() {
