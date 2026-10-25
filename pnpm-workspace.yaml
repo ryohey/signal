@@ -54,6 +54,7 @@ catalog:
   jotai-scope: 0.10.0
   jotai-slice: 0.1.1
   jotai: 2.18.0
+  knip: 6.43.0
   jsdom: 28.1.0
   lodash-es: 4.17.23
   mdi-react: 9.4.0
