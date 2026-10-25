@@ -28,7 +28,6 @@ export class Song {
   private readonly _conductorTrack = new ObservableValue<Track | undefined>(
     undefined,
   )
-  private _tracksSnapshot: Track[] = []
   private readonly _trackIds = new ObservableValue<readonly TrackId[]>([])
   private readonly _filepath = new ObservableValue<string>("")
   private readonly _timebase = new ObservableValue<number>(DEFAULT_TIME_BASE)
@@ -86,7 +85,6 @@ export class Song {
       }),
       // when tracks change, update the snapshot
       this.onTracksChanged.subscribe(() => {
-        this._tracksSnapshot = [...this.tracks]
         this._trackIds.set(this.tracks.map((t) => t.id))
         this.refreshConductorTrack()
       }),
@@ -132,7 +130,6 @@ export class Song {
       subscriptions.forEach((unsubscribe) => unsubscribe())
     }
 
-    this._tracksSnapshot = [...this.tracks]
     this._trackIds.set(this.tracks.map((t) => t.id))
     this.refreshConductorTrack()
   }
@@ -149,7 +146,6 @@ export class Song {
   }
 
   private afterDeserialize() {
-    this._tracksSnapshot = [...this.tracks]
     this.setupSubscriptions()
   }
 
@@ -318,10 +314,6 @@ export class Song {
 
   getTrack(id: TrackId): Track | undefined {
     return this.tracks.find((t) => t.id === id)
-  }
-
-  getTracksSnapshot = (): readonly Track[] => {
-    return this._tracksSnapshot
   }
 
   get measures(): Measure[] {
