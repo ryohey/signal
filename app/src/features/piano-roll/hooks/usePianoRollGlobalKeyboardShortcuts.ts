@@ -59,7 +59,6 @@ export function usePianoRollGlobalKeyboardShortcuts() {
 }
 
 function useElectronShortcuts() {
-  "use no memo"
   const deleteSelection = useDeleteSelection()
   const duplicateSelection = useDuplicateSelection()
   const selectAllNotes = useSelectAllNotes()

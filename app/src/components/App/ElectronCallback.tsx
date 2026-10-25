@@ -67,7 +67,6 @@ export const ElectronCallback: FC<ElectronCallbackProps> = ({
   onOpenHelp,
   onBrowserSignInCompleted,
 }) => {
-  "use no memo"
   const [isInitialized, setIsInitialized] = useState(false)
 
   useEffect(() => window.electronAPI.onNewFile(onNewFile), [onNewFile])

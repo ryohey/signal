@@ -16,7 +16,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export const useAuth = () => useAtomSlice(authSlice)
 
 function useNotifyAuthUserToElectron() {
-  "use no memo"
   useEffect(() => {
     try {
       userRepository.observeAuthUser(async (user) => {
