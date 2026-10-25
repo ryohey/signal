@@ -76,7 +76,7 @@ export const useDeleteSelection = () => {
     pushHistory()
 
     // 選択範囲と選択されたノートを削除
-    // Remove selected notes and selected notes
+    // Remove selected notes and clear the selection
     pianoRollEditor.removeNotes(selectedNoteIds)
     setSelection(null)
     setSelectedNoteIds([])
