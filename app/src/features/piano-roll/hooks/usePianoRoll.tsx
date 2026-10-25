@@ -17,7 +17,6 @@ import { useSongSelector } from "../../../hooks/useSongSelector"
 import {
   TickScrollProvider,
   tickScrollSlice,
-  useTickScroll,
 } from "../../../hooks/useTickScroll"
 import { songStore } from "../../../services/services"
 import type { Selection } from "../entities/Selection"
@@ -71,11 +70,6 @@ export function usePianoRollGhostTrackIds() {
   return trackIds.filter(
     (id) => !notGhostTrackIds.has(id) && id !== selectedTrackId,
   )
-}
-
-export function usePianoRollTickScroll() {
-  const { tickScrollScope } = use(PianoRollStoreContext)
-  return useTickScroll(tickScrollScope)
 }
 
 export function usePianoRollQuantizer() {

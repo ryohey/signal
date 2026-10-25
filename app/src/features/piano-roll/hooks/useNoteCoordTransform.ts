@@ -33,7 +33,7 @@ const noteCoordTransformSlice = atomSlice({
   },
 })
 
-// Bound to the tick scroll scope like usePianoRollTickScroll, because some
+// Bound to the tick scroll scope, because some
 // callers (e.g. keyboard shortcuts) are outside PianoRollScope.
 export function useNoteCoordTransform() {
   const { tickScrollScope } = use(PianoRollStoreContext)
