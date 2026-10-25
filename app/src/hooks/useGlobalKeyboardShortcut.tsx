@@ -1,10 +1,10 @@
-import { useFastForwardOneBar, useRewindOneBar, useStop } from "../actions"
+import { fastForwardOneBar, rewindOneBar, stop } from "../actions"
 import { hasFSAccess } from "../actions/file"
 import { toggleRecording } from "../actions/toggleRecording"
 import { fileInputID } from "../components/Navigation/LegacyFileMenu"
 import { useCloudFile } from "../features/cloud-file/hooks/useCloudFile"
 import { useLocalization } from "../localize/useLocalization"
-import { midiRecorder, player } from "../services/services"
+import { midiRecorder, player, songStore } from "../services/services"
 import { useAuth } from "./useAuth"
 import { useHistory } from "./useHistory"
 import { useKeyboardShortcut } from "./useKeyboardShortcut"
@@ -20,9 +20,6 @@ export const useGlobalKeyboardShortcut = () => {
   const { setPath } = useRouter()
   const { playOrPause } = usePlayer()
   const isSaved = useSongCallback((song) => song.isSaved)
-  const rewindOneBar = useRewindOneBar()
-  const fastForwardOneBar = useFastForwardOneBar()
-  const stop = useStop()
   const { undo, redo } = useHistory()
   const { createNewSong, openSong, saveSong, saveAsSong, downloadSong } =
     useSongFile()
@@ -94,11 +91,11 @@ export const useGlobalKeyboardShortcut = () => {
       run: () => setOpenHelpDialog(true),
     },
     // Stop (Enter)
-    { code: "Enter", run: stop },
+    { code: "Enter", run: () => stop({ player }) },
     // Rewind one bar (A)
-    { code: "KeyA", run: rewindOneBar },
+    { code: "KeyA", run: () => rewindOneBar({ player, songStore }) },
     // Fast forward one bar (D)
-    { code: "KeyD", run: fastForwardOneBar },
+    { code: "KeyD", run: () => fastForwardOneBar({ player, songStore }) },
     // Toggle recording (R)
     { code: "KeyR", run: () => toggleRecording({ player, midiRecorder }) },
     // Switch to piano roll (Meta-1)

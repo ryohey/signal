@@ -1,34 +1,41 @@
-import { Measure } from "@signal-app/core"
-import { usePlayer } from "../hooks/usePlayer"
-import { useSongCallback } from "../hooks/useSongCallback"
+import { Measure, type SongStore } from "@signal-app/core"
+import type { Player } from "@signal-app/player"
 
-export const useStop = () => {
-  const { stop, setPosition } = usePlayer()
-
-  return () => {
-    stop()
-    setPosition(0)
-  }
+export const stop = ({
+  player,
+}: {
+  player: Pick<Player, "stop" | "position">
+}) => {
+  player.stop()
+  player.position = 0
 }
 
-export const useRewindOneBar = () => {
-  const { setPosition, getPosition } = usePlayer()
-  const getPreviousMeasureTick = useSongCallback((song, position: number) =>
-    Measure.getPreviousMeasureTick(song.measures, position, song.timebase),
+export const rewindOneBar = ({
+  player,
+  songStore,
+}: {
+  player: Pick<Player, "position">
+  songStore: Pick<SongStore, "song">
+}) => {
+  const { song } = songStore
+  player.position = Measure.getPreviousMeasureTick(
+    song.measures,
+    player.position,
+    song.timebase,
   )
-
-  return () => {
-    setPosition(getPreviousMeasureTick(getPosition()))
-  }
 }
 
-export const useFastForwardOneBar = () => {
-  const { setPosition, getPosition } = usePlayer()
-  const getNextMeasureTick = useSongCallback((song, position: number) =>
-    Measure.getNextMeasureTick(song.measures, position, song.timebase),
+export const fastForwardOneBar = ({
+  player,
+  songStore,
+}: {
+  player: Pick<Player, "position">
+  songStore: Pick<SongStore, "song">
+}) => {
+  const { song } = songStore
+  player.position = Measure.getNextMeasureTick(
+    song.measures,
+    player.position,
+    song.timebase,
   )
-
-  return () => {
-    setPosition(getNextMeasureTick(getPosition()))
-  }
 }

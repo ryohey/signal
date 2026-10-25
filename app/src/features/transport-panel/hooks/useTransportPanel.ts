@@ -1,11 +1,12 @@
-import {
-  useFastForwardOneBar,
-  useRewindOneBar,
-  useStop,
-} from "../../../actions"
+import { fastForwardOneBar, rewindOneBar, stop } from "../../../actions"
 import { toggleRecording } from "../../../actions/toggleRecording"
 import { useIsPlaying, usePlayerLoop } from "../../../hooks/usePlayer"
-import { midiRecorder, player, synthGroup } from "../../../services/services"
+import {
+  midiRecorder,
+  player,
+  songStore,
+  synthGroup,
+} from "../../../services/services"
 import { useCanRecord } from "../../midi-device/hooks/useMIDIDevice"
 
 export function useTransportPanel() {
@@ -15,9 +16,9 @@ export function useTransportPanel() {
 
   return {
     play: player.playOrPause,
-    stop: useStop(),
-    rewindOneBar: useRewindOneBar(),
-    fastForwardOneBar: useFastForwardOneBar(),
+    stop: () => stop({ player }),
+    rewindOneBar: () => rewindOneBar({ player, songStore }),
+    fastForwardOneBar: () => fastForwardOneBar({ player, songStore }),
     toggleRecording: () => toggleRecording({ player, midiRecorder }),
     toggleEnableLoop: player.toggleEnableLoop,
     toggleMetronome: () => {
