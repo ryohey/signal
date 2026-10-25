@@ -13,7 +13,7 @@ export function useDragNoteEdgeGesture(
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
   const selectNote = useSelectNote()
   const moveDraggableAction = useMoveDraggableGesture()
-  const { previewNoteOn, previewNoteOff } = usePreviewNote()
+  const { previewNoteOn, previewNoteOff } = usePreviewNote(selectedTrackId)
 
   return (e, note) => {
     if (channel === undefined) {

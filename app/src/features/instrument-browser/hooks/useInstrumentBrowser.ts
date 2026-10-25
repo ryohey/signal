@@ -46,7 +46,7 @@ export function useInstrumentBrowser(
   const getOtherTrackChannels = useSongCallback((song, trackId: TrackId) =>
     song.tracks.filter((t) => t.id !== trackId).map((t) => t.channel),
   )
-  const { previewNoteOn } = usePreviewNote()
+  const { previewNoteOn } = usePreviewNote(trackId)
 
   // Only the program number is a draft until OK.
   // Rhythm track changes are applied to the track immediately.

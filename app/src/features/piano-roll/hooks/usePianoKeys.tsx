@@ -14,7 +14,7 @@ export function usePianoKeys() {
     transform: { numberOfKeys, pixelsPerKey: keyHeight },
   } = useKeyScroll()
   const [touchingKeys, setTouchingKeys] = useState<Set<number>>(new Set())
-  const { previewNoteOn, previewNoteOff } = usePreviewNote()
+  const { previewNoteOn, previewNoteOff } = usePreviewNote(selectedTrackId)
   const midiInputKeys = useMidiInputNoteNumbers()
   const isRhythmTrack = useIsRhythmTrack()
   const programNumber = useTrackProgramNumber(selectedTrackId)

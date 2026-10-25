@@ -148,8 +148,8 @@ export const useSelectNote = () => {
 }
 
 const useSelectNeighborNote = () => {
-  const { selectedNoteIds } = usePianoRoll()
-  const { previewNoteOn } = usePreviewNote()
+  const { selectedNoteIds, selectedTrackId } = usePianoRoll()
+  const { previewNoteOn } = usePreviewNote(selectedTrackId)
   const pianoRollEditor = usePianoRollEditor()
   const selectNote = useSelectNote()
 

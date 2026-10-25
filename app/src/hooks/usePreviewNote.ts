@@ -1,7 +1,10 @@
-import { noteOffMidiEvent, noteOnMidiEvent } from "@signal-app/core"
+import {
+  noteOffMidiEvent,
+  noteOnMidiEvent,
+  type TrackId,
+} from "@signal-app/core"
 import { usePianoRoll } from "../features/piano-roll/hooks/usePianoRoll"
-import { synthGroup } from "../services/services"
-import { usePlayer } from "./usePlayer"
+import { player, synthGroup } from "../services/services"
 import { useTrackSelector } from "./useTrackSelector"
 
 const playingNoteRef = {
@@ -11,52 +14,39 @@ const playingNoteRef = {
   } | null,
 }
 
-const useStartNote = () => {
-  const { sendEvent } = usePlayer()
-
-  return (
-    {
-      channel,
-      noteNumber,
-      velocity,
-    }: {
-      noteNumber: number
-      velocity: number
-      channel: number
-    },
-    delayTime = 0,
-  ) => {
-    synthGroup.activate()
-    sendEvent(noteOnMidiEvent(0, channel, noteNumber, velocity), delayTime)
-  }
+const startNote = (
+  {
+    channel,
+    noteNumber,
+    velocity,
+  }: {
+    noteNumber: number
+    velocity: number
+    channel: number
+  },
+  delayTime = 0,
+) => {
+  synthGroup.activate()
+  player.sendEvent(noteOnMidiEvent(0, channel, noteNumber, velocity), delayTime)
 }
 
-const useStopNote = () => {
-  const { sendEvent } = usePlayer()
-
-  return (
-    {
-      channel,
-      noteNumber,
-    }: {
-      noteNumber: number
-      channel: number
-    },
-    delayTime = 0,
-  ) => {
-    sendEvent(noteOffMidiEvent(0, channel, noteNumber, 0), delayTime)
-  }
+const stopNote = (
+  {
+    channel,
+    noteNumber,
+  }: {
+    noteNumber: number
+    channel: number
+  },
+  delayTime = 0,
+) => {
+  player.sendEvent(noteOffMidiEvent(0, channel, noteNumber, 0), delayTime)
 }
 
-export function usePreviewNote() {
-  const startNote = useStartNote()
-  const stopNote = useStopNote()
-  const {
-    selectedTrackId,
-    addPreviewingNoteNumbers,
-    removePreviewingNoteNumbers,
-  } = usePianoRoll()
-  const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
+export function usePreviewNote(trackId: TrackId) {
+  const { addPreviewingNoteNumbers, removePreviewingNoteNumbers } =
+    usePianoRoll()
+  const channel = useTrackSelector(trackId, (track) => track.channel)
 
   const previewNoteOff = () => {
     if (channel === undefined || playingNoteRef.current === null) {
