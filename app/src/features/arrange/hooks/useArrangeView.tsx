@@ -1,4 +1,5 @@
 import type { ArrangeSelection } from "@signal-app/arrange-editor"
+import type { TrackInsertedEvent, TrackMovedEvent } from "@signal-app/core"
 import { atom, useStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { atomSlice, useAtomSlice } from "jotai-slice"
@@ -15,6 +16,10 @@ import {
   TickScrollProvider,
 } from "../../../hooks/useTickScroll"
 import { songStore } from "../../../services/services"
+import {
+  trackIndexAfterInsert,
+  trackIndexAfterMove,
+} from "../entities/trackIndex"
 import { TrackScrollProvider } from "./useTrackScroll"
 
 type ArrangeViewStore = {
@@ -33,7 +38,12 @@ export function ArrangeViewProvider({
 }) {
   const store = useStore()
 
-  const { resetSelection, clampSelectedTrackIndex } = useArrangeView()
+  const {
+    resetSelection,
+    clampSelectedTrackIndex,
+    followInsertedTrack,
+    followMovedTrack,
+  } = useArrangeView()
 
   useEffect(
     () => songStore.subscribeSongLoaded(() => resetSelection()),
@@ -44,6 +54,16 @@ export function ArrangeViewProvider({
   useEffect(
     () => songStore.subscribeTrackRemoved(() => clampSelectedTrackIndex()),
     [clampSelectedTrackIndex],
+  )
+
+  useEffect(
+    () => songStore.subscribeTrackInserted(followInsertedTrack),
+    [followInsertedTrack],
+  )
+
+  useEffect(
+    () => songStore.subscribeTrackMoved(followMovedTrack),
+    [followMovedTrack],
   )
 
   // should match the order in ArrangeViewScope
@@ -104,6 +124,49 @@ const arrangeViewSlice = atomSlice({
       if (get(state.selectedTrackIndex) > lastTrackIndex) {
         set(state.selectedTrackIndex, lastTrackIndex)
       }
+    }),
+    // keep pointing at the same tracks after a track is inserted
+    followInsertedTrack: atom(
+      null,
+      (_get, set, { index }: TrackInsertedEvent) => {
+        set(state.selectedTrackIndex, (prev) =>
+          trackIndexAfterInsert(prev, index),
+        )
+        set(state.selection, (prev) =>
+          prev === null
+            ? null
+            : {
+                ...prev,
+                fromTrackIndex: trackIndexAfterInsert(
+                  prev.fromTrackIndex,
+                  index,
+                ),
+                toTrackIndex: trackIndexAfterInsert(prev.toTrackIndex, index),
+              },
+        )
+      },
+    ),
+    // keep pointing at the same tracks after a track is moved.
+    // The selection is cleared when the moved track enters or leaves it, since it can no longer be a contiguous range.
+    followMovedTrack: atom(null, (_get, set, { from, to }: TrackMovedEvent) => {
+      set(state.selectedTrackIndex, (prev) =>
+        trackIndexAfterMove(prev, from, to),
+      )
+      set(state.selection, (prev) => {
+        if (prev === null) {
+          return null
+        }
+        const isInSelection = (index: number) =>
+          prev.fromTrackIndex <= index && index <= prev.toTrackIndex
+        if (isInSelection(from) || isInSelection(to)) {
+          return null
+        }
+        return {
+          ...prev,
+          fromTrackIndex: trackIndexAfterMove(prev.fromTrackIndex, from, to),
+          toTrackIndex: trackIndexAfterMove(prev.toTrackIndex, from, to),
+        }
+      })
     }),
   },
 })
