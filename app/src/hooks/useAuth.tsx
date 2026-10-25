@@ -1,6 +1,5 @@
 import type { AuthUser, User } from "@signal-app/api"
-import { atom, useAtom } from "jotai"
-import { atomEffect } from "jotai-effect"
+import { atom, useStore } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { useEffect } from "react"
 import { auth } from "../firebase/firebase"
@@ -9,7 +8,7 @@ import { userRepository } from "../services/repositories"
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   useNotifyAuthUserToElectron()
-  useAtom(authEffectAtom)
+  useObserveAuthUser()
   return children
 }
 
@@ -29,7 +28,39 @@ function useNotifyAuthUserToElectron() {
   }, [])
 }
 
-// private atoms, written only by authEffectAtom
+// keep the auth user and its profile in sync with Firebase
+function useObserveAuthUser() {
+  const store = useStore()
+
+  useEffect(() => {
+    let unsubscribeAuthUser: (() => void) | null = null
+    let unsubscribeUser: (() => void) | null = null
+
+    try {
+      unsubscribeAuthUser = userRepository.observeAuthUser(async (authUser) => {
+        store.set(authUserAtom, authUser)
+        unsubscribeUser?.()
+        unsubscribeUser = null
+
+        if (authUser !== null) {
+          unsubscribeUser = userRepository.observeCurrentUser((user) => {
+            store.set(userAtom, user)
+          })
+          await createProfileIfNeeded(authUser)
+        }
+      })
+    } catch (e) {
+      console.warn(e)
+    }
+
+    return () => {
+      unsubscribeAuthUser?.()
+      unsubscribeUser?.()
+    }
+  }, [store])
+}
+
+// private atoms, written only by useObserveAuthUser
 const authUserAtom = atom<AuthUser | null>(null)
 const userAtom = atom<User | null>(null)
 
@@ -42,28 +73,6 @@ const authSlice = atomSlice({
   actions: {
     signOut: atom(null, () => auth.signOut()),
   },
-})
-
-// effects
-
-const authEffectAtom = atomEffect((_get, set) => {
-  let unsubscribe: (() => void) | null = null
-
-  try {
-    userRepository.observeAuthUser(async (user) => {
-      set(authUserAtom, user)
-      unsubscribe?.()
-
-      if (user !== null) {
-        unsubscribe = userRepository.observeCurrentUser((user) => {
-          set(userAtom, user)
-        })
-        await createProfileIfNeeded(user)
-      }
-    })
-  } catch (e) {
-    console.warn(e)
-  }
 })
 
 // Create user profile if not exists
