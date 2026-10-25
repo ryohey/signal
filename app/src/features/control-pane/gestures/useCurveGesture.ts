@@ -6,7 +6,6 @@ import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
-import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import { useControlEditor } from "../hooks/useControlEditor"
 import { useControlPane } from "../hooks/useControlPane"
@@ -39,8 +38,6 @@ const useUpdateValueEventsWithCurve = (curveType: CurveType) => {
 }
 
 export const useCurveGesture = (curveType: CurveType) => {
-  const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
-    usePianoRoll()
   const { setSelectedEventIds, setSelection } = useControlPane()
   const { pushHistory } = useHistory()
   const updateValueEvents = useUpdateValueEventsWithCurve(curveType)
@@ -57,8 +54,6 @@ export const useCurveGesture = (curveType: CurveType) => {
 
     setSelectedEventIds([])
     setSelection(null)
-    setPianoRollSelection(null)
-    setSelectedNoteIds([])
 
     const startClientPos = getClientPos(e)
     setCurveDragState({ start: startPoint, end: startPoint })

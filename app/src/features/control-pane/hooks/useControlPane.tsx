@@ -46,19 +46,28 @@ export function ControlPaneProvider({
 }: {
   children: React.ReactNode
 }) {
-  const { resetSelection } = useControlPane()
-  const { selectedTrackId } = usePianoRoll()
+  const { resetSelection, controlMode } = useControlPane()
+  const { selectedTrackId, activePane } = usePianoRoll()
 
-  // event ids are per track, so a selection must not outlive its track
+  // the selected event ids belong to one track and one control mode,
+  // so a selection must not outlive either of them
   useEffect(() => {
     void selectedTrackId
+    void controlMode
     resetSelection()
-  }, [selectedTrackId, resetSelection])
+  }, [selectedTrackId, controlMode, resetSelection])
 
   useEffect(
     () => songStore.subscribeSongLoaded(() => resetSelection()),
     [resetSelection],
   )
+
+  // only the focused pane keeps a selection, so drop ours when the notes take focus
+  useEffect(() => {
+    if (activePane === "notes") {
+      resetSelection()
+    }
+  }, [activePane, resetSelection])
 
   return <>{children}</>
 }

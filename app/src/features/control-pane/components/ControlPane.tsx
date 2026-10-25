@@ -21,6 +21,7 @@ const VelocityGraph: FC<ControlPaneProps> = ({ axisWidth }) => {
     <VelocityEditorProvider>
       <ControlLayout
         axisWidth={axisWidth}
+        pane="notes"
         content={(props) => <PianoVelocityControl {...props} />}
       />
     </VelocityEditorProvider>
@@ -43,6 +44,7 @@ const ControllerGraph: FC<ControlPaneProps & { type: ValueEventType }> = ({
     <ControlLayout
       {...keyboardShortcutProps}
       axisWidth={axisWidth}
+      pane="control"
       content={(props) => <ValueEventGraph {...props} type={type} />}
       toolbarTrailing={showPencilModeSelector && <PencilModeSelector />}
     />

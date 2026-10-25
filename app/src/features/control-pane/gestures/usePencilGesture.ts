@@ -6,7 +6,6 @@ import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
-import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import { useControlEditor } from "../hooks/useControlEditor"
 import { useControlPane } from "../hooks/useControlPane"
@@ -22,8 +21,6 @@ const useUpdateValueEvents = () => {
 export const usePencilGesture = (): MouseDownHandler<
   [Point, ControlCoordTransform]
 > => {
-  const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
-    usePianoRoll()
   const { setSelectedEventIds, setSelection } = useControlPane()
   const controlEditor = useControlEditor()
   const { sendEvent } = usePlayer()
@@ -35,8 +32,6 @@ export const usePencilGesture = (): MouseDownHandler<
 
     setSelectedEventIds([])
     setSelection(null)
-    setPianoRollSelection(null)
-    setSelectedNoteIds([])
 
     const startClientPos = getClientPos(e)
     const pos = transform.fromPosition(startPoint)

@@ -7,7 +7,6 @@ import {
   readJSONFromClipboard,
   writeClipboardData,
 } from "../../../services/Clipboard"
-import { useControlPane } from "../../control-pane/hooks/useControlPane"
 import { Selection } from "../entities/Selection"
 import { usePianoRoll, usePianoRollQuantizer } from "./usePianoRoll"
 import { usePianoRollEditor } from "./usePianoRollEditor"
@@ -139,10 +138,8 @@ export const useDuplicateSelection = () => {
 
 export const useSelectNote = () => {
   const { setSelectedNoteIds } = usePianoRoll()
-  const { setSelectedEventIds } = useControlPane()
 
   return (noteId: number) => {
-    setSelectedEventIds([])
     setSelectedNoteIds([noteId])
   }
 }
@@ -195,10 +192,8 @@ export const useQuantizeSelectedNotes = () => {
 export const useSelectAllNotes = () => {
   const { setSelectedNoteIds } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
-  const { setSelectedEventIds } = useControlPane()
 
   return () => {
     setSelectedNoteIds(pianoRollEditor.getAllNoteIds())
-    setSelectedEventIds([])
   }
 }

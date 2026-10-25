@@ -88,6 +88,7 @@ const state = {
   keySignature: atom<KeySignature | null>(null),
   openTransposeDialog: atom(false),
   previewingNoteNumbers: atom<ReadonlySet<number>>(new Set<number>()),
+  // the pane that has DOM focus; only this pane keeps a selection
   activePane: atom<"notes" | "control" | null>(null),
 }
 
@@ -143,6 +144,22 @@ const pianoRollSlice = atomSlice({
     }),
   },
 })
+
+// reset selection when the control pane takes focus,
+// so that only one pane has a selection at a time
+export function useResetSelectionOnControlPaneActive() {
+  const store = useStore()
+
+  useEffect(
+    () =>
+      store.sub(state.activePane, () => {
+        if (store.get(state.activePane) === "control") {
+          store.set(pianoRollSlice.actions.resetSelection)
+        }
+      }),
+    [store],
+  )
+}
 
 // reset selection when the selected track changes
 export function useResetSelectionOnTrackChange() {

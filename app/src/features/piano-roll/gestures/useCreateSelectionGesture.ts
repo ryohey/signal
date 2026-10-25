@@ -3,7 +3,6 @@ import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag2 } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
-import { useControlPane } from "../../control-pane/hooks/useControlPane"
 import { Selection } from "../entities/Selection"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../hooks/usePianoRoll"
@@ -17,7 +16,6 @@ export const useCreateSelectionGesture = (): MouseDownHandler => {
   const { selection: _selection } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
   const { setPosition, getIsPlaying } = usePlayer()
-  const { setSelectedEventIds } = useControlPane()
 
   return (e: MouseEvent) => {
     let selection = _selection
@@ -30,7 +28,6 @@ export const useCreateSelectionGesture = (): MouseDownHandler => {
       setPosition(quantizeRound(start.tick))
     }
 
-    setSelectedEventIds([])
     selection = Selection.fromPoints(start, start)
     setSelection(selection)
 

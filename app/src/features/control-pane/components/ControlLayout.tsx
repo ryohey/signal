@@ -102,6 +102,7 @@ const Parent = styled.div`
 const Content = styled.div`
   flex-grow: 1;
   position: relative;
+  outline: none;
 
   > canvas,
   > .LineGraph {
@@ -138,12 +139,15 @@ export type ControlLayoutProps = Omit<
   axisWidth: number
   content: (props: ControlContentProps) => React.ReactNode
   toolbarTrailing?: React.ReactNode
+  // the velocity lane edits the selected notes, so it activates the notes pane
+  pane: "notes" | "control"
 }
 
 export const ControlLayout: FC<ControlLayoutProps> = ({
   content,
   axisWidth,
   toolbarTrailing,
+  pane,
   ...props
 }) => {
   const ref = useRef(null)
@@ -151,7 +155,7 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   const { setActivePane } = usePianoRoll()
   const { controlMode: mode, setControlMode } = useControlPane()
 
-  const onFocus = () => setActivePane("control")
+  const onFocus = () => setActivePane(pane)
   const onBlur = () => setActivePane(null)
 
   const controlSize = {
@@ -161,14 +165,17 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   }
 
   return (
-    <Parent ref={ref} {...props} tabIndex={0} onFocus={onFocus} onBlur={onBlur}>
+    <Parent ref={ref} {...props}>
       <TabBarWrapper style={{ paddingLeft: axisWidth }}>
         <TabBarScrollArea>
           <TabBar onSelect={setControlMode} selectedMode={mode} />
         </TabBarScrollArea>
         {toolbarTrailing}
       </TabBarWrapper>
-      <Content>{content(controlSize)}</Content>
+      {/* only the graph takes focus, so clicking the tabs does not activate the pane */}
+      <Content tabIndex={0} onFocus={onFocus} onBlur={onBlur}>
+        {content(controlSize)}
+      </Content>
     </Parent>
   )
 }
