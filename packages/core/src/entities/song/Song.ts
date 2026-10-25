@@ -41,6 +41,8 @@ export class Song {
   private readonly _measures = new ObservableValue<Measure[]>([])
   private readonly _onEndOfSongChanged = new Emitter()
   private readonly _onTrackRemoved = new Emitter<TrackRemovedEvent>()
+  private readonly _onTrackInserted = new Emitter<TrackInsertedEvent>()
+  private readonly _onTrackMoved = new Emitter<TrackMovedEvent>()
 
   // Notifies when any song-level attribute changes. Track events are not included.
   readonly subscribe = combineSubscription([
@@ -162,6 +164,7 @@ export class Song {
     const tracks = [...this.tracks]
     tracks.splice(index, 0, t)
     this.tracks = tracks
+    this._onTrackInserted.emit({ trackId: t.id, index })
   }
 
   addTrack(t: Track) {
@@ -198,6 +201,7 @@ export class Song {
     const [track] = tracks.splice(from, 1)
     tracks.splice(to, 0, track)
     this.tracks = tracks
+    this._onTrackMoved.emit({ trackId: id, from, to })
   }
 
   addNewTrack() {
@@ -334,6 +338,16 @@ export class Song {
     return this._onTrackRemoved
   }
 
+  // Notifies after insertTrack (and addTrack, insertNewTrack, duplicateTrack) inserts a track.
+  get onTrackInserted(): Observable<TrackInsertedEvent> {
+    return this._onTrackInserted
+  }
+
+  // Notifies after moveTrack moves a track.
+  get onTrackMoved(): Observable<TrackMovedEvent> {
+    return this._onTrackMoved
+  }
+
   updateEndOfSong() {
     this.tracks.forEach((t) => t.updateEndOfTrack())
   }
@@ -378,4 +392,17 @@ export interface TrackRemovedEvent {
   trackId: TrackId
   // Index of the removed track in the track list before the removal
   index: number
+}
+
+export interface TrackInsertedEvent {
+  trackId: TrackId
+  // Index of the inserted track in the track list after the insertion
+  index: number
+}
+
+export interface TrackMovedEvent {
+  trackId: TrackId
+  // Index of the moved track before and after the move
+  from: number
+  to: number
 }

@@ -122,6 +122,37 @@ describe("Song", () => {
     expect(listener).toHaveBeenCalledWith({ trackId: removed.id, index: 1 })
   })
 
+  it("insertNewTrack notifies the inserted track and its index", () => {
+    const song = emptySong()
+    const listener = vi.fn()
+    song.onTrackInserted.subscribe(listener)
+
+    song.insertNewTrack(1)
+
+    expect(listener).toHaveBeenCalledExactlyOnceWith({
+      trackId: song.tracks[1].id,
+      index: 1,
+    })
+  })
+
+  it("moveTrack notifies the moved track with its indices", () => {
+    const song = emptySong()
+    song.addNewTrack()
+    song.addNewTrack()
+    const moved = song.tracks[1]
+    const listener = vi.fn()
+    song.onTrackMoved.subscribe(listener)
+
+    song.moveTrack(moved.id, song.tracks[3].id)
+
+    expect(listener).toHaveBeenCalledExactlyOnceWith({
+      trackId: moved.id,
+      from: 1,
+      to: 3,
+    })
+    expect(song.tracks[3]).toBe(moved)
+  })
+
   it("removeTrack does not remove the last non-conductor track", () => {
     const song = emptySong()
     const normalTracks = song.tracks.filter((t) => !t.isConductorTrack)

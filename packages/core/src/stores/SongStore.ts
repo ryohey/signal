@@ -41,6 +41,18 @@ export class SongStore {
     () => this._song.onTrackRemoved.subscribe,
   )
 
+  // Notifies when a track is inserted into the current song.
+  readonly subscribeTrackInserted = switchSubscription(
+    this._onSongChanged.subscribe,
+    () => this._song.onTrackInserted.subscribe,
+  )
+
+  // Notifies when a track of the current song is moved.
+  readonly subscribeTrackMoved = switchSubscription(
+    this._onSongChanged.subscribe,
+    () => this._song.onTrackMoved.subscribe,
+  )
+
   // Notifies when a new song is loaded with `load`, not when the song is
   // replaced by other means such as undo.
   readonly subscribeSongLoaded = this._onSongLoaded.subscribe
