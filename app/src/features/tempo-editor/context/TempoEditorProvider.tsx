@@ -1,10 +1,14 @@
 import { createTempoEditor } from "@signal-app/tempo-editor"
 import { useStore } from "jotai"
-import { useMemo } from "react"
+import { useEffect, useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
 import { useConductorTrackEditor } from "../../../hooks/useSongEditor"
-import { createTickScrollScope } from "../../../hooks/useTickScroll"
+import {
+  createTickScrollScope,
+  useTickScroll,
+} from "../../../hooks/useTickScroll"
+import { player } from "../../../services/services"
 import {
   TempoEditorContext,
   TempoEditorStoreContext,
@@ -28,6 +32,14 @@ export function TempoEditorProvider({
       beatsScope,
     }
   }, [store])
+
+  const { scrollToShowTick } = useTickScroll(tempoEditorStore.tickScrollScope)
+
+  // keep the playhead in sight when the player seeks
+  useEffect(
+    () => player.onSeek.subscribe(({ tick }) => scrollToShowTick(tick)),
+    [scrollToShowTick],
+  )
 
   const tempoEditor = useConductorTrackEditor(createTempoEditor)
 
