@@ -1,21 +1,13 @@
 import type { TrackId } from "@signal-app/core"
-import { atom, useAtom, useSetAtom, useStore } from "jotai"
+import { atom, useAtom, useStore } from "jotai"
 import { atomEffect } from "jotai-effect"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { useEffect } from "react"
-import type { GroupOutput } from "../services/GroupOutput"
 import { synthGroup } from "../services/services"
 import { TrackMute } from "../trackMute/TrackMute"
 import { usePlayer } from "./usePlayer"
 import { useSongCallback } from "./useSongCallback"
 
 export function TrackMuteProvider({ children }: { children: React.ReactNode }) {
-  const setSynthGroup = useSetAtom(synthGroupAtom)
-
-  useEffect(() => {
-    setSynthGroup(synthGroup)
-  }, [setSynthGroup])
-
   useAtom(syncToSynthEffectAtom)
 
   return <>{children}</>
@@ -93,14 +85,7 @@ const trackMuteSlice = atomSlice({
   },
 })
 
-// internal atoms
-const synthGroupAtom = atom<GroupOutput | null>(null)
-
 // effects
 const syncToSynthEffectAtom = atomEffect((get) => {
-  const synthGroup = get(synthGroupAtom)
-  const trackMute = get(state.trackMute)
-  if (synthGroup !== null) {
-    synthGroup.trackMute = trackMute
-  }
+  synthGroup.trackMute = get(state.trackMute)
 })
