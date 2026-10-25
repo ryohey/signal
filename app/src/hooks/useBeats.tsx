@@ -1,5 +1,5 @@
 import { Beat } from "@signal-app/core"
-import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
+import { atom, useAtomValue, useSetAtom } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { createScope, ScopeProvider } from "jotai-scope"
 import { useEffect } from "react"
@@ -42,9 +42,8 @@ export function BeatsProvider({
   return <ScopeProvider scope={scope}>{children}</ScopeProvider>
 }
 
-export function useBeats(store: Store = useStore()) {
-  "use no memo"
-  return useAtomValue(beatsAtom, { store })
+export function useBeats() {
+  return useAtomValue(beatsAtom)
 }
 
 // atoms
