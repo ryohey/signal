@@ -15,12 +15,3 @@ export async function writeFile(
   // Close the file and write the contents to disk.
   await writable.close()
 }
-
-/**
- * Verify the user has granted permission to read or write to the file, if
- * permission hasn't been granted, request permission.
- *
- * @param {FileSystemFileHandle} fileHandle File handle to check.
- * @param {boolean} withWrite True if write permission should be checked.
- * @return {boolean} True if the user has granted read/write permission.
- */
