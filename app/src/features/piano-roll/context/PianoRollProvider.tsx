@@ -15,7 +15,6 @@ import {
 import {
   PianoRollStoreContext,
   resetSelectionEffectAtom,
-  selectNeighborOnTrackRemovedEffectAtom,
   usePianoRoll,
 } from "../hooks/usePianoRoll"
 import { PianoRollEditorProvider } from "../hooks/usePianoRollEditor"
@@ -46,18 +45,24 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   const store = useStore()
   const { tickScrollScope } = use(PianoRollStoreContext)
   // read through the tick scroll scope so that resetForLoadedSong also resets the scroll position
-  const { selectedTrackId, resetForLoadedSong } = usePianoRoll(tickScrollScope)
+  const { selectedTrackId, resetForLoadedSong, selectNeighborOfRemovedTrack } =
+    usePianoRoll(tickScrollScope)
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
   const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
   useAtom(resetSelectionEffectAtom, { store })
-  useAtom(selectNeighborOnTrackRemovedEffectAtom, { store })
 
   // select the first track initially and reset the view state when a new song is loaded
   useEffect(() => {
     resetForLoadedSong(songStore.song)
     return songStore.subscribeSongLoaded(resetForLoadedSong)
   }, [resetForLoadedSong])
+
+  // select the neighboring track when the selected track is removed
+  useEffect(
+    () => songStore.subscribeTrackRemoved(selectNeighborOfRemovedTrack),
+    [selectNeighborOfRemovedTrack],
+  )
 
   // sync MIDIMonitor channel with selected track
   useEffect(() => {

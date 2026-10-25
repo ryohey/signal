@@ -1,4 +1,9 @@
-import { type Song, type TrackId, UNASSIGNED_TRACK_ID } from "@signal-app/core"
+import {
+  type Song,
+  type TrackId,
+  type TrackRemovedEvent,
+  UNASSIGNED_TRACK_ID,
+} from "@signal-app/core"
 import { atom } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { atomEffect } from "jotai-effect"
@@ -113,6 +118,20 @@ const pianoRollSlice = atomSlice({
         prev === "pencil" ? "selection" : "pencil",
       ),
     ),
+    // select the neighboring track when the selected track is removed
+    selectNeighborOfRemovedTrack: atom(
+      null,
+      (get, set, { trackId, index }: TrackRemovedEvent) => {
+        if (get(state.selectedTrackId) !== trackId) {
+          return
+        }
+        const { tracks } = songStore.song
+        const neighbor = tracks[Math.min(index, tracks.length - 1)]
+        if (neighbor !== undefined) {
+          set(state.selectedTrackId, neighbor.id)
+        }
+      },
+    ),
     // select the first non-conductor track and reset the view state for a newly loaded song.
     // Call it through the tick scroll scope so that it also resets the piano roll's scroll position.
     resetForLoadedSong: atom(null, (_get, set, song: Song) => {
@@ -139,17 +158,3 @@ export const resetSelectionEffectAtom = atomEffect((get, set) => {
   set(state.selection, null)
   set(state.selectedNoteIds, [])
 })
-
-// select the neighboring track when the selected track is removed
-export const selectNeighborOnTrackRemovedEffectAtom = atomEffect((get, set) =>
-  songStore.subscribeTrackRemoved(({ trackId, index }) => {
-    if (get.peek(state.selectedTrackId) !== trackId) {
-      return
-    }
-    const { tracks } = songStore.song
-    const neighbor = tracks[Math.min(index, tracks.length - 1)]
-    if (neighbor !== undefined) {
-      set(state.selectedTrackId, neighbor.id)
-    }
-  }),
-)
