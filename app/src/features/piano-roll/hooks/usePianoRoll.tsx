@@ -4,11 +4,10 @@ import {
   type TrackRemovedEvent,
   UNASSIGNED_TRACK_ID,
 } from "@signal-app/core"
-import { atom } from "jotai"
+import { atom, useStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
-import { atomEffect } from "jotai-effect"
 import { atomSlice, useAtomSlice } from "jotai-slice"
-import { createContext, use } from "react"
+import { createContext, use, useEffect } from "react"
 import type { KeySignature } from "../../../entities/scale/KeySignature"
 import { addedSet, deletedSet } from "../../../helpers/set"
 import { historyAtom } from "../../../hooks/historyAtom"
@@ -147,14 +146,22 @@ const pianoRollSlice = atomSlice({
   },
 })
 
-// effects
-
 // reset selection when change track or mouse mode
-export const resetSelectionEffectAtom = atomEffect((get, set) => {
-  // observe change track or mouse mode
-  get(state.selectedTrackId)
-  get(state.mouseMode)
+export function useResetSelectionOnTrackOrToolChange() {
+  const store = useStore()
 
-  set(state.selection, null)
-  set(state.selectedNoteIds, [])
-})
+  useEffect(() => {
+    const resetSelection = () => {
+      store.set(pianoRollSlice.actions.resetSelection)
+    }
+    const unsubscribes = [
+      store.sub(state.selectedTrackId, resetSelection),
+      store.sub(state.mouseMode, resetSelection),
+    ]
+    return () => {
+      for (const unsubscribe of unsubscribes) {
+        unsubscribe()
+      }
+    }
+  }, [store])
+}

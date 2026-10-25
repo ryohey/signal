@@ -1,6 +1,6 @@
 import { UNASSIGNED_TRACK_ID } from "@signal-app/core"
 import { createPianoRollEditor } from "@signal-app/pianoroll-editor"
-import { useAtom, useStore } from "jotai"
+import { useStore } from "jotai"
 import { use, useEffect, useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
@@ -14,8 +14,8 @@ import {
 } from "../../../services/services"
 import {
   PianoRollStoreContext,
-  resetSelectionEffectAtom,
   usePianoRoll,
+  useResetSelectionOnTrackOrToolChange,
 } from "../hooks/usePianoRoll"
 import { PianoRollEditorProvider } from "../hooks/usePianoRollEditor"
 
@@ -42,7 +42,6 @@ export function PianoRollProvider({ children }: { children: React.ReactNode }) {
 }
 
 function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
-  const store = useStore()
   const { tickScrollScope } = use(PianoRollStoreContext)
   // read through the tick scroll scope so that resetForLoadedSong also resets the scroll position
   const { selectedTrackId, resetForLoadedSong, selectNeighborOfRemovedTrack } =
@@ -50,7 +49,7 @@ function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
   const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
-  useAtom(resetSelectionEffectAtom, { store })
+  useResetSelectionOnTrackOrToolChange()
 
   // select the first track initially and reset the view state when a new song is loaded
   useEffect(() => {
