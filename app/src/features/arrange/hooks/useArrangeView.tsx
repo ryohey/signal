@@ -14,8 +14,9 @@ import { useSongSelector } from "../../../hooks/useSongSelector"
 import {
   createTickScrollScope,
   TickScrollProvider,
+  useTickScroll,
 } from "../../../hooks/useTickScroll"
-import { songStore } from "../../../services/services"
+import { player, songStore } from "../../../services/services"
 import {
   trackIndexAfterInsert,
   trackIndexAfterMove,
@@ -75,6 +76,14 @@ export function ArrangeViewProvider({
     tickScrollScope,
     beatsScope,
   }
+
+  const { scrollToShowTick } = useTickScroll(tickScrollScope)
+
+  // keep the playhead in sight when the player seeks
+  useEffect(
+    () => player.onSeek.subscribe(({ tick }) => scrollToShowTick(tick)),
+    [scrollToShowTick],
+  )
 
   return (
     <ArrangeViewStoreContext value={arrangeViewStore}>
