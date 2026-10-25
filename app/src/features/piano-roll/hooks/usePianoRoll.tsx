@@ -43,7 +43,8 @@ export function PianoRollScope({ children }: { children: React.ReactNode }) {
   )
 }
 
-export const usePianoRoll = () => useAtomSlice(pianoRollSlice)
+export const usePianoRoll = (store?: Store) =>
+  useAtomSlice(pianoRollSlice, store === undefined ? undefined : { store })
 
 export function usePianoRollSelectedTrackIndex() {
   const { selectedTrackId } = usePianoRoll()
@@ -112,6 +113,18 @@ const pianoRollSlice = atomSlice({
         prev === "pencil" ? "selection" : "pencil",
       ),
     ),
+    // select the first non-conductor track and reset the view state for a newly loaded song.
+    // Call it through the tick scroll scope so that it also resets the piano roll's scroll position.
+    resetForLoadedSong: atom(null, (_get, set, song: Song) => {
+      set(tickScrollSlice.actions.setScrollLeftInPixels, 0)
+      set(state.notGhostTrackIds, new Set())
+      set(state.selection, null)
+      set(state.selectedNoteIds, [])
+      set(
+        state.selectedTrackId,
+        song.tracks.find((t) => !t.isConductorTrack)?.id ?? UNASSIGNED_TRACK_ID,
+      )
+    }),
   },
 })
 
@@ -125,19 +138,6 @@ export const resetSelectionEffectAtom = atomEffect((get, set) => {
 
   set(state.selection, null)
   set(state.selectedNoteIds, [])
-})
-
-// select the first non-conductor track and reset the view state for a newly loaded song.
-// Call it through the tick scroll scope so that it also resets the piano roll's scroll position.
-export const resetForLoadedSongAtom = atom(null, (_get, set, song: Song) => {
-  set(tickScrollSlice.actions.setScrollLeftInPixels, 0)
-  set(state.notGhostTrackIds, new Set())
-  set(state.selection, null)
-  set(state.selectedNoteIds, [])
-  set(
-    state.selectedTrackId,
-    song.tracks.find((t) => !t.isConductorTrack)?.id ?? UNASSIGNED_TRACK_ID,
-  )
 })
 
 // select the neighboring track when the selected track is removed

@@ -1,6 +1,6 @@
 import { UNASSIGNED_TRACK_ID } from "@signal-app/core"
 import { createPianoRollEditor } from "@signal-app/pianoroll-editor"
-import { useAtom, useSetAtom, useStore } from "jotai"
+import { useAtom, useStore } from "jotai"
 import { use, useEffect, useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
@@ -14,7 +14,6 @@ import {
 } from "../../../services/services"
 import {
   PianoRollStoreContext,
-  resetForLoadedSongAtom,
   resetSelectionEffectAtom,
   selectNeighborOnTrackRemovedEffectAtom,
   usePianoRoll,
@@ -45,11 +44,9 @@ export function PianoRollProvider({ children }: { children: React.ReactNode }) {
 
 function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
   const store = useStore()
-  const { selectedTrackId } = usePianoRoll()
   const { tickScrollScope } = use(PianoRollStoreContext)
-  const resetForLoadedSong = useSetAtom(resetForLoadedSongAtom, {
-    store: tickScrollScope,
-  })
+  // read through the tick scroll scope so that resetForLoadedSong also resets the scroll position
+  const { selectedTrackId, resetForLoadedSong } = usePianoRoll(tickScrollScope)
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
   const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
