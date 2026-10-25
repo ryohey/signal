@@ -21,7 +21,6 @@ import { ElectronCallbackHandler } from "./ElectronCallbackHandler"
 import { LocalizationProvider } from "./LocalizationProvider"
 
 export function App() {
-  "use no memo"
   return (
     <React.StrictMode>
       <ThemeProvider>
