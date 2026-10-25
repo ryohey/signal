@@ -87,6 +87,15 @@ export namespace TrackMute {
 
   export const unsolo = (trackId: TrackId) => setSolo(trackId, false)
 
+  // Drops the mute and solo states of a track that no longer exists
+  export const removeTrack =
+    (trackId: TrackId) =>
+    (trackMute: TrackMute): TrackMute => {
+      const { [trackId]: _mute, ...mutes } = trackMute.mutes
+      const { [trackId]: _solo, ...solos } = trackMute.solos
+      return { mutes, solos }
+    }
+
   export const shouldPlayTrack =
     (trackId: TrackId) => (trackMute: TrackMute) => {
       if (isSoloMode(trackMute)) {

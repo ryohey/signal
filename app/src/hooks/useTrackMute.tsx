@@ -91,5 +91,8 @@ const trackMuteSlice = atomSlice({
       set(state.trackMute, TrackMute.unsolo(trackId)),
     ),
     reset: atom(null, (_get, set) => set(state.trackMute, TrackMute.empty)),
+    removeTrack: atom(null, (_get, set, trackId: TrackId) =>
+      set(state.trackMute, TrackMute.removeTrack(trackId)),
+    ),
   },
 })

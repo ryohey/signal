@@ -60,6 +60,7 @@ export const useOpenSong = () => {
 
 export const useRemoveTrack = () => {
   const { pushHistory } = useHistory()
+  const { removeTrack: removeTrackMute } = useTrackMute()
   const canRemoveTrack = useSongCallback((song, trackId: TrackId) =>
     song.canRemoveTrack(trackId),
   )
@@ -73,6 +74,8 @@ export const useRemoveTrack = () => {
     }
     pushHistory()
     removeTrack(trackId)
+    // drop the mute and solo states so that a removed solo track does not silence the others
+    removeTrackMute(trackId)
   }
 }
 
