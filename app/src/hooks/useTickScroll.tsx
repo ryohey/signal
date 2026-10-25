@@ -143,19 +143,40 @@ const setScrollLeftInTicksAtom = atom(null, (get, set, ticks: number) => {
   set(setScrollLeftInPixelsAtom, transform.getX(ticks))
 })
 
+// How the view follows a tick that goes past the right side, as fractions of the canvas width
+interface FollowTickPolicy {
+  // scroll when the tick is right of this position
+  readonly scrollThreshold: number
+  // where to place the tick after scrolling
+  readonly placement: number
+}
+
+// page to the next screen while playing
+const PLAYBACK_FOLLOW: FollowTickPolicy = { scrollThreshold: 0.7, placement: 0 }
+
+// only scroll when the tick is out of the view, so that seeking by clicking in the view does not scroll
+const SEEK_FOLLOW: FollowTickPolicy = { scrollThreshold: 1, placement: 0.7 }
+
+// Scrolls so that the tick is visible. A tick left of the view is placed at the left edge.
+const followTickAtom = atom(
+  null,
+  (get, set, tick: number, policy: FollowTickPolicy) => {
+    const x = get(state.transform).getX(tick)
+    const scrollLeft = get(state.scrollLeft)
+    const canvasWidth = get(state.canvasWidth)
+    const screenX = x - scrollLeft
+
+    if (screenX < 0) {
+      set(setScrollLeftInPixelsAtom, x)
+    } else if (screenX > canvasWidth * policy.scrollThreshold) {
+      set(setScrollLeftInPixelsAtom, x - canvasWidth * policy.placement)
+    }
+  },
+)
+
 const triggerAutoScrollAtom = atom(null, (get, set, playerPosition: number) => {
-  const transform = get(state.transform)
-  const scrollLeftTicks = get(rawScrollLeftTicksAtom)
-  const canvasWidth = get(state.canvasWidth)
-  const autoScroll = get(state.autoScroll)
-
-  const playheadPosition = transform.getX(playerPosition - scrollLeftTicks)
-  const playheadInScrollZone =
-    playheadPosition < 0 || playheadPosition > canvasWidth * 0.7
-
-  // if the user needs to scroll to comfortably view the playhead.
-  if (autoScroll && playheadInScrollZone) {
-    set(rawScrollLeftTicksAtom, playerPosition)
+  if (get(state.autoScroll)) {
+    set(followTickAtom, playerPosition, PLAYBACK_FOLLOW)
   }
 })
 
@@ -170,19 +191,10 @@ export const tickScrollSlice = atomSlice({
     setScrollLeftInPixels: setScrollLeftInPixelsAtom,
     // Unlike setting scrollLeftTicks, this keeps the scroll position within the content area
     setScrollLeftInTicks: setScrollLeftInTicksAtom,
-    // Scrolls so that the tick is visible: to the tick when it is left of the view,
-    // or so that it is at 70% of the width when it is right of the view
-    scrollToShowTick: atom(null, (get, set, tick: number) => {
-      const transform = get(state.transform)
-      const scrollLeft = get(state.scrollLeft)
-      const canvasWidth = get(state.canvasWidth)
-      const x = transform.getX(tick)
-      if (x < scrollLeft) {
-        set(setScrollLeftInPixelsAtom, x)
-      } else if (x > scrollLeft + canvasWidth) {
-        set(setScrollLeftInPixelsAtom, x - canvasWidth * 0.7)
-      }
-    }),
+    // Scrolls so that a tick the player seeked to is visible
+    scrollToShowTick: atom(null, (_get, set, tick: number) =>
+      set(followTickAtom, tick, SEEK_FOLLOW),
+    ),
     scaleAroundPointX: atom(
       null,
       (get, set, scaleXDelta: number, pixelX: number) => {
