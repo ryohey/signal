@@ -6,7 +6,7 @@ import { createContext, use } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
 import { QuantizerProvider } from "../../../hooks/useQuantizer"
-import { TickScrollProvider, useTickScroll } from "../../../hooks/useTickScroll"
+import { TickScrollProvider } from "../../../hooks/useTickScroll"
 import type { TempoSelection } from "../entities/TempoSelection"
 
 type TempoEditorStore = {
@@ -32,11 +32,6 @@ export function TempoEditorScope({ children }: { children: React.ReactNode }) {
       </QuantizerProvider>
     </TickScrollProvider>
   )
-}
-
-export function useTempoTickScroll() {
-  const { tickScrollScope } = use(TempoEditorStoreContext)
-  return useTickScroll(tickScrollScope)
 }
 
 export function useTempoEditorService() {

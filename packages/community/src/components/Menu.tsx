@@ -64,8 +64,3 @@ export type MenuItemProps = React.DetailedHTMLProps<
 export const MenuItem: FC<MenuItemProps> = ({ children, ...props }) => (
   <StyledLi {...props}>{children}</StyledLi>
 )
-
-export const MenuDivider = styled.hr`
-  border: none;
-  border-top: 1px solid var(--color-divider);
-`

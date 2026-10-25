@@ -1,15 +1,11 @@
-import { type FirebaseApp, initializeApp } from "firebase/app"
+import { initializeApp } from "firebase/app"
 import { type Auth, connectAuthEmulator, getAuth } from "firebase/auth"
 import {
   connectFirestoreEmulator,
   type Firestore,
   getFirestore,
 } from "firebase/firestore"
-import {
-  connectFunctionsEmulator,
-  type Functions,
-  getFunctions,
-} from "firebase/functions"
+import { connectFunctionsEmulator, getFunctions } from "firebase/functions"
 
 // Drops keys whose value is undefined, so optional config fields stay absent.
 const definedOnly = <T extends object>(obj: T) =>
@@ -58,7 +54,5 @@ const modules = (() => {
   }
 })()
 
-export const app = modules.app as FirebaseApp
 export const auth = modules.auth as Auth
 export const firestore = modules.firestore as Firestore
-export const functions = modules.functions as Functions

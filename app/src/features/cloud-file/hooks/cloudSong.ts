@@ -53,14 +53,6 @@ const updateSong = async (song: Song) => {
   song.isSaved = true
 }
 
-export const useDeleteSong = () => {
-  "use memo"
-  return async (song: CloudSong) => {
-    await cloudSongDataRepository.delete(song.songDataId)
-    await cloudSongRepository.delete(song.id)
-  }
-}
-
 export const useLoadSongFromExternalMidiFile = () => {
   "use memo"
   return async (midiFileUrl: string) => {
