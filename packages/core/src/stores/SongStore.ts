@@ -34,6 +34,12 @@ export class SongStore {
     ),
   ])
 
+  // Notifies when a track of the current song is removed.
+  readonly subscribeTrackRemoved = switchSubscription(
+    this._onSongChanged.subscribe,
+    () => this._song.onTrackRemoved.subscribe,
+  )
+
   get song() {
     return this._song
   }

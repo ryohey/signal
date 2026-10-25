@@ -110,6 +110,18 @@ describe("Song", () => {
     expect(song.tracks.length).toBe(count - 1)
   })
 
+  it("removeTrack notifies the removed track and its index", () => {
+    const song = emptySong()
+    song.addNewTrack()
+    const removed = song.tracks[1]
+    const listener = vi.fn()
+    song.onTrackRemoved.subscribe(listener)
+
+    song.removeTrack(removed.id)
+
+    expect(listener).toHaveBeenCalledWith({ trackId: removed.id, index: 1 })
+  })
+
   it("removeTrack does not remove the last non-conductor track", () => {
     const song = emptySong()
     const normalTracks = song.tracks.filter((t) => !t.isConductorTrack)

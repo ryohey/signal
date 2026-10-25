@@ -41,6 +41,7 @@ export class Song {
   private lastTrackId = 0
   private readonly _measures = new ObservableValue<Measure[]>([])
   private readonly _onEndOfSongChanged = new Emitter()
+  private readonly _onTrackRemoved = new Emitter<TrackRemovedEvent>()
 
   // Notifies when any song-level attribute changes. Track events are not included.
   readonly subscribe = combineSubscription([
@@ -184,7 +185,9 @@ export class Song {
     if (!this.canRemoveTrack(id)) {
       return null
     }
+    const index = this.tracks.findIndex((t) => t.id === id)
     this.tracks = this.tracks.filter((t) => t.id !== id)
+    this._onTrackRemoved.emit({ trackId: id, index })
     return { lastTrackIndex: this.tracks.length - 1 }
   }
 
@@ -334,6 +337,11 @@ export class Song {
     return this._onEndOfSongChanged
   }
 
+  // Notifies after removeTrack removes a track, with the index it had.
+  get onTrackRemoved(): Observable<TrackRemovedEvent> {
+    return this._onTrackRemoved
+  }
+
   updateEndOfSong() {
     this.tracks.forEach((t) => t.updateEndOfTrack())
   }
@@ -372,4 +380,10 @@ export class Song {
     song.afterDeserialize()
     return song
   }
+}
+
+export interface TrackRemovedEvent {
+  trackId: TrackId
+  // Index of the removed track in the track list before the removal
+  index: number
 }
