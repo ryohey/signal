@@ -22,7 +22,6 @@ import { useLocalization } from "../../localize/useLocalization"
 import { ElectronCallback } from "./ElectronCallback"
 
 export const ElectronCallbackHandler: FC = () => {
-  "use no memo"
   const isSaved = useSongCallback((song) => song.isSaved)
   const getFilepath = useSongCallback((song) => song.filepath)
   const setFilepath = useSongCallback((song, filepath: string) => {
@@ -73,31 +72,33 @@ export const ElectronCallbackHandler: FC = () => {
       onClickOpenFile={async () => {
         if (isLoggedIn) {
           await cloudSongFile.openSong()
-        } else {
-          try {
-            if (isSaved() || window.confirm(localized["confirm-open"])) {
-              const res = await window.electronAPI.showOpenDialog()
-              if (res === null) {
-                return // canceled
-              }
-              const { path, content } = res
-              const song = songFromArrayBuffer(content, path)
-              setSong(song)
-              window.electronAPI.addRecentDocument(path)
-            }
-          } catch (e) {
-            alert((e as Error).message)
+          return
+        }
+        if (!isSaved() && !window.confirm(localized["confirm-open"])) {
+          return
+        }
+        try {
+          const res = await window.electronAPI.showOpenDialog()
+          if (res === null) {
+            return // canceled
           }
+          const { path, content } = res
+          const song = songFromArrayBuffer(content, path)
+          setSong(song)
+          window.electronAPI.addRecentDocument(path)
+        } catch (e) {
+          alert((e as Error).message)
         }
       }}
       onOpenFile={async ({ filePath }) => {
+        if (!isSaved() && !window.confirm(localized["confirm-open"])) {
+          return
+        }
         try {
-          if (isSaved() || window.confirm(localized["confirm-open"])) {
-            const data = await window.electronAPI.readFile(filePath)
-            const song = songFromArrayBuffer(data, filePath)
-            setSong(song)
-            window.electronAPI.addRecentDocument(filePath)
-          }
+          const data = await window.electronAPI.readFile(filePath)
+          const song = songFromArrayBuffer(data, filePath)
+          setSong(song)
+          window.electronAPI.addRecentDocument(filePath)
         } catch (e) {
           alert((e as Error).message)
         }
