@@ -8,7 +8,7 @@ import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import { useControlEditor } from "../hooks/useControlEditor"
-import { useControlPane } from "../hooks/useControlPane"
+import { useControlSelection } from "../hooks/useControlSelection"
 
 export type CurveDragState = { start: Point; end: Point }
 
@@ -38,7 +38,7 @@ const useUpdateValueEventsWithCurve = (curveType: CurveType) => {
 }
 
 export const useCurveGesture = (curveType: CurveType) => {
-  const { setSelectedEventIds, setSelection } = useControlPane()
+  const { setSelectedEventIds, setSelection } = useControlSelection()
   const { pushHistory } = useHistory()
   const updateValueEvents = useUpdateValueEventsWithCurve(curveType)
   const [curveDragState, setCurveDragState] = useState<CurveDragState | null>(

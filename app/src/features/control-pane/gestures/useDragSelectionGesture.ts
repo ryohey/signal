@@ -5,7 +5,7 @@ import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import { useControlEditor } from "../hooks/useControlEditor"
-import { useControlPane } from "../hooks/useControlPane"
+import { useControlSelection } from "../hooks/useControlSelection"
 
 export const useDragSelectionGesture = (): MouseDownHandler<
   [number, Point, ControlCoordTransform],
@@ -13,7 +13,7 @@ export const useDragSelectionGesture = (): MouseDownHandler<
 > => {
   const { pushHistory } = useHistory()
   const { selectedEventIds: _selectedEventIds, setSelectedEventIds } =
-    useControlPane()
+    useControlSelection()
   const { quantizeRound } = useQuantizer()
   const controlEditor = useControlEditor()
 

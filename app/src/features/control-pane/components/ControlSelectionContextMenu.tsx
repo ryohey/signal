@@ -17,10 +17,12 @@ import {
 } from "../hooks/control"
 import { useControlEditor } from "../hooks/useControlEditor"
 import { useControlPane } from "../hooks/useControlPane"
+import { useControlSelection } from "../hooks/useControlSelection"
 
 export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
   const { handleClose } = props
-  const { selectedEventIds, setValueDialog } = useControlPane()
+  const { setValueDialog } = useControlPane()
+  const { selectedEventIds } = useControlSelection()
   const controlEditor = useControlEditor()
   const isEventSelected = selectedEventIds.length > 0
   const copyControlSelection = useCopyControlSelection()

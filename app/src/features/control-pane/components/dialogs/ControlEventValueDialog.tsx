@@ -1,11 +1,13 @@
 import { ValueEventType } from "@signal-app/control-editor"
 import { useUpdateControlEventsValue } from "../../hooks/control"
 import { useControlPane } from "../../hooks/useControlPane"
+import { useControlSelection } from "../../hooks/useControlSelection"
 import { ControlName } from "../ControlName"
 import { ControlValueDialog } from "./ControlValueDialog"
 
 export const ControlEventValueDialog = ({ type }: { type: ValueEventType }) => {
-  const { selectedEventIds, valueDialog, setValueDialog } = useControlPane()
+  const { valueDialog, setValueDialog } = useControlPane()
+  const { selectedEventIds } = useControlSelection()
   const updateControlEventsValue = useUpdateControlEventsValue()
 
   const onClose = () => setValueDialog(null)

@@ -6,10 +6,10 @@ import {
   useDuplicateControlSelection,
   usePasteControlSelection,
 } from "./control"
-import { useControlPane } from "./useControlPane"
+import { useControlSelection } from "./useControlSelection"
 
 export const useControlPaneKeyboardShortcut = () => {
-  const { resetSelection } = useControlPane()
+  const { resetSelection } = useControlSelection()
   const deleteControlSelection = useDeleteControlSelection()
   const copyControlSelection = useCopyControlSelection()
   const duplicateControlSelection = useDuplicateControlSelection()

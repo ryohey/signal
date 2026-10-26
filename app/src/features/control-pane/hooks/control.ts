@@ -7,13 +7,13 @@ import {
   writeClipboardData,
 } from "../../../services/Clipboard"
 import { useControlEditor } from "./useControlEditor"
-import { useControlPane } from "./useControlPane"
+import { useControlSelection } from "./useControlSelection"
 
 export const useCreateOrUpdateControlEventsValue = () => {
   const controlEditor = useControlEditor()
   const { getPosition } = usePlayer()
   const { pushHistory } = useHistory()
-  const { selectedEventIds } = useControlPane()
+  const { selectedEventIds } = useControlSelection()
 
   return (value: number) => {
     pushHistory()
@@ -47,7 +47,7 @@ export const useUpdateControlEventsValue = () => {
 
 export const useDeleteControlSelection = () => {
   const { pushHistory } = useHistory()
-  const { selectedEventIds, setSelection } = useControlPane()
+  const { selectedEventIds, setSelection } = useControlSelection()
   const controlEditor = useControlEditor()
 
   return () => {
@@ -63,7 +63,7 @@ export const useDeleteControlSelection = () => {
 }
 
 export const useCopyControlSelection = () => {
-  const { selectedEventIds } = useControlPane()
+  const { selectedEventIds } = useControlSelection()
   const controlEditor = useControlEditor()
 
   return async () => {
@@ -112,7 +112,7 @@ export const useCutControlSelection = () => {
 
 export const useDuplicateControlSelection = () => {
   const { pushHistory } = useHistory()
-  const { selectedEventIds, setSelectedEventIds } = useControlPane()
+  const { selectedEventIds, setSelectedEventIds } = useControlSelection()
   const controlEditor = useControlEditor()
 
   return () => {

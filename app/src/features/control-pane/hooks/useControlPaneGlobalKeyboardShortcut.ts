@@ -5,11 +5,11 @@ import {
   useDeleteControlSelection,
   usePasteControlSelection,
 } from "./control"
-import { useControlPane } from "./useControlPane"
+import { useControlSelection } from "./useControlSelection"
 
 export function useControlPaneGlobalKeyboardShortcut() {
   const { path } = useRouter()
-  const { selectedEventIds: controlSelectedEventIds } = useControlPane()
+  const { selectedEventIds: controlSelectedEventIds } = useControlSelection()
   const copyControlSelection = useCopyControlSelection()
   const deleteControlSelection = useDeleteControlSelection()
   const pasteControlSelection = usePasteControlSelection()

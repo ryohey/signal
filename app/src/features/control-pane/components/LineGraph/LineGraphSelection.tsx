@@ -2,7 +2,7 @@ import { HitArea } from "@ryohey/webgl-react"
 import { Selection } from "../../../../components/GLNodes/Selection"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../../entities/ControlCoordTransform"
-import { useControlPane } from "../../hooks/useControlPane"
+import { useControlSelection } from "../../hooks/useControlSelection"
 
 export interface LineGraphSelectionProps {
   zIndex: number
@@ -13,7 +13,7 @@ export const LineGraphSelection = ({
   zIndex,
   transform,
 }: LineGraphSelectionProps) => {
-  const { selection } = useControlPane()
+  const { selection } = useControlSelection()
   const { activePane } = usePianoRoll()
 
   const selectionRect =

@@ -5,13 +5,13 @@ import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import type { ControlSelection } from "../entities/ControlSelection"
-import { useControlPane } from "../hooks/useControlPane"
+import { useControlSelection } from "../hooks/useControlSelection"
 
 export const useCreateSelectionGesture = (): MouseDownHandler<
   [Point, ControlCoordTransform, (selection: ControlSelection) => number[]]
 > => {
   const { setPosition, getIsPlaying } = usePlayer()
-  const { setSelectedEventIds, setSelection } = useControlPane()
+  const { setSelectedEventIds, setSelection } = useControlSelection()
   const { quantizeRound } = useQuantizer()
 
   return (

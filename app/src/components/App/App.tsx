@@ -8,7 +8,7 @@ import {
 } from "dialog-hooks"
 import React from "react"
 import { ArrangeViewProvider } from "../../features/arrange/hooks/useArrangeView"
-import { ControlPaneProvider } from "../../features/control-pane/hooks/useControlPane"
+import { ControlSelectionProvider } from "../../features/control-pane/hooks/useControlSelection"
 import { MIDIDeviceProvider } from "../../features/midi-device/hooks/useMIDIDevice"
 import { PianoRollProvider } from "../../features/piano-roll/context/PianoRollProvider"
 import { TempoEditorProvider } from "../../features/tempo-editor/context/TempoEditorProvider"
@@ -36,7 +36,7 @@ export function App() {
                       <TrackMuteProvider>
                         <TrackListProvider>
                           <PianoRollProvider>
-                            <ControlPaneProvider>
+                            <ControlSelectionProvider>
                               <ArrangeViewProvider>
                                 <TempoEditorProvider>
                                   <GlobalCSS />
@@ -46,7 +46,7 @@ export function App() {
                                   <RootView />
                                 </TempoEditorProvider>
                               </ArrangeViewProvider>
-                            </ControlPaneProvider>
+                            </ControlSelectionProvider>
                           </PianoRollProvider>
                         </TrackListProvider>
                       </TrackMuteProvider>

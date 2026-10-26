@@ -8,7 +8,7 @@ import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import { useControlEditor } from "../hooks/useControlEditor"
-import { useControlPane } from "../hooks/useControlPane"
+import { useControlSelection } from "../hooks/useControlSelection"
 
 const useUpdateValueEvents = () => {
   const { quantizeFloor, quantizeUnit } = useQuantizer()
@@ -21,7 +21,7 @@ const useUpdateValueEvents = () => {
 export const usePencilGesture = (): MouseDownHandler<
   [Point, ControlCoordTransform]
 > => {
-  const { setSelectedEventIds, setSelection } = useControlPane()
+  const { setSelectedEventIds, setSelection } = useControlSelection()
   const controlEditor = useControlEditor()
   const { sendEvent } = usePlayer()
   const { pushHistory } = useHistory()

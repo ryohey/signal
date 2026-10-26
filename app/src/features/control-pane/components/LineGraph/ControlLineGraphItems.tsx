@@ -3,7 +3,7 @@ import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../../entities/ControlCoordTransform"
 import { useDragSelectionGesture } from "../../gestures/useDragSelectionGesture"
-import { useControlPane } from "../../hooks/useControlPane"
+import { useControlSelection } from "../../hooks/useControlSelection"
 import { LineGraphItems } from "./LineGraphItems"
 
 export const ControlLineGraphItems = ({
@@ -25,7 +25,7 @@ export const ControlLineGraphItems = ({
   circleRadius: number
   controlTransform: ControlCoordTransform
 }) => {
-  const { selectedEventIds } = useControlPane()
+  const { selectedEventIds } = useControlSelection()
   const { mouseMode } = usePianoRoll()
   const { scrollLeft } = useTickScroll()
   const dragSelectionGesture = useDragSelectionGesture()

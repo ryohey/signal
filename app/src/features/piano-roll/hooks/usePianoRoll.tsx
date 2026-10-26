@@ -92,7 +92,7 @@ const state = {
   activePane: atom<"notes" | "control" | null>(null),
 }
 
-const pianoRollSlice = atomSlice({
+export const pianoRollSlice = atomSlice({
   state,
   actions: {
     resetSelection: atom(null, (_get, set) => {
