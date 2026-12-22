@@ -1,0 +1,14 @@
+{"do":"open","song":"four-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":120,"track":"piano"},"to":{"tick":1800,"track":"strings"}}
+{"do":"click","on":"arrange","at":{"tick":960,"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Velocity"}}
+{"do":"input","value":40,"on":"field","at":{}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480,"velocity":40},{"tick":0,"pitch":64,"duration":480,"velocity":40},{"tick":1920,"pitch":62,"duration":480,"velocity":100}]}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":55,"duration":1920,"velocity":40}]}
+{"do":"click","on":"arrange.track","at":{"track":"bass"}}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480,"velocity":100},{"tick":0,"pitch":64,"duration":480,"velocity":100},{"tick":1920,"pitch":62,"duration":480,"velocity":100}]}
+{"do":"key","keys":"Mod+Shift+Z"}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":55,"duration":1920,"velocity":40}]}

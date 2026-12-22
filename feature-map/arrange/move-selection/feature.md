@@ -8,7 +8,6 @@ Moves everything in a selected range of the arrange view to another time or trac
 
 - Drag to select a range, then grab the inside and drag it left or right: `drag-in-time`
 - Select a range the same way, then drag it up or down to another track: `drag-to-another-track`
-- Drag on the ruler to select a range across all tracks, then move it [unrecorded: no step for the ruler]
 
 ## Rules
 

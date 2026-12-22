@@ -1,0 +1,17 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"Effects"}}
+{"see":"value","on":"field","at":{"name":"Reverb"},"is":100}
+{"see":"value","on":"field","at":{"name":"Chorus"},"is":100}
+{"see":"value","on":"field","at":{"name":"Delay"},"is":100}
+{"see":"value","on":"field","at":{"name":"Variation"},"is":100}
+{"do":"input","value":150,"on":"field","at":{"name":"Reverb"}}
+{"do":"input","value":0,"on":"field","at":{"name":"Chorus"}}
+{"see":"value","on":"field","at":{"name":"Reverb"},"is":150}
+{"see":"value","on":"field","at":{"name":"Chorus"},"is":0}
+{"see":"value","on":"field","at":{"name":"Delay"},"is":100}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"dialog","is":null}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"see":"value","on":"field","at":{"name":"Reverb"},"is":150}
+{"see":"value","on":"field","at":{"name":"Chorus"},"is":0}

@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"key","keys":"Mod+2"}
+{"do":"key","keys":"Shift+?"}
+{"see":"dialog","is":"Help"}
+{"do":"key","keys":"Escape"}
+{"see":"dialog","is":null}
+{"see":"screen","is":"arrange"}

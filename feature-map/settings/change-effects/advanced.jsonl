@@ -1,0 +1,19 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"Effects"}}
+{"do":"click","on":"text","at":{"name":"Advanced Synthesizer Settings"}}
+{"see":"dialog","is":"Advanced Synthesizer Settings"}
+{"do":"input","value":100,"on":"field","at":{"name":"Max Voices"}}
+{"see":"value","on":"field","at":{"name":"Max Voices"},"is":"100"}
+{"do":"input","value":0,"on":"field","at":{"name":"Max Voices"}}
+{"see":"value","on":"field","at":{"name":"Max Voices"},"is":"100"}
+{"do":"input","value":5000,"on":"field","at":{"name":"Max Voices"}}
+{"see":"value","on":"field","at":{"name":"Max Voices"},"is":"100"}
+{"do":"input","value":"Linear","on":"field","at":{"name":"Interpolation"}}
+{"see":"value","on":"field","at":{"name":"Interpolation"},"is":"Linear"}
+{"do":"input","value":"48000 Hz","on":"field","at":{"name":"Sample Rate"}}
+{"see":"dialog","is":"Reload to change the sample rate?"}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"dialog","is":"Advanced Synthesizer Settings"}
+{"see":"visible","text":"Max Voices","is":true}
+{"see":"value","on":"field","at":{"name":"Max Voices"},"is":"100"}

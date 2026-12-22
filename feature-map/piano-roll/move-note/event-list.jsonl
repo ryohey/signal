@@ -1,0 +1,5 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"input","value":1440,"finish":"Enter","on":"eventList","at":{"row":3,"column":"Tick"}}
+{"see":"song.notes","track":"piano","is":[{"tick":1440,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}
+{"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["1440","Note","480","100"],["1920","Note","480","100"]]}

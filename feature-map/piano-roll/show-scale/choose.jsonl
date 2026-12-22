@@ -1,0 +1,17 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Show Scale"}}
+{"do":"input","value":"D","on":"field","at":{"name":"Key"}}
+{"do":"input","value":"Harmonic Minor","on":"field","at":{"index":2}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Show Scale"}}
+{"see":"value","on":"field","at":{"name":"Key"},"is":"D"}
+{"see":"value","on":"field","at":{"index":2},"is":"Harmonic Minor"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Hide Scale"}}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Show Scale"}}
+{"see":"value","on":"field","at":{"name":"Key"},"is":"C"}
+{"see":"value","on":"field","at":{"index":2},"is":"Major"}

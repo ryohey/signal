@@ -1,0 +1,12 @@
+{"do":"open","song":"tempo-changes"}
+{"do":"screen","name":"tempo"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"see":"view","is":{"fromTick":600,"toTick":13400},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"scrollbar.horizontal.back"}
+{"see":"view","is":{"fromTick":400,"toTick":13200},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"scrollbar.horizontal.back"}
+{"do":"click","on":"scrollbar.horizontal.back"}
+{"do":"click","on":"scrollbar.horizontal.back"}
+{"see":"view","is":{"fromTick":0,"toTick":12800},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

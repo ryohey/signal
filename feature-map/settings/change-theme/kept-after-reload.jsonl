@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"input","value":"Light","on":"field","at":{"name":"Theme"}}
+{"do":"reload"}
+{"see":"dialog","is":null}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"see":"value","on":"field","at":{"name":"Theme"},"is":"Light"}
+{"do":"input","value":"Dark","on":"field","at":{"name":"Theme"}}
+{"see":"value","on":"field","at":{"name":"Theme"},"is":"Dark"}

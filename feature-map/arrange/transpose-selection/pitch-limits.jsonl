@@ -1,0 +1,13 @@
+{"do":"open","song":"four-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":120,"track":"piano"},"to":{"tick":1800,"track":"drums"}}
+{"do":"key","keys":"T"}
+{"do":"input","value":90,"finish":"Enter","on":"field","at":{"index":1}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":127,"duration":480},{"tick":0,"pitch":127,"duration":480},{"tick":1920,"pitch":62,"duration":480}]}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":127,"duration":1920}]}
+{"see":"song.notes","track":"bass","is":[{"tick":0,"pitch":126,"duration":960},{"tick":1920,"pitch":41,"duration":960}]}
+{"do":"click","on":"arrange","at":{"tick":300,"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"-1 Oct"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":115,"duration":480},{"tick":0,"pitch":115,"duration":480},{"tick":1920,"pitch":62,"duration":480}]}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":115,"duration":1920}]}
+{"see":"song.notes","track":"bass","is":[{"tick":0,"pitch":114,"duration":960},{"tick":1920,"pitch":41,"duration":960}]}

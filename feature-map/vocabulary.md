@@ -14,7 +14,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 | `{"do":"click","on":…,"at":…}` | Click a [place](#places) or a [button](#buttons-and-fields) |
 | `{"do":"drag","on":…,"from":…,"to":…}` | Drag |
 | `{"do":"wheel","on":…,"at":…,"direction":"up"}` | Turn the mouse wheel: `up`, `down`, `left`, `right`. `"notches":3` turns it further |
-| `{"do":"key","keys":"Mod+Shift+Z"}` | Press keys. `Mod` is Ctrl or ⌘. Others are `ArrowUp`, `Delete`, `Backspace`, `Escape`, `Enter`, `Space`, `,`, `?` |
+| `{"do":"key","keys":"Mod+Shift+Z"}` | Press keys. Letters are capital (`R`). `Mod` is Ctrl or ⌘. Others are `ArrowUp`, `Delete`, `Backspace`, `Escape`, `Enter`, `Space`, `,`, `?` |
 | `{"do":"input","on":…,"value":95}` | Put a value into a field, a list of choices, or a slider |
 | `{"do":"wait","seconds":2}` | Let time pass, for example while playing. It takes no real time |
 | `{"do":"midiKey","pitch":64,"seconds":0.5}` | Hold a key of the connected MIDI keyboard. `velocity` and `channel` are optional |

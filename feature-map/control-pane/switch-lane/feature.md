@@ -10,7 +10,7 @@ The control pane below the piano roll shows one graph at a time: velocity, pitch
 - Add a tab: open the settings with the three dots, pick a name in the right list and press Add: `add-tab`
 - Remove a tab: pick a name in the left list of the settings and press Remove: `remove-tab`
 - Press Restore Defaults in the settings: `restore-defaults`
-- Drag the names in the left list of the settings to change the order of the tabs [unrecorded: no step for dragging in a dialog]
+- Drag the names in the left list of the settings to change the order of the tabs [unrecorded: the names can be dragged in a replay, but no check reads the order of the tabs]
 
 ## Rules
 

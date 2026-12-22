@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":2}
+{"see":"value","on":"transport.position","is":"0002:01:240"}
+{"do":"click","on":"ruler","at":{"tick":480}}
+{"see":"value","on":"transport.position","is":"0001:02:048"}
+{"see":"value","on":"transport.play","is":true}
+{"do":"wait","seconds":1}
+{"see":"value","on":"transport.position","is":"0001:04:144"}

@@ -1,0 +1,20 @@
+# Scroll and zoom the tempo screen
+
+## What it does
+
+Changes which part of the song the tempo graph shows. There is no zoom on this screen.
+
+## Ways in
+
+- Press the arrows of the scroll bar below the graph: `scrollbar-arrows`
+- Drag the thumb of the scroll bar [unrecorded: no step for the thumb]
+
+## Rules
+
+- [observed] The arrows move the view a little back or forward, also past the end of the song. It does not go before the start. `scrollbar-arrows`
+- [observed] The tempo screen keeps its own position. Scrolling it does not move the arrange view, and it is still there after visiting another screen. `own-position`
+- [observed] Turning the wheel over the graph and dragging with the middle button neither scroll nor zoom. `wheel-and-middle-drag`
+
+## Pitfalls
+
+- Turning the wheel over the graph, also well above the tempo line, changes the tempo instead of moving the view.

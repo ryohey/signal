@@ -1,0 +1,9 @@
+{"do":"open","song":"four-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":2040,"track":"piano"},"to":{"tick":2400,"track":"bass"}}
+{"do":"key","keys":"Mod+C"}
+{"do":"drag","on":"arrange","from":{"tick":5800,"track":"drums"},"to":{"tick":6000,"track":"drums"}}
+{"do":"key","keys":"Mod+V"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":0,"pitch":64,"duration":480},{"tick":1920,"pitch":62,"duration":480}]}
+{"see":"song.notes","track":"drums","is":[{"tick":0,"pitch":36,"duration":120},{"tick":480,"pitch":38,"duration":120},{"tick":960,"pitch":36,"duration":120},{"tick":1440,"pitch":38,"duration":120},{"tick":5760,"pitch":62,"duration":480}]}
+{"see":"song.trackNames","is":["","piano","strings","bass","drums"]}

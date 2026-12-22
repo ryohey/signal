@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.selection"}
+{"do":"click","on":"pianoRoll","at":{"tick":1500,"pitch":62}}
+{"see":"value","on":"transport.position","is":"0001:04:000"}
+{"do":"click","on":"text","at":{"name":"Expression"}}
+{"do":"click","on":"control","at":{"tick":2900,"value":60}}
+{"see":"value","on":"transport.position","is":"0002:03:000"}

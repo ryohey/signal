@@ -21,6 +21,8 @@ Fills a part of the graph of pitch bend or a controller with events that rise or
 - [observed] With snapping turned off, events are still one grid step apart, but they start where the drag starts. `snap-off`
 - [observed] With the selection tool nothing is drawn. The chosen line tool is still chosen after going back to the pencil and changing the tab. `selection-tool`
 
+- [observed] The line and curve buttons are there with the pencil tool on a controller tab. They are gone with the selection tool and on the Velocity tab. `buttons`
+
 ## Pitfalls
 
 - The line and curve buttons are only there with the pencil tool, and not on the Velocity tab.

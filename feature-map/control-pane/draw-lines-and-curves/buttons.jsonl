@@ -1,0 +1,13 @@
+{"do":"open","song":"controllers"}
+{"see":"value","on":"control.line","is":null}
+{"see":"value","on":"control.curve","is":null}
+{"do":"click","on":"text","at":{"name":"Volume"}}
+{"see":"value","on":"control.line","is":false}
+{"see":"value","on":"control.curve","is":false}
+{"do":"click","on":"toolbar.selection"}
+{"see":"value","on":"control.line","is":null}
+{"see":"value","on":"control.curve","is":null}
+{"do":"click","on":"toolbar.pencil"}
+{"do":"click","on":"text","at":{"name":"Velocity"}}
+{"see":"value","on":"control.line","is":null}
+{"see":"value","on":"control.curve","is":null}

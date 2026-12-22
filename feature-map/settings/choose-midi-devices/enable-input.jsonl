@@ -1,0 +1,12 @@
+{"do":"open","song":"one-track"}
+{"see":"value","on":"transport.record","is":null}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Keyboard"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"value","on":"transport.record","is":false}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Keyboard"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"value","on":"transport.record","is":null}

@@ -1,0 +1,18 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Keyboard"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"transport.record"}
+{"do":"click","on":"transport.play"}
+{"see":"value","on":"transport.record","is":false}
+{"see":"value","on":"transport.play","is":false}
+{"do":"click","on":"transport.record"}
+{"do":"click","on":"transport.stop"}
+{"see":"value","on":"transport.record","is":false}
+{"see":"value","on":"transport.play","is":false}
+{"see":"value","on":"transport.position","is":"0001:01:288"}
+{"do":"click","on":"transport.stop"}
+{"see":"value","on":"transport.position","is":"0001:01:000"}
+{"do":"midiKey","pitch":72,"velocity":100,"channel":1,"seconds":0.5}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

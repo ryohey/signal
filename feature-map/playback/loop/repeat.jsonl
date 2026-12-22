@@ -1,0 +1,12 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"ruler","at":{"tick":960},"hold":["Mod"]}
+{"do":"click","on":"ruler","at":{"tick":2880},"hold":["Alt"]}
+{"do":"click","on":"transport.loop"}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":6}
+{"see":"value","on":"transport.position","is":"0002:01:240"}
+{"see":"played.notes","is":[{"at":0,"pitch":60,"seconds":0.5,"channel":1},{"at":1,"pitch":64,"seconds":0.5,"channel":1},{"at":2,"pitch":60,"seconds":0.5,"channel":1},{"at":3,"pitch":64,"seconds":0.5,"channel":1},{"at":4,"pitch":60,"seconds":0.5,"channel":1},{"at":5,"pitch":64,"seconds":null,"channel":1}],"within":{"at":0.02,"seconds":0.02}}

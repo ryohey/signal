@@ -1,0 +1,4 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"arrange","at":{"tick":4800,"track":"piano"},"button":"right"}
+{"see":"menu","is":["Paste"]}

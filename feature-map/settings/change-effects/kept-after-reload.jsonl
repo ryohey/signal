@@ -1,0 +1,13 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"Effects"}}
+{"do":"input","value":150,"on":"field","at":{"name":"Reverb"}}
+{"do":"click","on":"text","at":{"name":"Advanced Synthesizer Settings"}}
+{"do":"input","value":100,"on":"field","at":{"name":"Max Voices"}}
+{"do":"reload"}
+{"see":"dialog","is":null}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"Effects"}}
+{"see":"value","on":"field","at":{"name":"Reverb"},"is":150}
+{"do":"click","on":"text","at":{"name":"Advanced Synthesizer Settings"}}
+{"see":"value","on":"field","at":{"name":"Max Voices"},"is":"100"}

@@ -1,0 +1,13 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"do":"click","on":"scrollbar.horizontal.forward"}
+{"see":"view","is":{"fromTick":2000,"toTick":13510},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

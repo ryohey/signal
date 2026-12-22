@@ -59,7 +59,14 @@ const TIMEOUT = 10_000
 const FRAMES = 50
 const SETTLING_TIME = 100
 
-const INITIALIZING = "Initializing"
+// what the app says while it starts, in each of its languages
+const INITIALIZING = [
+  "Initializing",
+  "Initialisation",
+  "起動中",
+  "啟動中",
+  "Inicializácia",
+]
 
 // Builds under test have no network, so these say nothing about the app.
 const EXPECTED_ERRORS = /Failed to fetch|Failed to load SoundFont/
@@ -77,7 +84,8 @@ export const parseKeys = (keys: string): KeyPress => {
   const parts = keys.split("+")
   const name = parts.pop() ?? ""
   const unknown = parts.find((p) => !MODIFIERS.includes(p))
-  if (name === "" || unknown !== undefined) {
+  // letters are written the way they are printed on the keyboard
+  if (/^[a-z]?$/.test(name) || unknown !== undefined) {
     throw new Error(`cannot read the keys "${keys}"`)
   }
   const isShifted = parts.includes("Shift")
@@ -280,10 +288,10 @@ class Replayer {
   // The app covers everything with a progress dialog while it starts.
   private async waitForStart() {
     await this.waitFor("the app to start", () =>
-      this.page.evaluate((text) => {
+      this.page.evaluate((texts) => {
         const isStarted =
           document.querySelector("canvas") !== null &&
-          !document.body.innerText.includes(text)
+          !texts.some((text) => document.body.innerText.includes(text))
         return isStarted ? true : null
       }, INITIALIZING),
     )

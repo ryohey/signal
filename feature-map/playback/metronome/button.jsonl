@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track"}
+{"see":"value","on":"transport.metronome","is":false}
+{"do":"click","on":"transport.metronome"}
+{"see":"value","on":"transport.metronome","is":true}
+{"do":"click","on":"transport.metronome"}
+{"see":"value","on":"transport.metronome","is":false}

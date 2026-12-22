@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"drag","on":"pianoKeys","from":{"pitch":60},"to":{"pitch":64}}
+{"see":"played.notes","is":[{"at":0,"pitch":60,"seconds":0.02,"channel":1},{"at":0.02,"pitch":62,"seconds":0.06,"channel":1},{"at":0.08,"pitch":64,"seconds":0.03,"channel":1}],"within":{"at":0.02,"seconds":0.02}}
+{"do":"drag","on":"pianoKeys","from":{"pitch":64},"to":{"pitch":60}}
+{"see":"played.notes","is":[{"at":0,"pitch":64,"seconds":0.02,"channel":1},{"at":0.02,"pitch":62,"seconds":0.06,"channel":1},{"at":0.08,"pitch":60,"seconds":0.03,"channel":1}],"within":{"at":0.02,"seconds":0.02}}

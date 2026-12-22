@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"see":"value","on":"field","at":{"name":"Theme"},"is":"Dark"}
+{"do":"input","value":"Light","on":"field","at":{"name":"Theme"}}
+{"see":"value","on":"field","at":{"name":"Theme"},"is":"Light"}
+{"see":"dialog","is":"Settings"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"dialog","is":null}

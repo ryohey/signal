@@ -1,0 +1,14 @@
+{"do":"open","song":"one-track"}
+{"do":"input","value":10,"on":"toolbar.pan"}
+{"see":"value","on":"toolbar.pan","is":10}
+{"do":"click","on":"toolbar.pan","times":2}
+{"see":"value","on":"toolbar.pan","is":64}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"controller 10","value":64},{"tick":0,"kind":"programChange","value":0}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"controller 10","value":10},{"tick":0,"kind":"programChange","value":0}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"controller 10","value":10},{"tick":0,"kind":"programChange","value":0}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"controller 10","value":10},{"tick":0,"kind":"programChange","value":0}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0}]}

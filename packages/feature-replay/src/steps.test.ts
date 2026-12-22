@@ -12,6 +12,22 @@ describe("steps", () => {
     )
   })
 
+  it("asks for the right position in each place", () => {
+    const written = [
+      '{"do":"drag","on":"arrange","from":{"tick":0,"track":"piano"},"to":{"tick":480,"track":"bass"}}',
+      '{"do":"click","on":"trackList","at":{"track":"bass"},"button":"right"}',
+      '{"do":"input","value":"100","on":"field","at":{"name":"Velocity"},"finish":"Enter"}',
+      '{"see":"value","on":"toolbar.volume","is":null}',
+    ]
+    for (const line of written) {
+      expect(parseStep(line)).toStrictEqual(JSON.parse(line))
+    }
+    expect(() =>
+      parseStep('{"do":"click","on":"trackList","at":{"pitch":60}}'),
+    ).toThrow()
+    expect(() => parseStep('{"do":"click","on":"pianoKeys"}')).toThrow()
+  })
+
   it("names the line that cannot be read", () => {
     expect(() => parseLog('{"do":"open","song":"a"}\n{"do":"jump"}\n')).toThrow(
       "line 2",
