@@ -14,7 +14,9 @@ export type PageEnvironment = {
   readSavedFile: () => number[] | null
   takeWrittenFiles: () => WrittenFile[]
   takeMessages: () => string[]
-  takeSentMessages: () => SentMessage[]
+  // `reader` keeps its own place, so that it misses nothing others have read
+  takeSentMessages: (reader: string) => SentMessage[]
+  cancelNextFileDialog: () => void
   answerNext: (ok: boolean) => void
   sendToInput: (data: number[]) => void
 }
@@ -30,7 +32,9 @@ export const installEnvironment = () => {
   let clipboard = ""
   let writtenFiles: WrittenFile[] = []
   let messages: string[] = []
-  let sentMessages: SentMessage[] = []
+  let isFileDialogCancelled = false
+  const sentMessages: SentMessage[] = []
+  const positions = new Map<string, number>()
   const answers: boolean[] = []
   const errors: string[] = []
 
@@ -52,33 +56,43 @@ export const installEnvironment = () => {
     name: string,
     how: "overwrite" | "saveAs",
     bytes = new Uint8Array(),
-  ) => ({
-    kind: "file",
-    name,
-    getFile: async () => new File([bytes], name, { type: "audio/midi" }),
-    createWritable: async () => ({
-      write: async (data: ArrayBuffer | Uint8Array) => {
-        if (isReadingBack) {
-          savedFile = new Uint8Array(data)
-        } else {
-          writtenFiles.push({ how, name })
-        }
-      },
-      close: async () => {},
-    }),
-    queryPermission: async () => "granted",
-    requestPermission: async () => "granted",
-  })
+  ) => {
+    let isWritten = false
+    return {
+      kind: "file",
+      name,
+      getFile: async () => new File([bytes], name, { type: "audio/midi" }),
+      createWritable: async () => ({
+        write: async (data: ArrayBuffer | Uint8Array) => {
+          if (isReadingBack) {
+            savedFile = new Uint8Array(data)
+          } else {
+            writtenFiles.push({ how: isWritten ? "overwrite" : how, name })
+          }
+          isWritten = true
+        },
+        close: async () => {},
+      }),
+      queryPermission: async () => "granted",
+      requestPermission: async () => "granted",
+    }
+  }
+
+  const throwIfCancelled = () => {
+    if (isFileDialogCancelled) {
+      isFileDialogCancelled = false
+      throw new DOMException("The user aborted a request.", "AbortError")
+    }
+  }
+
   Object.assign(window, {
-    showOpenFilePicker: async () => [
-      createFileHandle(fileToOpen.name, "overwrite", fileToOpen.bytes),
-    ],
+    showOpenFilePicker: async () => {
+      throwIfCancelled()
+      return [createFileHandle(fileToOpen.name, "overwrite", fileToOpen.bytes)]
+    },
     showSaveFilePicker: async (options?: { suggestedName?: string }) => {
-      const handle = createFileHandle(
-        options?.suggestedName ?? "untitled",
-        "saveAs",
-      )
-      return handle
+      throwIfCancelled()
+      return createFileHandle(options?.suggestedName ?? "untitled", "saveAs")
     },
   })
 
@@ -179,10 +193,13 @@ export const installEnvironment = () => {
       messages = []
       return taken
     },
-    takeSentMessages: () => {
-      const taken = sentMessages
-      sentMessages = []
+    takeSentMessages: (reader) => {
+      const taken = sentMessages.slice(positions.get(reader) ?? 0)
+      positions.set(reader, sentMessages.length)
       return taken
+    },
+    cancelNextFileDialog: () => {
+      isFileDialogCancelled = true
     },
     answerNext: (ok) => {
       answers.push(ok)

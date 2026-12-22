@@ -34,14 +34,18 @@ Read the source code of the app only to find ways in, such as buttons and shortc
    ```
    - `do` takes many steps at once, which is faster than one at a time. It prints how each operation changed the song. If that is not what you meant, `pnpm replay undo <ID>/<log>` drops the last line
    - When a step fails, none of the steps of that command are kept
+   - Keys go to the part of the screen that was clicked last. Right after opening a song, click the piano roll before keys such as Delete
+   - To try something out, use a log name you do not intend to save, and delete the draft with `pnpm replay discard <ID>/<log>`
    - To see the screen, run `pnpm replay look <ID>/<log>`. It prints the path of an image, which you can open with Read
    - Never write the values of `see` by hand. The command takes them from the app
    - Prefer checks of the song. For what is not in the song, check what a user would look at, such as the value of a button, the open dialog, or the notes that are played
    - Keep a log short: only the steps that lead to the behavior, then the check
    - In a log with several operations, put a `see` after each one. This matters most with undo, which hides whether the operations before it worked
-   - `save` may save the log and still note "nothing fails without line N". That operation is not checked by anything. Reopen the log with `pnpm replay edit <ID>/<log>` and add a `see` in between, or choose an operation that makes a difference. Lines that cannot make a difference, such as switching to a tool that is already active, may stay
+   - `save` may save the log and still note "nothing fails without line N". That operation is not checked by anything. Reopen the log with `pnpm replay edit <ID>/<log>` and add a `see` in between, or choose an operation that makes a difference. Lines that are there to show that nothing happens may stay, as long as the same log also has an operation that does something
 4. Write `feature.md` with the four headings `## What it does`, `## Ways in`, `## Rules`, and `## Pitfalls`
    - Mark every rule `[observed]`. Only people write `[confirmed]`
+   - Words in backticks are names of logs. Write keys and buttons without backticks
+   - A rule needs a log that would fail if the rule was broken. Leave out what you only saw in passing
    - No coordinates, code names, or CSS. Use words that someone new to the feature understands
    - If something looks like a bug, do not fix it. Write "[observed] Needs a decision: …"
 5. Make `pnpm replay lint` and `pnpm replay check <ID> --target main` pass
@@ -56,7 +60,7 @@ What the feature is for comes first: make sure that every way in is recorded. Th
 - Write only inside `feature-map/<ID>/`, plus new songs in `feature-map/songs/`. Leave the index, the vocabulary, `packages/`, and the app alone
 - If an operation is not in the vocabulary, do not substitute another one. Write `[unrecorded: reason]` under "Ways in" and report the missing vocabulary
 - Three to eight logs are enough for most features. Do not record the same rule twice, and leave rules of other features in the index to them
-- Run `pnpm replay do` at most 60 times. If `save` or `check` on main fails twice in a row for the same log, give up on that log and report it
+- Run `pnpm replay do` at most 60 times per feature. If `save` or `check` on main fails twice in a row for the same log, give up on that log and report it
 - Do not commit
 
 ## Report

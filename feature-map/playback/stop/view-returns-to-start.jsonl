@@ -1,0 +1,5 @@
+{"do":"open","song":"one-track"}
+{"do":"wheel","direction":"right","notches":10,"on":"pianoRoll","at":{"tick":960,"pitch":60}}
+{"see":"view","is":{"fromTick":6810,"toTick":16800,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"transport.stop"}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

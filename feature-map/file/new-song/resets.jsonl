@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"click","on":"ruler","at":{"tick":1920}}
+{"do":"key","keys":"Space"}
+{"see":"value","on":"transport.position","is":"0002:01:144"}
+{"see":"value","on":"transport.play","is":true}
+{"do":"key","keys":"Mod+N"}
+{"see":"value","on":"transport.position","is":"0001:01:000"}
+{"see":"value","on":"transport.play","is":false}

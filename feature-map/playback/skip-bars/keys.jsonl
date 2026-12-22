@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track"}
+{"do":"key","keys":"D"}
+{"do":"key","keys":"D"}
+{"see":"value","on":"transport.position","is":"0003:01:000"}
+{"do":"key","keys":"A"}
+{"see":"value","on":"transport.position","is":"0002:01:000"}

@@ -1,0 +1,8 @@
+{"do":"open","song":"two-tracks"}
+{"do":"chooseFile","song":"one-track"}
+{"do":"cancelFileDialog"}
+{"do":"key","keys":"Mod+O"}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"see":"messages","is":[]}
+{"do":"key","keys":"Mod+O"}
+{"see":"song.trackNames","is":["","piano"]}

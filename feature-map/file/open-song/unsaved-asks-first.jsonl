@@ -1,0 +1,16 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"chooseFile","song":"two-tracks"}
+{"do":"answer","with":"cancel"}
+{"do":"key","keys":"Mod+O"}
+{"see":"messages","is":["Your edits have not been saved. Are you sure you want to continue?"]}
+{"do":"click","on":"pianoRoll","at":{"tick":3360,"pitch":62}}
+{"do":"answer","with":"cancel"}
+{"do":"dropFile","song":"two-tracks"}
+{"see":"messages","is":["Your edits have not been saved. Are you sure you want to continue?"]}
+{"see":"song.trackNames","is":["","piano"]}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240},{"tick":3360,"pitch":62,"duration":240}]}
+{"do":"click","on":"pianoRoll","at":{"tick":3840,"pitch":62}}
+{"do":"dropFile","song":"two-tracks"}
+{"see":"messages","is":["Your edits have not been saved. Are you sure you want to continue?"]}
+{"see":"song.trackNames","is":["","piano","bass"]}

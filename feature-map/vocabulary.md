@@ -19,6 +19,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 | `{"do":"wait","seconds":2}` | Let time pass, for example while playing. It takes no real time |
 | `{"do":"midiKey","pitch":64,"seconds":0.5}` | Hold a key of the connected MIDI keyboard. `velocity` and `channel` are optional |
 | `{"do":"chooseFile","song":"tempo-changes"}` | The file that the next file dialog returns |
+| `{"do":"cancelFileDialog"}` | Cancel the next dialog for opening or saving a file |
 | `{"do":"dropFile","song":"tempo-changes"}` | Drop a MIDI file on the window |
 | `{"do":"answer","with":"cancel"}` | How to answer the next confirmation of the browser. It is OK otherwise |
 | `{"do":"reload"}` | Reload the page |
@@ -27,7 +28,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 - `click`, `drag`, and `wheel` accept `"hold":["Shift"]` with `Shift`, `Mod`, and `Alt`. To press the key only after the mouse button is down, give `drag` a `"holdWhileMoving":["Shift"]`.
 - `input` leaves the field with a click next to it. To leave it with a key, add `"finish":"Enter"`, `"Escape"`, or `"Tab"`.
 - A choice in a list is given by the text it shows, not by its internal value.
-- After every step the replay saves the song to read it, so the app never has unsaved changes. If that matters, open the song with `"keepUnsaved":true`. Then the song is only saved by a `see` that starts with `song.`
+- After every step the replay saves the song to read it, so the app never has unsaved changes. If that matters, open the song with `"keepUnsaved":true`. Then the song is only saved by a `see` that starts with `song.`, which also gives a new song a file
 - Playback goes on for about 0.1 seconds with every step.
 
 ## Places
@@ -51,6 +52,7 @@ These are drawn on a canvas and are given as positions in the song.
 | `tempo` | `{"tick":960,"bpm":90}` | A place in the tempo graph |
 | `tempo.point` | `{"tick":1920}` | The tempo point at that time |
 
+- With the selection tool, the edges of the first and the last selected note belong to the box around the selection.
 - When dragging a note, `to` is where the grabbed part ends up. For `right`, give the tick at which the note should end.
 - Tracks go by the name they had when the song was opened, even if they are renamed on the way. When tracks are added, removed, or reordered, use `#1` for the first track after the conductor track, `#2` for the next, and so on.
 - A song with one track opens with the track list closed, one with more tracks opens with it open.
@@ -64,7 +66,7 @@ These are drawn on a canvas and are given as positions in the song.
 | --- | --- | --- |
 | `text` | `{"name":"File"}` | Anything that shows exactly this text: tabs, menus and their items, buttons, items of a list, check boxes. If it is there more than once, add `"index":2` |
 | `field` | `{"name":"Channel"}` | The field with this label in the open dialog. Without `name`, the `index`-th field of the dialog |
-| `eventList` | `{"row":1,"column":"Value"}` | A cell of the event list: `Tick`, `Event`, `Duration`, `Value` |
+| `eventList` | `{"row":1,"column":"Value"}` | A cell of the event list: `Tick`, `Event`, `Duration`, `Value`. Rows count from 1 and include everything that is not a note |
 | `colorPicker` | `{"index":3}` | A color in the dialog for the track color |
 | `trackList` | `{"track":"piano"}` | A track in the track list |
 | `trackList.icon`, `.solo`, `.mute`, `.ghost`, `.channel` | `{"track":"piano"}` | Its instrument icon and its buttons |
@@ -106,6 +108,8 @@ The rest needs no `at`:
 - Record checks with `pnpm replay see <case> song.notes --track piano`, `… see <case> visible --text "Transpose"`, or `… see <case> value '{"on":"trackList.solo","at":{"track":"bass"}}'`.
 - `song.` checks look at the saved song. The song is also compared between versions after every step, even without a check.
 - `played.`, `messages`, and `files` list what happened since the last check of the same kind.
+- `transport.position` shows bar, beat, and ticks: `0002:03:240`.
+- Channels are the numbers the app shows, from 1. In the song files they start at 0.
 - `within` allows for what a pixel cannot express, such as `{"bpm":0.6}` in the tempo graph.
 
 ## MIDI devices

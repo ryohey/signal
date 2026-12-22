@@ -246,6 +246,7 @@ const simpleSchemas = [
   }),
   // the file that the next file dialog returns
   z.strictObject({ do: z.literal("chooseFile"), song: z.string() }),
+  z.strictObject({ do: z.literal("cancelFileDialog") }),
   z.strictObject({ do: z.literal("dropFile"), song: z.string() }),
   // the answer to the next confirmation of the browser, OK if not given
   z.strictObject({

@@ -1,0 +1,7 @@
+{"do":"open","song":"four-tracks"}
+{"do":"key","keys":"S"}
+{"do":"key","keys":","}
+{"see":"value","on":"trackList.ghost","at":{"track":"strings"},"is":false}
+{"see":"value","on":"trackList.ghost","at":{"track":"piano"},"is":true}
+{"do":"key","keys":","}
+{"see":"value","on":"trackList.ghost","at":{"track":"strings"},"is":true}

@@ -102,7 +102,9 @@ const lintFeature = (mapDir: string, id: string): string[] => {
       /`([^`]+)`/g,
     )) {
       if (!logs.includes(name)) {
-        problems.push(`${id}: there is no log \`${name}\``)
+        problems.push(
+          `${id}: there is no log \`${name}\` (words in backticks are names of logs here)`,
+        )
       }
     }
   }

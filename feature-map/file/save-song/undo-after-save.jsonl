@@ -1,0 +1,10 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"click","on":"toolbar.eventList"}
+{"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["960","Note","480","100"],["1920","Note","480","100"]]}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"key","keys":"Mod+S"}
+{"see":"eventList","is":[["2880","Note","240","100"]]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["960","Note","480","100"],["1920","Note","480","100"]]}
+{"do":"key","keys":"Mod+N"}
+{"see":"messages","is":[]}

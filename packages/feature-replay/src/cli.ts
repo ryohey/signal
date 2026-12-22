@@ -52,6 +52,7 @@ Recording a log (<case> is <area>/<feature>/<case>)
   look <case>                    take a screenshot of where the draft is
   show <case>                    print the draft
   undo <case>                    drop the last step of the draft
+  discard <case>                 delete the draft
   edit <case>                    start a draft from the saved log
   save <case>                    verify the draft and put it in the feature map
 
@@ -200,9 +201,14 @@ const doSteps = async () => {
       continue
     }
     const lines = diffSongStates(result.trace[i - 1], result.trace[i])
+    const isUnread = steps.some(
+      (s) => !isSeeStep(s) && s.do === "open" && s.keepUnsaved,
+    )
     console.log(
       lines.length === 0
-        ? "  the song did not change"
+        ? isUnread
+          ? "  the song is only read by a check"
+          : "  the song did not change"
         : lines.map((line) => `  ${line}`).join("\n"),
     )
   }
@@ -292,7 +298,9 @@ const save = async () => {
     }
     const operations = steps.filter((s) => !isSeeStep(s) && s.do !== "open")
     if (unchecked.length === operations.length) {
-      throw new Error("not saved: the log passes even without its operations")
+      throw new Error(
+        "not saved: the log passes no matter which operation is left out. Add an operation that makes a difference, and check it",
+      )
     }
   })
 
@@ -422,6 +430,9 @@ const commands: Record<string, () => void | Promise<void>> = {
   undo: () => {
     const id = requireCase()
     writeLog(draftPath(id), readDraft(id).slice(0, -1))
+  },
+  discard: () => {
+    fs.rmSync(draftPath(requireCase()), { force: true })
   },
   edit: () => {
     const id = requireCase()

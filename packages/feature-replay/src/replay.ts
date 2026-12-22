@@ -125,6 +125,9 @@ type SentNote = {
   velocity: number
 }
 
+// the controllers All Sound Off and All Notes Off
+const ENDS_ALL_NOTES = [120, 123]
+
 const round2 = (value: number) => Math.round(value * 100) / 100
 
 // Notes with the time since the first one, in seconds.
@@ -151,6 +154,12 @@ const toPlayedNotes = (messages: readonly SentMessage[]): SentNote[] => {
       )
       if (note !== undefined) {
         note.seconds = round2((at - note.time) / 1000)
+      }
+    } else if (kind === 0xb0 && ENDS_ALL_NOTES.includes(pitch)) {
+      for (const note of notes) {
+        if (note.seconds === null && note.channel === channel) {
+          note.seconds = round2((at - note.time) / 1000)
+        }
       }
     }
   }
@@ -309,7 +318,8 @@ class Replayer {
     await this.page.evaluate(() => {
       window.__environment.errors.length = 0
       window.__environment.takeMessages()
-      window.__environment.takeSentMessages()
+      window.__environment.takeSentMessages("played.notes")
+      window.__environment.takeSentMessages("played.controls")
       window.__environment.takeWrittenFiles()
     })
   }
@@ -443,6 +453,10 @@ class Replayer {
       case "chooseFile":
         await this.provideFile(step.song)
         return
+      case "cancelFileDialog":
+        return this.page.evaluate(() =>
+          window.__environment.cancelNextFileDialog(),
+        )
       case "dropFile": {
         const { bytes, fileName } = this.loadSong(step.song)
         return this.page.evaluate(
@@ -529,8 +543,9 @@ class Replayer {
         return this.page.evaluate(() => window.__environment.takeWrittenFiles())
       case "played.notes":
       case "played.controls": {
-        const messages = await this.page.evaluate(() =>
-          window.__environment.takeSentMessages(),
+        const messages = await this.page.evaluate(
+          (reader) => window.__environment.takeSentMessages(reader),
+          step.see,
         )
         return step.see === "played.notes"
           ? toPlayedNotes(messages)

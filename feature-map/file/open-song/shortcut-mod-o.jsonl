@@ -1,0 +1,5 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"chooseFile","song":"two-tracks"}
+{"do":"key","keys":"Mod+O"}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"see":"song.notes","track":"#1","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

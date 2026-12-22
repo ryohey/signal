@@ -1,0 +1,13 @@
+{"do":"open","song":"two-tracks","keepUnsaved":true}
+{"do":"click","on":"trackList","at":{"track":"bass"}}
+{"see":"value","on":"toolbar.trackName","is":"bass"}
+{"do":"click","on":"ruler","at":{"tick":1920}}
+{"see":"value","on":"transport.position","is":"0002:01:000"}
+{"do":"screen","name":"arrange"}
+{"do":"chooseFile","song":"four-tracks"}
+{"do":"key","keys":"Mod+O"}
+{"see":"screen","is":"arrange"}
+{"see":"value","on":"transport.position","is":"0001:01:000"}
+{"see":"song.trackNames","is":["","piano","strings","bass","drums"]}
+{"do":"screen","name":"pianoRoll"}
+{"see":"value","on":"toolbar.trackName","is":"piano"}

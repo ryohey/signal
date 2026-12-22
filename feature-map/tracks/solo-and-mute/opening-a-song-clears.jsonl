@@ -1,0 +1,9 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"trackList.mute","at":{"track":"piano"}}
+{"do":"click","on":"trackList.solo","at":{"track":"bass"}}
+{"see":"value","on":"trackList.solo","at":{"track":"bass"},"is":true}
+{"do":"chooseFile","song":"four-tracks"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"value","on":"trackList.mute","at":{"track":"piano"},"is":false}
+{"see":"value","on":"trackList.solo","at":{"track":"bass"},"is":false}

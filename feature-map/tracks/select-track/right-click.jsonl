@@ -1,0 +1,5 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"trackList","at":{"track":"bass"},"button":"right"}
+{"see":"menu","is":["Add Track","Delete Track","Property","Change Track Color"]}
+{"do":"key","keys":"Escape"}
+{"see":"value","on":"toolbar.trackName","is":"bass"}
