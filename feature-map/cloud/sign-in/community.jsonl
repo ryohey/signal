@@ -2,7 +2,7 @@
 {"do":"visit","page":"/home"}
 {"do":"account","name":"Alice"}
 {"do":"click","on":"text","at":{"name":"Sign In"}}
-{"see":"dialog","is":""}
+{"see":"dialog","is":"Sign InBeta"}
 {"do":"click","on":"text","at":{"name":"Sign in with Apple"}}
 {"see":"visible","text":"Sign in with Apple","is":false}
 {"see":"visible","text":"Sign In","is":false}

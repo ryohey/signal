@@ -633,7 +633,7 @@ export const installScreen = () => {
       const [first] = dialog.children
       const title =
         document.getElementById(dialog.getAttribute("aria-labelledby") ?? "") ??
-        (first?.childElementCount === 0 ? first : null)
+        (first?.querySelector("button, input, select") === null ? first : null)
       return normalize(title?.textContent ?? "")
     },
     readMenu: () =>

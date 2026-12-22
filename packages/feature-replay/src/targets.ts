@@ -19,7 +19,8 @@ export type Target = { name: string; commit: string; dist: string }
 
 // Asks for a build that keeps its songs in another project.
 export const PROJECT_HEADER = "x-replay-project"
-const PROJECT_IN_BUILD = 'FIREBASE_PROJECT_ID: "replay"'
+// the store version is minified
+const PROJECT_IN_BUILD = /(FIREBASE_PROJECT_ID: |projectId:)"replay"/g
 
 const run = (cwd: string, command: string, ...args: string[]) => {
   execFileSync(command, args, {
@@ -147,7 +148,7 @@ export const serveTarget = async (target: Target) => {
       response.end(
         fs
           .readFileSync(file, "utf8")
-          .replace(PROJECT_IN_BUILD, `FIREBASE_PROJECT_ID: "${project}"`),
+          .replace(PROJECT_IN_BUILD, `$1"${project}"`),
       )
       return
     }
