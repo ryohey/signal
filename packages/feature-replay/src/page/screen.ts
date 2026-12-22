@@ -169,9 +169,14 @@ export const installScreen = () => {
       container !== null && root.contains(container);
       container = container.parentElement
     ) {
-      const field = container.querySelector(FIELDS)
-      if (field !== null) {
-        return field
+      const fields = [...container.querySelectorAll(FIELDS)]
+      if (fields.length > 0) {
+        // several labels and their fields may stand next to each other
+        const isAfterLabel = (field: Element) =>
+          (label.compareDocumentPosition(field) &
+            Node.DOCUMENT_POSITION_FOLLOWING) !==
+          0
+        return fields.find(isAfterLabel) ?? fields[0]
       }
     }
     return fail(`a field for "${name}"`)
