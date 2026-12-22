@@ -2,6 +2,7 @@ import { installClock, type PageClock } from "./clock.ts"
 import { installCloud, type PageCloud } from "./cloud.ts"
 import { installEnvironment, type PageEnvironment } from "./environment.ts"
 import { installInput, type PageInput } from "./input.ts"
+import { installMarkers } from "./markers.ts"
 import { installScreen, type PageScreen } from "./screen.ts"
 
 // Playwright sends the source text of these functions to the page, so they
@@ -55,6 +56,7 @@ export const pageScripts = ({ draws }: { draws: boolean }) => [
   installEnvironment,
   installInput,
   installScreen,
+  installMarkers,
   skipAnimations,
   ...(draws ? [] : [skipDrawing]),
 ]

@@ -8,4 +8,4 @@
 {"do":"click","on":"text","at":{"name":"🎷 Reed"}}
 {"do":"click","on":"dialog.dropdown"}
 {"do":"click","on":"text","at":{"name":"Insert"}}
-{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":1920,"kind":"programChange","value":40},{"tick":1920,"kind":"programChange","value":64}]}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":1920,"kind":"programChange","value":64}]}

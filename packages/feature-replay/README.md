@@ -34,6 +34,7 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - The ruler tells the driver how far the song is scrolled and zoomed. It is drawn on a canvas, so the page listens to what is written there.
 - Events made by a script do not move the focus or trigger the clipboard. `page/input.ts` adds what a browser would do.
 - Builds, worktrees, and drafts live in `.replay` in the repository root, which git ignores. Replays have no network access except to the Firebase emulators on this machine.
+- One driver covers all versions so far. The store version does not mark what is selected in its markup, so `page/markers.ts` adds the marks newer versions have.
 - Every replay that uses the cloud has a Firebase project of its own, so replays do not see each other's songs. `targets.ts` puts its name into the served scripts.
 - While somebody is signed in, the song is read through Export MIDI, because Save would write to the cloud. The file is refused afterwards, so that the app does not take the song for saved.
 - The CLI runs TypeScript directly with Node.js, so the sources use only erasable syntax and import with the `.ts` extension.
@@ -41,7 +42,7 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 
 ## Limitations
 
-- One driver covers `main` and `remove-root-store`. The store release needs its own, since its keys are lower.
+- The store version is replayed as a web page. What differs in the desktop app, such as its menus and files, is not covered by that.
 - The app has no labels for assistive technology, so icons are recognized by their shape. A new icon needs a new entry in `page/screen.ts`.
 - The sound itself, WebGL drawing, and everything that needs the network are not covered.
 - Operating systems and other browsers are not covered.

@@ -120,6 +120,7 @@ pnpm --dir packages/feature-replay exec playwright install chromium   # first ti
 git fetch origin
 pnpm replay build main                # the baseline
 pnpm replay build remove-root-store   # the version to compare
+pnpm replay build store               # what is in the stores as 0.4.0
 pnpm replay check                     # replay every log on both and compare
 pnpm replay status                    # write the result to status.md
 ```

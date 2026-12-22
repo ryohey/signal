@@ -10,6 +10,9 @@ export const BASELINE = "main"
 const TARGET_REFS: Record<string, string> = {
   main: "origin/main",
   "remove-root-store": "origin/remove-root-store",
+  // What the packages of 0.4.0 in the stores contain. Their version was raised
+  // later, but the renderer was not built again.
+  store: "e70a665d",
 }
 
 export type Target = { name: string; commit: string; dist: string }
@@ -85,8 +88,14 @@ export const buildTarget = (
     git(root, "worktree", "prune")
     git(root, "worktree", "add", "--detach", worktree, commit)
   }
-  run(worktree, "pnpm", "install", "--frozen-lockfile")
-  run(worktree, "pnpm", "exec", "turbo", "build", "--ui=stream")
+  if (fs.existsSync(path.join(worktree, "pnpm-lock.yaml"))) {
+    run(worktree, "pnpm", "install", "--frozen-lockfile")
+    run(worktree, "pnpm", "exec", "turbo", "build", "--ui=stream")
+  } else {
+    // versions from before the move to pnpm
+    run(worktree, "npm", "ci")
+    run(worktree, "npx", "turbo", "build", "--ui=stream")
+  }
 
   const dir = targetDir(workDir, name)
   fs.rmSync(dir, { recursive: true, force: true })

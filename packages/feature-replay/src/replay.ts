@@ -309,6 +309,12 @@ class Replayer {
     )
     await this.page.evaluate(() => window.__clock.takeOver())
     await this.waitForScreen()
+    // the store version complains that it cannot load a SoundFont
+    const dialog = await this.page.evaluate(() => window.__screen.readDialog())
+    if (dialog !== null) {
+      await this.perform({ do: "click", on: "text", at: { name: "Close" } })
+      await this.advance(FRAMES)
+    }
   }
 
   // The shortcut for saving writes to the cloud while somebody is signed in.
