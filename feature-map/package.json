@@ -1,0 +1,25 @@
+{
+  "name": "@signal-app/feature-map",
+  "version": "0.1.0",
+  "description": "What the app can do, in words, operation logs, and fast tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "biome lint .",
+    "typecheck": "tsc --noEmit",
+    "lint:fix": "biome check . --write",
+    "format": "biome format . --write"
+  },
+  "devDependencies": {
+    "@signal-app/arrange-editor": "workspace:*",
+    "@signal-app/core": "workspace:*",
+    "@signal-app/feature-replay": "workspace:*",
+    "@signal-app/pianoroll-editor": "workspace:*",
+    "@signal-app/tempo-editor": "workspace:*",
+    "@types/node": "catalog:",
+    "midifile-ts": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

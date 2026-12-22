@@ -1,0 +1,5 @@
+{"do":"open","song":"one-track"}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"pianoRoll","from":{"tick":480,"pitch":66},"to":{"tick":2880,"pitch":58}}
+{"do":"drag","on":"pianoRoll.note","from":{"tick":1920,"pitch":64,"part":"center"},"to":{"tick":240}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480}]}

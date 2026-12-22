@@ -1,0 +1,3 @@
+{"do":"open","song":"tempo-changes"}
+{"do":"input","on":"transport.tempo","value":95}
+{"see":"song.tempo","is":[{"tick":0,"bpm":95},{"tick":1920,"bpm":160}]}

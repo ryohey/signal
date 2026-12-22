@@ -14,6 +14,7 @@
     "format:check": "turbo format:check",
     "check": "turbo check",
     "typecheck": "turbo typecheck",
+    "replay": "node packages/feature-replay/src/cli.ts",
     "firebase": "npm --prefix functions run build && firebase emulators:start",
     "firebase:deploy": "firebase deploy",
     "dev:electron": "concurrently \"pnpm --dir app dev\" \"npm run dev --prefix electron\"",
