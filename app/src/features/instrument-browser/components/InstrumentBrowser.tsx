@@ -54,6 +54,23 @@ const Header = styled.div`
   margin-bottom: 0.5rem;
 `
 
+const TextButton = styled(Button)`
+  height: auto;
+  padding: 0;
+  color: var(--color-text-secondary);
+
+  &:hover,
+  &:active {
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--color-text);
+    outline-offset: 0.2rem;
+  }
+`
+
 const Footer = styled.div`
   margin-top: 1rem;
 `
@@ -116,11 +133,6 @@ const InstrumentBrowserContent: FC<
     deleteTargetEvent,
   } = useInstrumentBrowser(trackId, targetEvent)
   const [showBank, setShowBank] = useShowBank()
-
-  const handleChangeShowBank = useCallback(
-    (state: CheckedState) => setShowBank(state === true),
-    [setShowBank],
-  )
 
   const handleChangeRhythmTrack = useCallback(
     (state: CheckedState) => changeRhythmTrack(state === true),
@@ -211,13 +223,11 @@ const InstrumentBrowserContent: FC<
               <Label>
                 <Localized name="instruments" />
               </Label>
-              <Checkbox
-                checked={showBank}
-                onCheckedChange={handleChangeShowBank}
-                label={<Localized name="show-bank-msb" />}
-                // Keeps it apart from the bank list's header next to it
-                style={{ marginRight: showBank ? "1rem" : 0 }}
-              />
+              {!showBank && (
+                <TextButton type="button" onClick={() => setShowBank(true)}>
+                  <Localized name="show-bank-msb" />
+                </TextButton>
+              )}
             </Header>
             <SelectBox
               items={instrumentOptions}
@@ -231,6 +241,9 @@ const InstrumentBrowserContent: FC<
                 <Label>
                   <Localized name="bank-msb" />
                 </Label>
+                <TextButton type="button" onClick={() => setShowBank(false)}>
+                  <Localized name="hide" />
+                </TextButton>
               </Header>
               <SelectBox
                 items={bankMSBOptions}
