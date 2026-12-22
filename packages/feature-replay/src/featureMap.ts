@@ -71,7 +71,11 @@ const sectionOf = (markdown: string, heading: string) => {
 const bulletsOf = (section: string) =>
   section.split("\n").filter((line) => line.startsWith("- "))
 
-const lintFeature = (mapDir: string, id: string): string[] => {
+const lintFeature = (
+  mapDir: string,
+  id: string,
+  logs: readonly string[],
+): string[] => {
   const problems: string[] = []
   const file = path.join(mapDir, id, "feature.md")
   if (!FEATURE_ID.test(id)) {
@@ -87,7 +91,6 @@ const lintFeature = (mapDir: string, id: string): string[] => {
     }
   }
 
-  const logs = listCases(mapDir, [id]).map((c) => parseCaseId(c).name)
   for (const bullet of bulletsOf(sectionOf(markdown, "## Ways in"))) {
     if (
       !bullet.includes("[unrecorded") &&
@@ -148,17 +151,20 @@ export const lintFeatureMap = (mapDir: string): string[] => {
     fs.readFileSync(path.join(mapDir, "README.md"), "utf8"),
   )
   const cases = listCases(mapDir)
-  const withLogs = new Set(cases.map((id) => parseCaseId(id).feature))
+  const withLogs = new Map<string, string[]>()
+  for (const { feature, name } of cases.map(parseCaseId)) {
+    withLogs.set(feature, [...(withLogs.get(feature) ?? []), name])
+  }
 
   return [
     ...indexed
       .filter((id, i) => indexed.indexOf(id) !== i)
       .map((id) => `README.md: ${id} is listed twice`),
-    ...[...withLogs]
+    ...[...withLogs.keys()]
       .filter((id) => !indexed.includes(id))
       .map((id) => `README.md: ${id} is not listed`),
     // features may be listed before anyone has explored them
-    ...[...withLogs].flatMap((id) => lintFeature(mapDir, id)),
+    ...[...withLogs].flatMap(([id, logs]) => lintFeature(mapDir, id, logs)),
     ...cases.flatMap((id) => lintCase(mapDir, id)),
   ]
 }
