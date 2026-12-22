@@ -11,6 +11,7 @@ import { useRootView } from "../../../hooks/useRootView"
 import { Localized } from "../../../localize/useLocalization"
 import { MIDIDeviceView } from "../../midi-device/components/MIDIDeviceView"
 import { SoundFontSettingsView } from "../../soundfont/components/SoundFontSettingView"
+import { EffectsSettingsView } from "../../synthesizer/components/EffectsSettingsView"
 import { GeneralSettingsView } from "./GeneralSettingsView"
 import { SettingNavigation, type SettingRoute } from "./SettingNavigation"
 
@@ -22,6 +23,8 @@ const RouteContent: FC<{ route: SettingRoute }> = ({ route }) => {
       return <MIDIDeviceView />
     case "soundfont":
       return <SoundFontSettingsView />
+    case "effects":
+      return <EffectsSettingsView />
   }
 }
 const Content = styled.div`
