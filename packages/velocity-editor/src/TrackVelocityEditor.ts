@@ -27,8 +27,24 @@ export class TrackVelocityEditor {
   observeItems = (listener: () => void): Unsubscribe =>
     this.track.subscribeEventsChanged(isNoteEvent, listener)
 
+  getVelocities = (
+    noteIds: readonly number[],
+  ): readonly Pick<VelocityItem, "id" | "velocity">[] => {
+    const ids = new Set(noteIds)
+    return this.track.events
+      .filter(isNoteEvent)
+      .filter((e) => ids.has(e.id))
+      .map((e) => ({ id: e.id, velocity: e.velocity }))
+  }
+
   setVelocity = (noteIds: readonly number[], velocity: number): void => {
     this.track.updateEvents(noteIds.map((id) => ({ id, velocity })))
+  }
+
+  setVelocities = (
+    items: readonly Pick<VelocityItem, "id" | "velocity">[],
+  ): void => {
+    this.track.updateEvents(items)
   }
 
   updateVelocityInRange = (

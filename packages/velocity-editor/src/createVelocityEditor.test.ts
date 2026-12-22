@@ -91,6 +91,45 @@ describe("createVelocityEditor", () => {
     ])
   })
 
+  it("getVelocities and setVelocities read and write per-note velocities", () => {
+    const track = newTrack()
+    const [first, second] = track.addEvents<NoteEvent>([
+      {
+        type: "channel",
+        subtype: "note",
+        tick: 10,
+        duration: 10,
+        noteNumber: 60,
+        velocity: 80,
+      },
+      {
+        type: "channel",
+        subtype: "note",
+        tick: 20,
+        duration: 10,
+        noteNumber: 62,
+        velocity: 90,
+      },
+    ])
+
+    const editor = createVelocityEditor(track)
+
+    expect(editor.getVelocities([first.id, second.id])).toEqual([
+      { id: first.id, velocity: 80 },
+      { id: second.id, velocity: 90 },
+    ])
+
+    editor.setVelocities([
+      { id: first.id, velocity: 70 },
+      { id: second.id, velocity: 100 },
+    ])
+
+    expect(editor.getNotesInRange([0, 100])).toMatchObject([
+      { velocity: 70 },
+      { velocity: 100 },
+    ])
+  })
+
   it("updateVelocityInRange interpolates velocity across the tick range", () => {
     const track = newTrack()
     const [note] = track.addEvents<NoteEvent>([
