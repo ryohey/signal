@@ -94,6 +94,13 @@ export class SoundFont {
   }
 
   /**
+   * The name stored in the SoundFont file itself, not the file name.
+   */
+  get name(): string {
+    return this.parsed.soundBankInfo.name
+  }
+
+  /**
    * The patches that can be picked for a melodic track.
    */
   public readonly melodicPatches: PatchTree
@@ -129,6 +136,27 @@ export class SoundFont {
         DEFAULT_SYNTH_MODE,
         isDrum,
       ),
+    )
+  }
+
+  /**
+   * Whether the SoundFont has the sound a patch asks for. When it does not, the
+   * synth plays another preset (see `selectPreset`).
+   *
+   * A bank LSB the SoundFont lacks does not count as missing: GS files use it
+   * to pick a Sound Canvas map, and the same variation still plays. The bank of
+   * a drum kit does not count either, since the synth picks kits by program.
+   */
+  public hasPreset(
+    patch: Pick<SoundFontPreset, "programNumber" | "bankMSB" | "bankLSB">,
+    isDrum: boolean,
+  ) {
+    const played = this.selectPreset(patch, isDrum)
+    return (
+      played !== undefined &&
+      played.isDrum === isDrum &&
+      played.programNumber === patch.programNumber &&
+      (isDrum || played.bankMSB === patch.bankMSB)
     )
   }
 

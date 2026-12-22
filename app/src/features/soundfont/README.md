@@ -19,3 +19,4 @@ Choose and manage SoundFonts for playback.
 
 - Available sources differ between web and desktop.
 - The selection persists across sessions.
+- `presetNames` holds localized preset names, one JSON file per SoundFont. A file applies to a SoundFont with the same `soundFontName`, which is the name stored inside the SoundFont (INAM), so it also works for a copy the user adds. To support another SoundFont, add a file and list it in `presetNames/index.ts`. Presets without an entry show the name in the SoundFont.

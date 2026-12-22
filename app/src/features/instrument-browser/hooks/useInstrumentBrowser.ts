@@ -13,19 +13,30 @@ import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useSong } from "../../../hooks/useSong"
 import { usePatchAt, useTrack } from "../../../hooks/useTrack"
-import { getCategoryIndex } from "../../../midi/GM"
+import { drumKitProgramNumbers, getCategoryIndex } from "../../../midi/GM"
 import { useLoadedSoundFont } from "../../soundfont/hooks/useSoundFont"
 import { useInsertTrackInstrument } from "./useInsertTrackInstrument"
 import { useSetTrackInstrument } from "./useSetTrackInstrument"
 
 const defaultPatch: Patch = { programNumber: 0, bankMSB: 0, bankLSB: 0 }
 
-const bank0Only = (programNumbers: number[]) =>
-  new Map(programNumbers.map((p) => [p, new Map([[0, [0]]])]))
+const gmProgramNumbers = range(0, 128)
 
-// Used until a SoundFont is loaded, or when it has no presets of the kind
-const gmPatches = bank0Only(range(0, 128))
-const gsDrumKitPatches = bank0Only([0, 8, 16, 24, 25, 32, 40, 48, 56])
+// Adds the standard instruments, which can be picked even when the SoundFont
+// lacks them, since the song may play on another SoundFont or MIDI device
+const withBank0 = (
+  patches: PatchTree | undefined,
+  programNumbers: readonly number[],
+): PatchTree => {
+  const result = new Map(patches)
+  for (const p of programNumbers) {
+    const banks = patches?.get(p)
+    if (!banks?.has(0)) {
+      result.set(p, new Map([[0, [0]], ...(banks ?? [])]))
+    }
+  }
+  return result
+}
 
 const getBankMSBs = (patches: PatchTree, programNumber: number) => [
   ...(patches.get(programNumber)?.keys() ?? []),
@@ -71,15 +82,13 @@ export function useInstrumentBrowser(
   const [initialIsRhythmTrack] = useState(isRhythmTrack)
   const [patch, setPatch] = useState(initialPatch)
 
-  const patches = useMemo(() => {
-    const fromSoundFont = isRhythmTrack
-      ? soundFont?.drumPatches
-      : soundFont?.melodicPatches
-    if (fromSoundFont !== undefined && fromSoundFont.size > 0) {
-      return fromSoundFont
-    }
-    return isRhythmTrack ? gsDrumKitPatches : gmPatches
-  }, [soundFont, isRhythmTrack])
+  const patches = useMemo(
+    () =>
+      isRhythmTrack
+        ? withBank0(soundFont?.drumPatches, drumKitProgramNumbers)
+        : withBank0(soundFont?.melodicPatches, gmProgramNumbers),
+    [soundFont, isRhythmTrack],
+  )
 
   // The program the browser opened with is listed even when the SoundFont
   // lacks it, so the list never opens empty with nothing selected

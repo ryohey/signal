@@ -1,7 +1,15 @@
 import { type FC, useMemo } from "react"
-import { Localized } from "../../../localize/useLocalization"
-import { categoryEmojis, getCategoryIndex } from "../../../midi/GM"
+import {
+  Localized,
+  useCurrentLanguage,
+} from "../../../localize/useLocalization"
+import {
+  categoryEmojis,
+  drumKitProgramNumbers,
+  getCategoryIndex,
+} from "../../../midi/GM"
 import { useLoadedSoundFont } from "../../soundfont/hooks/useSoundFont"
+import { getPresetName } from "../../soundfont/presetNames"
 
 const NormalInstrumentName: FC<{ programNumber: number | undefined }> = ({
   programNumber,
@@ -295,7 +303,8 @@ const RhythmInstrumentName: FC<{ programNumber: number | undefined }> = ({
 }
 
 // Shows the name of the preset the loaded SoundFont plays for this patch.
-// The General MIDI names are only a fallback until a SoundFont is loaded.
+// The General MIDI name is used until a SoundFont is loaded, and for a patch
+// the SoundFont lacks, so the name stays the one the song asks for.
 export const InstrumentName: FC<{
   isRhythmTrack: boolean
   programNumber: number
@@ -303,16 +312,23 @@ export const InstrumentName: FC<{
   bankLSB?: number
 }> = ({ isRhythmTrack, programNumber, bankMSB = 0, bankLSB = 0 }) => {
   const soundFont = useLoadedSoundFont()
-  const preset = useMemo(
-    () =>
-      soundFont?.selectPreset(
-        { programNumber, bankMSB, bankLSB },
-        isRhythmTrack,
-      ),
-    [soundFont, programNumber, bankMSB, bankLSB, isRhythmTrack],
-  )
-  if (preset !== undefined) {
-    return preset.name
+  const language = useCurrentLanguage()
+  const presetName = useMemo(() => {
+    const patch = { programNumber, bankMSB, bankLSB }
+    const hasGMName =
+      !isRhythmTrack || drumKitProgramNumbers.includes(programNumber)
+    if (
+      soundFont === null ||
+      (hasGMName && !soundFont.hasPreset(patch, isRhythmTrack))
+    ) {
+      return undefined
+    }
+    const preset = soundFont.selectPreset(patch, isRhythmTrack)
+    return preset && getPresetName(soundFont.name, preset, language)
+  }, [soundFont, language, programNumber, bankMSB, bankLSB, isRhythmTrack])
+
+  if (presetName !== undefined) {
+    return presetName
   }
   if (isRhythmTrack) {
     return <RhythmInstrumentName programNumber={programNumber} />

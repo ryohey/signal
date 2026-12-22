@@ -16,9 +16,9 @@ import {
 import type { ProgramChangeEvent } from "midifile-ts"
 import React, { type FC, useCallback } from "react"
 import { Localized } from "../../../localize/useLocalization"
-import { InstrumentName } from "../../track-list/components/InstrumentName"
 import { useInstrumentBrowser } from "../hooks/useInstrumentBrowser"
 import { DrumKitCategoryName, FancyCategoryName } from "./CategoryName"
+import { InstrumentLabel } from "./InstrumentLabel"
 import { SelectBox } from "./SelectBox"
 
 const Finder = styled.div`
@@ -32,7 +32,7 @@ const Left = styled.div`
 `
 
 const Right = styled.div`
-  width: 16rem;
+  width: 18.5rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -43,12 +43,6 @@ const Bank = styled.div`
   display: flex;
   flex-direction: column;
   overflow: hidden;
-`
-
-const BankNumber = styled.span`
-  display: inline-block;
-  min-width: 2rem;
-  color: var(--color-text-secondary);
 `
 
 const Footer = styled.div`
@@ -130,8 +124,8 @@ const InstrumentBrowserContent: FC<
   const instrumentOptions = categoryInstruments.map((p) => ({
     value: p,
     label: (
-      <InstrumentName
-        {...(p === patch.programNumber ? patch : choosePatch(p))}
+      <InstrumentLabel
+        patch={p === patch.programNumber ? patch : choosePatch(p)}
         isRhythmTrack={isRhythmTrack}
       />
     ),
@@ -140,30 +134,26 @@ const InstrumentBrowserContent: FC<
   const bankMSBOptions = bankMSBs.map((bankMSB) => ({
     value: bankMSB,
     label: (
-      <>
-        <BankNumber>{bankMSB}</BankNumber>
-        <InstrumentName
-          {...(bankMSB === patch.bankMSB
+      <InstrumentLabel
+        patch={
+          bankMSB === patch.bankMSB
             ? patch
-            : choosePatch(patch.programNumber, bankMSB))}
-          isRhythmTrack={isRhythmTrack}
-        />
-      </>
+            : choosePatch(patch.programNumber, bankMSB)
+        }
+        isRhythmTrack={isRhythmTrack}
+        bankNumber={bankMSB}
+      />
     ),
   }))
 
   const bankLSBOptions = bankLSBs.map((bankLSB) => ({
     value: bankLSB,
     label: (
-      <>
-        <BankNumber>{bankLSB}</BankNumber>
-        <InstrumentName
-          programNumber={patch.programNumber}
-          bankMSB={patch.bankMSB}
-          bankLSB={bankLSB}
-          isRhythmTrack={isRhythmTrack}
-        />
-      </>
+      <InstrumentLabel
+        patch={{ ...patch, bankLSB }}
+        isRhythmTrack={isRhythmTrack}
+        bankNumber={bankLSB}
+      />
     ),
   }))
 
