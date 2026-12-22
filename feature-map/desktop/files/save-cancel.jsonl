@@ -1,0 +1,14 @@
+{"do":"open","song":"one-track","keepUnsaved":true,"with":["desktop"]}
+{"do":"desktopMenu","name":"New"}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"cancelFileDialog"}
+{"do":"desktopMenu","name":"Save"}
+{"see":"files","is":[]}
+{"do":"cancelFileDialog"}
+{"do":"desktopMenu","name":"Save As"}
+{"see":"files","is":[]}
+{"see":"messages","is":[]}
+{"do":"answer","with":"cancel"}
+{"do":"closeWindow"}
+{"see":"messages","is":["Your edits have not been saved. Be sure to download it before exiting. Do you really want to close it?"]}
+{"see":"window","is":"open"}

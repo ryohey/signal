@@ -28,11 +28,14 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - A driver only converts. It does not retry or correct, because that would hide faults of the app.
 - The song is checked after every step, not only where a log has a `see` step. That is how `check` finds differences nobody thought of.
 - `save` replays a draft three times, then once more without each of its operations. An operation nobody would miss is reported.
-- Events are dispatched inside the page and WebGL draw calls are skipped, which keeps a replay well below a second. `look` draws normally.
+- Events are dispatched inside the page and WebGL draw calls are skipped, which keeps a replay well below a second. `look` and logs that check a color draw normally.
 - The page has a clock of its own that only moves when a step says so (`page/clock.ts`). That makes playback fast and gives the same result every time.
 - Playing is observed through a MIDI output, which is an official interface of the browser, so it does not depend on the synthesizer of a version.
 - The ruler tells the driver how far the song is scrolled and zoomed. It is drawn on a canvas, so the page listens to what is written there.
 - Events made by a script do not move the focus or trigger the clipboard. `page/input.ts` adds what a browser would do.
+- `page/desktop.ts` stands in for the main process of the desktop app, and `page/bluetooth.ts` for a Bluetooth keyboard. Logs ask for them, because they change what the app shows.
+- Exports run in real time and are checked by their length and level, not sample by sample.
+- A log that checks a color is the only one that draws. The color of a single pixel is read, with a small tolerance, so that a different layout does not matter.
 - Builds, worktrees, and drafts live in `.replay` in the repository root, which git ignores. Replays have no network access except to the Firebase emulators on this machine.
 - One driver covers all versions so far. The store version does not mark what is selected in its markup, so `page/markers.ts` adds the marks newer versions have.
 - Every replay that uses the cloud has a Firebase project of its own, so replays do not see each other's songs. `targets.ts` puts its name into the served scripts.
@@ -42,7 +45,7 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 
 ## Limitations
 
-- The store version is replayed as a web page. What differs in the desktop app, such as its menus and files, is not covered by that.
+- Only the page of the desktop app is replayed. Its main process, in `electron/`, is not covered.
 - The app has no labels for assistive technology, so icons are recognized by their shape. A new icon needs a new entry in `page/screen.ts`.
-- The sound itself, WebGL drawing, and everything that needs the network are not covered.
+- What is heard during playback, the picture as a whole, and everything that needs the network are not covered.
 - Operating systems and other browsers are not covered.

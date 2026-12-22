@@ -2,6 +2,8 @@ export type PageCloud = {
   // who signs in at the next sign-in window. Without a name the window is
   // closed.
   chooseAccount: (name: string) => void
+  // the same for the desktop app, which signs in with this token
+  signInFromDesktop: () => string | null
   withoutIds: (text: string) => string
   // the addresses of new windows since the last call
   takeOpenedPages: () => string[]
@@ -144,23 +146,25 @@ export const installCloud = () => {
     },
   })
 
-  const createAnswer = (name: string, providerId: string) => {
+  const createToken = (name: string) => {
     // Replays run at the same time, so the same name must not be the same
     // person in all of them. It is within one replay.
     const key = "replay-person"
     const person = localStorage.getItem(key) ?? crypto.randomUUID()
     localStorage.setItem(key, person)
     const id = `${name.toLowerCase().replace(/\W+/g, "-")}-${person}`
-    const identity = {
+    return JSON.stringify({
       sub: id,
       name,
       email: `${id}@example.com`,
       email_verified: true,
-    }
-    return new URLSearchParams({
-      id_token: JSON.stringify(identity),
-      providerId,
-    }).toString()
+    })
+  }
+
+  const takeAccount = () => {
+    const name = account
+    account = null
+    return name
   }
 
   // the IDs and the port are different in every replay
@@ -194,8 +198,7 @@ export const installCloud = () => {
     popup.close = () => {
       popup.closed = true
     }
-    const name = account
-    account = null
+    const name = takeAccount()
     setTimeout(() => {
       if (name !== null) {
         notify({
@@ -204,10 +207,10 @@ export const installCloud = () => {
             type: url.searchParams.get("authType"),
             eventId: url.searchParams.get("eventId"),
             urlResponse: "http://localhost",
-            postBody: createAnswer(
-              name,
-              url.searchParams.get("providerId") ?? "",
-            ),
+            postBody: new URLSearchParams({
+              id_token: createToken(name),
+              providerId: url.searchParams.get("providerId") ?? "",
+            }).toString(),
             sessionId: "replay",
             tenantId: null,
             error: null,
@@ -221,6 +224,10 @@ export const installCloud = () => {
 
   window.__cloud = {
     withoutIds,
+    signInFromDesktop: () => {
+      const name = takeAccount()
+      return name === null ? null : createToken(name)
+    },
     chooseAccount: (name) => {
       account = name
     },

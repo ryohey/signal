@@ -76,6 +76,7 @@ export const WIDGETS = [
   "scrollbar.vertical.zoomOut",
   "scrollbar.vertical.resetZoom",
   "dialog.dropdown",
+  "settings.bluetooth",
   "community.songPlay",
   "community.play",
   "community.previous",
@@ -112,6 +113,7 @@ const elementSchema = z.discriminatedUnion("on", [
   place("field", field),
   place("eventList", cell),
   place("cloudFile.menu", named),
+  place("settings.remove", named),
   place("shareButton", z.strictObject({ service: z.enum(SHARE_SERVICES) })),
   place("colorPicker", z.strictObject({ index: z.int().min(1) })),
 ])
@@ -240,13 +242,56 @@ export type ClickStep = (PointTarget | ElementTarget) & {
   hold?: ("Shift" | "Mod" | "Alt")[] | undefined
 }
 
+// These cost time or change what the app shows, so logs have to ask for them:
+// the sounds the app comes with, a Bluetooth keyboard, the desktop app
+export const EXTRAS = ["soundFont", "bluetooth", "desktop"] as const
+export type Extra = (typeof EXTRAS)[number]
+
+export const DESKTOP_MENU = [
+  "New",
+  "Open",
+  "Save",
+  "Save As",
+  "Rename",
+  "Import",
+  "Export WAV",
+  "Export MP3",
+  "Settings",
+  "Undo",
+  "Redo",
+  "Cut",
+  "Copy",
+  "Paste",
+  "Duplicate",
+  "Delete",
+  "Select All",
+  "Select Next Note",
+  "Select Previous Note",
+  "Octave Up",
+  "Octave Down",
+  "Transpose",
+  "Quantize",
+  "Velocity",
+  "Help",
+] as const
+export type DesktopMenuItem = (typeof DESKTOP_MENU)[number]
+
 const simpleSchemas = [
   z.strictObject({
     do: z.literal("open"),
     song: z.string(),
     // do not save the song after every step, only when it is checked
     keepUnsaved: z.literal(true).optional(),
+    // what else there is besides the page, see EXTRAS
+    with: z.array(z.enum(EXTRAS)).min(1).optional(),
   }),
+  // an item of the menu bar of the desktop app
+  z.strictObject({ do: z.literal("desktopMenu"), name: z.enum(DESKTOP_MENU) }),
+  // a double click on the file in the file manager
+  z.strictObject({ do: z.literal("openFromDesktop"), song: z.string() }),
+  z.strictObject({ do: z.literal("closeWindow") }),
+  // the SoundFont that the next file dialog returns
+  z.strictObject({ do: z.literal("chooseSoundFont"), name: z.string().min(1) }),
   z.strictObject({
     do: z.literal("screen"),
     name: z.enum(["pianoRoll", "arrange", "tempo"]),
@@ -284,6 +329,7 @@ const simpleSchemas = [
     velocity: z.int().min(1).max(127).default(100),
     channel: z.int().min(1).max(16).default(1),
     seconds: z.number().positive().max(10),
+    on: z.literal("bluetooth").optional(),
   }),
 ] as const
 
@@ -402,6 +448,23 @@ const seeSchemas = [
   z.strictObject({ see: z.literal("copied"), is: z.string() }),
   // names in the dialog of cloud files, from top to bottom
   z.strictObject({ see: z.literal("cloudFiles"), is: z.array(z.string()) }),
+  z.strictObject({
+    see: z.literal("window"),
+    is: z.enum(["open", "closed"]),
+  }),
+  // the last file with sound that was exported
+  z.strictObject({
+    see: z.literal("exportedSound"),
+    is: z.strictObject({
+      name: z.string(),
+      seconds: z.number(),
+      sampleRate: z.int(),
+      channels: z.int(),
+      // the average, in decibels below the maximum. Null for silence
+      level: z.number().nullable(),
+    }),
+    within,
+  }),
   // files written since the last such check
   z.strictObject({
     see: z.literal("files"),
@@ -414,6 +477,10 @@ const seeSchemas = [
   }),
 ] as const
 
+const seeColorSchemas = [...pointSchema.options, ...elementSchema.options].map(
+  ({ shape }) =>
+    z.strictObject({ see: z.literal("color"), ...shape, is: z.string() }),
+)
 const seeValueSchemas = elementSchema.options.map(({ shape }) =>
   z.strictObject({ see: z.literal("value"), ...shape, is: shownValue }),
 )
@@ -422,14 +489,34 @@ export type SeeValueStep = ElementTarget & {
   is: string | number | boolean | null
 }
 
-export type SeeStep = z.infer<(typeof seeSchemas)[number]> | SeeValueStep
+export type SeeColorStep = (PointTarget | ElementTarget) & {
+  see: "color"
+  is: string
+}
+
+export type SeeStep =
+  | z.infer<(typeof seeSchemas)[number]>
+  | SeeValueStep
+  | SeeColorStep
 export type SeeKind = SeeStep["see"]
 export type Step = DoStep | SeeStep
 
 export const SEE_KINDS: readonly string[] = [
   ...seeSchemas.map((s) => s.shape.see.value),
   "value",
+  "color",
 ]
+
+export const extrasOf = (steps: readonly Step[]): readonly Extra[] => {
+  const [first] = steps
+  return first !== undefined && "do" in first && first.do === "open"
+    ? (first.with ?? [])
+    : []
+}
+
+// Pictures take time, so nothing is drawn unless a log looks at it.
+export const needsDrawing = (steps: readonly Step[]): boolean =>
+  steps.some((s) => "see" in s && s.see === "color")
 
 // These steps only work while the Firebase emulators are running.
 export const needsCloud = (steps: readonly Step[]): boolean =>
@@ -470,6 +557,9 @@ const schemaFor = (step: AnyStep): z.ZodType => {
       return ofPlace<(typeof wheelSchemas)[number]>(wheelSchemas, step.on)
     case "input":
       return ofPlace<(typeof inputSchemas)[number]>(inputSchemas, step.on)
+  }
+  if (step.see === "color") {
+    return ofPlace<(typeof seeColorSchemas)[number]>(seeColorSchemas, step.on)
   }
   if (step.see === "value") {
     return ofPlace(seeValueSchemas, step.on)

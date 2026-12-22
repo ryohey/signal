@@ -1,0 +1,14 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"desktopMenu","name":"Settings"}
+{"see":"dialog","is":"Settings"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"desktopMenu","name":"Help"}
+{"see":"dialog","is":"Help"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"screen","name":"arrange"}
+{"do":"desktopMenu","name":"Settings"}
+{"see":"dialog","is":"Settings"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"screen","name":"tempo"}
+{"do":"desktopMenu","name":"Help"}
+{"see":"dialog","is":"Help"}

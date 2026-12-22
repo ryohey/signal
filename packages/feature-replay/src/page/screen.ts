@@ -50,6 +50,7 @@ export const installScreen = () => {
     volumeOff: "M12,4L9.91,6.09",
     volumeHigh: "M14,3.23V5.29",
     layers: "M12,16L19.36,10.27",
+    bluetooth: "M14.88,16.29",
     dots: "M16,12A2,2",
     plus: "M19,13H13V19",
     minus: "M19,13H5V11",
@@ -280,6 +281,8 @@ export const installScreen = () => {
         const popup = document.querySelector(".button-up")?.parentElement
         return popup?.querySelector(`.button-${name}`)
       }
+      case "settings":
+        return buttonWith([name], topDialog(), on)
       case "control":
         switch (name) {
           case "pencil":
@@ -398,6 +401,13 @@ export const installScreen = () => {
             ?.parentElement
           return iconsIn("dots", row ?? document)[0]?.parentElement
         }
+        case "settings.remove": {
+          let row = findText(query.at.name, query.at.index).parentElement
+          while (row !== null && row.querySelector("button svg") === null) {
+            row = row.parentElement
+          }
+          return row?.querySelector("button svg")?.closest("button")
+        }
         case "shareButton":
           return document
             .querySelector(
@@ -405,8 +415,11 @@ export const installScreen = () => {
             )
             ?.closest("button")
         case "colorPicker":
-          return [...(topDialog()?.querySelectorAll("[style]") ?? [])].filter(
-            (e) => (e as HTMLElement).style.backgroundColor !== "",
+          return [...(topDialog()?.querySelectorAll("*") ?? [])].filter(
+            (e) =>
+              e.childNodes.length === 0 &&
+              !(e instanceof SVGElement) &&
+              getComputedStyle(e).backgroundColor !== "rgba(0, 0, 0, 0)",
           )[query.at.index - 1]
         default:
           return "at" in query
@@ -616,9 +629,11 @@ export const installScreen = () => {
       if (dialog === null) {
         return null
       }
-      const title = document.getElementById(
-        dialog.getAttribute("aria-labelledby") ?? "",
-      )
+      // the store version does not connect a dialog with its title
+      const [first] = dialog.children
+      const title =
+        document.getElementById(dialog.getAttribute("aria-labelledby") ?? "") ??
+        (first?.childElementCount === 0 ? first : null)
       return normalize(title?.textContent ?? "")
     },
     readMenu: () =>

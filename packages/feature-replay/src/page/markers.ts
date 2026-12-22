@@ -1,49 +1,51 @@
 type Fiber = {
   type: unknown
   memoizedProps: Record<string, unknown> | null
-  return: Fiber | null
+  stateNode: unknown
+  child: Fiber | null
+  sibling: Fiber | null
 }
 
 // Newer versions of the app mark what is selected or switched on with
-// `data-selected` and `data-active`. The versions in the stores only change
-// the colors, so this adds the same attributes from the props the component of
-// an element was given. Versions with attributes of their own are left alone.
+// `data-selected` and the like. The version in the stores only changes
+// the colors, so this adds the same attributes from the props of its styled
+// components. Versions with attributes of their own are left alone.
 //
 // Runs inside the page, see runtime.ts. Goes after installScreen.
 export const installMarkers = () => {
   let isNeeded: boolean | null = null
 
-  const PROPS: [prop: string, attribute: string][] = [
+  const ATTRIBUTES: [prop: string, attribute: string][] = [
     ["selected", "data-selected"],
     ["isSelected", "data-selected"],
     ["active", "data-active"],
+    ["disabled", "data-disabled"],
   ]
 
-  const fiberOf = (element: Element): Fiber | null => {
-    const key = Object.keys(element).find((k) => k.startsWith("__reactFiber$"))
-    return key === undefined
-      ? null
-      : (element as unknown as Record<string, Fiber>)[key]
+  const isStyled = ({ type }: Fiber) =>
+    typeof type === "object" && type !== null && "__emotion_styles" in type
+
+  // the element a styled component stands for, which comes after a helper
+  const elementOf = (fiber: Fiber): Element | null => {
+    for (let child = fiber.child; child !== null; child = child.sibling) {
+      const element =
+        child.stateNode instanceof Element ? child.stateNode : elementOf(child)
+      if (element !== null) {
+        return element
+      }
+    }
+    return null
   }
 
-  // Styled components sit directly around the element they style.
-  const mark = (element: Element) => {
-    for (
-      let fiber = fiberOf(element)?.return;
-      fiber && typeof fiber.type !== "string";
-      fiber = fiber.return
-    ) {
-      const isStyled =
-        typeof fiber.type === "object" &&
-        fiber.type !== null &&
-        "__emotion_styles" in fiber.type
-      for (const [prop, attribute] of PROPS) {
-        const props = fiber.memoizedProps
-        if (isStyled && props !== null && prop in props) {
-          element.setAttribute(attribute, String(props[prop] === true))
-          return
-        }
-      }
+  const mark = (fiber: Fiber) => {
+    const props = fiber.memoizedProps
+    if (props === null || !isStyled(fiber)) {
+      return
+    }
+    const found = ATTRIBUTES.find(([prop]) => prop in props)
+    if (found !== undefined) {
+      const [prop, attribute] = found
+      elementOf(fiber)?.setAttribute(attribute, String(props[prop] === true))
     }
   }
 
@@ -52,8 +54,27 @@ export const installMarkers = () => {
       return
     }
     isNeeded ??= document.querySelector("[data-selected]") === null
-    if (isNeeded) {
-      document.querySelectorAll("body *").forEach(mark)
+    if (!isNeeded) {
+      return
+    }
+    const [container, key] =
+      [...document.body.children]
+        .flatMap((e) => Object.keys(e).map((k) => [e, k] as const))
+        .find(([, k]) => k.startsWith("__reactContainer$")) ?? []
+    if (container === undefined || key === undefined) {
+      return
+    }
+    // The fiber on the container can be from an earlier rendering, its root
+    // knows the current one.
+    const root = (container as unknown as Record<string, Fiber>)[key]
+      .stateNode as { current: Fiber }
+    const rest: (Fiber | null)[] = [root.current]
+    while (rest.length > 0) {
+      const fiber = rest.pop()
+      if (fiber) {
+        mark(fiber)
+        rest.push(fiber.sibling, fiber.child)
+      }
     }
   }
 

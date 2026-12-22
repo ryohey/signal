@@ -1,0 +1,14 @@
+{"do":"open","song":"two-tracks","with":["soundFont"]}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"SoundFont"}}
+{"do":"chooseFile","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Add"}}
+{"see":"value","on":"text","at":{"name":"one-track.mid"},"is":false}
+{"do":"click","on":"text","at":{"name":"one-track.mid"}}
+{"do":"wait","seconds":2}
+{"see":"messages","is":["Failed to load SoundFont: Expected 'RIFF' or 'RIFS' header, got 'MThd'"]}
+{"see":"value","on":"text","at":{"name":"A320U.sf2 (Signal Factory Sound)"},"is":true}
+{"see":"value","on":"text","at":{"name":"one-track.mid"},"is":false}
+{"do":"click","on":"settings.remove","at":{"name":"one-track.mid"}}
+{"see":"visible","text":"one-track.mid","is":false}
+{"see":"value","on":"text","at":{"name":"A320U.sf2 (Signal Factory Sound)"},"is":true}

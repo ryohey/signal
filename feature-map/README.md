@@ -30,6 +30,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`piano-roll/change-instrument`](piano-roll/change-instrument/feature.md) | Change the instrument of a track | Piano roll |
 | [`piano-roll/insert-instrument-change`](piano-roll/insert-instrument-change/feature.md) | Change the instrument in the middle of a song | Piano roll |
 | [`piano-roll/change-volume-and-pan`](piano-roll/change-volume-and-pan/feature.md) | Change the volume and pan of a track | Piano roll |
+| [`piano-roll/note-colors`](piano-roll/note-colors/feature.md) | Tell notes apart by their color | Piano roll |
 | [`piano-roll/snap-to-grid`](piano-roll/snap-to-grid/feature.md) | Choose the grid that notes snap to | Piano roll |
 | [`piano-roll/scroll-and-zoom`](piano-roll/scroll-and-zoom/feature.md) | Scroll and zoom the piano roll | Piano roll |
 | [`control-pane/switch-lane`](control-pane/switch-lane/feature.md) | Choose which controller to edit | Control pane below the piano roll |
@@ -60,6 +61,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`arrange/set-selection-velocity`](arrange/set-selection-velocity/feature.md) | Change the velocity of a selection | Arrange view |
 | [`arrange/manage-tracks`](arrange/manage-tracks/feature.md) | Add, duplicate and delete tracks from the arrange view | Arrange view |
 | [`arrange/open-track`](arrange/open-track/feature.md) | Open a track in the piano roll | Arrange view |
+| [`arrange/note-colors`](arrange/note-colors/feature.md) | Tell tracks and selections apart by their color | Arrange view |
 | [`arrange/scroll-and-zoom`](arrange/scroll-and-zoom/feature.md) | Scroll and zoom the arrange view | Arrange view |
 | [`tempo/change-tempo`](tempo/change-tempo/feature.md) | Change the tempo | Tempo screen, transport bar |
 | [`tempo/move-points`](tempo/move-points/feature.md) | Select and move tempo points | Tempo screen |
@@ -80,6 +82,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`file/open-song`](file/open-song/feature.md) | Open a MIDI file | File menu, drag and drop |
 | [`file/save-song`](file/save-song/feature.md) | Save the song | File menu |
 | [`file/download-song`](file/download-song/feature.md) | Download the song as a MIDI file | File menu |
+| [`file/export-audio`](file/export-audio/feature.md) | Export the song as WAV or MP3 | File menu |
 | [`file/restore-song`](file/restore-song/feature.md) | Restore unsaved work after a crash | When the app starts |
 | [`cloud/sign-in`](cloud/sign-in/feature.md) | Sign in and out | Tab at the top right |
 | [`cloud/save-song`](cloud/save-song/feature.md) | Save, rename and copy a song in the cloud | File menu while signed in |
@@ -96,7 +99,13 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`settings/change-theme`](settings/change-theme/feature.md) | Change the theme | Settings dialog |
 | [`settings/show-note-labels`](settings/show-note-labels/feature.md) | Show note names on notes | Settings dialog |
 | [`settings/choose-midi-devices`](settings/choose-midi-devices/feature.md) | Choose MIDI inputs and outputs | Settings dialog |
+| [`settings/choose-soundfont`](settings/choose-soundfont/feature.md) | Add and choose SoundFonts | Settings dialog |
+| [`settings/connect-bluetooth-keyboard`](settings/connect-bluetooth-keyboard/feature.md) | Connect a MIDI keyboard over Bluetooth | Settings dialog |
 | [`settings/change-effects`](settings/change-effects/feature.md) | Change effects and synthesizer settings | Settings dialog |
+| [`desktop/files`](desktop/files/feature.md) | Open and save files in the desktop app | Menu bar of the desktop app |
+| [`desktop/edit-menu`](desktop/edit-menu/feature.md) | Edit from the menu bar | Menu bar of the desktop app |
+| [`desktop/cloud`](desktop/cloud/feature.md) | Sign in and use cloud files in the desktop app | Menu bar of the desktop app |
+| [`desktop/soundfont-folders`](desktop/soundfont-folders/feature.md) | Use the SoundFonts of a folder | Settings dialog of the desktop app |
 | [`app/switch-screen`](app/switch-screen/feature.md) | Switch between the screens | Every screen |
 | [`app/open-help`](app/open-help/feature.md) | Look up the keyboard shortcuts | Every screen |
 
@@ -107,10 +116,8 @@ These features cannot be replayed yet, so they have no ID.
 | Feature | Why |
 | --- | --- |
 | Opening a song from an address (`/edit?open=…`) | Needs the cloud functions and the network |
-| Exporting as WAV or MP3 | Needs a SoundFont |
-| Adding and choosing SoundFonts | Needs a SoundFont |
-| Bluetooth MIDI | Needs a device |
-| Menus, files, and updates of the desktop app | Replays run in a browser |
+| Updates, the menu bar itself, and file types of the desktop app | Replays only run the page inside of it |
+| What is heard during playback | Replays only read what is sent to MIDI outputs, and exported files |
 
 ## Usage
 

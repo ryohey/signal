@@ -1,0 +1,17 @@
+{"do":"open","song":"two-tracks","with":["soundFont"]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Export"}}
+{"do":"click","on":"text","at":{"name":"WAV"}}
+{"see":"exportedSound","is":{"name":"song.wav","seconds":4.5,"sampleRate":44100,"channels":2,"level":-37.3},"within":{"seconds":0.1,"level":1}}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"SoundFont"}}
+{"do":"chooseSoundFont","name":"Drums"}
+{"do":"click","on":"text","at":{"name":"Add"}}
+{"see":"value","on":"text","at":{"name":"Drums.sf2"},"is":false}
+{"do":"click","on":"text","at":{"name":"Drums.sf2"}}
+{"see":"value","on":"text","at":{"name":"Drums.sf2"},"is":true}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Export"}}
+{"do":"click","on":"text","at":{"name":"WAV"}}
+{"see":"exportedSound","is":{"name":"song.wav","seconds":4.5,"sampleRate":44100,"channels":2,"level":-42},"within":{"seconds":0.1,"level":1}}

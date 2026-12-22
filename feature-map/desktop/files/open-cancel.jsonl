@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track","keepUnsaved":true,"with":["desktop"]}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"cancelFileDialog"}
+{"do":"desktopMenu","name":"Open"}
+{"see":"messages","is":["Your edits have not been saved. Are you sure you want to continue?"]}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}

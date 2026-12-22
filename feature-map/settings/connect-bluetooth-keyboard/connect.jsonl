@@ -1,0 +1,10 @@
+{"do":"open","song":"two-tracks","with":["bluetooth"]}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"see":"visible","text":"Test Bluetooth Keyboard","is":false}
+{"do":"click","on":"settings.bluetooth"}
+{"see":"value","on":"text","at":{"name":"Test Bluetooth Keyboard"},"is":true}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"midiKey","pitch":72,"velocity":90,"channel":1,"seconds":0.5,"on":"bluetooth"}
+{"see":"played.notes","is":[{"at":0,"pitch":72,"seconds":0.5,"channel":1}],"within":{"at":0.02,"seconds":0.02}}

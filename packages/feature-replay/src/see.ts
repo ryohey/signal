@@ -52,6 +52,15 @@ export const readSong = (
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
 
+// Computers do not blend colors in exactly the same way.
+const COLOR_TOLERANCE = 6
+
+const isColor = (value: unknown): value is string =>
+  typeof value === "string" && /^#[0-9a-f]{6}$/.test(value)
+
+const toChannels = (color: string) =>
+  [1, 3, 5].map((i) => Number.parseInt(color.slice(i, i + 2), 16))
+
 // Lists have to be the same from end to end. What an entry of the log leaves
 // out, such as the velocity of a note, is not compared.
 const matches = (
@@ -77,6 +86,11 @@ const matches = (
   }
   if (typeof expected === "number" && typeof actual === "number") {
     return Math.abs(expected - actual) <= (within[key] ?? 0)
+  }
+  if (isColor(expected) && isColor(actual)) {
+    return toChannels(expected).every(
+      (c, i) => Math.abs(c - toChannels(actual)[i]) <= COLOR_TOLERANCE,
+    )
   }
   return expected === actual
 }
@@ -113,6 +127,8 @@ const toleranceFor = (
       return { fromTick: 20, toTick: 20, highestPitch: 0.2, lowestPitch: 0.2 }
     case "loop":
       return { begin: 5, end: 5 }
+    case "exportedSound":
+      return { seconds: 0.1, level: 1 }
     case "played.notes":
       return { at: 0.02, seconds: 0.02 }
     default:

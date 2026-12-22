@@ -1,0 +1,14 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"chooseFile","song":"two-tracks"}
+{"do":"desktopMenu","name":"Import"}
+{"see":"visible","text":"bass","is":true}
+{"do":"desktopMenu","name":"Open"}
+{"see":"cloudFiles","is":["two-tracks"]}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"chooseFile","song":"tempo-changes"}
+{"do":"desktopMenu","name":"Import"}
+{"see":"messages","is":["This song is not loaded from the cloud"]}
+{"do":"desktopMenu","name":"Open"}
+{"see":"cloudFiles","is":["two-tracks"]}

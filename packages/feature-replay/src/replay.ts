@@ -1,4 +1,7 @@
 import { randomUUID } from "node:crypto"
+import { readFile } from "node:fs/promises"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { type Browser, chromium, type Page } from "playwright"
 import {
   type Driver,
@@ -26,11 +29,15 @@ import {
   type DoStep,
   type DragStep,
   type ElementTarget,
+  type Extra,
+  extrasOf,
   type InputStep,
   isElementTarget,
   isSeeStep,
   needsCloud,
+  needsDrawing,
   type PointerStep,
+  type SeeColorStep,
   type SeeStep,
   type Step,
   type WheelStep,
@@ -57,6 +64,8 @@ export type ReplayOptions = {
 }
 
 const TIMEOUT = 10_000
+// for what the app does in real time, such as rendering sound
+const LONG_TIMEOUT = 60_000
 
 // milliseconds on the clock of the page
 const FRAMES = 50
@@ -73,6 +82,16 @@ const INITIALIZING = [
 
 // Builds under test have no network, so these say nothing about the app.
 const EXPECTED_ERRORS = /Failed to fetch|Failed to load SoundFont/
+
+// The sounds the app comes with. It loads them from the network, or from its
+// own folder on the desktop.
+const SOUND_FONT = /\/A320U(_drums)?\.sf2$/
+const soundFontPath = (name: string) =>
+  fileURLToPath(
+    new URL(`../../../electron/assets/soundfonts/${name}`, import.meta.url),
+  )
+// a small one, for songs that only have drums
+const OTHER_SOUND_FONT = "A320U_drums.sf2"
 
 const MODIFIERS = ["Mod", "Shift", "Alt"]
 
@@ -229,6 +248,7 @@ class Replayer {
   private isStale = false
   private keepUnsaved = false
   private usesCloud = false
+  private extras: readonly Extra[] = []
   private readonly pageErrors: string[] = []
 
   constructor(page: Page, options: ReplayOptions) {
@@ -240,8 +260,9 @@ class Replayer {
   private async waitFor<T>(
     what: string,
     poll: () => Promise<T | null>,
+    timeout = TIMEOUT,
   ): Promise<T> {
-    const deadline = Date.now() + TIMEOUT
+    const deadline = Date.now() + timeout
     for (;;) {
       const value = await poll()
       if (value !== null) {
@@ -260,6 +281,10 @@ class Replayer {
 
   private measure() {
     return this.page.evaluate(() => window.__screen.measure())
+  }
+
+  private has(extra: Extra) {
+    return this.extras.includes(extra)
   }
 
   private advance(milliseconds: number) {
@@ -310,8 +335,11 @@ class Replayer {
     await this.page.evaluate(() => window.__clock.takeOver())
     await this.waitForScreen()
     // the store version complains that it cannot load a SoundFont
-    const dialog = await this.page.evaluate(() => window.__screen.readDialog())
-    if (dialog !== null) {
+    const isComplaining = await this.page.evaluate(
+      (text) => window.__screen.isVisible(text),
+      "Failed to fetch",
+    )
+    if (isComplaining) {
       await this.perform({ do: "click", on: "text", at: { name: "Close" } })
       await this.advance(FRAMES)
     }
@@ -339,6 +367,12 @@ class Replayer {
       ))
     if (isSignedIn) {
       await this.exportSong()
+    } else if (this.has("desktop")) {
+      await this.page.evaluate(async () => {
+        window.__environment.startReadingBack()
+        window.__desktop.chooseMenu("Save")
+        await window.__input.settle()
+      })
     } else {
       await this.page.evaluate(() => {
         window.__environment.startReadingBack()
@@ -379,7 +413,11 @@ class Replayer {
     await this.waitForStart()
     const expected = await this.provideFile(name)
     this.trackNames = expected.tracks.map((t) => t.name)
-    await this.press("Mod+O")
+    if (this.has("desktop")) {
+      await this.page.evaluate(() => window.__desktop.chooseMenu("Open"))
+    } else {
+      await this.press("Mod+O")
+    }
     await this.waitFor(`the song "${name}" to open`, async () => {
       await this.advance(FRAMES)
       this.song = await this.readSong()
@@ -499,9 +537,16 @@ class Replayer {
     velocity,
     channel,
     seconds,
+    on,
   }: Extract<DoStep, { do: "midiKey" }>) {
     const send = (data: number[]) =>
-      this.page.evaluate((d) => window.__environment.sendToInput(d), data)
+      this.page.evaluate(
+        ([d, isBluetooth]) =>
+          (isBluetooth ? window.__bluetooth : window.__environment).sendToInput(
+            d,
+          ),
+        [data, on === "bluetooth"] as const,
+      )
     await send([0x90 | (channel - 1), pitch, velocity])
     await this.advance(seconds * 1000)
     await send([0x80 | (channel - 1), pitch, 0])
@@ -556,6 +601,27 @@ class Replayer {
       case "chooseFile":
         await this.provideFile(step.song)
         return
+      case "chooseSoundFont": {
+        const bytes = await readFile(soundFontPath(OTHER_SOUND_FONT))
+        return this.page.evaluate(
+          ([name, content]) => window.__environment.provideFile(name, content),
+          [`${step.name}.sf2`, [...bytes]] as [string, number[]],
+        )
+      }
+      case "desktopMenu":
+        return this.page.evaluate(
+          (name) => window.__desktop.chooseMenu(name),
+          step.name,
+        )
+      case "openFromDesktop": {
+        const { bytes, fileName } = this.loadSong(step.song)
+        return this.page.evaluate(
+          ([name, content]) => window.__desktop.openFromDesktop(name, content),
+          [fileName, [...bytes]] as [string, number[]],
+        )
+      }
+      case "closeWindow":
+        return this.page.evaluate(() => window.__environment.closeWindow())
       case "cancelFileDialog":
         return this.page.evaluate(() =>
           window.__environment.cancelNextFileDialog(),
@@ -617,6 +683,33 @@ class Replayer {
     }
   }
 
+  // The colour of one pixel, as it appears on the screen.
+  private async readColor(step: SeeColorStep) {
+    let at: Point
+    if (isElementTarget(step)) {
+      const { rect } = await this.find(step)
+      // the middle would be on a letter or an icon
+      at = { x: rect.x + rect.width / 2, y: rect.y + 3 }
+    } else {
+      const { path } = await this.locate({ ...step, do: "click" })
+      at = path[0]
+    }
+    const picture = await this.page.screenshot({
+      clip: { x: Math.floor(at.x), y: Math.floor(at.y), width: 1, height: 1 },
+    })
+    return this.page.evaluate(async (data) => {
+      const image = new Image()
+      image.src = `data:image/png;base64,${data}`
+      await image.decode()
+      const context = new OffscreenCanvas(1, 1).getContext("2d")
+      context?.drawImage(image, 0, 0)
+      const pixel = context?.getImageData(0, 0, 1, 1).data ?? []
+      return `#${[...pixel.slice(0, 3)]
+        .map((channel) => channel.toString(16).padStart(2, "0"))
+        .join("")}`
+    }, picture.toString("base64"))
+  }
+
   // What a check would find now.
   async read(target: Omit<SeeStep, "is">): Promise<unknown> {
     const step = target as SeeStep
@@ -635,6 +728,23 @@ class Replayer {
             on: step.on,
             ...("at" in step ? { at: step.at } : {}),
           } as ElementTarget),
+        )
+      case "color":
+        return this.readColor(step)
+      case "window":
+        return this.page.evaluate(() =>
+          window.__environment.isWindowOpen() ? "open" : "closed",
+        )
+      case "exportedSound":
+        return this.waitFor(
+          "the sound to be exported",
+          async () => {
+            await this.advance(FRAMES)
+            return this.page.evaluate(() =>
+              window.__environment.readExportedSound(),
+            )
+          },
+          LONG_TIMEOUT,
         )
       case "visible":
         return this.page.evaluate(
@@ -690,6 +800,7 @@ class Replayer {
     const trace: SongState[] = []
     let observation: unknown
     this.usesCloud = needsCloud(steps)
+    this.extras = extrasOf(steps)
 
     for (const [index, step] of steps.entries()) {
       try {
@@ -753,8 +864,20 @@ export const replay = async (
         !(needsCloud(steps) && EMULATOR_PORTS.includes(url.port)),
       (route) => route.abort(),
     )
-    const draws = options.screenshotPath !== undefined
-    for (const script of pageScripts({ draws })) {
+    const extras = extrasOf(steps)
+    if (extras.includes("soundFont")) {
+      await page.route(SOUND_FONT, (route) =>
+        route.fulfill({
+          path: soundFontPath(path.basename(route.request().url())),
+          headers: { "Access-Control-Allow-Origin": "*" },
+        }),
+      )
+    }
+    const draws =
+      options.screenshotPath !== undefined ||
+      needsDrawing(steps) ||
+      options.observe?.see === "color"
+    for (const script of pageScripts({ draws, extras })) {
       await page.addInitScript(script)
     }
     await page.goto(options.url)

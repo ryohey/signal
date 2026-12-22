@@ -1,0 +1,13 @@
+{"do":"open","song":"two-tracks","with":["desktop"]}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":100,"track":"piano"},"to":{"tick":1800,"track":"piano"}}
+{"do":"desktopMenu","name":"Copy"}
+{"do":"click","on":"ruler","at":{"tick":3840}}
+{"do":"desktopMenu","name":"Paste"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":3840,"pitch":60,"duration":480},{"tick":4800,"pitch":64,"duration":480}]}
+{"do":"click","on":"arrange","at":{"tick":6000,"track":"bass"}}
+{"do":"drag","on":"arrange","from":{"tick":100,"track":"piano"},"to":{"tick":1800,"track":"piano"}}
+{"do":"desktopMenu","name":"Cut"}
+{"see":"song.notes","track":"piano","is":[{"tick":1920,"pitch":67,"duration":480},{"tick":3840,"pitch":60,"duration":480},{"tick":4800,"pitch":64,"duration":480}]}
+{"do":"desktopMenu","name":"Undo"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":3840,"pitch":60,"duration":480},{"tick":4800,"pitch":64,"duration":480}]}

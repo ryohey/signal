@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"desktopMenu","name":"Select All"}
+{"do":"screen","name":"arrange"}
+{"do":"desktopMenu","name":"Delete"}
+{"do":"desktopMenu","name":"Octave Up"}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}
+{"do":"screen","name":"pianoRoll"}
+{"do":"desktopMenu","name":"Delete"}
+{"see":"song.notes","track":"piano","is":[]}

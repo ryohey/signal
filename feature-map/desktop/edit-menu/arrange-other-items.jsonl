@@ -1,0 +1,23 @@
+{"do":"open","song":"two-tracks","with":["desktop"]}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":100,"track":"piano"},"to":{"tick":1800,"track":"piano"}}
+{"do":"desktopMenu","name":"Duplicate"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"desktopMenu","name":"Delete"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"desktopMenu","name":"Octave Up"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"desktopMenu","name":"Quantize"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"desktopMenu","name":"Transpose"}
+{"see":"dialog","is":null}
+{"do":"desktopMenu","name":"Velocity"}
+{"see":"dialog","is":null}
+{"do":"desktopMenu","name":"Select All"}
+{"do":"desktopMenu","name":"Delete"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"see":"song.notes","track":"bass","is":[{"tick":480,"pitch":36,"duration":960}]}
+{"do":"desktopMenu","name":"Copy"}
+{"do":"click","on":"ruler","at":{"tick":3840}}
+{"do":"desktopMenu","name":"Paste"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":3840,"pitch":60,"duration":480},{"tick":4800,"pitch":64,"duration":480}]}

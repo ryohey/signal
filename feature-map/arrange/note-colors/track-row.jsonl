@@ -1,0 +1,10 @@
+{"do":"open","song":"middle-row"}
+{"do":"click","on":"trackList","at":{"track":"bass"}}
+{"do":"screen","name":"arrange"}
+{"see":"color","on":"arrange.track","at":{"track":"bass"},"is":"#25262d"}
+{"do":"click","on":"arrange.track","at":{"track":"bass"}}
+{"see":"color","on":"arrange.track","at":{"track":"bass"},"is":"#32353e"}
+{"see":"color","on":"arrange.track","at":{"track":"piano"},"is":"#25262d"}
+{"do":"click","on":"arrange.track","at":{"track":"drums"}}
+{"see":"color","on":"arrange.track","at":{"track":"bass"},"is":"#25262d"}
+{"see":"color","on":"arrange.track","at":{"track":"drums"},"is":"#32353e"}

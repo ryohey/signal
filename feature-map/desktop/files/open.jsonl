@@ -1,0 +1,15 @@
+{"do":"open","song":"one-track","keepUnsaved":true,"with":["desktop"]}
+{"do":"chooseFile","song":"tempo-changes"}
+{"do":"desktopMenu","name":"Open"}
+{"see":"messages","is":[]}
+{"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":1920,"bpm":160}]}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"answer","with":"cancel"}
+{"do":"chooseFile","song":"two-tracks"}
+{"do":"desktopMenu","name":"Open"}
+{"see":"messages","is":["Your edits have not been saved. Are you sure you want to continue?"]}
+{"see":"song.trackNames","is":["","piano"]}
+{"do":"click","on":"pianoRoll","at":{"tick":3360,"pitch":65}}
+{"do":"desktopMenu","name":"Open"}
+{"see":"messages","is":["Your edits have not been saved. Are you sure you want to continue?"]}
+{"see":"song.trackNames","is":["","piano","bass"]}

@@ -1,0 +1,12 @@
+{"do":"open","song":"two-tracks","with":["bluetooth"]}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"settings.bluetooth"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"value","on":"transport.record","is":null}
+{"do":"key","keys":"R"}
+{"see":"value","on":"transport.play","is":true}
+{"do":"wait","seconds":1}
+{"do":"midiKey","pitch":72,"velocity":90,"channel":1,"seconds":0.5,"on":"bluetooth"}
+{"do":"key","keys":"R"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1200,"pitch":72,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

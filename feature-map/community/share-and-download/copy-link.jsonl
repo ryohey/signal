@@ -13,7 +13,7 @@
 {"do":"click","on":"text","at":{"name":"one-track"}}
 {"do":"click","on":"text","at":{"name":"one-track","index":2}}
 {"do":"click","on":"text","at":{"name":"Share"}}
-{"see":"dialog","is":""}
+{"see":"dialog","is":"Share"}
 {"see":"visible","text":"Copy","is":true}
 {"do":"click","on":"text","at":{"name":"Copy"}}
 {"do":"click","on":"text","at":{"name":"Close"}}

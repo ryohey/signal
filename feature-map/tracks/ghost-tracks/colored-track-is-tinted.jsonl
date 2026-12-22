@@ -1,0 +1,7 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList","at":{"track":"strings"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Change Track Color"}}
+{"do":"click","on":"colorPicker","at":{"index":1}}
+{"see":"color","on":"pianoRoll.note","at":{"tick":0,"pitch":55,"part":"center"},"is":"#bb5963"}
+{"do":"click","on":"trackList","at":{"track":"piano"}}
+{"see":"color","on":"pianoRoll","at":{"tick":960,"pitch":55},"is":"#744e52"}

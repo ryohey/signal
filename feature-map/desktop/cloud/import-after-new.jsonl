@@ -1,0 +1,11 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"desktopMenu","name":"New"}
+{"do":"chooseFile","song":"two-tracks"}
+{"do":"desktopMenu","name":"Import"}
+{"see":"dialog","is":"Save As"}
+{"see":"value","on":"field","at":{"index":1},"is":""}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"desktopMenu","name":"Open"}
+{"see":"cloudFiles","is":["two-tracks"]}

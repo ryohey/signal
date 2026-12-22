@@ -1,5 +1,8 @@
+import type { Extra } from "../steps.ts"
+import { installBluetooth, type PageBluetooth } from "./bluetooth.ts"
 import { installClock, type PageClock } from "./clock.ts"
 import { installCloud, type PageCloud } from "./cloud.ts"
+import { installDesktop, type PageDesktop } from "./desktop.ts"
 import { installEnvironment, type PageEnvironment } from "./environment.ts"
 import { installInput, type PageInput } from "./input.ts"
 import { installMarkers } from "./markers.ts"
@@ -10,8 +13,10 @@ import { installScreen, type PageScreen } from "./screen.ts"
 
 declare global {
   interface Window {
+    __bluetooth: PageBluetooth
     __clock: PageClock
     __cloud: PageCloud
+    __desktop: PageDesktop
     __environment: PageEnvironment
     __input: PageInput
     __screen: PageScreen
@@ -50,10 +55,18 @@ const skipAnimations = () => {
   })
 }
 
-export const pageScripts = ({ draws }: { draws: boolean }) => [
+export const pageScripts = ({
+  draws,
+  extras,
+}: {
+  draws: boolean
+  extras: readonly Extra[]
+}) => [
   installCloud,
   installClock,
   installEnvironment,
+  ...(extras.includes("bluetooth") ? [installBluetooth] : []),
+  ...(extras.includes("desktop") ? [installDesktop] : []),
   installInput,
   installScreen,
   installMarkers,

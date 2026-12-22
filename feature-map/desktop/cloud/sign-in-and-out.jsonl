@@ -1,0 +1,18 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"see":"visible","text":"Sign In","is":true}
+{"see":"dialog","is":null}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"see":"visible","text":"Alice","is":true}
+{"see":"visible","text":"Sign In","is":false}
+{"see":"visible","text":"Successfully signed in","is":false}
+{"see":"dialog","is":null}
+{"do":"click","on":"text","at":{"name":"Alice"}}
+{"see":"menu","is":["Profile","User Settings","Sign Out"]}
+{"do":"click","on":"text","at":{"name":"Sign Out"}}
+{"see":"visible","text":"Sign In","is":true}
+{"see":"visible","text":"Alice","is":false}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"desktopMenu","name":"Save"}
+{"see":"files","is":[{"how":"overwrite","name":"one-track.mid"}]}

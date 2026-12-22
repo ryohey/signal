@@ -50,6 +50,7 @@ Recording a log (<case> is <area>/<feature>/<case>)
   see <case> <kind> [--track <name>] [--text <text>] [--velocity]
                                  record what is there now
   see <case> value '{"on":…}'    record what a button or field shows
+  see <case> color '{"on":…}'    record the colour that is drawn there
   look <case>                    take a screenshot of where the draft is
   show <case>                    print the draft
   undo <case>                    drop the last step of the draft
@@ -236,7 +237,8 @@ const readSeeTarget = (kind: string | undefined): Omit<SeeStep, "is"> => {
     throw new Error(`see what? ${SEE_KINDS.join(", ")}`)
   }
   const { track, text } = options
-  const place: object = kind === "value" ? JSON.parse(args[2] ?? "{}") : {}
+  const place: object =
+    kind === "value" || kind === "color" ? JSON.parse(args[2] ?? "{}") : {}
   return {
     see: kind as SeeKind,
     ...place,

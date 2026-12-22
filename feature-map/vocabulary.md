@@ -23,6 +23,10 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 | `{"do":"dropFile","song":"tempo-changes"}` | Drop a MIDI file on the window |
 | `{"do":"answer","with":"cancel"}` | How to answer the next confirmation of the browser. It is OK otherwise |
 | `{"do":"reload"}` | Reload the page |
+| `{"do":"closeWindow"}` | Close the window. The browser or the desktop app may ask first, which `answer` answers |
+| `{"do":"chooseSoundFont","name":"Drums"}` | A SoundFont `Drums.sf2` that the next file dialog returns. Whatever its name, it only has drums |
+| `{"do":"desktopMenu","name":"Save As"}` | Choose an item of the menu bar of the desktop app. See [Desktop app](#desktop-app) |
+| `{"do":"openFromDesktop","song":"tempo-changes"}` | Open a MIDI file with the desktop app from outside, as with a double click on it |
 | `{"do":"account","name":"Alice"}` | Who signs in at the next sign-in window. The window is closed without signing in otherwise. See [Cloud](#cloud) |
 | `{"do":"visit","page":"/home"}` | Go to another page of the site: `/home` with the published songs, `/profile`, or `/edit`, which is the app itself |
 
@@ -32,6 +36,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 - A click on `toolbar.volume` or `toolbar.pan` hits the handle of the slider.
 - `input` leaves the field with a click next to it. To leave it with a key, add `"finish":"Enter"`, `"Escape"`, or `"Tab"`.
 - A choice in a list is given by the text it shows, not by its internal value.
+- What needs time or changes the app has to be asked for when opening the song: `"with":["soundFont"]` for the [sound of the app](#sound), `["bluetooth"]` for a [Bluetooth keyboard](#midi-devices), `["desktop"]` for the [desktop app](#desktop-app). Several can be combined
 - After every step the replay saves the song to read it, so the app never has unsaved changes. If that matters, open the song with `"keepUnsaved":true`. Then the song is only saved by a `see` that starts with `song.`, which also gives a new song a file
 - Playback goes on for about 0.1 seconds with every step.
 
@@ -73,6 +78,7 @@ These are drawn on a canvas and are given as positions in the song.
 | `eventList` | `{"row":1,"column":"Value"}` | A cell of the event list: `Tick`, `Event`, `Duration`, `Value`. Rows count from 1 and include all events of the track, not only notes |
 | `cloudFile.menu` | `{"name":"My Song"}` | The button with three dots next to a song in the dialog of cloud files |
 | `shareButton` | `{"service":"X"}` | A button for sharing: `X`, `Facebook`, `WhatsApp`, `VK`, `Weibo`, `Email` |
+| `settings.remove` | `{"name":"Drums.sf2"}` | The button that removes this SoundFont or folder in the settings |
 | `colorPicker` | `{"index":3}` | A color in the dialog for the track color |
 | `trackList` | `{"track":"piano"}` | A track in the track list |
 | `trackList.icon`, `.solo`, `.mute`, `.ghost`, `.channel` | `{"track":"piano"}` | Its instrument icon and its buttons |
@@ -85,6 +91,7 @@ The rest needs no `at`:
 - `control.` with `pencil`, `line`, `curve`, `curveMenu`, `settings`
 - `scrollbar.horizontal.` and `scrollbar.vertical.` with `back`, `forward`, `zoomIn`, `zoomOut`, `resetZoom`
 - `dialog.dropdown`, the arrow next to the OK button
+- `settings.bluetooth`, the button next to the MIDI inputs
 - `community.` with `songPlay`, the large button on the page of a song, and `play`, `previous`, `next` of the player at the bottom. They are on the pages with published songs
 
 `input` works on `transport.tempo`, `toolbar.volume`, `toolbar.pan`, `toolbar.trackName` (double click it first, and finish with Enter), `field`, and `eventList`.
@@ -113,9 +120,13 @@ The rest needs no `at`:
 | `opened` | Addresses that were opened in a new window or as an email. IDs of users and songs are shown as `<id>` |
 | `copied` | The text that was copied last, with IDs shown as `<id>` |
 | `cloudFiles` | The names in the dialog of cloud files, from top to bottom |
+| `color`, with `on` and `at` | The color on the screen at one place of a canvas, or in the background of a button. Small differences are ignored |
+| `window` | `open` or `closed`, after `closeWindow` |
+| `exportedSound` | The last audio file that was exported: its name, length, sample rate, channels, and average level in decibels, which is null for silence. Waits for the export to finish |
 | `files` | Files the app has written: `overwrite`, `saveAs`, `download` |
 
 - Record checks with `pnpm replay see <case> song.notes --track piano`, `… see <case> visible --text "Transpose"`, or `… see <case> value '{"on":"trackList.solo","at":{"track":"bass"}}'`.
+- `color` takes the same positions as `click`: `… see <case> color '{"on":"pianoRoll.note","at":{"tick":480,"pitch":60,"part":"center"}}'`. It makes a replay slower, so use it only for what is about how things look. What can be read in another way should be.
 - `song.` checks look at the saved song. The song is also compared between versions after every step, even without a check.
 - `played.`, `messages`, `opened`, and `files` list what happened since the last check of the same kind.
 - `transport.position` shows bar, beat, and ticks: `0002:03:240`.
@@ -134,7 +145,22 @@ A MIDI keyboard and a synthesizer are always connected but, as with real ones, n
 {"do":"click","on":"text","at":{"name":"Close"}}
 ```
 
-The sound of the app itself cannot be checked, because replays run without a SoundFont. The metronome is only heard there.
+With `"with":["bluetooth"]`, there is a keyboard named Test Bluetooth Keyboard that `settings.bluetooth` finds. Its keys are pressed with `{"do":"midiKey","pitch":64,"seconds":0.5,"on":"bluetooth"}`.
+
+## Sound
+
+Replays run without the sounds of the app unless the song is opened with `"with":["soundFont"]`. Then instruments have the names and warnings of the SoundFont, and the song can be exported. What the app plays while it runs still cannot be checked, only the notes sent to the MIDI output. The metronome is only heard in the app.
+
+## Desktop app
+
+With `"with":["desktop"]`, the page runs as it does in the desktop app: without the File and Edit menus, and with files that are read and written by the app. The replay stands in for the rest of the desktop app, so its own code is not tested.
+
+- `desktopMenu` knows `New`, `Open`, `Save`, `Save As`, `Rename`, `Import`, `Export WAV`, `Export MP3`, `Settings`, `Undo`, `Redo`, `Cut`, `Copy`, `Paste`, `Duplicate`, `Delete`, `Select All`, `Select Next Note`, `Select Previous Note`, `Octave Up`, `Octave Down`, `Transpose`, `Quantize`, `Velocity`, and `Help`. `Rename` and `Import` are only there while somebody is signed in
+- The keys that the desktop app has for these items do nothing in a replay. Choose the item instead
+- `chooseFile`, `cancelFileDialog`, `answer`, and the check `files` work as in a browser. A song saved for the first time is named `untitled.mid`
+- After `account`, a click on Sign In signs in at once, because the rest happens in the browser of the user
+- While somebody is signed in, `song.` checks do not work, because the desktop app has no way to export a MIDI file then. Check the event list or `cloudFiles` instead
+- The folder that the user can choose for SoundFonts is `/sounds`. `A320U_drums.sf2` is in it
 
 ## Cloud
 
@@ -156,5 +182,7 @@ Signing in needs an `account` step. Whatever provider is chosen, the person with
 
 ## What cannot be expressed
 
-- Things that are only visible as a picture, such as colors of notes, ghost notes, and the position of the playback cursor
-- Anything that needs the network, a SoundFont, or the desktop app
+- The picture as a whole. Only the color of single places can be checked
+- What is heard while a song plays
+- Anything that needs the network
+- What the desktop app does outside of the page, such as its updates

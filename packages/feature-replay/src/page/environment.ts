@@ -4,6 +4,15 @@ export type WrittenFile = {
   name: string
 }
 
+export type ExportedSound = {
+  name: string
+  seconds: number
+  sampleRate: number
+  channels: number
+  level: number | null
+}
+type Data = ArrayBuffer | Uint8Array
+
 export type PageEnvironment = {
   errors: string[]
   provideFile: (name: string, bytes: number[]) => void
@@ -20,6 +29,16 @@ export type PageEnvironment = {
   cancelNextFileDialog: () => void
   answerNext: (ok: boolean) => void
   sendToInput: (data: number[]) => void
+  // the last audio file that was written, null until there is one
+  readExportedSound: () => Promise<ExportedSound | null>
+  // as if by the button of the window or of its tab
+  closeWindow: () => void
+  isWindowOpen: () => boolean
+  // for the desktop app, see desktop.ts
+  setWindowClosed: () => void
+  takeFileToOpen: () => { name: string; bytes: Uint8Array } | null
+  isNextFileDialogCancelled: () => boolean
+  writeFile: (how: "overwrite" | "saveAs", name: string, data: Data) => void
 }
 
 // Stands in for everything outside of the page: files, the clipboard, dialogs
@@ -35,9 +54,12 @@ export const installEnvironment = () => {
   let writtenFiles: WrittenFile[] = []
   let messages: string[] = []
   let isFileDialogCancelled = false
+  let isWindowOpen = true
   const sentMessages: SentMessage[] = []
   const positions = new Map<string, number>()
   const answers: boolean[] = []
+  let exportedSound: { name: string; content: Promise<ArrayBuffer> } | null =
+    null
   const errors: string[] = []
 
   addEventListener("error", (e) => errors.push(String(e.message)))
@@ -58,6 +80,17 @@ export const installEnvironment = () => {
     return null
   }
 
+  const writeFile = (how: WrittenFile["how"], name: string, data: Data) => {
+    if (!isReadingBack) {
+      writtenFiles.push({ how, name })
+      return
+    }
+    savedFile = new Uint8Array(data)
+    if (isRefusing) {
+      throw new Error("refused by the replay")
+    }
+  }
+
   const createFileHandle = (
     name: string,
     how: "overwrite" | "saveAs",
@@ -69,15 +102,8 @@ export const installEnvironment = () => {
       name,
       getFile: async () => new File([bytes], name, { type: "audio/midi" }),
       createWritable: async () => ({
-        write: async (data: ArrayBuffer | Uint8Array) => {
-          if (isReadingBack) {
-            savedFile = new Uint8Array(data)
-            if (isRefusing) {
-              throw new Error("refused by the replay")
-            }
-          } else {
-            writtenFiles.push({ how: isWritten ? "overwrite" : how, name })
-          }
+        write: async (data: Data) => {
+          writeFile(isWritten ? "overwrite" : how, name, data)
           isWritten = true
         },
         close: async () => {},
@@ -87,9 +113,14 @@ export const installEnvironment = () => {
     }
   }
 
+  const isNextFileDialogCancelled = () => {
+    const isCancelled = isFileDialogCancelled
+    isFileDialogCancelled = false
+    return isCancelled
+  }
+
   const throwIfCancelled = () => {
-    if (isFileDialogCancelled) {
-      isFileDialogCancelled = false
+    if (isNextFileDialogCancelled()) {
       throw new DOMException("The user aborted a request.", "AbortError")
     }
   }
@@ -105,12 +136,62 @@ export const installEnvironment = () => {
     },
   })
 
+  // file dialogs that belong to a field of the page
+  addEventListener("click", (e) => {
+    const field = e.target
+    if (!(field instanceof HTMLInputElement) || field.type !== "file") {
+      return
+    }
+    e.preventDefault()
+    if (isNextFileDialogCancelled()) {
+      return
+    }
+    const dataTransfer = new DataTransfer()
+    dataTransfer.items.add(new File([fileToOpen.bytes], fileToOpen.name))
+    field.files = dataTransfer.files
+    field.dispatchEvent(new Event("change", { bubbles: true }))
+  })
+
+  const readSound = async (
+    name: string,
+    content: ArrayBuffer,
+  ): Promise<ExportedSound> => {
+    const header = new DataView(content)
+    const isWav = name.endsWith(".wav")
+    const sampleRate = isWav
+      ? header.getUint32(24, true)
+      : [44100, 48000, 32000][(header.getUint8(2) >> 2) & 3]
+    // decoding would convert to any other rate
+    const context = new OfflineAudioContext(1, 1, sampleRate)
+    const sound = await context.decodeAudioData(content)
+    let sum = 0
+    for (let channel = 0; channel < sound.numberOfChannels; channel++) {
+      for (const sample of sound.getChannelData(channel)) {
+        sum += sample * sample
+      }
+    }
+    const power = sum / sound.length / sound.numberOfChannels
+    return {
+      name,
+      seconds: Math.round(sound.duration * 100) / 100,
+      sampleRate,
+      channels: sound.numberOfChannels,
+      level: power < 1e-10 ? null : Math.round(100 * Math.log10(power)) / 10,
+    }
+  }
+
   const click = HTMLAnchorElement.prototype.click
   HTMLAnchorElement.prototype.click = function () {
     if (this.download === "") {
       click.call(this)
     } else {
       writtenFiles.push({ how: "download", name: this.download })
+      if (/\.(wav|mp3)$/.test(this.download)) {
+        exportedSound = {
+          name: this.download,
+          content: fetch(this.href).then((response) => response.arrayBuffer()),
+        }
+      }
     }
   }
 
@@ -161,6 +242,30 @@ export const installEnvironment = () => {
 
   window.__environment = {
     errors,
+    writeFile,
+    isWindowOpen: () => isWindowOpen,
+    setWindowClosed: () => {
+      isWindowOpen = false
+    },
+    closeWindow: () => {
+      const event = document.createEvent("BeforeUnloadEvent")
+      event.initEvent("beforeunload", false, true)
+      dispatchEvent(event)
+      // the desktop app asks by itself
+      isWindowOpen =
+        event.defaultPrevented ||
+        (event.returnValue !== "" && !confirm("Leave site?"))
+    },
+    isNextFileDialogCancelled,
+    takeFileToOpen: () => (isNextFileDialogCancelled() ? null : fileToOpen),
+    readExportedSound: async () => {
+      const sound = exportedSound
+      if (sound === null) {
+        return null
+      }
+      exportedSound = null
+      return readSound(sound.name, await sound.content)
+    },
     provideFile: (name, bytes) => {
       fileToOpen = { name, bytes: new Uint8Array(bytes) }
     },

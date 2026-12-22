@@ -1,0 +1,27 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"desktopMenu","name":"Rename"}
+{"see":"dialog","is":"Rename"}
+{"do":"input","value":"named","on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"desktopMenu","name":"Open"}
+{"see":"cloudFiles","is":["named"]}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"desktopMenu","name":"Save As"}
+{"see":"value","on":"field","at":{"index":1},"is":"named"}
+{"do":"input","value":"copy","on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"desktopMenu","name":"Open"}
+{"see":"cloudFiles","is":["copy","named"]}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"desktopMenu","name":"Rename"}
+{"see":"value","on":"field","at":{"index":1},"is":""}
+{"do":"input","value":"renamed","on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"desktopMenu","name":"Open"}
+{"see":"cloudFiles","is":["renamed","named"]}
+{"do":"click","on":"text","at":{"name":"named"}}
+{"do":"click","on":"toolbar.eventList"}
+{"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["960","Note","480","100"],["1920","Note","480","100"]]}

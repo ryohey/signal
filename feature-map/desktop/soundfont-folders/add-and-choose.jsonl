@@ -1,0 +1,15 @@
+{"do":"open","song":"two-tracks","with":["desktop","soundFont"]}
+{"do":"desktopMenu","name":"Export WAV"}
+{"see":"exportedSound","is":{"name":"song.wav","seconds":4.5,"sampleRate":44100,"channels":2,"level":-37.3},"within":{"seconds":0.1,"level":1}}
+{"do":"desktopMenu","name":"Settings"}
+{"do":"click","on":"text","at":{"name":"SoundFont"}}
+{"see":"visible","text":"No scan paths","is":true}
+{"do":"click","on":"text","at":{"name":"Add"}}
+{"see":"visible","text":"/sounds","is":true}
+{"see":"value","on":"text","at":{"name":"A320U_drums.sf2"},"is":false}
+{"see":"value","on":"text","at":{"name":"A320U.sf2 (Signal Factory Sound)"},"is":true}
+{"do":"click","on":"text","at":{"name":"A320U_drums.sf2"}}
+{"see":"value","on":"text","at":{"name":"A320U_drums.sf2"},"is":true}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"desktopMenu","name":"Export WAV"}
+{"see":"exportedSound","is":{"name":"song.wav","seconds":4.5,"sampleRate":44100,"channels":2,"level":-42},"within":{"seconds":0.1,"level":1}}
