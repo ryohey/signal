@@ -1,0 +1,30 @@
+# Save, rename and copy a song in the cloud
+
+## What it does
+
+While signed in, the File menu stores the song in the account of the user instead of in a file. Save updates the stored song, Save As stores a copy under a new name, and Rename changes the name.
+
+## Ways in
+
+- Choose Save in the File menu: `menu-save`
+- Choose Save As in the File menu: `save-as`
+- Choose Rename in the File menu: `rename`
+- Press Ctrl or ⌘ and S, or Alt and S (Save): `shortcuts`
+- Press Ctrl or ⌘, Shift, and S, or Alt, Shift, and S (Save As): `shortcuts`
+
+## Rules
+
+- [observed] An opened song with no changes cannot be saved from the menu. Save can be chosen after a change. `menu-save`
+- [observed] Save As and Rename can only be chosen once the song is stored in the cloud. `menu-save`
+- [observed] The first Save stores the song under its name, here the name of the file it was opened from, and says that the song was created. Later saves update the same song. `menu-save`
+- [observed] The shortcut for Save also stores a song that has no changes and is not in the cloud yet. `shortcuts`
+- [observed] The shortcut for Save As also works while Save As cannot be chosen in the menu. `shortcuts`
+- [observed] Save As asks for a name, starting from the current one. The new name gets a copy with the changes, the old song stays as it was, and later saves go to the copy. `save-as`
+- [observed] Rename asks for a name in an empty field. It renames the stored song and saves the unsaved changes with it. `rename`
+- [observed] Cancel in the dialog of Save As or Rename changes nothing. `cancel-name`
+- [observed] Needs a decision: when a song without a name is saved, Cancel in the dialog that asks for the name does not stop the saving. The song is stored as "Untitled song". `cancel-first-name`
+
+## Pitfalls
+
+- A check of the song does not save it while somebody is signed in.
+- Publish in the same menu belongs to another feature.

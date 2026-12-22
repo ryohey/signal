@@ -17,6 +17,7 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - Find buttons and fields by the text or the icon on them (`page/screen.ts`).
 - Perform the steps in Chromium, one fresh page per replay (`replay.ts`, `page/input.ts`).
 - Stand in for files, the clipboard, dialogs of the browser, and MIDI devices (`page/environment.ts`).
+- Send what a build asks Firebase to the emulators, and stand in for the sign-in window (`page/cloud.ts`).
 - Read the song back by saving it, and compare it with the log and with the baseline version (`song.ts`, `see.ts`).
 - Build and serve versions of the app (`targets.ts`).
 - Check the rules of the feature map (`featureMap.ts`).
@@ -32,7 +33,9 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - Playing is observed through a MIDI output, which is an official interface of the browser, so it does not depend on the synthesizer of a version.
 - The ruler tells the driver how far the song is scrolled and zoomed. It is drawn on a canvas, so the page listens to what is written there.
 - Events made by a script do not move the focus or trigger the clipboard. `page/input.ts` adds what a browser would do.
-- Builds, worktrees, and drafts live in `.replay` in the repository root, which git ignores. Replays have no network access.
+- Builds, worktrees, and drafts live in `.replay` in the repository root, which git ignores. Replays have no network access except to the Firebase emulators on this machine.
+- Every replay that uses the cloud has a Firebase project of its own, so replays do not see each other's songs. `targets.ts` puts its name into the served scripts.
+- While somebody is signed in, the song is read through Export MIDI, because Save would write to the cloud. The file is refused afterwards, so that the app does not take the song for saved.
 - The CLI runs TypeScript directly with Node.js, so the sources use only erasable syntax and import with the `.ts` extension.
 - `pnpm test` does not replay logs, because CI has no builds to replay against.
 
@@ -40,5 +43,5 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 
 - One driver covers `main` and `remove-root-store`. The store release needs its own, since its keys are lower.
 - The app has no labels for assistive technology, so icons are recognized by their shape. A new icon needs a new entry in `page/screen.ts`.
-- The sound itself, WebGL drawing, and everything that needs an account or the network are not covered.
+- The sound itself, WebGL drawing, and everything that needs the network are not covered.
 - Operating systems and other browsers are not covered.

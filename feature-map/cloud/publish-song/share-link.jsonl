@@ -1,0 +1,20 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"pianoRoll","at":{"tick":7680,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Publish"}}
+{"do":"click","on":"text","at":{"name":"Publish"}}
+{"do":"click","on":"text","at":{"name":"Copy"}}
+{"do":"click","on":"shareButton","at":{"service":"X"}}
+{"do":"click","on":"shareButton","at":{"service":"Facebook"}}
+{"do":"click","on":"shareButton","at":{"service":"WhatsApp"}}
+{"do":"click","on":"shareButton","at":{"service":"VK"}}
+{"do":"click","on":"shareButton","at":{"service":"Weibo"}}
+{"do":"click","on":"shareButton","at":{"service":"Email"}}
+{"do":"click","on":"text","at":{"name":"Your song is published and available for other users to listen to."}}
+{"see":"copied","is":"/songs/<id>"}
+{"see":"opened","is":["https://twitter.com/intent/tweet?url=/songs/<id>&text=🎶 Just created a new track on signal! 🎹✨\nListen to my latest MIDI composition! 🎧👇\n#midi #signalmidi @signalmidi","https://www.facebook.com/sharer/sharer.php?u=/songs/<id>","https://web.whatsapp.com/send?text=🎶 Just created a new track on signal! 🎹✨\nListen to my latest MIDI composition! 🎧👇\n#midi #signalmidi @signalmidi /songs/<id>","https://vk.com/share.php?url=/songs/<id>&title=🎶 Just created a new track on signal! 🎹✨\nListen to my latest MIDI composition! 🎧👇\n#midi #signalmidi @signalmidi&noparse=0&no_vk_links=0","http://service.weibo.com/share/share.php?url=/songs/<id>&title=🎶 Just created a new track on signal! 🎹✨\nListen to my latest MIDI composition! 🎧👇\n#midi #signalmidi @signalmidi","mailto:?subject=Check out this song on signal&body=/songs/<id>","/songs/<id>"]}

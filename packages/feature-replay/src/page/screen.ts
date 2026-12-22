@@ -25,6 +25,7 @@ export type PageScreen = {
   readDialog: () => string | null
   readMenu: () => string[]
   readEventList: () => string[][]
+  readCloudFiles: () => string[]
 }
 
 // Finds things on the screen by what the user can see of them: their text, or
@@ -53,10 +54,22 @@ export const installScreen = () => {
     plus: "M19,13H13V19",
     minus: "M19,13H5V11",
     menuLeft: "M14,7L9,12",
+    skipPrevious: "M6,18V6H8",
+    skipNext: "M16,18H18V6",
     note: "M12 3V13.55",
     up: "M7.41,15.41",
     down: "M7.41,8.58",
     dropDown: "M7,10L12,15",
+  }
+
+  // the background of the logos
+  const SHARE_COLORS: Record<string, string> = {
+    X: "#000000",
+    Facebook: "#0965FE",
+    WhatsApp: "#25D366",
+    VK: "#4C75A3",
+    Weibo: "#DF2029",
+    Email: "#7f7f7f",
   }
 
   const toRect = (element: Element): Rect => {
@@ -132,7 +145,7 @@ export const installScreen = () => {
     )
   const topDialog = () => dialogs().at(-1) ?? null
 
-  const FIELDS = "input, select, [role=slider], [role=checkbox]"
+  const FIELDS = "input, select, textarea, [role=slider], [role=checkbox]"
 
   const findField = (name: string | undefined, index = 1): Element => {
     const root = topDialog() ?? document.body
@@ -297,6 +310,25 @@ export const installScreen = () => {
         }
         return null
       }
+      case "community": {
+        const player = iconsIn("skipNext")[0]?.parentElement?.parentElement
+        switch (name) {
+          case "songPlay":
+            // the count of plays has a smaller icon of the same shape
+            return ["play", "pause"]
+              .flatMap((icon) => iconsIn(icon))
+              .filter((svg) => player?.contains(svg) !== true)
+              .sort((a, b) => toRect(b).width - toRect(a).width)[0]
+              ?.parentElement
+          case "play":
+            return buttonWith(["play", "pause"], player, on)
+          case "previous":
+            return buttonWith(["skipPrevious"], player, on)
+          case "next":
+            return buttonWith(["skipNext"], player, on)
+        }
+        return null
+      }
       case "dialog":
         return iconsIn("down", topDialog() ?? document)[0]?.closest("button")
       default:
@@ -361,6 +393,17 @@ export const installScreen = () => {
           return findField(query.at.name, query.at.index)
         case "eventList":
           return findCell(query.at.row, query.at.column)
+        case "cloudFile.menu": {
+          const row = findText(query.at.name, query.at.index).parentElement
+            ?.parentElement
+          return iconsIn("dots", row ?? document)[0]?.parentElement
+        }
+        case "shareButton":
+          return document
+            .querySelector(
+              `button svg [fill="${SHARE_COLORS[query.at.service]}"]`,
+            )
+            ?.closest("button")
         case "colorPicker":
           return [...(topDialog()?.querySelectorAll("[style]") ?? [])].filter(
             (e) => (e as HTMLElement).style.backgroundColor !== "",
@@ -375,7 +418,10 @@ export const installScreen = () => {
   }
 
   const readValue = (element: Element): string | number | boolean => {
-    if (element instanceof HTMLInputElement) {
+    if (
+      element instanceof HTMLInputElement ||
+      element instanceof HTMLTextAreaElement
+    ) {
       return element.value
     }
     if (element instanceof HTMLSelectElement) {
@@ -435,6 +481,9 @@ export const installScreen = () => {
             ":scope > div > [data-radio-button]",
           ))) ||
       found
+    if (query.on === "community.play" || query.on === "community.songPlay") {
+      return iconsIn("pause", element).length > 0
+    }
     return CURVE_TOOLS.includes(query.on)
       ? isUnderlined(element)
       : query.on === "trackList.channel" ||
@@ -582,6 +631,13 @@ export const installScreen = () => {
           (cell) =>
             cell.querySelector("input")?.value ??
             normalize(cell.textContent ?? ""),
+        ),
+      ),
+    readCloudFiles: () =>
+      iconsIn("dots", topDialog() ?? document).map((svg) =>
+        normalize(
+          svg.parentElement?.parentElement?.parentElement?.firstElementChild
+            ?.textContent ?? "",
         ),
       ),
   }

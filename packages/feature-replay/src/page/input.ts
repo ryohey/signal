@@ -312,13 +312,15 @@ export const installInput = () => {
   }
 
   const setNativeValue = (
-    element: HTMLInputElement | HTMLSelectElement,
+    element: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
     value: string,
   ) => {
     // React overrides the value property on the element itself, so its change
     // tracking only notices values set through the prototype.
     const { prototype } =
-      element instanceof HTMLInputElement ? HTMLInputElement : HTMLSelectElement
+      [HTMLInputElement, HTMLTextAreaElement].find(
+        (type) => element instanceof type,
+      ) ?? HTMLSelectElement
     Object.getOwnPropertyDescriptor(prototype, "value")?.set?.call(
       element,
       value,
@@ -339,7 +341,11 @@ export const installInput = () => {
       }
       setNativeValue(element, option.value)
       element.dispatchEvent(new Event("change", { bubbles: true }))
-    } else if (element instanceof HTMLInputElement && !element.disabled) {
+    } else if (
+      (element instanceof HTMLInputElement ||
+        element instanceof HTMLTextAreaElement) &&
+      !element.disabled
+    ) {
       setNativeValue(element, value)
       element.dispatchEvent(new Event("input", { bubbles: true }))
     } else {

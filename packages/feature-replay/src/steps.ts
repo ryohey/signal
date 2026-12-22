@@ -76,6 +76,10 @@ export const WIDGETS = [
   "scrollbar.vertical.zoomOut",
   "scrollbar.vertical.resetZoom",
   "dialog.dropdown",
+  "community.songPlay",
+  "community.play",
+  "community.previous",
+  "community.next",
 ] as const
 export type Widget = (typeof WIDGETS)[number]
 
@@ -88,6 +92,15 @@ export const TRACK_WIDGETS = [
   "trackList.channel",
 ] as const
 
+export const SHARE_SERVICES = [
+  "X",
+  "Facebook",
+  "WhatsApp",
+  "VK",
+  "Weibo",
+  "Email",
+] as const
+
 const place = <N extends string, S extends z.ZodType>(on: N, at: S) =>
   z.strictObject({ on: z.literal(on), at })
 
@@ -98,6 +111,8 @@ const elementSchema = z.discriminatedUnion("on", [
   place("text", named),
   place("field", field),
   place("eventList", cell),
+  place("cloudFile.menu", named),
+  place("shareButton", z.strictObject({ service: z.enum(SHARE_SERVICES) })),
   place("colorPicker", z.strictObject({ index: z.int().min(1) })),
 ])
 export type ElementTarget = z.infer<typeof elementSchema>
@@ -255,6 +270,13 @@ const simpleSchemas = [
     with: z.enum(["ok", "cancel"]),
   }),
   z.strictObject({ do: z.literal("reload") }),
+  // who signs in at the next sign-in window, which is closed if not given
+  z.strictObject({ do: z.literal("account"), name: z.string().min(1) }),
+  // another page of the site, which has no song open
+  z.strictObject({
+    do: z.literal("visit"),
+    page: z.enum(["/edit", "/home", "/profile"]),
+  }),
   // a key of a connected MIDI keyboard
   z.strictObject({
     do: z.literal("midiKey"),
@@ -374,6 +396,12 @@ const seeSchemas = [
   }),
   // confirmations and alerts since the last such check
   z.strictObject({ see: z.literal("messages"), is: z.array(z.string()) }),
+  // addresses of the windows opened since the last such check
+  z.strictObject({ see: z.literal("opened"), is: z.array(z.string()) }),
+  // the text that was copied last
+  z.strictObject({ see: z.literal("copied"), is: z.string() }),
+  // names in the dialog of cloud files, from top to bottom
+  z.strictObject({ see: z.literal("cloudFiles"), is: z.array(z.string()) }),
   // files written since the last such check
   z.strictObject({
     see: z.literal("files"),
@@ -402,6 +430,10 @@ export const SEE_KINDS: readonly string[] = [
   ...seeSchemas.map((s) => s.shape.see.value),
   "value",
 ]
+
+// These steps only work while the Firebase emulators are running.
+export const needsCloud = (steps: readonly Step[]): boolean =>
+  steps.some((s) => "do" in s && (s.do === "account" || s.do === "visit"))
 
 export const isSeeStep = (step: Step): step is SeeStep => "see" in step
 

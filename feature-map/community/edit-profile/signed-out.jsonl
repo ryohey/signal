@@ -1,0 +1,15 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"visit","page":"/home"}
+{"do":"click","on":"text","at":{"name":"Alice","index":1}}
+{"do":"click","on":"text","at":{"name":"Sign Out"}}
+{"do":"visit","page":"/profile"}
+{"see":"visible","text":"Please sign in to edit your profile","is":true}
+{"see":"visible","text":"Display Name","is":false}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"see":"visible","text":"Display Name","is":true}
+{"see":"value","on":"field","at":{"index":1},"is":"Alice"}

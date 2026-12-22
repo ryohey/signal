@@ -1,0 +1,21 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"ruler","at":{"tick":0}}
+{"do":"key","keys":"Mod+S"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"do":"click","on":"cloudFile.menu","at":{"name":"one-track"}}
+{"do":"click","on":"text","at":{"name":"Delete"}}
+{"see":"visible","text":"No files","is":true}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Import MIDI","Export MIDI","Export"]}
+{"do":"click","on":"text","at":{"name":"New"}}
+{"see":"dialog","is":null}
+{"see":"song.trackNames","is":["",""]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"visible","text":"No files","is":true}

@@ -9,8 +9,9 @@ export type PageEnvironment = {
   provideFile: (name: string, bytes: number[]) => void
   dropFile: (name: string, bytes: number[]) => void
   // what the app writes in the meantime is returned by readSavedFile instead
-  // of being listed in takeWrittenFiles
-  startReadingBack: () => void
+  // of being listed in takeWrittenFiles. If the file is refused, the app does
+  // not take it for the file of the song.
+  startReadingBack: (refuse?: boolean) => void
   readSavedFile: () => number[] | null
   takeWrittenFiles: () => WrittenFile[]
   takeMessages: () => string[]
@@ -28,6 +29,7 @@ export type PageEnvironment = {
 export const installEnvironment = () => {
   let fileToOpen = { name: "", bytes: new Uint8Array() }
   let isReadingBack = false
+  let isRefusing = false
   let savedFile: Uint8Array | null = null
   let clipboard = ""
   let writtenFiles: WrittenFile[] = []
@@ -41,6 +43,10 @@ export const installEnvironment = () => {
   addEventListener("error", (e) => errors.push(String(e.message)))
   addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)))
   window.alert = (message) => {
+    if (isRefusing) {
+      isRefusing = false
+      return
+    }
     messages.push(String(message))
   }
   window.confirm = (message) => {
@@ -66,6 +72,9 @@ export const installEnvironment = () => {
         write: async (data: ArrayBuffer | Uint8Array) => {
           if (isReadingBack) {
             savedFile = new Uint8Array(data)
+            if (isRefusing) {
+              throw new Error("refused by the replay")
+            }
           } else {
             writtenFiles.push({ how: isWritten ? "overwrite" : how, name })
           }
@@ -171,7 +180,8 @@ export const installEnvironment = () => {
         )
       }
     },
-    startReadingBack: () => {
+    startReadingBack: (refuse = false) => {
+      isRefusing = refuse
       isReadingBack = true
     },
     readSavedFile: () => {

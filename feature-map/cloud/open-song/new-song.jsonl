@@ -1,0 +1,26 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"New"}}
+{"see":"dialog","is":"Do you want to save your changes to the song?"}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"New"}}
+{"do":"click","on":"text","at":{"name":"No"}}
+{"see":"song.trackNames","is":["",""]}
+{"do":"click","on":"pianoRoll","at":{"tick":960,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"New"}}
+{"do":"click","on":"text","at":{"name":"Yes"}}
+{"see":"dialog","is":"Save As"}
+{"do":"input","value":"kept","on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"visible","text":"kept","is":true}
+{"do":"click","on":"text","at":{"name":"kept"}}
+{"see":"song.notes","track":"#1","is":[{"tick":960,"pitch":62,"duration":240}]}

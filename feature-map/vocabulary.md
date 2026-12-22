@@ -23,6 +23,8 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 | `{"do":"dropFile","song":"tempo-changes"}` | Drop a MIDI file on the window |
 | `{"do":"answer","with":"cancel"}` | How to answer the next confirmation of the browser. It is OK otherwise |
 | `{"do":"reload"}` | Reload the page |
+| `{"do":"account","name":"Alice"}` | Who signs in at the next sign-in window. The window is closed without signing in otherwise. See [Cloud](#cloud) |
+| `{"do":"visit","page":"/home"}` | Go to another page of the site: `/home` with the published songs, `/profile`, or `/edit`, which is the app itself |
 
 - `click` and `drag` accept `"button":"right"` or `"middle"`. `click` accepts `"times":2` for a double click.
 - `click`, `drag`, and `wheel` accept `"hold":["Shift"]` with `Shift`, `Mod`, and `Alt`. To press the key only after the mouse button is down, give `drag` a `"holdWhileMoving":["Shift"]`.
@@ -69,6 +71,8 @@ These are drawn on a canvas and are given as positions in the song.
 | `text` | `{"name":"File"}` | Anything that shows exactly this text: tabs, menus and their items, buttons, items of a list, check boxes. If it is there more than once, add `"index":2` |
 | `field` | `{"name":"Channel"}` | The field with this label in the open dialog. Without `name`, the `index`-th field of the dialog |
 | `eventList` | `{"row":1,"column":"Value"}` | A cell of the event list: `Tick`, `Event`, `Duration`, `Value`. Rows count from 1 and include all events of the track, not only notes |
+| `cloudFile.menu` | `{"name":"My Song"}` | The button with three dots next to a song in the dialog of cloud files |
+| `shareButton` | `{"service":"X"}` | A button for sharing: `X`, `Facebook`, `WhatsApp`, `VK`, `Weibo`, `Email` |
 | `colorPicker` | `{"index":3}` | A color in the dialog for the track color |
 | `trackList` | `{"track":"piano"}` | A track in the track list |
 | `trackList.icon`, `.solo`, `.mute`, `.ghost`, `.channel` | `{"track":"piano"}` | Its instrument icon and its buttons |
@@ -81,6 +85,7 @@ The rest needs no `at`:
 - `control.` with `pencil`, `line`, `curve`, `curveMenu`, `settings`
 - `scrollbar.horizontal.` and `scrollbar.vertical.` with `back`, `forward`, `zoomIn`, `zoomOut`, `resetZoom`
 - `dialog.dropdown`, the arrow next to the OK button
+- `community.` with `songPlay`, the large button on the page of a song, and `play`, `previous`, `next` of the player at the bottom. They are on the pages with published songs
 
 `input` works on `transport.tempo`, `toolbar.volume`, `toolbar.pan`, `toolbar.trackName` (double click it first, and finish with Enter), `field`, and `eventList`.
 
@@ -105,11 +110,14 @@ The rest needs no `at`:
 | `played.notes` | The notes that were sent to the MIDI output. `at` is in seconds from the first one, `seconds` is the length or null if it still sounds |
 | `played.controls` | Everything else that was sent there |
 | `messages` | Confirmations and warnings of the browser |
+| `opened` | Addresses that were opened in a new window or as an email. IDs of users and songs are shown as `<id>` |
+| `copied` | The text that was copied last, with IDs shown as `<id>` |
+| `cloudFiles` | The names in the dialog of cloud files, from top to bottom |
 | `files` | Files the app has written: `overwrite`, `saveAs`, `download` |
 
 - Record checks with `pnpm replay see <case> song.notes --track piano`, `… see <case> visible --text "Transpose"`, or `… see <case> value '{"on":"trackList.solo","at":{"track":"bass"}}'`.
 - `song.` checks look at the saved song. The song is also compared between versions after every step, even without a check.
-- `played.`, `messages`, and `files` list what happened since the last check of the same kind.
+- `played.`, `messages`, `opened`, and `files` list what happened since the last check of the same kind.
 - `transport.position` shows bar, beat, and ticks: `0002:03:240`.
 - Channels are the numbers the app shows, from 1. In the song files they start at 0.
 - `within` allows for what a pixel cannot express, such as `{"bpm":0.6}` in the tempo graph.
@@ -128,7 +136,25 @@ A MIDI keyboard and a synthesizer are always connected but, as with real ones, n
 
 The sound of the app itself cannot be checked, because replays run without a SoundFont. The metronome is only heard there.
 
+## Cloud
+
+Signing in needs an `account` step. Whatever provider is chosen, the person with that name signs in, and the same name is the same person until the end of the log:
+
+```
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+```
+
+- Every replay starts with an empty cloud that no other replay can see.
+- In a log with `account` or `visit`, the song is only read by a `see` that starts with `song.`, as with `"keepUnsaved":true`. While somebody is signed in, that does not save the song. It opens the File menu, so no dialog may be open.
+- An opened song counts as saved, and Save is off until something changes.
+- `song.` checks and all places on a canvas only work on `/edit`.
+- Dates and times are those of the real clock. Do not put them in a check.
+- These logs need the [emulators](README.md#cloud).
+
 ## What cannot be expressed
 
 - Things that are only visible as a picture, such as colors of notes, ghost notes, and the position of the playback cursor
-- Anything that needs an account, the network, a SoundFont, or the desktop app
+- Anything that needs the network, a SoundFont, or the desktop app

@@ -23,6 +23,7 @@ import { diffSongStates } from "./song.ts"
 import {
   formatLog,
   isSeeStep,
+  needsCloud,
   parseStep,
   SEE_KINDS,
   type SeeKind,
@@ -134,6 +135,21 @@ const createLimiter = (limit: number) => {
   }
 }
 
+const EMULATORS = ["http://127.0.0.1:9099", "http://127.0.0.1:8080"]
+
+const isCloudRunning = async () => {
+  const answers = await Promise.allSettled(EMULATORS.map((url) => fetch(url)))
+  return answers.every(({ status }) => status === "fulfilled")
+}
+
+const requireCloudFor = async (steps: readonly Step[]) => {
+  if (needsCloud(steps) && !(await isCloudRunning())) {
+    throw new Error(
+      "this needs the Firebase emulators, see Cloud in feature-map/README.md",
+    )
+  }
+}
+
 const withBrowser = async <T>(
   task: (runOn: (target: Target) => Promise<Run>) => Promise<T>,
 ): Promise<T> => {
@@ -183,6 +199,7 @@ const doSteps = async () => {
   }
   const draft = readDraft(id)
   const steps = [...draft, ...added]
+  await requireCloudFor(steps)
   const result = await withBrowser(async (runOn) =>
     (await runOn(target))(steps),
   )
@@ -312,7 +329,7 @@ const save = async () => {
 type Verdict = {
   id: string
   target: Target
-  status: "same" | "different" | "broken"
+  status: "same" | "different" | "broken" | "skipped"
 }
 
 const checkCases = async (
@@ -321,9 +338,14 @@ const checkCases = async (
   times: number,
 ): Promise<Verdict[]> => {
   const baseline = requireTarget(BASELINE)
+  const canUseCloud = await isCloudRunning()
   return withBrowser(async (runOn) => {
     const checkCase = async (id: string): Promise<Verdict[]> => {
       const steps = loadLog(casePath(mapDir, id))
+      if (needsCloud(steps) && !canUseCloud) {
+        console.log(`skipped ${id}, the Firebase emulators are not running`)
+        return targets.map((target) => ({ id, target, status: "skipped" }))
+      }
       const expected = await (await runOn(baseline))(steps)
       return Promise.all(
         targets.map(async (target): Promise<Verdict> => {
@@ -373,7 +395,7 @@ const check = async () => {
   }
   const targets = options.target?.map(requireTarget) ?? listTargets(workDir)
   const verdicts = await checkCases(ids, targets, times)
-  if (verdicts.some((v) => v.status !== "same")) {
+  if (verdicts.some((v) => v.status === "broken" || v.status === "different")) {
     process.exitCode = 1
   }
 }

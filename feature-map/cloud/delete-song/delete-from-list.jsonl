@@ -1,0 +1,26 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"ruler","at":{"tick":0}}
+{"do":"key","keys":"Mod+S"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save As"}}
+{"do":"input","value":"beta","on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"do":"click","on":"cloudFile.menu","at":{"name":"one-track"}}
+{"see":"menu","is":["Delete"]}
+{"do":"click","on":"text","at":{"name":"Delete"}}
+{"see":"dialog","is":"Files"}
+{"see":"visible","text":"one-track","is":false}
+{"see":"visible","text":"beta","is":true}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"visible","text":"Song deleted","is":true}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save As","Rename","Import MIDI","Export MIDI","Publish","Export"]}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"visible","text":"one-track","is":false}
+{"do":"click","on":"text","at":{"name":"beta"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}

@@ -1,4 +1,5 @@
 import { installClock, type PageClock } from "./clock.ts"
+import { installCloud, type PageCloud } from "./cloud.ts"
 import { installEnvironment, type PageEnvironment } from "./environment.ts"
 import { installInput, type PageInput } from "./input.ts"
 import { installScreen, type PageScreen } from "./screen.ts"
@@ -9,6 +10,7 @@ import { installScreen, type PageScreen } from "./screen.ts"
 declare global {
   interface Window {
     __clock: PageClock
+    __cloud: PageCloud
     __environment: PageEnvironment
     __input: PageInput
     __screen: PageScreen
@@ -48,6 +50,7 @@ const skipAnimations = () => {
 }
 
 export const pageScripts = ({ draws }: { draws: boolean }) => [
+  installCloud,
   installClock,
   installEnvironment,
   installInput,

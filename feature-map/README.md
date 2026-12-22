@@ -81,6 +81,17 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`file/save-song`](file/save-song/feature.md) | Save the song | File menu |
 | [`file/download-song`](file/download-song/feature.md) | Download the song as a MIDI file | File menu |
 | [`file/restore-song`](file/restore-song/feature.md) | Restore unsaved work after a crash | When the app starts |
+| [`cloud/sign-in`](cloud/sign-in/feature.md) | Sign in and out | Tab at the top right |
+| [`cloud/save-song`](cloud/save-song/feature.md) | Save, rename and copy a song in the cloud | File menu while signed in |
+| [`cloud/open-song`](cloud/open-song/feature.md) | Open a song from the cloud | File menu while signed in |
+| [`cloud/delete-song`](cloud/delete-song/feature.md) | Delete a song from the cloud | Dialog of cloud files |
+| [`cloud/import-and-export`](cloud/import-and-export/feature.md) | Import and export MIDI files while signed in | File menu while signed in |
+| [`cloud/publish-song`](cloud/publish-song/feature.md) | Publish a song | File menu while signed in |
+| [`cloud/delete-account`](cloud/delete-account/feature.md) | See the profile and delete the account | User menu |
+| [`community/browse-songs`](community/browse-songs/feature.md) | Find published songs and their authors | Pages of the community |
+| [`community/play-songs`](community/play-songs/feature.md) | Play published songs | Pages of the community |
+| [`community/share-and-download`](community/share-and-download/feature.md) | Share or download a published song | Page of a song |
+| [`community/edit-profile`](community/edit-profile/feature.md) | Edit the profile | Page of the profile |
 | [`settings/change-language`](settings/change-language/feature.md) | Change the language | Settings dialog |
 | [`settings/change-theme`](settings/change-theme/feature.md) | Change the theme | Settings dialog |
 | [`settings/show-note-labels`](settings/show-note-labels/feature.md) | Show note names on notes | Settings dialog |
@@ -95,7 +106,7 @@ These features cannot be replayed yet, so they have no ID.
 
 | Feature | Why |
 | --- | --- |
-| Signing in, cloud songs, publishing | Needs an account and the network |
+| Opening a song from an address (`/edit?open=…`) | Needs the cloud functions and the network |
 | Exporting as WAV or MP3 | Needs a SoundFont |
 | Adding and choosing SoundFonts | Needs a SoundFont |
 | Bluetooth MIDI | Needs a device |
@@ -114,6 +125,10 @@ pnpm replay status                    # write the result to status.md
 ```
 
 Add other versions with `pnpm replay build <name> --ref <branch or tag>`. The fast tests run without a browser: `pnpm --dir feature-map test`.
+
+### Cloud
+
+Logs with an `account` or a `visit` step need the Firebase emulators for authentication and Firestore on their usual ports. Start them in another terminal with `pnpm run firebase`. Without them, `check` skips these logs and says so. The builds stay the same: the replay sends what they ask Firebase to the emulators.
 
 See [vocabulary.md](vocabulary.md) for how to write logs, and [packages/feature-replay](../packages/feature-replay/README.md) for how they are replayed.
 

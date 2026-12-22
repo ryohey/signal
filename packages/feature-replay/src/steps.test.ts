@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { findUncheckedSteps } from "./replay"
-import { formatLog, parseLog, parseStep } from "./steps"
+import { formatLog, needsCloud, parseLog, parseStep } from "./steps"
 
 describe("steps", () => {
   it("has no place for pixels and selectors", () => {
@@ -26,6 +26,18 @@ describe("steps", () => {
       parseStep('{"do":"click","on":"trackList","at":{"pitch":60}}'),
     ).toThrow()
     expect(() => parseStep('{"do":"click","on":"pianoKeys"}')).toThrow()
+  })
+
+  it("knows which logs need the emulators", () => {
+    const open = parseStep('{"do":"open","song":"a"}')
+
+    expect(needsCloud([open])).toBe(false)
+    expect(
+      needsCloud([open, parseStep('{"do":"account","name":"Alice"}')]),
+    ).toBe(true)
+    expect(needsCloud([open, parseStep('{"do":"visit","page":"/home"}')])).toBe(
+      true,
+    )
   })
 
   it("names the line that cannot be read", () => {

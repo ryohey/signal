@@ -1,0 +1,10 @@
+{"do":"open","song":"one-track"}
+{"do":"visit","page":"/profile"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"see":"visible","text":"Edit Profile","is":true}
+{"see":"visible","text":"Display Name","is":false}
+{"do":"reload"}
+{"see":"visible","text":"Display Name","is":true}
+{"see":"value","on":"field","at":{"index":1},"is":"Alice"}

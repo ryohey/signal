@@ -14,6 +14,10 @@ const TARGET_REFS: Record<string, string> = {
 
 export type Target = { name: string; commit: string; dist: string }
 
+// Asks for a build that keeps its songs in another project.
+export const PROJECT_HEADER = "x-replay-project"
+const PROJECT_IN_BUILD = 'FIREBASE_PROJECT_ID: "replay"'
+
 const run = (cwd: string, command: string, ...args: string[]) => {
   execFileSync(command, args, {
     cwd,
@@ -94,6 +98,12 @@ export const buildTarget = (
   return { name, commit, dist: path.join(dir, "dist") }
 }
 
+// the pages of the site and the files they are in, as in vercel.json
+const PAGES = [
+  { path: /^\/edit$/, file: "edit.html" },
+  { path: /^\/(home|profile|(users|songs)\/[^/]+)$/, file: "community.html" },
+]
+
 const CONTENT_TYPES: Record<string, string> = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -108,7 +118,8 @@ export const serveTarget = async (target: Target) => {
     const { pathname } = new URL(request.url ?? "/", "http://localhost")
     const file = path.join(
       target.dist,
-      pathname === "/edit" ? "edit.html" : decodeURIComponent(pathname),
+      PAGES.find((page) => page.path.test(pathname))?.file ??
+        decodeURIComponent(pathname),
     )
     if (
       !file.startsWith(target.dist + path.sep) ||
@@ -122,6 +133,15 @@ export const serveTarget = async (target: Target) => {
       "content-type":
         CONTENT_TYPES[path.extname(file)] ?? "application/octet-stream",
     })
+    const project = request.headers[PROJECT_HEADER]
+    if (project !== undefined && file.endsWith(".js")) {
+      response.end(
+        fs
+          .readFileSync(file, "utf8")
+          .replace(PROJECT_IN_BUILD, `FIREBASE_PROJECT_ID: "${project}"`),
+      )
+      return
+    }
     fs.createReadStream(file).pipe(response)
   })
   await new Promise<void>((resolve) => {

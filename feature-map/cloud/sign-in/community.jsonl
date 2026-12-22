@@ -1,0 +1,21 @@
+{"do":"open","song":"one-track"}
+{"do":"visit","page":"/home"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"see":"dialog","is":""}
+{"do":"click","on":"text","at":{"name":"Sign in with Apple"}}
+{"see":"visible","text":"Sign in with Apple","is":false}
+{"see":"visible","text":"Sign In","is":false}
+{"see":"visible","text":"Alice","is":true}
+{"see":"visible","text":"Successfully signed in","is":true}
+{"do":"click","on":"text","at":{"name":"Alice"}}
+{"see":"menu","is":["Profile","Edit Profile","Sign Out"]}
+{"do":"key","keys":"Escape"}
+{"do":"visit","page":"/edit"}
+{"see":"visible","text":"Alice","is":true}
+{"do":"visit","page":"/home"}
+{"do":"click","on":"text","at":{"name":"Alice"}}
+{"do":"click","on":"text","at":{"name":"Sign Out"}}
+{"see":"visible","text":"Sign In","is":true}
+{"do":"visit","page":"/edit"}
+{"see":"visible","text":"Sign In","is":true}

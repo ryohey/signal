@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto"
 import { type Browser, chromium, type Page } from "playwright"
 import {
   type Driver,
@@ -28,11 +29,13 @@ import {
   type InputStep,
   isElementTarget,
   isSeeStep,
+  needsCloud,
   type PointerStep,
   type SeeStep,
   type Step,
   type WheelStep,
 } from "./steps.ts"
+import { PROJECT_HEADER } from "./targets.ts"
 import { findTrackIndex } from "./tracks.ts"
 
 export type ReplayFailure = { step: number; message: string }
@@ -72,6 +75,14 @@ const INITIALIZING = [
 const EXPECTED_ERRORS = /Failed to fetch|Failed to load SoundFont/
 
 const MODIFIERS = ["Mod", "Shift", "Alt"]
+
+// real milliseconds without news after which nothing more is expected
+const CLOUD_IS_QUIET = 80
+// and the same in turns of the page, for when the computer is busy
+const QUIET_TURNS = 10
+const EMULATOR_PORTS = ["9099", "8080", "5001"]
+const SIGNED_OUT = "Sign In"
+const EXPORT = "Export MIDI"
 
 const KEY_NAMES: Record<string, { code: string; key: string }> = {
   Space: { code: "Space", key: " " },
@@ -217,6 +228,7 @@ class Replayer {
   // the song may have changed since it was last read
   private isStale = false
   private keepUnsaved = false
+  private usesCloud = false
   private readonly pageErrors: string[] = []
 
   constructor(page: Page, options: ReplayOptions) {
@@ -299,11 +311,34 @@ class Replayer {
     await this.waitForScreen()
   }
 
+  // The shortcut for saving writes to the cloud while somebody is signed in.
+  private async exportSong() {
+    await this.page.evaluate(() => window.__environment.startReadingBack(true))
+    const isMenuOpen = await this.page.evaluate(
+      (text) => window.__screen.isVisible(text),
+      EXPORT,
+    )
+    for (const name of isMenuOpen ? [EXPORT] : ["File", EXPORT]) {
+      await this.perform({ do: "click", on: "text", at: { name } })
+      await this.advance(FRAMES)
+    }
+  }
+
   async readSong(): Promise<SongState> {
-    await this.page.evaluate(() => {
-      window.__environment.startReadingBack()
-      return window.__input.pressSave()
-    })
+    const isSignedIn =
+      this.usesCloud &&
+      !(await this.page.evaluate(
+        (text) => window.__screen.isVisible(text),
+        SIGNED_OUT,
+      ))
+    if (isSignedIn) {
+      await this.exportSong()
+    } else {
+      await this.page.evaluate(() => {
+        window.__environment.startReadingBack()
+        return window.__input.pressSave()
+      })
+    }
     const bytes = await this.waitFor("the song to be saved", () =>
       this.page.evaluate(() => window.__environment.readSavedFile()),
     )
@@ -466,16 +501,42 @@ class Replayer {
     await send([0x80 | (channel - 1), pitch, 0])
   }
 
+  // The cloud answers in real time.
+  private waitForCloud() {
+    let turns = 0
+    return this.waitFor("the cloud to answer", async () => {
+      await this.page.waitForLoadState()
+      const quietFor = await this.page.evaluate(() => {
+        window.__clock.takeOver()
+        return window.__cloud.quietFor()
+      })
+      await this.advance(FRAMES)
+      const isQuiet = quietFor !== null && quietFor > CLOUD_IS_QUIET
+      turns = isQuiet ? turns + 1 : 0
+      return turns >= QUIET_TURNS ? true : null
+    })
+  }
+
+  private async visit(path: string) {
+    this.pageErrors.push(...(await this.takeErrors()))
+    await this.page.goto(new URL(path, this.options.url).href)
+    if (path === "/edit") {
+      await this.waitForStart()
+    }
+  }
+
   private async reload() {
     this.pageErrors.push(...(await this.takeErrors()))
     await this.page.reload()
-    await this.waitForStart()
+    if (new URL(this.page.url()).pathname === "/edit") {
+      await this.waitForStart()
+    }
   }
 
   private async perform(step: DoStep) {
     switch (step.do) {
       case "open":
-        this.keepUnsaved = step.keepUnsaved ?? false
+        this.keepUnsaved = this.usesCloud || (step.keepUnsaved ?? false)
         return this.open(step.song)
       case "screen":
         await this.press(this.driver.screenKey[step.name])
@@ -505,6 +566,13 @@ class Replayer {
           (ok) => window.__environment.answerNext(ok),
           step.with === "ok",
         )
+      case "account":
+        return this.page.evaluate(
+          (name) => window.__cloud.chooseAccount(name),
+          step.name,
+        )
+      case "visit":
+        return this.visit(step.page)
       case "reload":
         return this.reload()
       case "midiKey":
@@ -581,6 +649,14 @@ class Replayer {
         return this.page.evaluate(() => window.__screen.readEventList())
       case "messages":
         return this.page.evaluate(() => window.__environment.takeMessages())
+      case "opened":
+        return this.page.evaluate(() => window.__cloud.takeOpenedPages())
+      case "copied":
+        return this.page.evaluate(async () =>
+          window.__cloud.withoutIds(await navigator.clipboard.readText()),
+        )
+      case "cloudFiles":
+        return this.page.evaluate(() => window.__screen.readCloudFiles())
       case "files":
         return this.page.evaluate(() => window.__environment.takeWrittenFiles())
       case "played.notes":
@@ -607,6 +683,7 @@ class Replayer {
     const failures: ReplayFailure[] = []
     const trace: SongState[] = []
     let observation: unknown
+    this.usesCloud = needsCloud(steps)
 
     for (const [index, step] of steps.entries()) {
       try {
@@ -618,6 +695,9 @@ class Replayer {
         } else {
           await this.perform(step)
           // lets the app do what it has put off
+          if (this.usesCloud) {
+            await this.waitForCloud()
+          }
           await this.advance(SETTLING_TIME)
           await this.waitForLayout()
           this.isStale = true
@@ -654,11 +734,17 @@ export const replay = async (
     viewport: { width: 1280, height: 800 },
     locale: "en-US",
     serviceWorkers: "block",
+    // everybody would see the songs that other replays publish
+    ...(needsCloud(steps)
+      ? { extraHTTPHeaders: { [PROJECT_HEADER]: `replay-${randomUUID()}` } }
+      : {}),
   })
   try {
     const page = await context.newPage()
     await page.route(
-      (url) => url.origin !== new URL(options.url).origin,
+      (url) =>
+        url.origin !== new URL(options.url).origin &&
+        !(needsCloud(steps) && EMULATOR_PORTS.includes(url.port)),
       (route) => route.abort(),
     )
     const draws = options.screenshotPath !== undefined
