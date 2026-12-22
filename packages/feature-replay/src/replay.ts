@@ -70,6 +70,7 @@ const LONG_TIMEOUT = 60_000
 // milliseconds on the clock of the page
 const FRAMES = 50
 const SETTLING_TIME = 100
+const DRAWING_ATTEMPTS = 10
 
 // what the app says while it starts, in each of its languages
 const INITIALIZING = [
@@ -788,6 +789,21 @@ class Replayer {
     }
   }
 
+  private async check(step: SeeStep): Promise<string | null> {
+    let message = checkSee(step, await this.read(step))
+    // on a busy computer a picture appears later than the page thinks
+    for (
+      let i = 0;
+      step.see === "color" && message !== null && i < DRAWING_ATTEMPTS;
+      i++
+    ) {
+      await this.page.waitForTimeout(FRAMES)
+      await this.advance(FRAMES)
+      message = checkSee(step, await this.read(step))
+    }
+    return message
+  }
+
   private takeErrors() {
     return this.page.evaluate(() => window.__environment.errors.splice(0))
   }
@@ -805,7 +821,7 @@ class Replayer {
     for (const [index, step] of steps.entries()) {
       try {
         if (isSeeStep(step)) {
-          const message = checkSee(step, await this.read(step))
+          const message = await this.check(step)
           if (message !== null) {
             failures.push({ step: index, message })
           }
