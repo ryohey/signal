@@ -310,7 +310,15 @@ export const InstrumentName: FC<{
   programNumber: number
   bankMSB?: number
   bankLSB?: number
-}> = ({ isRhythmTrack, programNumber, bankMSB = 0, bankLSB = 0 }) => {
+  // false shows the name stored in the SoundFont
+  localized?: boolean
+}> = ({
+  isRhythmTrack,
+  programNumber,
+  bankMSB = 0,
+  bankLSB = 0,
+  localized = true,
+}) => {
   const soundFont = useLoadedSoundFont()
   const language = useCurrentLanguage()
   const presetName = useMemo(() => {
@@ -324,8 +332,19 @@ export const InstrumentName: FC<{
       return undefined
     }
     const preset = soundFont.selectPreset(patch, isRhythmTrack)
-    return preset && getPresetName(soundFont.name, preset, language)
-  }, [soundFont, language, programNumber, bankMSB, bankLSB, isRhythmTrack])
+    if (preset === undefined || !localized) {
+      return preset?.name
+    }
+    return getPresetName(soundFont.name, preset, language)
+  }, [
+    soundFont,
+    language,
+    programNumber,
+    bankMSB,
+    bankLSB,
+    isRhythmTrack,
+    localized,
+  ])
 
   if (presetName !== undefined) {
     return presetName

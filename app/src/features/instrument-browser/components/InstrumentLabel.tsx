@@ -42,6 +42,7 @@ const TooltipText = styled.div`
 export interface InstrumentLabelProps {
   patch: Patch
   isRhythmTrack: boolean
+  // Set in the bank lists, which show the names stored in the SoundFont
   bankNumber?: number
 }
 
@@ -71,6 +72,7 @@ export const InstrumentLabel: FC<InstrumentLabelProps> = ({
           bankMSB={bankMSB}
           bankLSB={bankLSB}
           isRhythmTrack={isRhythmTrack}
+          localized={bankNumber === undefined}
         />
       </Name>
       {substitute !== undefined && (
@@ -84,6 +86,7 @@ export const InstrumentLabel: FC<InstrumentLabelProps> = ({
                 bankMSB={substitute.bankMSB}
                 bankLSB={substitute.bankLSB}
                 isRhythmTrack={substitute.isDrum}
+                localized={bankNumber === undefined}
               />
             </TooltipText>
           }

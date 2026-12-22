@@ -17,6 +17,7 @@ import type { ProgramChangeEvent } from "midifile-ts"
 import React, { type FC, useCallback } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useInstrumentBrowser } from "../hooks/useInstrumentBrowser"
+import { useShowBank } from "../hooks/useShowBank"
 import { DrumKitCategoryName, FancyCategoryName } from "./CategoryName"
 import { InstrumentLabel } from "./InstrumentLabel"
 import { SelectBox } from "./SelectBox"
@@ -43,6 +44,14 @@ const Bank = styled.div`
   display: flex;
   flex-direction: column;
   overflow: hidden;
+`
+
+const Header = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.5rem;
+  margin-bottom: 0.5rem;
 `
 
 const Footer = styled.div`
@@ -106,6 +115,12 @@ const InstrumentBrowserContent: FC<
     insertInstrumentAtCurrentPosition,
     deleteTargetEvent,
   } = useInstrumentBrowser(trackId, targetEvent)
+  const [showBank, setShowBank] = useShowBank()
+
+  const handleChangeShowBank = useCallback(
+    (state: CheckedState) => setShowBank(state === true),
+    [setShowBank],
+  )
 
   const handleChangeRhythmTrack = useCallback(
     (state: CheckedState) => changeRhythmTrack(state === true),
@@ -121,13 +136,11 @@ const InstrumentBrowserContent: FC<
     ),
   }))
 
+  // The instrument list names the program whatever bank is chosen for it
   const instrumentOptions = categoryInstruments.map((p) => ({
     value: p,
     label: (
-      <InstrumentLabel
-        patch={p === patch.programNumber ? patch : choosePatch(p)}
-        isRhythmTrack={isRhythmTrack}
-      />
+      <InstrumentLabel patch={choosePatch(p)} isRhythmTrack={isRhythmTrack} />
     ),
   }))
 
@@ -182,9 +195,11 @@ const InstrumentBrowserContent: FC<
       <DialogContent className="InstrumentBrowser">
         <Finder>
           <Left>
-            <Label style={{ marginBottom: "0.5rem" }}>
-              <Localized name="categories" />
-            </Label>
+            <Header>
+              <Label>
+                <Localized name="categories" />
+              </Label>
+            </Header>
             <SelectBox
               items={categoryOptions}
               selectedValue={selectedCategoryIndex}
@@ -192,20 +207,31 @@ const InstrumentBrowserContent: FC<
             />
           </Left>
           <Right>
-            <Label style={{ marginBottom: "0.5rem" }}>
-              <Localized name="instruments" />
-            </Label>
+            <Header>
+              <Label>
+                <Localized name="instruments" />
+              </Label>
+              <Checkbox
+                checked={showBank}
+                onCheckedChange={handleChangeShowBank}
+                label={<Localized name="show-bank-msb" />}
+                // Keeps it apart from the bank list's header next to it
+                style={{ marginRight: showBank ? "1rem" : 0 }}
+              />
+            </Header>
             <SelectBox
               items={instrumentOptions}
               selectedValue={patch.programNumber}
               onChange={selectInstrument}
             />
           </Right>
-          {bankMSBOptions.length > 0 && (
+          {showBank && (
             <Bank>
-              <Label style={{ marginBottom: "0.5rem" }}>
-                <Localized name="bank-msb" />
-              </Label>
+              <Header>
+                <Label>
+                  <Localized name="bank-msb" />
+                </Label>
+              </Header>
               <SelectBox
                 items={bankMSBOptions}
                 selectedValue={patch.bankMSB}
@@ -213,11 +239,13 @@ const InstrumentBrowserContent: FC<
               />
             </Bank>
           )}
-          {bankLSBOptions.length > 0 && (
+          {showBank && bankLSBOptions.length > 0 && (
             <Bank>
-              <Label style={{ marginBottom: "0.5rem" }}>
-                <Localized name="bank-lsb" />
-              </Label>
+              <Header>
+                <Label>
+                  <Localized name="bank-lsb" />
+                </Label>
+              </Header>
               <SelectBox
                 items={bankLSBOptions}
                 selectedValue={patch.bankLSB}

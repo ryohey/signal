@@ -167,8 +167,7 @@ export function useInstrumentBrowser(
   )
 
   // The patch that picking a program, or a bank MSB of it, selects. The lists
-  // label their entries with it too, so a label names what a click plays (the
-  // selected entry is labeled with the current patch, which a click keeps).
+  // label their entries with it too, so a label names what a click plays.
   const choosePatch = useCallback(
     (
       programNumber: number,
@@ -181,8 +180,7 @@ export function useInstrumentBrowser(
     [patches],
   )
 
-  // Clicking the selected entry again plays it again and keeps the banks
-  // chosen below it
+  // Clicking the selected bank MSB again plays it again and keeps the bank LSB
   const selectBankMSB = useCallback(
     (bankMSB: number) =>
       selectPatch(
@@ -199,13 +197,8 @@ export function useInstrumentBrowser(
   )
 
   const selectInstrument = useCallback(
-    (programNumber: number) =>
-      selectPatch(
-        programNumber === patch.programNumber
-          ? patch
-          : choosePatch(programNumber),
-      ),
-    [selectPatch, choosePatch, patch],
+    (programNumber: number) => selectPatch(choosePatch(programNumber)),
+    [selectPatch, choosePatch],
   )
 
   // Choose the first instrument of the category
@@ -287,8 +280,9 @@ export function useInstrumentBrowser(
     selectedCategoryIndex,
     categoryIndices,
     categoryInstruments,
-    // A list only shows up when it has more than one bank to choose from
-    bankMSBs: bankMSBs.length > 1 ? bankMSBs : [],
+    bankMSBs,
+    // Most SoundFonts do not use the bank LSB, so its list only shows up when
+    // there is more than one to choose from
     bankLSBs: bankLSBs.length > 1 ? bankLSBs : [],
     choosePatch,
     selectCategory,

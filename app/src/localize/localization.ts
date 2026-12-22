@@ -54,6 +54,7 @@ export default {
     instruments: "Instruments",
     "bank-msb": "Bank MSB",
     "bank-lsb": "Bank LSB",
+    "show-bank-msb": "Show bank MSB",
     "instrument-not-in-soundfont":
       "This SoundFont doesn't have this instrument, so a different sound plays:",
     "select-instrument": "Select Instrument",
@@ -460,6 +461,7 @@ export default {
     instruments: "Instruments",
     "bank-msb": "Banque MSB",
     "bank-lsb": "Banque LSB",
+    "show-bank-msb": "Afficher la banque MSB",
     "instrument-not-in-soundfont":
       "Cette SoundFont ne contient pas cet instrument, un autre son est joué :",
     "select-instrument": "Sélectionner un instrument",
@@ -868,6 +870,7 @@ export default {
     instruments: "楽器",
     "bank-msb": "バンク MSB",
     "bank-lsb": "バンク LSB",
+    "show-bank-msb": "バンク MSB を表示",
     "instrument-not-in-soundfont":
       "このサウンドフォントには無い音色のため、代わりに次の音が鳴ります：",
     "select-instrument": "楽器を選択",
@@ -1270,6 +1273,7 @@ export default {
     instruments: "乐器",
     "bank-msb": "音色库 MSB",
     "bank-lsb": "音色库 LSB",
+    "show-bank-msb": "显示音色库 MSB",
     "instrument-not-in-soundfont": "此 SoundFont 不包含该音色，将改为播放：",
     "select-instrument": "选择乐器",
     "rhythm-track": "节奏轨",
@@ -1672,6 +1676,7 @@ export default {
     instruments: "樂器",
     "bank-msb": "音色庫 MSB",
     "bank-lsb": "音色庫 LSB",
+    "show-bank-msb": "顯示音色庫 MSB",
     "instrument-not-in-soundfont": "此 SoundFont 不包含該音色，將改為播放：",
     "select-instrument": "選擇樂器",
     "rhythm-track": "節奏軌",
@@ -2073,6 +2078,7 @@ export default {
     instruments: "Nástroje",
     "bank-msb": "Banka MSB",
     "bank-lsb": "Banka LSB",
+    "show-bank-msb": "Zobraziť banku MSB",
     "instrument-not-in-soundfont":
       "Tento SoundFont neobsahuje tento nástroj, preto znie iný zvuk:",
     "select-instrument": "Vybrať nástroj",
