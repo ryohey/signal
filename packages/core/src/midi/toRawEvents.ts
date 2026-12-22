@@ -4,6 +4,7 @@ import {
   type DeltaTimeProvider,
   isSignalEvent,
   mapFromSignalEvent,
+  sortForOutput,
   type TickProvider,
   type TrackEvent,
 } from "../entities"
@@ -37,7 +38,9 @@ const fromSignalEvent = (e: TrackEvent): TrackEvent => {
 }
 
 export function toRawEvents(events: readonly TrackEvent[]): AnyEvent[] {
-  const a = flatten(events.map(fromSignalEvent).map(deassembleNote))
+  const a = flatten(
+    sortForOutput(events).map(fromSignalEvent).map(deassembleNote),
+  )
   const c = addDeltaTime(a)
   return c as AnyEvent[]
 }

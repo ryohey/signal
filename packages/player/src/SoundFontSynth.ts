@@ -1,3 +1,4 @@
+import { ObservableValue } from "@signal-app/observable"
 import type { GlobalSystemParameter, MIDIController } from "spessasynth_core"
 import { WorkletSynthesizer } from "spessasynth_lib"
 import type { SoundFont } from "./SoundFont.js"
@@ -7,13 +8,17 @@ import { applySystemParameters } from "./systemParameters.js"
 export class SoundFontSynth implements SynthOutput {
   private synth: WorkletSynthesizer | null = null
 
-  private _loadedSoundFont: SoundFont | null = null
+  private readonly _loadedSoundFont = new ObservableValue<SoundFont | null>(
+    null,
+  )
+  public readonly onLoadedSoundFontChanged = this._loadedSoundFont.onChanged
+
   get loadedSoundFont(): SoundFont | null {
-    return this._loadedSoundFont
+    return this._loadedSoundFont.value
   }
 
   get isLoaded(): boolean {
-    return this._loadedSoundFont !== null
+    return this._loadedSoundFont.value !== null
   }
 
   private setupPromise: Promise<void> | null = null
@@ -46,7 +51,7 @@ export class SoundFontSynth implements SynthOutput {
       soundFont.data.slice(0),
       "main",
     )
-    this._loadedSoundFont = soundFont
+    this._loadedSoundFont.set(soundFont)
     await this.synth.isReady
   }
 
