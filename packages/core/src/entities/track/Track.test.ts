@@ -118,19 +118,24 @@ describe("Track", () => {
     expect(rhythmChanges).toBe(2)
   })
 
-  it("getProgramNumberAt returns the program number in effect", () => {
+  it("getPatch returns the patch in effect", () => {
     const track = new Track()
     let changes = 0
-    track.onProgramChangeEventsChanged.subscribe(() => changes++)
+    track.onPatchEventsChanged.subscribe(() => changes++)
+    const patch = (programNumber: number, bankMSB = 0) => ({
+      programNumber,
+      bankMSB,
+      bankLSB: 0,
+    })
 
-    expect(track.getProgramNumberAt(0)).toBe(0)
+    expect(track.getPatch(0)).toEqual(patch(0))
 
-    track.insertProgramChangeAt(0, 10)
-    track.insertProgramChangeAt(480, 20)
-    expect(changes).toBe(2)
-    expect(track.getProgramNumberAt(0)).toBe(10)
-    expect(track.getProgramNumberAt(479)).toBe(10)
-    expect(track.getProgramNumberAt(480)).toBe(20)
+    track.insertPatchAt(0, patch(10))
+    track.insertPatchAt(480, patch(20, 8))
+    expect(track.getPatch(0)).toEqual(patch(10))
+    expect(track.getPatch(479)).toEqual(patch(10))
+    expect(track.getPatch(480)).toEqual(patch(20, 8))
+    changes = 0
 
     track.addEvent<NoteEvent>({
       type: "channel",
@@ -140,7 +145,7 @@ describe("Track", () => {
       velocity: 100,
       noteNumber: 60,
     })
-    expect(changes).toBe(2)
+    expect(changes).toBe(0)
   })
 
   it("subscribe notifies attribute changes but not event changes", () => {

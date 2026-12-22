@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
-import { useTrackProgramNumber } from "../../../hooks/useTrackProgramNumber"
+import { useTrackPatch } from "../../../hooks/useTrackPatch"
 import { synth } from "../../../services/services"
 import { useIsRhythmTrack } from "./useIsRhythmTrack"
 import { useKeyScroll } from "./useKeyScroll"
@@ -17,7 +17,7 @@ export function usePianoKeys() {
   const { previewNoteOn, previewNoteOff } = usePreviewNote(selectedTrackId)
   const midiInputKeys = useMidiInputNoteNumbers()
   const isRhythmTrack = useIsRhythmTrack()
-  const programNumber = useTrackProgramNumber(selectedTrackId)
+  const { programNumber } = useTrackPatch(selectedTrackId)
   const selectedKeys = new Set([
     ...touchingKeys,
     ...previewingNoteNumbers,

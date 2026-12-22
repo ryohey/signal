@@ -7,7 +7,7 @@ import { downloadBlob } from "../../../helpers/Downloader"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useLocalization } from "../../../localize/useLocalization"
-import { synth } from "../../../services/services"
+import { chosenSampleRate, synth } from "../../../services/services"
 import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
 
 // private: read by the running export to stop rendering
@@ -58,7 +58,7 @@ export const useExportSong = () => {
       return
     }
 
-    const sampleRate = 44100
+    const sampleRate = chosenSampleRate === null ? 44100 : synth.sampleRate
 
     store.set(isCanceledAtom, false)
     setOpenDialog(true)
@@ -75,6 +75,10 @@ export const useExportSong = () => {
           waitForEventLoop: waitForAnimationFrame,
           onProgress: (numFrames, totalFrames) =>
             setProgress(numFrames / totalFrames),
+          // The live values, a slider drag only saves when released.
+          // MP3 encoding normalizes to the peak, so master
+          // volume only changes the level of WAV exports.
+          systemParameters: synth.systemParameters,
         },
       )
 

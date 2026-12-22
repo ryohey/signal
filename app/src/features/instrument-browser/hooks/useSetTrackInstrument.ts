@@ -1,4 +1,4 @@
-import { programChangeMidiEvent, type TrackId } from "@signal-app/core"
+import { type Patch, patchMidiEvents, type TrackId } from "@signal-app/core"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
@@ -8,29 +8,28 @@ export const useSetTrackInstrument = (trackId: TrackId, eventId?: number) => {
   const { sendEvent, getPosition } = usePlayer()
   const { pushHistory } = useHistory()
   const channel = useTrackSelector(trackId, (track) => track.channel)
-  const setProgramNumberAt = useTrackCallback(
+  const setPatchAt = useTrackCallback(
     trackId,
-    (track, tick: number, programNumber: number) =>
-      track.setProgramNumberAt(tick, programNumber),
+    (track, tick: number, patch: Patch) => track.setPatchAt(tick, patch),
   )
-  const setProgramNumberById = useTrackCallback(
+  const setPatchById = useTrackCallback(
     trackId,
-    (track, eventId: number, programNumber: number) =>
-      track.setProgramNumberById(eventId, programNumber),
+    (track, eventId: number, patch: Patch) =>
+      track.setPatchById(eventId, patch),
   )
   const hasProgramChangeEventAfter = useTrackCallback(
     trackId,
     (track, tick: number) => track.hasProgramChangeEventAfter(tick),
   )
 
-  return (programNumber: number) => {
+  return (patch: Patch) => {
     const position = getPosition()
     pushHistory()
 
     const targetEvent =
       eventId === undefined
-        ? setProgramNumberAt(position, programNumber)
-        : setProgramNumberById(eventId, programNumber)
+        ? setPatchAt(position, patch)
+        : setPatchById(eventId, patch)
 
     if (!targetEvent) {
       return
@@ -43,7 +42,7 @@ export const useSetTrackInstrument = (trackId: TrackId, eventId?: number) => {
       const hasOtherProgramChangeEvents =
         hasProgramChangeEventAfter(tick) ?? false
       if (!hasOtherProgramChangeEvents) {
-        sendEvent(programChangeMidiEvent(0, channel, programNumber))
+        patchMidiEvents(0, channel, patch).forEach((e) => sendEvent(e))
       }
     }
   }

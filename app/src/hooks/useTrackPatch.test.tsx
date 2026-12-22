@@ -2,35 +2,41 @@ import { emptySong } from "@signal-app/core"
 import { act, renderHook } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import { player, songStore } from "../services/services"
-import { useTrackProgramNumber } from "./useTrackProgramNumber"
+import { useTrackPatch } from "./useTrackPatch"
+
+const patch = (programNumber: number, bankMSB = 0) => ({
+  programNumber,
+  bankMSB,
+  bankLSB: 0,
+})
 
 const setup = () => {
   songStore.song = emptySong()
   player.position = 0
   const track = songStore.song.tracks[1]
-  track.insertProgramChangeAt(0, 10)
-  track.insertProgramChangeAt(960, 20)
+  track.insertPatchAt(0, patch(10))
+  track.insertPatchAt(960, patch(20))
   return { track }
 }
 
-describe("useTrackProgramNumber", () => {
-  it("returns the program number at the playback position", () => {
+describe("useTrackPatch", () => {
+  it("returns the patch at the playback position", () => {
     const { track } = setup()
-    const { result } = renderHook(() => useTrackProgramNumber(track.id))
+    const { result } = renderHook(() => useTrackPatch(track.id))
 
-    expect(result.current).toBe(10)
+    expect(result.current).toEqual(patch(10))
     act(() => {
       player.position = 960
     })
-    expect(result.current).toBe(20)
+    expect(result.current).toEqual(patch(20))
   })
 
-  it("re-renders only when the program number changes", () => {
+  it("re-renders only when the patch changes", () => {
     const { track } = setup()
     const render = vi.fn()
     renderHook(() => {
       render()
-      return useTrackProgramNumber(track.id)
+      return useTrackPatch(track.id)
     })
 
     render.mockClear()
@@ -49,11 +55,11 @@ describe("useTrackProgramNumber", () => {
 
   it("updates when program change events change", () => {
     const { track } = setup()
-    const { result } = renderHook(() => useTrackProgramNumber(track.id))
+    const { result } = renderHook(() => useTrackPatch(track.id))
 
     act(() => {
-      track.setProgramNumberAt(0, 30)
+      track.setPatchAt(0, patch(30, 8))
     })
-    expect(result.current).toBe(30)
+    expect(result.current).toEqual(patch(30, 8))
   })
 })

@@ -10,11 +10,22 @@ import { atom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
 import { focusAtom } from "jotai-optics"
 import { atomSlice, useAtomSlice } from "jotai-slice"
+import { useSyncExternalStore } from "react"
 import { basename } from "../../../helpers/path"
 import { soundFontRepository } from "../../../services/repositories"
 import { synth } from "../../../services/services"
 
 export const useSoundFont = () => useAtomSlice(soundFontSlice)
+
+/**
+ * The SoundFont the synth plays with, or null until the first one is loaded.
+ */
+export function useLoadedSoundFont() {
+  return useSyncExternalStore(
+    synth.onLoadedSoundFontChanged.subscribe,
+    () => synth.loadedSoundFont,
+  )
+}
 
 async function loadSoundFont(soundfont: SoundFontItem) {
   switch (soundfont.type) {

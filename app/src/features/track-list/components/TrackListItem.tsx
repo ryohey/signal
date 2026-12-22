@@ -15,7 +15,7 @@ import {
   useToggleTrackSolo,
   useTrackMute,
 } from "../../../hooks/useTrackMute"
-import { useTrackProgramNumber } from "../../../hooks/useTrackProgramNumber"
+import { useTrackPatch } from "../../../hooks/useTrackPatch"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { TrackMute } from "../../../trackMute/TrackMute"
 import { InstrumentBrowser } from "../../instrument-browser"
@@ -186,7 +186,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
   const isRhythmTrack =
     useTrackSelector(trackId, (track) => track.isRhythmTrack) ?? false
   const trackColor = useTrackSelector(trackId, (track) => track.color)
-  const programNumber = useTrackProgramNumber(trackId)
+  const { programNumber, bankMSB, bankLSB } = useTrackPatch(trackId)
   const { trackMute } = useTrackMute()
   const isMuted = TrackMute.isMuted(trackId)(trackMute)
   const isSolo = TrackMute.isSolo(trackId)(trackMute)
@@ -278,7 +278,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
           <IconInner data-selected={selected}>
             <InstrumentEmoji
               isRhythmTrack={isRhythmTrack}
-              programNumber={programNumber ?? 0}
+              programNumber={programNumber}
             />
           </IconInner>
         </Icon>
@@ -290,6 +290,8 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
             <Instrument>
               <InstrumentName
                 programNumber={programNumber}
+                bankMSB={bankMSB}
+                bankLSB={bankLSB}
                 isRhythmTrack={isRhythmTrack}
               />
             </Instrument>

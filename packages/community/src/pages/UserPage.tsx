@@ -32,12 +32,15 @@ export const UserPage: FC<UserPageProps> = observer(({ userId }) => {
   const [error, setError] = useState<Error | null>(null)
 
   useAsyncEffect(async () => {
+    setIsLoading(true)
+    setError(null)
     try {
       const user = await userRepository.get(userId)
       setUser(user)
-      setIsLoading(false)
     } catch (e) {
       setError(e as Error)
+    } finally {
+      setIsLoading(false)
     }
   }, [userId])
 

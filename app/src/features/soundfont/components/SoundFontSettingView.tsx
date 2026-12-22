@@ -47,7 +47,7 @@ export const SoundFontSettingsView: FC = () => {
           <>
             <FileInput
               onChange={onOpenSoundFont}
-              accept=".sf2,.sf3,.dls,.sfogg"
+              accept=".sf2,.sf3,.sf4,.dls,.sfogg"
             >
               <OpenFileButton as="div">
                 <Localized name="add" />

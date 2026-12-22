@@ -7,6 +7,8 @@ import { observeDrag2 } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
+import { useTrackPatchAt } from "../../../hooks/useTrackPatch"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { InstrumentBrowser } from "../../instrument-browser"
 import {
   InstrumentEmoji,
@@ -42,15 +44,32 @@ export const InstrumentMark: FC<{
 }> = ({ event, transform }) => {
   const [isOpenInstrumentBrowser, setIsOpenInstrumentBrowser] = useState(false)
   const { selectedTrackId } = usePianoRoll()
-  const removeEvents = useTrackCallback(
+  const isRhythmTrack =
+    useTrackSelector(selectedTrackId, (track) => track.isRhythmTrack) ?? false
+  const removeProgramChange = useTrackCallback(
     selectedTrackId,
-    (track, ids: readonly number[]) => track.removeEvents(ids),
+    (track, eventId: number) => track.removeProgramChange(eventId),
   )
-  const updateTick = useTrackCallback(
+  const getBankSelectIds = useTrackCallback(
     selectedTrackId,
-    (track, eventId: number, tick: number) =>
-      track.updateEvent(eventId, { tick }),
+    (track, eventId: number) => track.getBankSelectIds(eventId),
   )
+  const dragProgramChange = useTrackCallback(
+    selectedTrackId,
+    (track, eventId: number, bankSelectIds: readonly number[], tick: number) =>
+      track.dragProgramChange(eventId, bankSelectIds, tick),
+  )
+  const moveProgramChange = useTrackCallback(
+    selectedTrackId,
+    (
+      track,
+      eventId: number,
+      bankSelectIds: readonly number[],
+      fromTick: number,
+      toTick: number,
+    ) => track.moveProgramChange(eventId, bankSelectIds, fromTick, toTick),
+  )
+  const { bankMSB, bankLSB } = useTrackPatchAt(selectedTrackId, event.tick)
   const { pushHistory } = useHistory()
   const { quantizeRound } = useQuantizer()
 
@@ -60,7 +79,7 @@ export const InstrumentMark: FC<{
 
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault()
-    removeEvents([event.id])
+    removeProgramChange(event.id)
   }
 
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -70,17 +89,35 @@ export const InstrumentMark: FC<{
     e.stopPropagation()
 
     const startTick = event.tick
+    // Taken once, so the drag does not pick up another program change's
+    // bank select on a tick it passes
+    const bankSelectIds = getBankSelectIds(event.id) ?? []
+    let currentTick = startTick
     let isChanged = false
 
     observeDrag2(e.nativeEvent, {
       onMouseMove: (_e, delta) => {
+        const deltaTick = transform.getTick(delta.x)
+        const newTick = Math.max(0, quantizeRound(startTick + deltaTick))
+        if (newTick === currentTick) {
+          return
+        }
+        // When every tick the drag reaches has another program change,
+        // nothing moves but the undo step stays. We keep that because it
+        // is harmless and only happens when dragging onto taken ticks.
         if (!isChanged) {
           isChanged = true
           pushHistory()
         }
-        const deltaTick = transform.getTick(delta.x)
-        const newTick = Math.max(0, quantizeRound(startTick + deltaTick))
-        updateTick(event.id, newTick)
+        if (dragProgramChange(event.id, bankSelectIds, newTick)) {
+          currentTick = newTick
+        }
+      },
+      // The bank of the mark and its neighbors is settled once here
+      onMouseUp: () => {
+        if (isChanged) {
+          moveProgramChange(event.id, bankSelectIds, startTick, currentTick)
+        }
       },
     })
   }
@@ -96,7 +133,12 @@ export const InstrumentMark: FC<{
         onContextMenu={handleContextMenu}
       >
         <InstrumentEmoji programNumber={event.value} isRhythmTrack={false} />{" "}
-        <InstrumentName programNumber={event.value} isRhythmTrack={false} />
+        <InstrumentName
+          programNumber={event.value}
+          bankMSB={bankMSB}
+          bankLSB={bankLSB}
+          isRhythmTrack={isRhythmTrack}
+        />
       </Container>
       <InstrumentBrowser
         isOpen={isOpenInstrumentBrowser}

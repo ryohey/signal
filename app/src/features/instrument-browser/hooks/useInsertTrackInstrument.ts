@@ -1,4 +1,4 @@
-import { programChangeMidiEvent, type TrackId } from "@signal-app/core"
+import { type Patch, patchMidiEvents, type TrackId } from "@signal-app/core"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
@@ -8,18 +8,17 @@ export const useInsertTrackInstrument = (trackId: TrackId) => {
   const { sendEvent } = usePlayer()
   const { pushHistory } = useHistory()
   const channel = useTrackSelector(trackId, (track) => track.channel)
-  const insertProgramChangeAt = useTrackCallback(
+  const insertPatchAt = useTrackCallback(
     trackId,
-    (track, tick: number, programNumber: number) =>
-      track.insertProgramChangeAt(tick, programNumber),
+    (track, tick: number, patch: Patch) => track.insertPatchAt(tick, patch),
   )
 
-  return (programNumber: number, tick: number) => {
+  return (patch: Patch, tick: number) => {
     if (channel === undefined) {
       return
     }
     pushHistory()
-    insertProgramChangeAt(tick, programNumber)
-    sendEvent(programChangeMidiEvent(0, channel, programNumber))
+    insertPatchAt(tick, patch)
+    patchMidiEvents(0, channel, patch).forEach((e) => sendEvent(e))
   }
 }

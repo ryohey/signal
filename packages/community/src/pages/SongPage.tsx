@@ -128,12 +128,15 @@ export const SongPage: FC<SongPageProps> = observer(({ songId }) => {
   }
 
   useAsyncEffect(async () => {
+    setIsLoading(true)
+    setError(null)
     try {
       const song = await cloudSongRepository.get(songId)
       setSong(song)
-      setIsLoading(false)
     } catch (e) {
       setError(e as Error)
+    } finally {
+      setIsLoading(false)
     }
   }, [songId])
 

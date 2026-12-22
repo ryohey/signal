@@ -20,3 +20,4 @@ export const {
 ])
 
 export type Language = keyof typeof localization
+export type LocalizationKey = keyof (typeof localization)[Language]

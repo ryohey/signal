@@ -7,17 +7,23 @@ import {
 import { Player, SoundFontSynth } from "@signal-app/player"
 import { EventSource } from "../player/EventSource"
 import { AutoSaveService } from "./AutoSaveService"
+import { createAudioContext } from "./audioContext"
 import { GroupOutput } from "./GroupOutput"
 import { MIDIMonitor } from "./MIDIMonitor"
 import { MIDIRecorder } from "./MIDIRecorder"
+import { loadSynthesizerParameters } from "./synthesizerSettings"
 
 // App-wide service instances. Classes keep taking their dependencies through
 // constructors; this module is the single place that wires them together.
 export const songStore = new SongStore()
 
-const audioContext = new (window.AudioContext || window.webkitAudioContext)()
+// The rate picked in the settings, or null for the device rate. It only
+// changes with a reload, since a running AudioContext can't change its rate.
+const { context: audioContext, sampleRate } = createAudioContext()
+export const chosenSampleRate = sampleRate
 
 export const synth = new SoundFontSynth(audioContext)
+synth.setSystemParameters(loadSynthesizerParameters())
 export const metronomeSynth = new SoundFontSynth(audioContext)
 
 export const synthGroup = new GroupOutput(metronomeSynth)
