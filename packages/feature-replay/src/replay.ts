@@ -1,20 +1,39 @@
 import { type Browser, chromium, type Page } from "playwright"
-import { type Driver, type ScreenName, webDriver } from "./driver.ts"
 import {
-  installRuntime,
-  type KeyPress,
-  type Modifiers,
-  skipDrawing,
-} from "./page.ts"
-import { checkSee } from "./see.ts"
+  type Driver,
+  type Location,
+  type Point,
+  type Rect,
+  type ScreenName,
+  webDriver,
+} from "./driver.ts"
+import type { SentMessage } from "./page/environment.ts"
+import type { Gesture, KeyPress, Modifiers } from "./page/input.ts"
+import { pageScripts } from "./page/runtime.ts"
+import type { ElementQuery } from "./page/screen.ts"
+import { checkSee, isSongKind, readSong } from "./see.ts"
 import {
   diffSongStates,
+  emptySongState,
   midiToSongState,
   type SongFile,
   type SongState,
   songFileToMidi,
 } from "./song.ts"
-import { isSeeStep, type Step } from "./steps.ts"
+import {
+  type ClickStep,
+  type DoStep,
+  type DragStep,
+  type ElementTarget,
+  type InputStep,
+  isElementTarget,
+  isSeeStep,
+  type PointerStep,
+  type SeeStep,
+  type Step,
+  type WheelStep,
+} from "./steps.ts"
+import { findTrackIndex } from "./tracks.ts"
 
 export type ReplayFailure = { step: number; message: string }
 
@@ -22,7 +41,8 @@ export type ReplayResult = {
   failures: ReplayFailure[]
   // the song after each step; shorter than the log if the replay broke off
   trace: SongState[]
-  trackNames: string[]
+  // what `observe` found after the last step
+  observation: unknown
 }
 
 export type ReplayOptions = {
@@ -30,14 +50,28 @@ export type ReplayOptions = {
   loadSong: (name: string) => SongFile
   driver?: Driver
   screenshotPath?: string
+  observe?: Omit<SeeStep, "is">
 }
 
 const TIMEOUT = 10_000
+
+// milliseconds on the clock of the page
+const FRAMES = 50
+const SETTLING_TIME = 100
+
+const INITIALIZING = "Initializing"
 
 // Builds under test have no network, so these say nothing about the app.
 const EXPECTED_ERRORS = /Failed to fetch|Failed to load SoundFont/
 
 const MODIFIERS = ["Mod", "Shift", "Alt"]
+
+const KEY_NAMES: Record<string, { code: string; key: string }> = {
+  Space: { code: "Space", key: " " },
+  ",": { code: "Comma", key: "," },
+  "/": { code: "Slash", key: "/" },
+  "?": { code: "Slash", key: "?" },
+}
 
 export const parseKeys = (keys: string): KeyPress => {
   const parts = keys.split("+")
@@ -46,15 +80,19 @@ export const parseKeys = (keys: string): KeyPress => {
   if (name === "" || unknown !== undefined) {
     throw new Error(`cannot read the keys "${keys}"`)
   }
-  const code = /^[A-Z]$/.test(name)
-    ? `Key${name}`
-    : /^[0-9]$/.test(name)
-      ? `Digit${name}`
-      : name
+  const isShifted = parts.includes("Shift")
+  const { code, key } =
+    KEY_NAMES[name] ??
+    (/^[A-Z]$/.test(name)
+      ? { code: `Key${name}`, key: isShifted ? name : name.toLowerCase() }
+      : /^[0-9]$/.test(name)
+        ? { code: `Digit${name}`, key: name }
+        : { code: name, key: name })
   return {
     code,
+    key,
     ctrlKey: parts.includes("Mod"),
-    shiftKey: parts.includes("Shift"),
+    shiftKey: isShifted || name === "?",
     altKey: parts.includes("Alt"),
   }
 }
@@ -67,11 +105,93 @@ const toModifiers = (names: readonly string[] = []): Modifiers => ({
 
 export const launchBrowser = () => chromium.launch()
 
+const centerOf = ({ x, y, width, height }: Rect): Point => ({
+  x: x + width / 2,
+  y: y + height / 2,
+})
+
+const WHEEL_DELTA = {
+  up: { x: 0, y: -100 },
+  down: { x: 0, y: 100 },
+  left: { x: -100, y: 0 },
+  right: { x: 100, y: 0 },
+}
+
+type SentNote = {
+  at: number
+  pitch: number
+  seconds: number | null
+  channel: number
+  velocity: number
+}
+
+const round2 = (value: number) => Math.round(value * 100) / 100
+
+// Notes with the time since the first one, in seconds.
+const toPlayedNotes = (messages: readonly SentMessage[]): SentNote[] => {
+  const notes: (SentNote & { time: number })[] = []
+  const sorted = messages.toSorted((a, b) => a.at - b.at)
+  for (const { at, data } of sorted) {
+    const [status, pitch, velocity] = data
+    const kind = status & 0xf0
+    const channel = (status & 0x0f) + 1
+    if (kind === 0x90 && velocity > 0) {
+      const [first] = notes
+      notes.push({
+        time: at,
+        at: first === undefined ? 0 : round2((at - first.time) / 1000),
+        pitch,
+        seconds: null,
+        channel,
+        velocity,
+      })
+    } else if (kind === 0x80 || kind === 0x90) {
+      const note = notes.find(
+        (n) => n.seconds === null && n.pitch === pitch && n.channel === channel,
+      )
+      if (note !== undefined) {
+        note.seconds = round2((at - note.time) / 1000)
+      }
+    }
+  }
+  return notes.map(({ time: _, ...note }) => note)
+}
+
+const toPlayedControls = (messages: readonly SentMessage[]) =>
+  messages
+    .toSorted((a, b) => a.at - b.at)
+    .flatMap(({ data: [status, a, b] }) => {
+      const channel = (status & 0x0f) + 1
+      switch (status & 0xf0) {
+        case 0xb0:
+          return [{ kind: `controller ${a}`, value: b, channel }]
+        case 0xc0:
+          return [{ kind: "programChange", value: a, channel }]
+        case 0xe0:
+          return [{ kind: "pitchBend", value: (b << 7) | a, channel }]
+        default:
+          return []
+      }
+    })
+
+// Errors from the page come with a prefix and a stack.
+const readMessage = (e: unknown) =>
+  (e as Error).message
+    .replace(/^page\.evaluate: Error: /, "")
+    .replace(/\n\s+at .*/gs, "")
+
+type Song = { bytes: Uint8Array; fileName: string }
+
 class Replayer {
   private readonly page: Page
   private readonly options: ReplayOptions
   private readonly driver: Driver
+  private song: SongState = emptySongState
   private trackNames: string[] = []
+  // the song may have changed since it was last read
+  private isStale = false
+  private keepUnsaved = false
+  private readonly pageErrors: string[] = []
 
   constructor(page: Page, options: ReplayOptions) {
     this.page = page
@@ -97,158 +217,372 @@ class Replayer {
   }
 
   private press(keys: string) {
-    return this.page.evaluate((k) => window.__replay.press(k), parseKeys(keys))
+    return this.page.evaluate((k) => window.__input.press(k), parseKeys(keys))
   }
 
   private measure() {
-    return this.page.evaluate(() => window.__replay.measure())
+    return this.page.evaluate(() => window.__screen.measure())
   }
 
-  // Also waits for overlays such as the one shown while the app starts.
+  private advance(milliseconds: number) {
+    return this.page.evaluate(async (ms) => {
+      await window.__clock.advance(ms)
+      await window.__input.settle()
+    }, milliseconds)
+  }
+
   private waitForScreen(name?: ScreenName) {
     return this.waitFor(`the ${name ?? "first"} screen`, async () => {
+      await this.advance(FRAMES)
       const layout = await this.measure()
-      const surface = this.driver.getSurface(layout)
-      if (
-        surface === null ||
-        (name !== undefined && name !== this.driver.detectScreen(layout))
-      ) {
-        return null
-      }
-      return (await this.page.evaluate(
-        (rect) => window.__replay.isReachable(rect),
-        surface,
-      ))
-        ? true
-        : null
+      const screen = this.driver.detectScreen(layout)
+      return screen === null || (name !== undefined && name !== screen)
+        ? null
+        : true
     })
   }
 
-  // Newly mounted canvases are laid out in animation frames.
-  private async waitForFrames() {
-    await this.page.evaluate(async () => {
-      for (let i = 0; i < 3; i++) {
-        await new Promise((resolve) => requestAnimationFrame(resolve))
-      }
-      await window.__replay.settle()
-    })
+  // The app covers everything with a progress dialog while it starts.
+  private async waitForStart() {
+    await this.waitFor("the app to start", () =>
+      this.page.evaluate((text) => {
+        const isStarted =
+          document.querySelector("canvas") !== null &&
+          !document.body.innerText.includes(text)
+        return isStarted ? true : null
+      }, INITIALIZING),
+    )
+    await this.page.evaluate(() => window.__clock.takeOver())
+    await this.waitForScreen()
   }
 
   async readSong(): Promise<SongState> {
-    await this.press("Mod+S")
+    await this.page.evaluate(() => {
+      window.__environment.startReadingBack()
+      return window.__input.pressSave()
+    })
     const bytes = await this.waitFor("the song to be saved", () =>
-      this.page.evaluate(() => window.__replay.readSavedFile()),
+      this.page.evaluate(() => window.__environment.readSavedFile()),
     )
     return midiToSongState(new Uint8Array(bytes))
   }
 
-  private async open(name: string) {
-    const midi = songFileToMidi(this.options.loadSong(name))
-    const expected = midiToSongState(midi)
-    this.trackNames = expected.tracks.map((t) => t.name)
-    await this.waitForScreen()
+  private async refreshSong() {
+    if (this.isStale) {
+      this.song = await this.readSong()
+      this.isStale = false
+    }
+    return this.song
+  }
+
+  private loadSong(name: string): Song {
+    return {
+      bytes: songFileToMidi(this.options.loadSong(name)),
+      fileName: `${name}.mid`,
+    }
+  }
+
+  private async provideFile(name: string) {
+    const { bytes, fileName } = this.loadSong(name)
     await this.page.evaluate(
-      (bytes) => window.__replay.provideFile(bytes),
-      [...midi],
+      ([file, content]) => window.__environment.provideFile(file, content),
+      [fileName, [...bytes]] as [string, number[]],
     )
-    // The shortcut does nothing until the app has finished starting, so ask
-    // again. This is preparation, not part of the recorded operations.
+    return midiToSongState(bytes)
+  }
+
+  private async open(name: string) {
+    await this.waitForStart()
+    const expected = await this.provideFile(name)
+    this.trackNames = expected.tracks.map((t) => t.name)
+    await this.press("Mod+O")
     await this.waitFor(`the song "${name}" to open`, async () => {
-      await this.press("Mod+O")
-      await this.waitForFrames()
-      const actual = await this.readSong()
-      return JSON.stringify(actual.tracks.map((t) => [t.name, t.notes])) ===
+      await this.advance(FRAMES)
+      this.song = await this.readSong()
+      return JSON.stringify(this.song.tracks.map((t) => [t.name, t.notes])) ===
         JSON.stringify(expected.tracks.map((t) => [t.name, t.notes]))
         ? true
         : null
     })
     await this.waitForScreen()
-    await this.waitForFrames()
+    // nothing that happened while the app started belongs to the log
     await this.page.evaluate(() => {
-      window.__replay.errors.length = 0
+      window.__environment.errors.length = 0
+      window.__environment.takeMessages()
+      window.__environment.takeSentMessages()
+      window.__environment.takeWrittenFiles()
     })
   }
 
-  private async perform(step: Exclude<Step, { see: string }>, song: SongState) {
+  private toQuery(target: ElementTarget): ElementQuery {
+    return "at" in target && "track" in target.at
+      ? {
+          on: target.on as Extract<
+            ElementTarget,
+            { at: { track: string } }
+          >["on"],
+          at: {
+            // the conductor track is not in the list
+            trackIndex: findTrackIndex(target.at.track, this.trackNames) - 1,
+          },
+        }
+      : (target as ElementQuery)
+  }
+
+  private find(target: ElementTarget) {
+    // only what identifies the element, not the whole step
+    const query = this.toQuery(
+      ("at" in target
+        ? { on: target.on, at: target.at }
+        : { on: target.on }) as ElementTarget,
+    )
+    return this.page.evaluate((q) => window.__screen.find(q), query)
+  }
+
+  private async pointAt(target: ElementTarget): Promise<Point> {
+    const { rect } = await this.find(target)
+    // the middle of a track belongs to its buttons
+    return target.on === "trackList"
+      ? { x: rect.x + rect.width / 2, y: rect.y + rect.height * 0.25 }
+      : centerOf(rect)
+  }
+
+  private async locate(step: PointerStep): Promise<Location> {
+    return this.driver.locate(
+      step,
+      await this.measure(),
+      this.song,
+      this.trackNames,
+    )
+  }
+
+  private async locateStep(
+    step: ClickStep | DragStep | WheelStep,
+  ): Promise<Location> {
+    if (step.do === "drag" && step.on === "trackList") {
+      return {
+        path: [
+          await this.pointAt({ on: "trackList", at: step.from }),
+          await this.pointAt({ on: "trackList", at: step.to }),
+        ],
+        surface: null,
+      }
+    }
+    return isElementTarget(step)
+      ? { path: [await this.pointAt(step)], surface: null }
+      : this.locate(step as PointerStep)
+  }
+
+  private point(gesture: Partial<Gesture> & Location) {
+    const noModifiers = toModifiers()
+    return this.page.evaluate((g) => window.__input.pointer(g), {
+      button: "left",
+      times: 1,
+      modifiers: noModifiers,
+      modifiersWhileMoving: noModifiers,
+      ...gesture,
+    } satisfies Gesture)
+  }
+
+  private async input(step: InputStep) {
+    const target = (
+      "at" in step ? { on: step.on, at: step.at } : { on: step.on }
+    ) as ElementTarget
+    const { rect, range } = await this.find(target)
+    if (range !== null) {
+      const ratio = (Number(step.value) - range.min) / (range.max - range.min)
+      const at = { x: rect.x + rect.width * ratio, y: centerOf(rect).y }
+      return this.point({ path: [at], surface: null })
+    }
+    return this.page.evaluate(
+      async ([at, value, finish]) => {
+        await window.__input.focusAt(at)
+        await window.__input.fill(value, finish)
+      },
+      [
+        centerOf(rect),
+        String(step.value),
+        step.finish === undefined ? null : parseKeys(step.finish),
+      ] as const,
+    )
+  }
+
+  private async playMidiKey({
+    pitch,
+    velocity,
+    channel,
+    seconds,
+  }: Extract<DoStep, { do: "midiKey" }>) {
+    const send = (data: number[]) =>
+      this.page.evaluate((d) => window.__environment.sendToInput(d), data)
+    await send([0x90 | (channel - 1), pitch, velocity])
+    await this.advance(seconds * 1000)
+    await send([0x80 | (channel - 1), pitch, 0])
+  }
+
+  private async reload() {
+    this.pageErrors.push(...(await this.takeErrors()))
+    await this.page.reload()
+    await this.waitForStart()
+  }
+
+  private async perform(step: DoStep) {
     switch (step.do) {
       case "open":
+        this.keepUnsaved = step.keepUnsaved ?? false
         return this.open(step.song)
       case "screen":
         await this.press(this.driver.screenKey[step.name])
-        await this.waitForScreen(step.name)
-        return this.waitForFrames()
+        return this.waitForScreen(step.name)
       case "tool":
         return this.press(this.driver.toolKey[step.name])
       case "key":
         return this.press(step.keys)
+      case "wait":
+        return this.advance(step.seconds * 1000)
+      case "chooseFile":
+        await this.provideFile(step.song)
+        return
+      case "dropFile": {
+        const { bytes, fileName } = this.loadSong(step.song)
+        return this.page.evaluate(
+          ([file, content]) => window.__environment.dropFile(file, content),
+          [fileName, [...bytes]] as [string, number[]],
+        )
+      }
+      case "answer":
+        return this.page.evaluate(
+          (ok) => window.__environment.answerNext(ok),
+          step.with === "ok",
+        )
+      case "reload":
+        return this.reload()
+      case "midiKey":
+        return this.playMidiKey(step)
       case "input":
-        return this.page.evaluate(
-          ([selector, value]) => window.__replay.input(selector, value),
-          [this.driver.tempoInputSelector, String(step.value)] as const,
-        )
+        return this.input(step)
       case "wheel": {
-        const [at] = this.driver.locate(
-          step,
-          await this.measure(),
-          song,
-          this.trackNames,
-        )
+        const { path } = await this.locateStep(step)
+        const delta = WHEEL_DELTA[step.direction]
+        const modifiers = toModifiers(step.hold)
         return this.page.evaluate(
-          ([point, deltaY]) => window.__replay.wheel(point, deltaY),
-          [at, step.direction === "up" ? -100 : 100] as const,
+          ([at, d, notches, m]) => window.__input.wheel(at, d, notches, m),
+          [
+            path[0],
+            // browsers turn the wheel sideways while Shift is held
+            modifiers.shiftKey ? { x: delta.y, y: delta.x } : delta,
+            step.notches ?? 1,
+            modifiers,
+          ] as const,
         )
       }
       case "click":
-      case "drag": {
-        const path = this.driver.locate(
-          step,
-          await this.measure(),
-          song,
-          this.trackNames,
-        )
-        const held = toModifiers(step.hold)
-        const heldWhileMoving =
-          step.do === "drag" && step.holdWhileMoving !== undefined
-            ? toModifiers(step.holdWhileMoving)
-            : held
+        return this.point({
+          ...(await this.locateStep(step)),
+          button: step.button ?? "left",
+          times: step.times ?? 1,
+          modifiers: toModifiers(step.hold),
+        })
+      case "drag":
+        return this.point({
+          ...(await this.locateStep(step)),
+          button: step.button ?? "left",
+          modifiers: toModifiers(step.hold),
+          modifiersWhileMoving: toModifiers(step.holdWhileMoving ?? step.hold),
+        })
+    }
+  }
+
+  // What a check would find now.
+  async read(target: Omit<SeeStep, "is">): Promise<unknown> {
+    const step = target as SeeStep
+    if (isSongKind(step.see)) {
+      return readSong(
+        step as Extract<SeeStep, { see: `song.${string}` }>,
+        await this.refreshSong(),
+        this.trackNames,
+      )
+    }
+    switch (step.see) {
+      case "value":
+        return (await this.find(step)).value
+      case "visible":
         return this.page.evaluate(
-          ([p, down, moving]) => window.__replay.pointer(p, down, moving),
-          [path, held, heldWhileMoving] as const,
+          (text) => window.__screen.isVisible(text),
+          step.text,
         )
+      case "screen":
+        return this.driver.detectScreen(await this.measure())
+      case "view":
+        return this.driver.readView(await this.measure(), this.song)
+      case "loop":
+        return this.driver.readLoop(await this.measure(), this.song)
+      case "dialog":
+        return this.page.evaluate(() => window.__screen.readDialog())
+      case "menu":
+        return this.page.evaluate(() => window.__screen.readMenu())
+      case "eventList":
+        return this.page.evaluate(() => window.__screen.readEventList())
+      case "messages":
+        return this.page.evaluate(() => window.__environment.takeMessages())
+      case "files":
+        return this.page.evaluate(() => window.__environment.takeWrittenFiles())
+      case "played.notes":
+      case "played.controls": {
+        const messages = await this.page.evaluate(() =>
+          window.__environment.takeSentMessages(),
+        )
+        return step.see === "played.notes"
+          ? toPlayedNotes(messages)
+          : toPlayedControls(messages)
       }
     }
   }
 
-  async run(steps: readonly Step[]): Promise<ReplayResult> {
+  private takeErrors() {
+    return this.page.evaluate(() => window.__environment.errors.splice(0))
+  }
+
+  async run(
+    steps: readonly Step[],
+    observed?: Omit<SeeStep, "is">,
+  ): Promise<ReplayResult> {
     const failures: ReplayFailure[] = []
     const trace: SongState[] = []
-    let song: SongState = { tempo: [], tracks: [] }
+    let observation: unknown
 
     for (const [index, step] of steps.entries()) {
       try {
         if (isSeeStep(step)) {
-          const message = checkSee(step, song, this.trackNames)
+          const message = checkSee(step, await this.read(step))
           if (message !== null) {
             failures.push({ step: index, message })
           }
         } else {
-          await this.perform(step, song)
-          song = await this.readSong()
+          await this.perform(step)
+          // lets the app do what it has put off
+          await this.advance(SETTLING_TIME)
+          this.isStale = true
+          if (!this.keepUnsaved) {
+            await this.refreshSong()
+          }
         }
-        trace.push(song)
+        trace.push(this.song)
       } catch (e) {
-        failures.push({ step: index, message: (e as Error).message })
+        failures.push({ step: index, message: readMessage(e) })
         break
       }
     }
+    if (observed !== undefined && failures.length === 0) {
+      observation = await this.read(observed)
+    }
 
-    const errors = await this.page.evaluate(() => window.__replay.errors)
-    for (const message of errors) {
+    for (const message of [...this.pageErrors, ...(await this.takeErrors())]) {
       if (!EXPECTED_ERRORS.test(message)) {
         failures.push({ step: trace.length - 1, message: `page: ${message}` })
       }
     }
-    return { failures, trace, trackNames: this.trackNames }
+    return { failures, trace, observation }
   }
 }
 
@@ -269,12 +603,12 @@ export const replay = async (
       (url) => url.origin !== new URL(options.url).origin,
       (route) => route.abort(),
     )
-    await page.addInitScript(installRuntime)
-    if (options.screenshotPath === undefined) {
-      await page.addInitScript(skipDrawing)
+    const draws = options.screenshotPath !== undefined
+    for (const script of pageScripts({ draws })) {
+      await page.addInitScript(script)
     }
     await page.goto(options.url)
-    const result = await new Replayer(page, options).run(steps)
+    const result = await new Replayer(page, options).run(steps, options.observe)
     if (options.screenshotPath !== undefined) {
       await page.waitForTimeout(200)
       await page.screenshot({ path: options.screenshotPath })

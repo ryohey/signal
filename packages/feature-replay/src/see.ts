@@ -1,113 +1,141 @@
 import type { SongState } from "./song.ts"
-import { isSeeStep, type SeeStep, type Step } from "./steps.ts"
+import { isSeeStep, type SeeKind, type SeeStep, type Step } from "./steps.ts"
+import { findTrackIndex } from "./tracks.ts"
 
-// Tracks go by the name they had when the song was opened, because operations
-// can rename them.
 const getTrack = (
   state: SongState,
   trackNames: readonly string[],
   name: string,
 ) => {
-  const track = state.tracks[trackNames.indexOf(name)]
+  const track = state.tracks[findTrackIndex(name, trackNames)]
   if (track === undefined) {
-    const names = trackNames.map((n) => JSON.stringify(n)).join(", ")
-    throw new Error(`no track named "${name}" (tracks: ${names})`)
+    throw new Error(`there is no track "${name}"`)
   }
   return track
 }
 
-// Returns null when the song is as expected, otherwise a description.
-export const checkSee = (
-  step: SeeStep,
+type SongSeeStep = Extract<SeeStep, { see: `song.${string}` }>
+export type SongSeeKind = SongSeeStep["see"]
+
+export const isSongKind = (see: SeeKind): see is SongSeeKind =>
+  see.startsWith("song.")
+
+export const readSong = (
+  step: { see: SongSeeKind; track?: string },
   state: SongState,
   trackNames: readonly string[],
-): string | null => {
-  const report = (actual: unknown) =>
-    `expected ${step.see} ${JSON.stringify(step.is)}\n  actual ${JSON.stringify(actual)}`
-
+): unknown => {
   switch (step.see) {
-    case "song.notes": {
-      const { notes } = getTrack(state, trackNames, step.track)
-      const isSame =
-        notes.length === step.is.length &&
-        step.is.every(
-          (expected, i) =>
-            expected.tick === notes[i].tick &&
-            expected.pitch === notes[i].pitch &&
-            expected.duration === notes[i].duration &&
-            (expected.velocity === undefined ||
-              expected.velocity === notes[i].velocity),
-        )
-      return isSame ? null : report(notes)
-    }
+    case "song.notes":
     case "song.controls": {
-      const { controls } = getTrack(state, trackNames, step.track)
-      const isSame =
-        controls.length === step.is.length &&
-        step.is.every(
-          (expected, i) =>
-            expected.tick === controls[i].tick &&
-            expected.kind === controls[i].kind &&
-            expected.value === controls[i].value,
-        )
-      return isSame ? null : report(controls)
+      if (step.track === undefined) {
+        throw new Error(`${step.see} needs --track <name>`)
+      }
+      const track = getTrack(state, trackNames, step.track)
+      return step.see === "song.notes" ? track.notes : track.controls
     }
-    case "song.trackNames": {
-      const names = state.tracks.map((t) => t.name)
-      return names.join("\n") === step.is.join("\n") ? null : report(names)
-    }
-    case "song.tempo": {
-      const tolerance = step.within?.bpm ?? 0
-      const isSame =
-        state.tempo.length === step.is.length &&
-        step.is.every(
-          (expected, i) =>
-            expected.tick === state.tempo[i].tick &&
-            Math.abs(expected.bpm - state.tempo[i].bpm) <= tolerance,
-        )
-      return isSame ? null : report(state.tempo)
-    }
+    case "song.trackNames":
+      return state.tracks.map((t) => t.name)
+    case "song.tracks":
+      return state.tracks.map(({ name, channel, color }) => ({
+        name,
+        channel,
+        color,
+      }))
+    case "song.tempo":
+      return state.tempo
+    case "song.timeSignatures":
+      return state.timeSignatures
   }
 }
 
-// One pixel of the tempo graph is about half a BPM.
-const GRAPH_TOLERANCE = 0.6
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
 
-const isDrawnOnTempoGraph = (step: Step) =>
-  !isSeeStep(step) &&
-  (step.do === "click" || step.do === "drag") &&
-  (step.on === "tempo" || step.on === "tempo.point")
+// Lists have to be the same from end to end. What an entry of the log leaves
+// out, such as the velocity of a note, is not compared.
+const matches = (
+  expected: unknown,
+  actual: unknown,
+  within: Record<string, number>,
+  key = "",
+): boolean => {
+  if (Array.isArray(expected)) {
+    return (
+      Array.isArray(actual) &&
+      expected.length === actual.length &&
+      expected.every((e, i) => matches(e, actual[i], within, key))
+    )
+  }
+  if (isRecord(expected)) {
+    return (
+      isRecord(actual) &&
+      Object.entries(expected).every(
+        ([k, e]) => e === undefined || matches(e, actual[k], within, k),
+      )
+    )
+  }
+  if (typeof expected === "number" && typeof actual === "number") {
+    return Math.abs(expected - actual) <= (within[key] ?? 0)
+  }
+  return expected === actual
+}
 
-// The step that expects the song to be as it is after `steps`.
-export const observe = (
-  see: SeeStep["see"],
-  track: string | undefined,
+// Returns null when everything is as expected, otherwise a description.
+export const checkSee = (step: SeeStep, actual: unknown): string | null => {
+  const within = "within" in step ? step.within : undefined
+  return matches(step.is, actual, within ?? {})
+    ? null
+    : `expected ${step.see} ${JSON.stringify(step.is)}\n  actual ${JSON.stringify(actual)}`
+}
+
+const wasDrawnOn = (places: readonly string[], steps: readonly Step[]) =>
+  steps.some(
+    (step) =>
+      !isSeeStep(step) &&
+      (step.do === "click" || step.do === "drag") &&
+      places.includes(step.on),
+  )
+
+// How much a value may differ because it was drawn in a graph. One pixel of
+// the tempo graph is about half a BPM, one of the control pane is about one
+// step of a controller and 80 of the pitch bend.
+const toleranceFor = (
+  see: SeeKind,
   steps: readonly Step[],
-  state: SongState,
-  trackNames: readonly string[],
+): Record<string, number> | undefined => {
+  switch (see) {
+    case "song.tempo":
+      return wasDrawnOn(["tempo", "tempo.point"], steps)
+        ? { bpm: 0.6 }
+        : undefined
+    case "view":
+      return { fromTick: 20, toTick: 20, highestPitch: 0.2, lowestPitch: 0.2 }
+    case "loop":
+      return { begin: 5, end: 5 }
+    case "played.notes":
+      return { at: 0.02, seconds: 0.02 }
+    default:
+      return undefined
+  }
+}
+
+const withoutVelocity = (notes: unknown) =>
+  (notes as { velocity: number }[]).map(({ velocity: _, ...note }) => note)
+
+// The step that expects everything to be as it is after `steps`.
+export const observe = (
+  target: Omit<SeeStep, "is" | "within">,
+  actual: unknown,
+  steps: readonly Step[],
+  { velocity }: { velocity: boolean },
 ): SeeStep => {
-  if (see === "song.tempo") {
-    return steps.some(isDrawnOnTempoGraph)
-      ? { see, is: state.tempo, within: { bpm: GRAPH_TOLERANCE } }
-      : { see, is: state.tempo }
-  }
-  if (see === "song.trackNames") {
-    return { see, is: state.tracks.map((t) => t.name) }
-  }
-  if (track === undefined) {
-    throw new Error(`${see} needs --track <name>`)
-  }
-  return see === "song.notes"
-    ? {
-        see,
-        track,
-        is: getTrack(state, trackNames, track).notes.map(
-          ({ tick, pitch, duration }) => ({
-            tick,
-            pitch,
-            duration,
-          }),
-        ),
-      }
-    : { see, track, is: getTrack(state, trackNames, track).controls }
+  const { see } = target
+  const hasVelocity = see === "song.notes" || see === "played.notes"
+  const within = toleranceFor(see, steps)
+  return {
+    ...target,
+    is: hasVelocity && !velocity ? withoutVelocity(actual) : actual,
+    ...(within === undefined ? {} : { within }),
+  } as SeeStep
 }

@@ -28,6 +28,8 @@ describe("song", () => {
     expect(state.tempo).toStrictEqual([{ tick: 0, bpm: 120 }])
     expect(state.tracks[1]).toStrictEqual({
       name: "piano",
+      channel: 1,
+      color: null,
       notes: [
         { tick: 0, pitch: 60, duration: 480, velocity: 100 },
         { tick: 480, pitch: 60, duration: 240, velocity: 80 },

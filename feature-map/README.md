@@ -15,9 +15,91 @@ An ID is also the path of the folder. Once given, an ID never changes.
 
 | ID | Feature | Where in the app |
 | --- | --- | --- |
+| [`piano-roll/draw-note`](piano-roll/draw-note/feature.md) | Draw a note | Piano roll |
 | [`piano-roll/move-note`](piano-roll/move-note/feature.md) | Move a note | Piano roll |
+| [`piano-roll/resize-note`](piano-roll/resize-note/feature.md) | Change the length of a note | Piano roll |
+| [`piano-roll/delete-note`](piano-roll/delete-note/feature.md) | Delete notes | Piano roll |
+| [`piano-roll/select-notes`](piano-roll/select-notes/feature.md) | Select notes | Piano roll |
+| [`piano-roll/copy-and-paste-notes`](piano-roll/copy-and-paste-notes/feature.md) | Cut, copy and paste notes | Piano roll |
+| [`piano-roll/duplicate-notes`](piano-roll/duplicate-notes/feature.md) | Duplicate notes | Piano roll |
+| [`piano-roll/transpose-notes`](piano-roll/transpose-notes/feature.md) | Transpose notes | Piano roll |
+| [`piano-roll/quantize-notes`](piano-roll/quantize-notes/feature.md) | Quantize notes | Piano roll |
+| [`piano-roll/set-note-velocity`](piano-roll/set-note-velocity/feature.md) | Change the velocity of selected notes in a dialog | Piano roll |
+| [`piano-roll/preview-pitch`](piano-roll/preview-pitch/feature.md) | Hear a pitch with the piano keys | Piano roll |
+| [`piano-roll/show-scale`](piano-roll/show-scale/feature.md) | Show the notes of a scale | Piano roll |
+| [`piano-roll/change-instrument`](piano-roll/change-instrument/feature.md) | Change the instrument of a track | Piano roll |
+| [`piano-roll/insert-instrument-change`](piano-roll/insert-instrument-change/feature.md) | Change the instrument in the middle of a song | Piano roll |
+| [`piano-roll/change-volume-and-pan`](piano-roll/change-volume-and-pan/feature.md) | Change the volume and pan of a track | Piano roll |
+| [`piano-roll/snap-to-grid`](piano-roll/snap-to-grid/feature.md) | Choose the grid that notes snap to | Piano roll |
+| [`piano-roll/scroll-and-zoom`](piano-roll/scroll-and-zoom/feature.md) | Scroll and zoom the piano roll | Piano roll |
+| [`control-pane/switch-lane`](control-pane/switch-lane/feature.md) | Choose which controller to edit | Control pane below the piano roll |
+| [`control-pane/edit-velocity`](control-pane/edit-velocity/feature.md) | Draw the velocity of notes | Control pane below the piano roll |
+| [`control-pane/draw-events`](control-pane/draw-events/feature.md) | Draw controller events with the pencil | Control pane below the piano roll |
+| [`control-pane/draw-lines-and-curves`](control-pane/draw-lines-and-curves/feature.md) | Draw lines and curves of controller events | Control pane below the piano roll |
+| [`control-pane/move-events`](control-pane/move-events/feature.md) | Select and move controller events | Control pane below the piano roll |
+| [`control-pane/copy-and-paste-events`](control-pane/copy-and-paste-events/feature.md) | Cut, copy, paste and duplicate controller events | Control pane below the piano roll |
+| [`control-pane/delete-events`](control-pane/delete-events/feature.md) | Delete controller events | Control pane below the piano roll |
+| [`control-pane/set-event-value`](control-pane/set-event-value/feature.md) | Set the value of controller events with a number | Control pane below the piano roll |
+| [`tracks/select-track`](tracks/select-track/feature.md) | Choose the track to edit | Track list |
+| [`tracks/add-track`](tracks/add-track/feature.md) | Add a track | Track list |
+| [`tracks/delete-track`](tracks/delete-track/feature.md) | Delete a track | Track list |
+| [`tracks/rename-track`](tracks/rename-track/feature.md) | Rename a track | Track list |
+| [`tracks/change-channel`](tracks/change-channel/feature.md) | Change the MIDI channel of a track | Track list |
+| [`tracks/change-color`](tracks/change-color/feature.md) | Change the color of a track | Track list |
+| [`tracks/reorder-tracks`](tracks/reorder-tracks/feature.md) | Change the order of tracks | Track list |
+| [`tracks/solo-and-mute`](tracks/solo-and-mute/feature.md) | Solo and mute tracks | Track list |
+| [`tracks/ghost-tracks`](tracks/ghost-tracks/feature.md) | Show the notes of other tracks | Track list |
+| [`event-list/edit-event`](event-list/edit-event/feature.md) | Edit an event as numbers | Event list |
+| [`event-list/delete-event`](event-list/delete-event/feature.md) | Delete an event from the list | Event list |
+| [`arrange/select-range`](arrange/select-range/feature.md) | Select a range of the song | Arrange view |
 | [`arrange/move-selection`](arrange/move-selection/feature.md) | Move a selection | Arrange view |
+| [`arrange/copy-and-paste-selection`](arrange/copy-and-paste-selection/feature.md) | Cut, copy and paste a selection | Arrange view |
+| [`arrange/duplicate-selection`](arrange/duplicate-selection/feature.md) | Duplicate a selection | Arrange view |
+| [`arrange/delete-selection`](arrange/delete-selection/feature.md) | Delete a selection | Arrange view |
+| [`arrange/transpose-selection`](arrange/transpose-selection/feature.md) | Transpose a selection | Arrange view |
+| [`arrange/set-selection-velocity`](arrange/set-selection-velocity/feature.md) | Change the velocity of a selection | Arrange view |
+| [`arrange/manage-tracks`](arrange/manage-tracks/feature.md) | Add, duplicate and delete tracks from the arrange view | Arrange view |
+| [`arrange/open-track`](arrange/open-track/feature.md) | Open a track in the piano roll | Arrange view |
+| [`arrange/scroll-and-zoom`](arrange/scroll-and-zoom/feature.md) | Scroll and zoom the arrange view | Arrange view |
 | [`tempo/change-tempo`](tempo/change-tempo/feature.md) | Change the tempo | Tempo screen, transport bar |
+| [`tempo/move-points`](tempo/move-points/feature.md) | Select and move tempo points | Tempo screen |
+| [`tempo/copy-and-paste-points`](tempo/copy-and-paste-points/feature.md) | Cut, copy, paste and duplicate tempo points | Tempo screen |
+| [`tempo/delete-points`](tempo/delete-points/feature.md) | Delete tempo points | Tempo screen |
+| [`tempo/scroll-and-zoom`](tempo/scroll-and-zoom/feature.md) | Scroll and zoom the tempo screen | Tempo screen |
+| [`playback/play-and-pause`](playback/play-and-pause/feature.md) | Play and pause | Transport bar |
+| [`playback/stop`](playback/stop/feature.md) | Stop | Transport bar |
+| [`playback/skip-bars`](playback/skip-bars/feature.md) | Skip forward and back by a bar | Transport bar |
+| [`playback/move-position`](playback/move-position/feature.md) | Move the playback position | Ruler |
+| [`playback/loop`](playback/loop/feature.md) | Repeat a part of the song | Ruler, transport bar |
+| [`playback/metronome`](playback/metronome/feature.md) | Turn the metronome on and off | Transport bar |
+| [`playback/auto-scroll`](playback/auto-scroll/feature.md) | Follow the playback position | Toolbar |
+| [`playback/record`](playback/record/feature.md) | Record from a MIDI keyboard | Transport bar |
+| [`song/edit-time-signature`](song/edit-time-signature/feature.md) | Add, change and remove time signatures | Ruler |
+| [`song/undo-and-redo`](song/undo-and-redo/feature.md) | Undo and redo | Edit menu |
+| [`file/new-song`](file/new-song/feature.md) | Start a new song | File menu |
+| [`file/open-song`](file/open-song/feature.md) | Open a MIDI file | File menu, drag and drop |
+| [`file/save-song`](file/save-song/feature.md) | Save the song | File menu |
+| [`file/download-song`](file/download-song/feature.md) | Download the song as a MIDI file | File menu |
+| [`file/restore-song`](file/restore-song/feature.md) | Restore unsaved work after a crash | When the app starts |
+| [`settings/change-language`](settings/change-language/feature.md) | Change the language | Settings dialog |
+| [`settings/change-theme`](settings/change-theme/feature.md) | Change the theme | Settings dialog |
+| [`settings/show-note-labels`](settings/show-note-labels/feature.md) | Show note names on notes | Settings dialog |
+| [`settings/choose-midi-devices`](settings/choose-midi-devices/feature.md) | Choose MIDI inputs and outputs | Settings dialog |
+| [`settings/change-effects`](settings/change-effects/feature.md) | Change effects and synthesizer settings | Settings dialog |
+| [`app/switch-screen`](app/switch-screen/feature.md) | Switch between the screens | Every screen |
+| [`app/open-help`](app/open-help/feature.md) | Look up the keyboard shortcuts | Every screen |
+
+### Not covered
+
+These features cannot be replayed yet, so they have no ID.
+
+| Feature | Why |
+| --- | --- |
+| Signing in, cloud songs, publishing | Needs an account and the network |
+| Exporting as WAV or MP3 | Needs a SoundFont |
+| Adding and choosing SoundFonts | Needs a SoundFont |
+| Bluetooth MIDI | Needs a device |
+| Menus, files, and updates of the desktop app | Replays run in a browser |
 
 ## Usage
 

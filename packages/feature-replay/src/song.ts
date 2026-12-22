@@ -11,6 +11,12 @@ const noteSchema = z.strictObject({
   velocity: z.int().min(1).max(127).default(100),
 })
 
+const timeSignatureSchema = z.strictObject({
+  tick: z.int().min(0),
+  numerator: z.int().min(1).max(32),
+  denominator: z.int().min(1).max(32),
+})
+
 const tempoSchema = z.strictObject({
   tick: z.int().min(0),
   bpm: z.number().positive(),
@@ -19,11 +25,15 @@ const tempoSchema = z.strictObject({
 export const songFileSchema = z.strictObject({
   timebase: z.int().positive().default(480),
   tempo: z.array(tempoSchema).min(1),
+  timeSignatures: z
+    .array(timeSignatureSchema)
+    .default([{ tick: 0, numerator: 4, denominator: 4 }]),
   tracks: z
     .array(
       z.strictObject({
         name: z.string().min(1),
         channel: z.int().min(0).max(15),
+        program: z.int().min(0).max(127).default(0),
         notes: z.array(noteSchema),
         controls: z
           .array(
@@ -31,6 +41,14 @@ export const songFileSchema = z.strictObject({
               tick: z.int().min(0),
               controller: z.int().min(0).max(127),
               value: z.int().min(0).max(127),
+            }),
+          )
+          .default([]),
+        pitchBends: z
+          .array(
+            z.strictObject({
+              tick: z.int().min(0),
+              value: z.int().min(0).max(16383),
             }),
           )
           .default([]),
@@ -49,12 +67,25 @@ export type NoteState = {
 }
 export type ControlState = { tick: number; kind: string; value: number }
 export type TempoState = { tick: number; bpm: number }
+export type TimeSignatureState = { tick: number; beats: string }
 export type TrackState = {
   name: string
+  channel: number | null // as shown in the app, from 1
+  color: string | null
   notes: NoteState[]
   controls: ControlState[]
 }
-export type SongState = { tempo: TempoState[]; tracks: TrackState[] }
+export type SongState = {
+  tempo: TempoState[]
+  timeSignatures: TimeSignatureState[]
+  tracks: TrackState[]
+}
+
+export const emptySongState: SongState = {
+  tempo: [],
+  timeSignatures: [],
+  tracks: [],
+}
 
 type TimedEvent = { tick: number; order: number; event: AnyEvent }
 
@@ -78,19 +109,21 @@ const endOfTrack: AnyEvent = {
 
 export const songFileToMidi = (song: SongFile): Uint8Array => {
   const conductor = toDeltaTimes([
-    {
-      tick: 0,
-      order: 0,
-      event: {
-        deltaTime: 0,
-        type: "meta",
-        subtype: "timeSignature",
-        numerator: 4,
-        denominator: 4,
-        metronome: 24,
-        thirtyseconds: 8,
-      },
-    },
+    ...song.timeSignatures.map(
+      ({ tick, numerator, denominator }): TimedEvent => ({
+        tick,
+        order: 0,
+        event: {
+          deltaTime: 0,
+          type: "meta",
+          subtype: "timeSignature",
+          numerator,
+          denominator,
+          metronome: 24,
+          thirtyseconds: 8,
+        },
+      }),
+    ),
     ...song.tempo.map(
       ({ tick, bpm }): TimedEvent => ({
         tick,
@@ -124,9 +157,22 @@ export const songFileToMidi = (song: SongFile): Uint8Array => {
           type: "channel",
           subtype: "programChange",
           channel: track.channel,
-          value: 0,
+          value: track.program,
         },
       },
+      ...track.pitchBends.map(
+        ({ tick, value }): TimedEvent => ({
+          tick,
+          order: 1,
+          event: {
+            deltaTime: 0,
+            type: "channel",
+            subtype: "pitchBend",
+            channel: track.channel,
+            value,
+          },
+        }),
+      ),
       ...track.controls.map(
         ({ tick, controller, value }): TimedEvent => ({
           tick,
@@ -193,14 +239,35 @@ const compareBy =
     return 0
   }
 
+// The app keeps the color of a track in an event of its own: "Sign", 1, then
+// alpha, blue, green and red.
+const TRACK_COLOR_PREFIX = [83, 105, 103, 110, 1]
+
+const readTrackColor = (data: readonly number[]): string | null => {
+  if (!TRACK_COLOR_PREFIX.every((byte, i) => data[i] === byte)) {
+    return null
+  }
+  const [, blue, green, red] = data.slice(TRACK_COLOR_PREFIX.length)
+  return `#${[red, green, blue]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")}`
+}
+
 // What the user would call the content of the song, independent of event
 // order or ids, so two versions of the app can be compared.
 export const midiToSongState = (midi: Uint8Array): SongState => {
   const { tracks } = read(midi)
   const tempo: TempoState[] = []
+  const timeSignatures: TimeSignatureState[] = []
 
   const trackStates = tracks.map((events): TrackState => {
-    const state: TrackState = { name: "", notes: [], controls: [] }
+    const state: TrackState = {
+      name: "",
+      channel: null,
+      color: null,
+      notes: [],
+      controls: [],
+    }
     const openNotes: NoteState[] = []
     let tick = 0
 
@@ -214,12 +281,20 @@ export const midiToSongState = (midi: Uint8Array): SongState => {
           })
         } else if (event.subtype === "trackName") {
           state.name = event.text
+        } else if (event.subtype === "timeSignature") {
+          timeSignatures.push({
+            tick,
+            beats: `${event.numerator}/${event.denominator}`,
+          })
+        } else if (event.subtype === "sequencerSpecific") {
+          state.color = readTrackColor(event.data) ?? state.color
         }
         continue
       }
       if (event.type !== "channel") {
         continue
       }
+      state.channel ??= event.channel + 1
       switch (event.subtype) {
         case "noteOn":
           openNotes.push({
@@ -278,16 +353,20 @@ export const midiToSongState = (midi: Uint8Array): SongState => {
         (t) => t.bpm,
       ),
     ),
+    timeSignatures: timeSignatures.sort(compareBy((t) => t.tick)),
     tracks: trackStates,
   }
 }
 
 const describeItems = (state: SongState): string[] => [
   ...state.tempo.map((t) => `tempo ${JSON.stringify(t)}`),
+  ...state.timeSignatures.map((t) => `time signature ${JSON.stringify(t)}`),
   ...state.tracks.flatMap((track, index) => {
     const label = track.name === "" ? `#${index}` : track.name
     return [
       `track ${label}`,
+      ...(track.channel === null ? [] : [`${label}: channel ${track.channel}`]),
+      ...(track.color === null ? [] : [`${label}: color ${track.color}`]),
       ...track.notes.map((n) => `${label}: note ${JSON.stringify(n)}`),
       ...track.controls.map((c) => `${label}: control ${JSON.stringify(c)}`),
     ]

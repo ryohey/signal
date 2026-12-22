@@ -14,6 +14,7 @@ import {
   compareTraces,
   findUncheckedSteps,
   launchBrowser,
+  type ReplayOptions,
   type ReplayResult,
   replay,
 } from "./replay.ts"
@@ -23,6 +24,8 @@ import {
   formatLog,
   isSeeStep,
   parseStep,
+  SEE_KINDS,
+  type SeeKind,
   type SeeStep,
   type Step,
 } from "./steps.ts"
@@ -43,8 +46,9 @@ Builds under test
 
 Recording a log (<case> is <area>/<feature>/<case>)
   do <case> '<step>'...          perform steps and add them to the draft
-  see <case> song.notes|song.controls|song.trackNames|song.tempo [--track <name>]
-                                 record what the song holds now
+  see <case> <kind> [--track <name>] [--text <text>] [--velocity]
+                                 record what is there now
+  see <case> value '{"on":…}'    record what a button or field shows
   look <case>                    take a screenshot of where the draft is
   show <case>                    print the draft
   undo <case>                    drop the last step of the draft
@@ -72,6 +76,8 @@ const { values: options, positionals } = parseArgs({
     ref: { type: "string" },
     target: { type: "string", multiple: true },
     track: { type: "string" },
+    text: { type: "string" },
+    velocity: { type: "boolean", default: false },
     times: { type: "string", default: "1" },
     help: { type: "boolean", short: "h" },
   },
@@ -107,7 +113,7 @@ const writeLog = (file: string, steps: readonly Step[]) => {
 
 type Run = (
   steps: readonly Step[],
-  screenshotPath?: string,
+  extra?: Pick<ReplayOptions, "screenshotPath" | "observe">,
 ) => Promise<ReplayResult>
 
 const createLimiter = (limit: number) => {
@@ -137,12 +143,12 @@ const withBrowser = async <T>(
     const server = servers.get(target.name) ?? serveTarget(target)
     servers.set(target.name, server)
     const { url } = await server
-    return (steps, screenshotPath) =>
+    return (steps, extra = {}) =>
       limit(() =>
         replay(browser, steps, {
           url,
           loadSong: (name) => loadSong(mapDir, name),
-          ...(screenshotPath === undefined ? {} : { screenshotPath }),
+          ...extra,
         }),
       )
   }
@@ -202,32 +208,42 @@ const doSteps = async () => {
   }
 }
 
-const seeSong = async () => {
-  const id = requireCase()
-  const kind = args[1]
-  if (
-    kind !== "song.notes" &&
-    kind !== "song.controls" &&
-    kind !== "song.trackNames" &&
-    kind !== "song.tempo"
-  ) {
-    throw new Error(
-      "see what? song.notes, song.controls, song.trackNames or song.tempo",
-    )
+const readSeeTarget = (kind: string | undefined): Omit<SeeStep, "is"> => {
+  if (kind === undefined || !SEE_KINDS.includes(kind)) {
+    throw new Error(`see what? ${SEE_KINDS.join(", ")}`)
   }
+  const { track, text } = options
+  const place: object = kind === "value" ? JSON.parse(args[2] ?? "{}") : {}
+  return {
+    see: kind as SeeKind,
+    ...place,
+    ...(track === undefined ? {} : { track }),
+    ...(text === undefined ? {} : { text }),
+  }
+}
+
+const recordSee = async () => {
+  const id = requireCase()
   const target = recordingTarget()
+  const seen = readSeeTarget(args[1])
   const draft = readDraft(id)
   if (draft.length === 0) {
     throw new Error("the draft is empty")
   }
-  const { trace, failures, trackNames } = await withBrowser(async (runOn) =>
-    (await runOn(target))(draft),
+  const result = await withBrowser(async (runOn) =>
+    (await runOn(target))(draft, { observe: seen }),
   )
-  const song = trace[draft.length - 1]
-  if (failures.length > 0 || song === undefined) {
+  if (result.failures.length > 0) {
+    printFailures(draft, result)
     throw new Error("the draft no longer replays")
   }
-  const step: SeeStep = observe(kind, options.track, draft, song, trackNames)
+  const step = parseStep(
+    JSON.stringify(
+      observe(seen, result.observation, draft, {
+        velocity: options.velocity,
+      }),
+    ),
+  )
   writeLog(draftPath(id), [...draft, step])
   console.log(`${draft.length + 1}: ${JSON.stringify(step)}`)
 }
@@ -240,7 +256,9 @@ const look = async () => {
   }
   const file = draftPath(id).replace(/\.jsonl$/, ".png")
   fs.mkdirSync(path.dirname(file), { recursive: true })
-  await withBrowser(async (runOn) => (await runOn(target))(readDraft(id), file))
+  await withBrowser(async (runOn) =>
+    (await runOn(target))(readDraft(id), { screenshotPath: file }),
+  )
   console.log(file)
 }
 
@@ -396,7 +414,7 @@ const commands: Record<string, () => void | Promise<void>> = {
     }
   },
   do: doSteps,
-  see: seeSong,
+  see: recordSee,
   look,
   show: () => {
     process.stdout.write(formatLog(readDraft(requireCase())))

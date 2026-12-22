@@ -1,0 +1,57 @@
+import { installClock, type PageClock } from "./clock.ts"
+import { installEnvironment, type PageEnvironment } from "./environment.ts"
+import { installInput, type PageInput } from "./input.ts"
+import { installScreen, type PageScreen } from "./screen.ts"
+
+// Playwright sends the source text of these functions to the page, so they
+// must not refer to anything outside of their own body but the globals below.
+
+declare global {
+  interface Window {
+    __clock: PageClock
+    __environment: PageEnvironment
+    __input: PageInput
+    __screen: PageScreen
+  }
+}
+
+// The song is checked, not the picture. Without a GPU, skipping the draw calls
+// more than halves the time of a replay.
+const skipDrawing = () => {
+  const methods = [
+    "drawArrays",
+    "drawElements",
+    "drawArraysInstanced",
+    "drawElementsInstanced",
+    "clear",
+    "bufferData",
+    "bufferSubData",
+    "texImage2D",
+  ]
+  for (const { prototype } of [WebGLRenderingContext, WebGL2RenderingContext]) {
+    for (const method of methods) {
+      if (method in prototype) {
+        Object.defineProperty(prototype, method, { value: () => {} })
+      }
+    }
+  }
+}
+
+// Animations run in real time, and some dialogs stay until theirs has ended.
+const skipAnimations = () => {
+  addEventListener("DOMContentLoaded", () => {
+    const style = document.createElement("style")
+    style.textContent =
+      "*, ::before, ::after { animation: none !important; transition: none !important }"
+    document.head.append(style)
+  })
+}
+
+export const pageScripts = ({ draws }: { draws: boolean }) => [
+  installClock,
+  installEnvironment,
+  installInput,
+  installScreen,
+  skipAnimations,
+  ...(draws ? [] : [skipDrawing]),
+]

@@ -3,8 +3,19 @@ import { type ScreenLayout, webDriver } from "./driver"
 import type { SongState } from "./song"
 import { type PointerStep, parseStep } from "./steps"
 
+// three bars at the default zoom, not scrolled
+const shown: Pick<ScreenLayout, "ruler" | "controlTab" | "editedTrackName"> = {
+  ruler: {
+    bars: [1, 2, 3].map((bar) => ({ bar, x: (bar - 1) * 192 })),
+    loop: { begin: null, end: null },
+    scroll: 0,
+  },
+  controlTab: "Velocity",
+  editedTrackName: "piano",
+}
 const ruler = { x: 345, y: 96, width: 999, height: 32 }
 const pianoRoll: ScreenLayout = {
+  ...shown,
   canvases: [
     { x: 345, y: 128, width: 999, height: 362 },
     { x: 281, y: -784, width: 64, height: 2048 },
@@ -13,6 +24,7 @@ const pianoRoll: ScreenLayout = {
   selectables: [{ x: 8, y: 104, width: 264, height: 69 }],
 }
 const arrange: ScreenLayout = {
+  ...shown,
   canvases: [
     { x: 129, y: 96, width: 1151, height: 32 },
     { x: 129, y: 128, width: 1151, height: 192 },
@@ -25,6 +37,7 @@ const arrange: ScreenLayout = {
   })),
 }
 const tempo: ScreenLayout = {
+  ...shown,
   canvases: [
     { x: 64, y: 96, width: 1280, height: 32 },
     { x: 64, y: 128, width: 1280, height: 640 },
@@ -35,10 +48,11 @@ const tempo: ScreenLayout = {
 const note = { tick: 960, pitch: 60, duration: 480, velocity: 100 }
 const song: SongState = {
   tempo: [{ tick: 1920, bpm: 160 }],
+  timeSignatures: [{ tick: 0, beats: "4/4" }],
   tracks: [
-    { name: "", notes: [], controls: [] },
-    { name: "piano", notes: [note], controls: [] },
-    { name: "bass", notes: [], controls: [] },
+    { name: "", channel: null, color: null, notes: [], controls: [] },
+    { name: "piano", channel: 1, color: null, notes: [note], controls: [] },
+    { name: "bass", channel: 2, color: null, notes: [], controls: [] },
   ],
 }
 
@@ -48,14 +62,16 @@ const locate = (step: object, layout: ScreenLayout) =>
     layout,
     song,
     ["", "piano", "bass"],
-  )
+  ).path
 
 describe("webDriver", () => {
   it("tells the screens apart", () => {
     expect(webDriver.detectScreen(pianoRoll)).toBe("pianoRoll")
     expect(webDriver.detectScreen(arrange)).toBe("arrange")
     expect(webDriver.detectScreen(tempo)).toBe("tempo")
-    expect(webDriver.detectScreen({ canvases: [], selectables: [] })).toBeNull()
+    expect(
+      webDriver.detectScreen({ ...shown, canvases: [], selectables: [] }),
+    ).toBeNull()
   })
 
   it("moves the grabbed part of a note to the destination", () => {

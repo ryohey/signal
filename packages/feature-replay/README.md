@@ -14,7 +14,9 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 
 - Define the vocabulary of operation logs and reject everything outside of it (`steps.ts`).
 - Turn meaningful places, such as "the note at tick 960", into positions on the screen (`driver.ts`).
-- Perform the steps in Chromium, one fresh page per replay (`replay.ts`, `page.ts`).
+- Find buttons and fields by the text or the icon on them (`page/screen.ts`).
+- Perform the steps in Chromium, one fresh page per replay (`replay.ts`, `page/input.ts`).
+- Stand in for files, the clipboard, dialogs of the browser, and MIDI devices (`page/environment.ts`).
 - Read the song back by saving it, and compare it with the log and with the baseline version (`song.ts`, `see.ts`).
 - Build and serve versions of the app (`targets.ts`).
 - Check the rules of the feature map (`featureMap.ts`).
@@ -26,6 +28,10 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - The song is checked after every step, not only where a log has a `see` step. That is how `check` finds differences nobody thought of.
 - `save` replays a draft three times, then once more without each of its operations. An operation nobody would miss is reported.
 - Events are dispatched inside the page and WebGL draw calls are skipped, which keeps a replay well below a second. `look` draws normally.
+- The page has a clock of its own that only moves when a step says so (`page/clock.ts`). That makes playback fast and gives the same result every time.
+- Playing is observed through a MIDI output, which is an official interface of the browser, so it does not depend on the synthesizer of a version.
+- The ruler tells the driver how far the song is scrolled and zoomed. It is drawn on a canvas, so the page listens to what is written there.
+- Events made by a script do not move the focus or trigger the clipboard. `page/input.ts` adds what a browser would do.
 - Builds, worktrees, and drafts live in `.replay` in the repository root, which git ignores. Replays have no network access.
 - The CLI runs TypeScript directly with Node.js, so the sources use only erasable syntax and import with the `.ts` extension.
 - `pnpm test` does not replay logs, because CI has no builds to replay against.
@@ -33,5 +39,6 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 ## Limitations
 
 - One driver covers `main` and `remove-root-store`. The store release needs its own, since its keys are lower.
-- There are no steps for scrolling, zooming, selecting a track, or playing. Targets have to be on the screen.
+- The app has no labels for assistive technology, so icons are recognized by their shape. A new icon needs a new entry in `page/screen.ts`.
+- The sound itself, WebGL drawing, and everything that needs an account or the network are not covered.
 - Operating systems and other browsers are not covered.

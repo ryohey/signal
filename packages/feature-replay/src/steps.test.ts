@@ -8,7 +8,7 @@ describe("steps", () => {
       parseStep('{"do":"click","on":"pianoRoll","at":{"x":10,"y":20}}'),
     ).toThrow("not in the vocabulary")
     expect(() => parseStep('{"do":"click","on":"#tempo-input"}')).toThrow(
-      "not in the vocabulary",
+      "no such thing",
     )
   })
 
@@ -40,7 +40,7 @@ describe("steps", () => {
     const unchecked = await findUncheckedSteps(steps, async (rest) => ({
       failures: rest.includes(steps[1]) ? [] : [{ step: 0, message: "" }],
       trace: [],
-      trackNames: [],
+      observation: undefined,
     }))
 
     expect(unchecked).toStrictEqual([2])

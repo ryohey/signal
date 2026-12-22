@@ -18,7 +18,7 @@ Operate the app and write down only what you saw, in `feature-map/$ARGUMENTS/`. 
 1. `feature-map/README.md`. The ID must be in the index. If it is not, write nothing, report it, and stop
 2. `feature-map/vocabulary.md`. Logs can only use what is on that page
 3. `feature-map/piano-roll/move-note/feature.md`, as an example of the style
-4. The songs in `feature-map/songs/`. Add a new song if none fits. Do not change existing ones
+4. The songs in `feature-map/songs/`. They usually suffice. Add a new song only if none fits, and do not change existing ones
 
 Read the source code of the app only to find ways in, such as buttons and shortcuts. Never infer behavior from code. Operate the app to find out.
 
@@ -32,9 +32,12 @@ Read the source code of the app only to find ways in, such as buttons and shortc
    pnpm replay see <ID>/<log> song.notes --track piano
    pnpm replay save <ID>/<log>
    ```
-   - `do` prints how each operation changed the song. If that is not what you meant, `pnpm replay undo <ID>/<log>` drops the last line
+   - `do` takes many steps at once, which is faster than one at a time. It prints how each operation changed the song. If that is not what you meant, `pnpm replay undo <ID>/<log>` drops the last line
+   - When a step fails, none of the steps of that command are kept
    - To see the screen, run `pnpm replay look <ID>/<log>`. It prints the path of an image, which you can open with Read
-   - Never write the values of `see` by hand. The command takes them from the song
+   - Never write the values of `see` by hand. The command takes them from the app
+   - Prefer checks of the song. For what is not in the song, check what a user would look at, such as the value of a button, the open dialog, or the notes that are played
+   - Keep a log short: only the steps that lead to the behavior, then the check
    - In a log with several operations, put a `see` after each one. This matters most with undo, which hides whether the operations before it worked
    - `save` may save the log and still note "nothing fails without line N". That operation is not checked by anything. Reopen the log with `pnpm replay edit <ID>/<log>` and add a `see` in between, or choose an operation that makes a difference. Lines that cannot make a difference, such as switching to a tool that is already active, may stay
 4. Write `feature.md` with the four headings `## What it does`, `## Ways in`, `## Rules`, and `## Pitfalls`
@@ -46,12 +49,13 @@ Read the source code of the app only to find ways in, such as buttons and shortc
 
 ## What to look for
 
-Undo and redo. Several items selected. Reaching an edge, such as the start of the song or the last track. Whether things snap to the grid. Whether unrelated things stay the same.
+What the feature is for comes first: make sure that every way in is recorded. Then, where it applies: undo and redo. Several items selected. Reaching an edge, such as the start of the song or the last track. Whether things snap to the grid. Whether unrelated things stay the same.
 
 ## Limits
 
 - Write only inside `feature-map/<ID>/`, plus new songs in `feature-map/songs/`. Leave the index, the vocabulary, `packages/`, and the app alone
 - If an operation is not in the vocabulary, do not substitute another one. Write `[unrecorded: reason]` under "Ways in" and report the missing vocabulary
+- Three to eight logs are enough for most features. Do not record the same rule twice, and leave rules of other features in the index to them
 - Run `pnpm replay do` at most 60 times. If `save` or `check` on main fails twice in a row for the same log, give up on that log and report it
 - Do not commit
 
