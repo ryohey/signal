@@ -7,7 +7,7 @@ import { reloadPage } from "../../../helpers/reloadPage"
 import { useStores } from "../../../hooks/useStores"
 import { useLocalization } from "../../../localize/useLocalization"
 import {
-  defaultSynthesizerParameters,
+  defaultAdvancedParameters,
   loadSynthesizerParameters,
   type SynthesizerParameters,
   saveSampleRate,
@@ -89,9 +89,9 @@ export function useSynthesizerSettings() {
       },
       [dialog, localized],
     ),
-    resetParameters: useCallback(
-      () =>
-        applyParameters(rootStore.synth, defaultSynthesizerParameters, true),
+    // The effect levels are on another screen, so they are left alone
+    resetAdvancedParameters: useCallback(
+      () => applyParameters(rootStore.synth, defaultAdvancedParameters, true),
       [applyParameters, rootStore],
     ),
   }

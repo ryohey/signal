@@ -1,7 +1,7 @@
 export default {
   en: {
     /* synthesizer */
-    synthesizer: "Synthesizer",
+    "synthesizer-advanced-settings": "Advanced Synthesizer Settings",
     "sample-rate": "Sample Rate",
     "sample-rate-default": "System default",
     "sample-rate-reload-title": "Reload to change the sample rate?",
@@ -403,7 +403,7 @@ export default {
   },
   fr: {
     /* synthesizer */
-    synthesizer: "Synthesizer",
+    "synthesizer-advanced-settings": "Paramètres avancés du synthétiseur",
     "sample-rate": "Sample Rate",
     "sample-rate-default": "System default",
     "sample-rate-reload-title": "Reload to change the sample rate?",
@@ -807,7 +807,7 @@ export default {
   },
   ja: {
     /* synthesizer */
-    synthesizer: "Synthesizer",
+    "synthesizer-advanced-settings": "シンセサイザー詳細設定",
     "sample-rate": "Sample Rate",
     "sample-rate-default": "System default",
     "sample-rate-reload-title": "Reload to change the sample rate?",
@@ -1205,7 +1205,7 @@ export default {
   },
   "zh-Hans": {
     /* synthesizer */
-    synthesizer: "Synthesizer",
+    "synthesizer-advanced-settings": "合成器高级设置",
     "sample-rate": "Sample Rate",
     "sample-rate-default": "System default",
     "sample-rate-reload-title": "Reload to change the sample rate?",
@@ -1604,7 +1604,7 @@ export default {
   },
   "zh-Hant": {
     /* synthesizer */
-    synthesizer: "Synthesizer",
+    "synthesizer-advanced-settings": "合成器進階設定",
     "sample-rate": "Sample Rate",
     "sample-rate-default": "System default",
     "sample-rate-reload-title": "Reload to change the sample rate?",
@@ -2002,7 +2002,7 @@ export default {
   },
   sk: {
     /* synthesizer */
-    synthesizer: "Synthesizer",
+    "synthesizer-advanced-settings": "Pokročilé nastavenia syntetizátora",
     "sample-rate": "Sample Rate",
     "sample-rate-default": "System default",
     "sample-rate-reload-title": "Reload to change the sample rate?",

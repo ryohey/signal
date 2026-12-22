@@ -6,7 +6,8 @@ Tune the SoundFont synthesizer: sample rate and a few of SpessaSynth's global sy
 
 ## Entry Point
 
-`SynthesizerSettingsView` is the settings screen, shown under SoundFont in `SettingDialog`.
+- `EffectsSettingsView` is the "Effects" screen, shown under SoundFont in `SettingDialog`. It only has the effect level sliders and a link to the dialog below.
+- `SynthesizerSettingsDialog` is a modal opened from that link. It has everything that isn't an effect level.
 
 ## Responsibilities
 
@@ -19,6 +20,7 @@ Tune the SoundFont synthesizer: sample rate and a few of SpessaSynth's global sy
 - Values live in `services/synthesizerSettings.ts` (localStorage) so `RootStore` can read them before React starts. A stored rate the browser rejects at startup is dropped.
 - `RootStore` keeps the rate it started with. The UI and export read it from there. If the rate can't be saved, the app doesn't reload.
 - The synth state (programs, controllers, SysEx) can't be copied to a new spessasynth synth, so rebuilding it from the song kept missing cases. A reload starts from the same state as opening the app.
+- Reset in `SynthesizerSettingsDialog` leaves the effect levels alone, since they aren't visible there.
 - Sliders apply while dragging and save when released.
 - The parameters are applied to the main synth only, not the metronome.
 - Export uses 44100 Hz when no sample rate is chosen, like before.

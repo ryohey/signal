@@ -3,11 +3,12 @@ import { type InterpolationType, InterpolationTypes } from "@signal-app/player"
 import {
   Button,
   Checkbox,
+  Dialog,
+  DialogActions,
   DialogContent,
-  DialogSectionTitle,
+  DialogTitle,
   Label,
   Select,
-  Slider,
   TextField,
 } from "@signal-app/ui"
 import type { FC } from "react"
@@ -16,7 +17,6 @@ import {
   Localized,
 } from "../../../localize/useLocalization"
 import {
-  maxGain,
   maxVoiceCap,
   type SynthesizerParameters,
   sampleRates,
@@ -25,6 +25,7 @@ import {
   useSynthesizerParameter,
   useSynthesizerSettings,
 } from "../hooks/useSynthesizerSettings"
+import { GainSlider } from "./GainSlider"
 
 // sinc128 is left out because it is too slow for real time playback
 const interpolationItems: {
@@ -37,21 +38,10 @@ const interpolationItems: {
   { type: InterpolationTypes.sinc32, name: "interpolation-sinc" },
 ]
 
-type GainKey = keyof Pick<
-  SynthesizerParameters,
-  "gain" | "reverbGain" | "chorusGain" | "gsDelayGain" | "xgVariationGain"
->
 type SwitchKey = keyof Pick<
   SynthesizerParameters,
   "monophonicRetrigger" | "customVibrato" | "pitchBasedKeyShift"
 >
-
-const effectGains: { key: GainKey; name: LocalizationKey }[] = [
-  { key: "reverbGain", name: "reverb" },
-  { key: "chorusGain", name: "chorus" },
-  { key: "gsDelayGain", name: "delay" },
-  { key: "xgVariationGain", name: "variation" },
-]
 
 const switches: { key: SwitchKey; name: LocalizationKey }[] = [
   { key: "monophonicRetrigger", name: "monophonic-retrigger" },
@@ -68,18 +58,6 @@ const Column = styled.div`
 const SectionTitle = styled.div`
   font-weight: bold;
   margin-top: 0.5rem;
-`
-
-const SliderRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-`
-
-const SliderValue = styled.span`
-  min-width: 3rem;
-  text-align: right;
-  color: var(--color-text);
 `
 
 const SampleRateSelect: FC = () => {
@@ -167,30 +145,6 @@ const VoiceCapField: FC = () => {
   )
 }
 
-const GainSlider: FC<{ parameter: GainKey; name: LocalizationKey }> = ({
-  parameter,
-  name,
-}) => {
-  const { value, preview, save } = useSynthesizerParameter(parameter)
-  const percent = Math.round(value * 100)
-  return (
-    <Label>
-      <Localized name={name} />
-      <SliderRow>
-        <Slider
-          value={percent}
-          onChange={(value) => preview(value / 100)}
-          onValueCommit={save}
-          min={0}
-          max={maxGain * 100}
-          step={1}
-        />
-        <SliderValue>{percent}%</SliderValue>
-      </SliderRow>
-    </Label>
-  )
-}
-
 const ParameterCheckbox: FC<{
   parameter: SwitchKey
   name: LocalizationKey
@@ -206,32 +160,37 @@ const ParameterCheckbox: FC<{
 }
 
 const ResetButton: FC = () => {
-  const { resetParameters } = useSynthesizerSettings()
+  const { resetAdvancedParameters } = useSynthesizerSettings()
   return (
-    <Button onClick={resetParameters} style={{ alignSelf: "flex-start" }}>
+    <Button
+      onClick={resetAdvancedParameters}
+      style={{ alignSelf: "flex-start" }}
+    >
       <Localized name="reset" />
     </Button>
   )
 }
 
-export const SynthesizerSettingsView: FC = () => {
+export const SynthesizerSettingsDialog: FC<{
+  open: boolean
+  onClose: () => void
+}> = ({ open, onClose }) => {
   return (
-    <>
-      <DialogSectionTitle>
-        <Localized name="synthesizer" />
-      </DialogSectionTitle>
+    <Dialog
+      open={open}
+      onOpenChange={onClose}
+      style={{ width: "26rem" }}
+      aria-describedby={undefined}
+    >
+      <DialogTitle>
+        <Localized name="synthesizer-advanced-settings" />
+      </DialogTitle>
       <DialogContent>
         <Column>
           <SampleRateSelect />
           <GainSlider parameter="gain" name="master-volume" />
           <InterpolationSelect />
           <VoiceCapField />
-          <SectionTitle>
-            <Localized name="effects" />
-          </SectionTitle>
-          {effectGains.map((item) => (
-            <GainSlider key={item.key} parameter={item.key} name={item.name} />
-          ))}
           <SectionTitle>
             <Localized name="behavior" />
           </SectionTitle>
@@ -245,6 +204,11 @@ export const SynthesizerSettingsView: FC = () => {
           <ResetButton />
         </Column>
       </DialogContent>
-    </>
+      <DialogActions>
+        <Button onClick={onClose}>
+          <Localized name="close" />
+        </Button>
+      </DialogActions>
+    </Dialog>
   )
 }

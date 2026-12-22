@@ -18,17 +18,34 @@ export type SynthesizerParameters = Pick<
   | "pitchBasedKeyShift"
 >
 
-export const defaultSynthesizerParameters: SynthesizerParameters = {
-  gain: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.gain,
-  interpolationType: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.interpolationType,
-  voiceCap: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.voiceCap,
+type EffectParameters = Pick<
+  SynthesizerParameters,
+  "reverbGain" | "chorusGain" | "gsDelayGain" | "xgVariationGain"
+>
+
+const defaultEffectParameters: EffectParameters = {
   reverbGain: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.reverbGain,
   chorusGain: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.chorusGain,
   gsDelayGain: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.gsDelayGain,
   xgVariationGain: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.xgVariationGain,
+}
+
+// Everything except the effect levels
+export const defaultAdvancedParameters: Omit<
+  SynthesizerParameters,
+  keyof EffectParameters
+> = {
+  gain: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.gain,
+  interpolationType: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.interpolationType,
+  voiceCap: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.voiceCap,
   monophonicRetrigger: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.monophonicRetrigger,
   customVibrato: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.customVibrato,
   pitchBasedKeyShift: DEFAULT_GLOBAL_SYSTEM_PARAMETERS.pitchBasedKeyShift,
+}
+
+export const defaultSynthesizerParameters: SynthesizerParameters = {
+  ...defaultAdvancedParameters,
+  ...defaultEffectParameters,
 }
 
 // The rates offered in the settings. Anything else in storage is ignored, so
