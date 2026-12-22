@@ -2,455 +2,583 @@
 
 Written by `pnpm replay status`. Do not edit by hand.
 
-| Log | main | remove-root-store |
-| --- | --- | --- |
-| Commit | `c5ea7caa` | `ae5fbc5a` |
-| `app/open-help/button` | same | same |
-| `app/open-help/question-mark` | same | same |
-| `app/switch-screen/keeps` | same | same |
-| `app/switch-screen/playing` | same | same |
-| `app/switch-screen/shortcuts` | same | same |
-| `app/switch-screen/tabs` | same | same |
-| `arrange/copy-and-paste-selection/context-menu` | same | same |
-| `arrange/copy-and-paste-selection/cut-and-paste-to-other-tracks` | same | same |
-| `arrange/copy-and-paste-selection/first-measure-paste` | same | same |
-| `arrange/copy-and-paste-selection/keys-paste-at-position` | same | same |
-| `arrange/copy-and-paste-selection/paste-past-last-track` | same | same |
-| `arrange/copy-and-paste-selection/paste-without-selection` | same | same |
-| `arrange/delete-selection/backspace-key` | same | same |
-| `arrange/delete-selection/changes-in-range` | same | same |
-| `arrange/delete-selection/context-menu` | same | same |
-| `arrange/delete-selection/delete-key` | same | same |
-| `arrange/delete-selection/first-measure` | same | same |
-| `arrange/duplicate-selection/context-menu` | same | same |
-| `arrange/duplicate-selection/keys-repeat-and-undo` | same | same |
-| `arrange/duplicate-selection/range-length-and-existing-notes` | same | same |
-| `arrange/manage-tracks/add-track` | same | same |
-| `arrange/manage-tracks/conductor-track` | same | same |
-| `arrange/manage-tracks/delete-track` | same | same |
-| `arrange/manage-tracks/duplicate-track` | same | same |
-| `arrange/manage-tracks/only-track` | same | same |
-| `arrange/move-selection/drag-in-time` | same | same |
-| `arrange/move-selection/drag-to-another-track` | same | same |
-| `arrange/move-selection/first-measure-to-another-track` | same | same |
-| `arrange/move-selection/snap-to-measure` | same | same |
-| `arrange/move-selection/stop-at-last-track` | same | same |
-| `arrange/move-selection/undo-and-redo` | same | same |
-| `arrange/open-track/conductor-track` | same | same |
-| `arrange/open-track/double-click-name` | same | same |
-| `arrange/open-track/single-click-does-not-open` | same | same |
-| `arrange/scroll-and-zoom/middle-drag` | same | same |
-| `arrange/scroll-and-zoom/modifier-wheel` | same | same |
-| `arrange/scroll-and-zoom/past-the-end` | same | same |
-| `arrange/scroll-and-zoom/plain-wheel` | same | broken |
-| `arrange/scroll-and-zoom/scrollbar-buttons` | same | same |
-| `arrange/scroll-and-zoom/zoom-buttons` | same | same |
-| `arrange/select-range/clear-selection` | same | same |
-| `arrange/select-range/drag-across-tracks` | same | same |
-| `arrange/select-range/drag-ruler` | same | same |
-| `arrange/select-range/grid-setting` | same | same |
-| `arrange/select-range/starts-inside` | same | same |
-| `arrange/set-selection-velocity/add-and-multiply` | same | same |
-| `arrange/set-selection-velocity/context-menu` | same | same |
-| `arrange/set-selection-velocity/notes-starting-in-range` | same | same |
-| `arrange/set-selection-velocity/nothing-selected` | same | same |
-| `arrange/transpose-selection/close-dialog` | same | same |
-| `arrange/transpose-selection/key-dialog` | same | same |
-| `arrange/transpose-selection/menu-dialog-and-undo` | same | same |
-| `arrange/transpose-selection/menu-octave` | same | same |
-| `arrange/transpose-selection/pitch-limits` | same | same |
-| `control-pane/copy-and-paste-events/context-menu` | same | same |
-| `control-pane/copy-and-paste-events/context-menu-cut-and-duplicate` | same | same |
-| `control-pane/copy-and-paste-events/copy-and-paste` | same | same |
-| `control-pane/copy-and-paste-events/cut-and-paste` | same | same |
-| `control-pane/copy-and-paste-events/duplicate` | same | same |
-| `control-pane/copy-and-paste-events/other-controller` | same | same |
-| `control-pane/copy-and-paste-events/pencil-right-click` | same | same |
-| `control-pane/copy-and-paste-events/undo-and-redo` | same | same |
-| `control-pane/delete-events/backspace` | same | same |
-| `control-pane/delete-events/context-menu` | same | same |
-| `control-pane/delete-events/delete-key` | same | same |
-| `control-pane/delete-events/escape-deselects` | same | same |
-| `control-pane/delete-events/hidden-selection` | same | broken |
-| `control-pane/delete-events/undo-and-redo` | same | same |
-| `control-pane/draw-events/click` | same | same |
-| `control-pane/draw-events/drag` | same | same |
-| `control-pane/draw-events/drag-from-point` | same | same |
-| `control-pane/draw-events/drag-over-events` | same | same |
-| `control-pane/draw-events/grid-spacing` | same | same |
-| `control-pane/draw-events/pitch-bend-top` | same | same |
-| `control-pane/draw-events/preview` | same | same |
-| `control-pane/draw-lines-and-curves/buttons` | same | same |
-| `control-pane/draw-lines-and-curves/curve-wheel` | same | same |
-| `control-pane/draw-lines-and-curves/curves` | same | same |
-| `control-pane/draw-lines-and-curves/line` | same | same |
-| `control-pane/draw-lines-and-curves/line-backward` | same | same |
-| `control-pane/draw-lines-and-curves/line-click` | same | same |
-| `control-pane/draw-lines-and-curves/selection-tool` | same | same |
-| `control-pane/draw-lines-and-curves/snap-off` | same | same |
-| `control-pane/edit-velocity/chord` | same | same |
-| `control-pane/edit-velocity/drag-bar` | same | same |
-| `control-pane/edit-velocity/draw-across` | same | same |
-| `control-pane/edit-velocity/new-note-velocity` | same | same |
-| `control-pane/edit-velocity/selected-notes` | same | same |
-| `control-pane/edit-velocity/undo-drag` | same | same |
-| `control-pane/edit-velocity/undo-drawing-across` | same | same |
-| `control-pane/move-events/click-leaves-empty-undo` | same | same |
-| `control-pane/move-events/drag-point` | same | same |
-| `control-pane/move-events/drag-selected-points` | same | same |
-| `control-pane/move-events/drop-on-point` | same | same |
-| `control-pane/move-events/merge-at-song-start` | same | same |
-| `control-pane/move-events/shift-keeps-snapping` | same | same |
-| `control-pane/move-events/undo-and-redo` | same | same |
-| `control-pane/move-events/values-stop-at-top` | same | same |
-| `control-pane/set-event-value/axis-label-no-selection` | same | same |
-| `control-pane/set-event-value/axis-label-selected` | same | same |
-| `control-pane/set-event-value/cancel` | same | same |
-| `control-pane/set-event-value/context-menu` | same | same |
-| `control-pane/set-event-value/enter-and-range` | same | same |
-| `control-pane/set-event-value/keys-after-dialog` | same | same |
-| `control-pane/set-event-value/pitch-bend` | same | same |
-| `control-pane/set-event-value/undo-and-redo` | same | same |
-| `control-pane/switch-lane/add-tab` | same | same |
-| `control-pane/switch-lane/remove-tab` | same | same |
-| `control-pane/switch-lane/restore-defaults` | same | same |
-| `control-pane/switch-lane/tabs` | same | same |
-| `control-pane/switch-lane/undo-tab-list` | same | same |
-| `event-list/delete-event/backspace-key` | same | same |
-| `event-list/delete-event/delete-key` | same | same |
-| `event-list/delete-event/field-focused` | same | same |
-| `event-list/delete-event/note-row` | same | same |
-| `event-list/delete-event/track-name-row` | same | same |
-| `event-list/delete-event/undo` | same | same |
-| `event-list/edit-event/leave-field` | same | same |
-| `event-list/edit-event/limits` | same | same |
-| `event-list/edit-event/selected-notes` | same | same |
-| `event-list/edit-event/tick` | same | same |
-| `event-list/edit-event/track-name` | same | same |
-| `event-list/edit-event/undo` | same | same |
-| `event-list/edit-event/value-and-duration` | same | same |
-| `file/download-song/counts-as-saved` | same | same |
-| `file/download-song/dropped-file` | same | same |
-| `file/download-song/keeps-original-file` | same | same |
-| `file/download-song/menu` | same | same |
-| `file/download-song/new-song-stays-without-file` | same | same |
-| `file/new-song/menu` | same | same |
-| `file/new-song/resets` | same | same |
-| `file/new-song/shortcut-alt-n` | same | same |
-| `file/new-song/shortcut-mod-n` | same | same |
-| `file/new-song/unsaved-asks-first` | same | same |
-| `file/open-song/cancel-dialog` | same | same |
-| `file/open-song/clears-undo` | same | same |
-| `file/open-song/drop-file` | same | same |
-| `file/open-song/menu` | same | same |
-| `file/open-song/resets` | same | same |
-| `file/open-song/shortcut-alt-o` | same | same |
-| `file/open-song/shortcut-mod-o` | same | same |
-| `file/open-song/unsaved-asks-first` | same | same |
-| `file/restore-song/after-save` | same | same |
-| `file/restore-song/delete` | same | same |
-| `file/restore-song/dismiss` | same | same |
-| `file/restore-song/reload-after-restore` | same | same |
-| `file/restore-song/restore` | same | same |
-| `file/save-song/cancel-save-as` | same | same |
-| `file/save-song/dropped-song-has-no-file` | same | same |
-| `file/save-song/menu` | same | same |
-| `file/save-song/new-song-has-no-file` | same | same |
-| `file/save-song/save-as-menu` | same | same |
-| `file/save-song/shortcut-alt-s` | same | same |
-| `file/save-song/shortcut-alt-shift-s` | same | same |
-| `file/save-song/shortcut-mod-s` | same | same |
-| `file/save-song/shortcut-mod-shift-s` | same | same |
-| `file/save-song/undo-after-save` | same | same |
-| `piano-roll/change-instrument/cancel` | same | same |
-| `piano-roll/change-instrument/category-first-instrument` | same | same |
-| `piano-roll/change-instrument/preview` | same | same |
-| `piano-roll/change-instrument/rhythm-track` | same | same |
-| `piano-roll/change-instrument/rhythm-track-off` | same | same |
-| `piano-roll/change-instrument/toolbar-button` | same | same |
-| `piano-roll/change-instrument/track-list-icon` | same | same |
-| `piano-roll/change-instrument/undo-and-redo` | same | same |
-| `piano-roll/change-volume-and-pan/arrow-keys` | same | same |
-| `piano-roll/change-volume-and-pan/change-in-effect` | same | same |
-| `piano-roll/change-volume-and-pan/first-value-at-start` | same | same |
-| `piano-roll/change-volume-and-pan/only-edited-track` | same | same |
-| `piano-roll/change-volume-and-pan/pan-double-click` | same | same |
-| `piano-roll/change-volume-and-pan/pan-slider` | same | same |
-| `piano-roll/change-volume-and-pan/sent-to-output` | same | same |
-| `piano-roll/change-volume-and-pan/undo-two-changes` | same | same |
-| `piano-roll/change-volume-and-pan/volume-slider` | same | same |
-| `piano-roll/copy-and-paste-notes/context-cut` | same | same |
-| `piano-roll/copy-and-paste-notes/context-menu` | same | same |
-| `piano-roll/copy-and-paste-notes/cut` | same | same |
-| `piano-roll/copy-and-paste-notes/edit-menu` | same | same |
-| `piano-roll/copy-and-paste-notes/edit-menu-cut` | same | same |
-| `piano-roll/copy-and-paste-notes/keys` | same | same |
-| `piano-roll/copy-and-paste-notes/other-track` | same | same |
-| `piano-roll/copy-and-paste-notes/paste-at-position` | same | same |
-| `piano-roll/copy-and-paste-notes/paste-twice` | same | same |
-| `piano-roll/copy-and-paste-notes/several` | same | same |
-| `piano-roll/copy-and-paste-notes/undo` | same | same |
-| `piano-roll/delete-note/context-menu` | same | same |
-| `piano-roll/delete-note/delete-key` | same | same |
-| `piano-roll/delete-note/delete-selected-notes` | same | same |
-| `piano-roll/delete-note/edit-menu` | same | same |
-| `piano-roll/delete-note/empty-box-adds-undo` | same | same |
-| `piano-roll/delete-note/event-list` | same | same |
-| `piano-roll/delete-note/nothing-selected` | same | same |
-| `piano-roll/delete-note/right-click` | same | same |
-| `piano-roll/delete-note/undo-and-redo` | same | same |
-| `piano-roll/draw-note/click-empty` | same | same |
-| `piano-roll/draw-note/drag-while-drawing` | same | same |
-| `piano-roll/draw-note/drum-track` | same | same |
-| `piano-roll/draw-note/grid` | same | same |
-| `piano-roll/draw-note/length-of-last-resize` | same | same |
-| `piano-roll/draw-note/pencil-tool` | same | same |
-| `piano-roll/draw-note/undo-and-redo` | same | same |
-| `piano-roll/draw-note/velocity-of-last-edit` | same | same |
-| `piano-roll/duplicate-notes/again` | same | same |
-| `piano-roll/duplicate-notes/box-keys` | same | same |
-| `piano-roll/duplicate-notes/click-then-keys` | same | same |
-| `piano-roll/duplicate-notes/context-menu` | same | same |
-| `piano-roll/duplicate-notes/edit-menu` | same | same |
-| `piano-roll/duplicate-notes/mod-drag` | same | same |
-| `piano-roll/duplicate-notes/undo` | same | same |
-| `piano-roll/insert-instrument-change/dialog-delete` | same | same |
-| `piano-roll/insert-instrument-change/double-click-label` | same | same |
-| `piano-roll/insert-instrument-change/drag-label` | same | same |
-| `piano-roll/insert-instrument-change/insert-at-playback-position` | same | same |
-| `piano-roll/insert-instrument-change/insert-button` | same | same |
-| `piano-roll/insert-instrument-change/ok-after-change` | same | same |
-| `piano-roll/insert-instrument-change/right-click-label` | same | same |
-| `piano-roll/insert-instrument-change/same-time-twice` | same | same |
-| `piano-roll/move-note/arrow-keys-change-pitch` | same | same |
-| `piano-roll/move-note/drag-center` | same | same |
-| `piano-roll/move-note/drag-selected-notes` | same | same |
-| `piano-roll/move-note/event-list` | same | same |
-| `piano-roll/move-note/shift-ignores-grid` | same | same |
-| `piano-roll/move-note/snap-to-grid` | same | same |
-| `piano-roll/move-note/stop-at-song-start` | same | same |
-| `piano-roll/move-note/undo-and-redo` | same | same |
-| `piano-roll/preview-pitch/drag` | same | same |
-| `piano-roll/preview-pitch/edited-track` | same | same |
-| `piano-roll/preview-pitch/press` | same | same |
-| `piano-roll/quantize-notes/coarse-grid` | same | same |
-| `piano-roll/quantize-notes/context-menu` | same | same |
-| `piano-roll/quantize-notes/edit-menu` | same | same |
-| `piano-roll/quantize-notes/keys` | same | same |
-| `piano-roll/quantize-notes/selected-only` | same | same |
-| `piano-roll/quantize-notes/snap-off` | same | same |
-| `piano-roll/quantize-notes/undo` | same | same |
-| `piano-roll/resize-note/drag-left-edge` | same | same |
-| `piano-roll/resize-note/drag-right-edge` | same | same |
-| `piano-roll/resize-note/drag-selection-edge` | same | same |
-| `piano-roll/resize-note/event-list` | same | same |
-| `piano-roll/resize-note/several-notes` | same | same |
-| `piano-roll/resize-note/shift-ignores-grid` | same | same |
-| `piano-roll/resize-note/shortest-length` | same | same |
-| `piano-roll/resize-note/undo-and-redo` | same | same |
-| `piano-roll/scroll-and-zoom/arrow-keys` | same | same |
-| `piano-roll/scroll-and-zoom/middle-drag` | same | same |
-| `piano-roll/scroll-and-zoom/scroll-limits` | same | same |
-| `piano-roll/scroll-and-zoom/scrollbar-buttons` | same | same |
-| `piano-roll/scroll-and-zoom/wheel` | same | same |
-| `piano-roll/scroll-and-zoom/zoom-buttons` | same | same |
-| `piano-roll/scroll-and-zoom/zoom-wheel` | same | same |
-| `piano-roll/select-notes/arrow-next` | same | same |
-| `piano-roll/select-notes/arrow-prev` | same | same |
-| `piano-roll/select-notes/escape` | same | same |
-| `piano-roll/select-notes/menu-all` | same | same |
-| `piano-roll/select-notes/menu-next` | same | same |
-| `piano-roll/select-notes/menu-prev` | same | same |
-| `piano-roll/select-notes/new-box` | same | same |
-| `piano-roll/select-notes/partial-overlap` | same | same |
-| `piano-roll/select-notes/pitch-range` | same | same |
-| `piano-roll/select-notes/select-all` | same | same |
-| `piano-roll/select-notes/selection-box` | same | same |
-| `piano-roll/select-notes/selection-click` | same | same |
-| `piano-roll/select-notes/shift-click` | same | same |
-| `piano-roll/select-notes/shift-click-off` | same | same |
-| `piano-roll/select-notes/shift-drag-box` | same | same |
-| `piano-roll/set-note-velocity/cancel` | same | same |
-| `piano-roll/set-note-velocity/context-menu` | same | same |
-| `piano-roll/set-note-velocity/disabled` | same | same |
-| `piano-roll/set-note-velocity/edit-menu` | same | same |
-| `piano-roll/set-note-velocity/limits` | same | same |
-| `piano-roll/set-note-velocity/multiply` | same | same |
-| `piano-roll/set-note-velocity/starting-value` | same | same |
-| `piano-roll/set-note-velocity/starting-value-new-notes` | same | same |
-| `piano-roll/set-note-velocity/undo-and-redo` | same | same |
-| `piano-roll/show-scale/choose` | same | same |
-| `piano-roll/show-scale/does-not-restrict` | same | same |
-| `piano-roll/show-scale/menu` | same | same |
-| `piano-roll/show-scale/whole-view` | same | same |
-| `piano-roll/snap-to-grid/default-grid` | same | same |
-| `piano-roll/snap-to-grid/dotted` | same | same |
-| `piano-roll/snap-to-grid/new-bar` | same | same |
-| `piano-roll/snap-to-grid/popup-arrows` | same | same |
-| `piano-roll/snap-to-grid/range` | same | same |
-| `piano-roll/snap-to-grid/triplet` | same | same |
-| `piano-roll/snap-to-grid/triplet-or-dotted` | same | same |
-| `piano-roll/snap-to-grid/turn-off` | same | same |
-| `piano-roll/snap-to-grid/wheel-value` | same | same |
-| `piano-roll/transpose-notes/arrows` | same | same |
-| `piano-roll/transpose-notes/bottom` | same | same |
-| `piano-roll/transpose-notes/close` | same | same |
-| `piano-roll/transpose-notes/context-menu` | same | same |
-| `piano-roll/transpose-notes/dialog-enter` | same | same |
-| `piano-roll/transpose-notes/dialog-key` | same | same |
-| `piano-roll/transpose-notes/dialog-menu` | same | same |
-| `piano-roll/transpose-notes/edit-menu` | same | same |
-| `piano-roll/transpose-notes/shift-arrows` | same | same |
-| `piano-roll/transpose-notes/top` | same | same |
-| `piano-roll/transpose-notes/undo` | same | same |
-| `playback/auto-scroll/button-on-other-screens` | same | same |
-| `playback/auto-scroll/follow` | same | broken |
-| `playback/auto-scroll/not-playing` | same | same |
-| `playback/auto-scroll/other-screens` | same | broken |
-| `playback/auto-scroll/scrolled-away` | same | same |
-| `playback/auto-scroll/turn-off` | same | broken |
-| `playback/loop/context-menu` | same | same |
-| `playback/loop/modifier-clicks` | same | same |
-| `playback/loop/one-point-only` | same | same |
-| `playback/loop/points-pass-each-other` | same | same |
-| `playback/loop/repeat` | same | same |
-| `playback/loop/start-past-end` | same | same |
-| `playback/loop/turn-off-and-stop` | same | same |
-| `playback/metronome/button` | same | same |
-| `playback/metronome/not-sent-to-midi` | same | same |
-| `playback/metronome/stays-on` | same | same |
-| `playback/move-position/arrange-click` | same | same |
-| `playback/move-position/grid-off` | same | same |
-| `playback/move-position/other-screens` | same | same |
-| `playback/move-position/ruler-click` | same | same |
-| `playback/move-position/selection-tool-click` | same | same |
-| `playback/move-position/time-signature-flag` | same | same |
-| `playback/move-position/while-playing` | same | same |
-| `playback/play-and-pause/past-song-end` | same | same |
-| `playback/play-and-pause/play-button` | same | same |
-| `playback/play-and-pause/resume-from-pause` | same | same |
-| `playback/play-and-pause/space-key` | same | same |
-| `playback/record/pause-and-stop-end-recording` | same | broken |
-| `playback/record/position-locked` | same | broken |
-| `playback/record/r-key` | same | same |
-| `playback/record/record-button` | same | same |
-| `playback/record/undo` | same | same |
-| `playback/skip-bars/buttons` | same | same |
-| `playback/skip-bars/from-middle-of-bar` | same | same |
-| `playback/skip-bars/keys` | same | same |
-| `playback/skip-bars/time-signature` | same | same |
-| `playback/skip-bars/view-follows` | same | same |
-| `playback/skip-bars/while-playing` | same | same |
-| `playback/stop/enter-key` | same | same |
-| `playback/stop/sounding-note` | same | same |
-| `playback/stop/stop-button` | same | same |
-| `playback/stop/stop-while-paused` | same | same |
-| `playback/stop/view-returns-to-start` | same | same |
-| `settings/change-effects/advanced` | same | broken |
-| `settings/change-effects/effect-levels` | same | broken |
-| `settings/change-effects/kept-after-reload` | same | broken |
-| `settings/change-effects/reset` | same | broken |
-| `settings/change-language/kept-after-reload` | same | same |
-| `settings/change-language/select-language` | same | broken |
-| `settings/change-language/switch-back` | same | same |
-| `settings/change-theme/kept-after-reload` | same | same |
-| `settings/change-theme/select-theme` | same | same |
-| `settings/choose-midi-devices/enable-input` | same | same |
-| `settings/choose-midi-devices/enable-output` | same | same |
-| `settings/choose-midi-devices/kept-after-reload` | same | same |
-| `settings/show-note-labels/kept-after-reload` | same | same |
-| `settings/show-note-labels/toggle` | same | same |
-| `song/edit-time-signature/add` | same | same |
-| `song/edit-time-signature/change` | same | same |
-| `song/edit-time-signature/other-screens` | same | same |
-| `song/edit-time-signature/remove` | same | same |
-| `song/edit-time-signature/remove-first` | same | same |
-| `song/edit-time-signature/undo-after-remove` | same | same |
-| `song/edit-time-signature/undo-and-redo` | same | same |
-| `song/undo-and-redo/across-tracks` | same | same |
-| `song/undo-and-redo/click-tempo-point` | same | same |
-| `song/undo-and-redo/edit-menu` | same | same |
-| `song/undo-and-redo/keys` | same | same |
-| `song/undo-and-redo/new-edit-drops-redo` | same | same |
-| `song/undo-and-redo/new-song` | same | same |
-| `song/undo-and-redo/open-song` | same | same |
-| `tempo/change-tempo/drag-a-point` | same | same |
-| `tempo/change-tempo/drag-point-over-another` | same | same |
-| `tempo/change-tempo/draw-a-ramp` | same | same |
-| `tempo/change-tempo/draw-with-pencil` | same | same |
-| `tempo/change-tempo/mouse-wheel` | same | same |
-| `tempo/change-tempo/type-in-transport-bar` | same | same |
-| `tempo/change-tempo/undo-after-typing` | same | same |
-| `tempo/change-tempo/undo-and-redo` | same | same |
-| `tempo/copy-and-paste-points/copy-and-paste` | same | same |
-| `tempo/copy-and-paste-points/cut-and-paste` | same | same |
-| `tempo/copy-and-paste-points/duplicate` | same | same |
-| `tempo/copy-and-paste-points/duplicate-one-point` | same | same |
-| `tempo/copy-and-paste-points/paste-keeps-selection` | same | same |
-| `tempo/copy-and-paste-points/paste-replaces-a-point` | same | same |
-| `tempo/delete-points/backspace` | same | same |
-| `tempo/delete-points/delete-all` | same | same |
-| `tempo/delete-points/delete-first-point` | same | same |
-| `tempo/delete-points/delete-key` | same | same |
-| `tempo/delete-points/escape-deselects` | same | same |
-| `tempo/delete-points/undo-and-redo` | same | same |
-| `tempo/move-points/drag-a-point` | same | same |
-| `tempo/move-points/drag-first-point` | same | same |
-| `tempo/move-points/drag-outside-selection` | same | same |
-| `tempo/move-points/drag-past-start` | same | same |
-| `tempo/move-points/drag-selected-points` | same | same |
-| `tempo/move-points/drop-on-another-point` | same | same |
-| `tempo/move-points/undo-and-redo` | same | same |
-| `tempo/scroll-and-zoom/own-position` | same | same |
-| `tempo/scroll-and-zoom/scrollbar-arrows` | same | same |
-| `tempo/scroll-and-zoom/wheel-and-middle-drag` | same | broken |
-| `tracks/add-track/button` | same | same |
-| `tracks/add-track/channel-after-delete` | same | same |
-| `tracks/add-track/many` | same | same |
-| `tracks/add-track/menu` | same | same |
-| `tracks/add-track/undo-and-redo` | same | same |
-| `tracks/change-channel/channel-label` | same | same |
-| `tracks/change-channel/menu` | same | same |
-| `tracks/change-channel/playback` | same | same |
-| `tracks/change-channel/rhythm` | same | same |
-| `tracks/change-channel/undo-and-redo` | same | same |
-| `tracks/change-color/earlier-undo-drops-color` | same | same |
-| `tracks/change-color/menu` | same | same |
-| `tracks/change-color/no-undo-step` | same | same |
-| `tracks/change-color/reset-and-close` | same | same |
-| `tracks/delete-track/last-track-stays` | same | same |
-| `tracks/delete-track/menu` | same | same |
-| `tracks/delete-track/next-is-chosen` | same | same |
-| `tracks/delete-track/undo-and-redo` | same | same |
-| `tracks/delete-track/undo-key-after-menu` | same | same |
-| `tracks/ghost-tracks/alt-click-all` | same | same |
-| `tracks/ghost-tracks/button` | same | same |
-| `tracks/ghost-tracks/comma-key` | same | same |
-| `tracks/ghost-tracks/ghost-notes-cannot-be-edited` | same | same |
-| `tracks/ghost-tracks/toggle-drops-redo` | same | same |
-| `tracks/ghost-tracks/toggle-takes-an-undo-step` | same | same |
-| `tracks/rename-track/channel-label` | same | same |
-| `tracks/rename-track/empty-name` | same | same |
-| `tracks/rename-track/menu` | same | same |
-| `tracks/rename-track/toolbar-discard` | same | same |
-| `tracks/rename-track/toolbar-enter` | same | same |
-| `tracks/rename-track/unchanged-ok` | same | same |
-| `tracks/rename-track/undo-and-redo` | same | same |
-| `tracks/rename-track/undo-key-after-dialog` | same | same |
-| `tracks/reorder-tracks/drag` | same | same |
-| `tracks/reorder-tracks/drag-down` | same | same |
-| `tracks/reorder-tracks/earlier-undo-drops-order` | same | broken |
-| `tracks/reorder-tracks/no-undo-step` | same | broken |
-| `tracks/select-track/arrange-double-click` | same | same |
-| `tracks/select-track/buttons-do-not-choose` | same | same |
-| `tracks/select-track/click-track` | same | same |
-| `tracks/select-track/edits-go-to-chosen-track` | same | same |
-| `tracks/select-track/keys-next-and-previous` | same | same |
-| `tracks/select-track/right-click` | same | same |
-| `tracks/select-track/switching-drops-selection` | same | same |
-| `tracks/solo-and-mute/during-playback` | same | same |
-| `tracks/solo-and-mute/keys` | same | same |
-| `tracks/solo-and-mute/mute-button` | same | same |
-| `tracks/solo-and-mute/not-undoable` | same | same |
-| `tracks/solo-and-mute/opening-a-song-clears` | same | same |
-| `tracks/solo-and-mute/solo-button` | same | same |
+| Log | main | remove-root-store | store |
+| --- | --- | --- | --- |
+| Commit | `af3c0377` | `39f37b94` | `e70a665d` |
+| `app/open-help/button` | same | same | same |
+| `app/open-help/question-mark` | same | same | same |
+| `app/switch-screen/keeps` | same | same | same |
+| `app/switch-screen/playing` | same | same | same |
+| `app/switch-screen/shortcuts` | same | same | same |
+| `app/switch-screen/tabs` | same | same | same |
+| `arrange/copy-and-paste-selection/context-menu` | same | same | broken |
+| `arrange/copy-and-paste-selection/cut-and-paste-to-other-tracks` | same | same | same |
+| `arrange/copy-and-paste-selection/first-measure-paste` | same | same | same |
+| `arrange/copy-and-paste-selection/keys-paste-at-position` | same | same | same |
+| `arrange/copy-and-paste-selection/paste-past-last-track` | same | same | same |
+| `arrange/copy-and-paste-selection/paste-without-selection` | same | same | same |
+| `arrange/delete-selection/backspace-key` | same | same | same |
+| `arrange/delete-selection/changes-in-range` | same | same | same |
+| `arrange/delete-selection/context-menu` | same | same | same |
+| `arrange/delete-selection/delete-key` | same | same | same |
+| `arrange/delete-selection/first-measure` | same | same | same |
+| `arrange/duplicate-selection/context-menu` | same | same | same |
+| `arrange/duplicate-selection/keys-repeat-and-undo` | same | same | same |
+| `arrange/duplicate-selection/range-length-and-existing-notes` | same | same | same |
+| `arrange/manage-tracks/add-track` | same | same | same |
+| `arrange/manage-tracks/conductor-track` | same | same | same |
+| `arrange/manage-tracks/delete-track` | same | same | same |
+| `arrange/manage-tracks/duplicate-track` | same | same | same |
+| `arrange/manage-tracks/only-track` | same | same | same |
+| `arrange/move-selection/drag-in-time` | same | same | same |
+| `arrange/move-selection/drag-to-another-track` | same | same | same |
+| `arrange/move-selection/first-measure-to-another-track` | same | same | same |
+| `arrange/move-selection/snap-to-measure` | same | same | same |
+| `arrange/move-selection/stop-at-last-track` | same | same | same |
+| `arrange/move-selection/undo-and-redo` | same | same | same |
+| `arrange/note-colors/blue-notes` | same | same | same |
+| `arrange/note-colors/position-line` | same | same | same |
+| `arrange/note-colors/selection` | same | same | broken |
+| `arrange/note-colors/track-color` | same | same | same |
+| `arrange/note-colors/track-row` | same | same | same |
+| `arrange/open-track/conductor-track` | same | same | same |
+| `arrange/open-track/double-click-name` | same | same | same |
+| `arrange/open-track/single-click-does-not-open` | same | same | same |
+| `arrange/scroll-and-zoom/middle-drag` | same | same | same |
+| `arrange/scroll-and-zoom/modifier-wheel` | same | same | same |
+| `arrange/scroll-and-zoom/past-the-end` | same | same | same |
+| `arrange/scroll-and-zoom/plain-wheel` | same | broken | broken |
+| `arrange/scroll-and-zoom/scrollbar-buttons` | same | same | same |
+| `arrange/scroll-and-zoom/zoom-buttons` | same | same | same |
+| `arrange/select-range/clear-selection` | same | same | same |
+| `arrange/select-range/drag-across-tracks` | same | same | same |
+| `arrange/select-range/drag-ruler` | same | same | broken |
+| `arrange/select-range/grid-setting` | same | same | same |
+| `arrange/select-range/starts-inside` | same | same | same |
+| `arrange/set-selection-velocity/add-and-multiply` | same | same | same |
+| `arrange/set-selection-velocity/context-menu` | same | same | same |
+| `arrange/set-selection-velocity/notes-starting-in-range` | same | same | same |
+| `arrange/set-selection-velocity/nothing-selected` | same | same | same |
+| `arrange/transpose-selection/close-dialog` | same | same | same |
+| `arrange/transpose-selection/key-dialog` | same | same | same |
+| `arrange/transpose-selection/menu-dialog-and-undo` | same | same | same |
+| `arrange/transpose-selection/menu-octave` | same | same | same |
+| `arrange/transpose-selection/pitch-limits` | same | same | same |
+| `cloud/delete-account/cancel` | same | same | same |
+| `cloud/delete-account/delete` | same | same | same |
+| `cloud/delete-account/profile` | same | same | broken |
+| `cloud/delete-song/delete-from-list` | same | same | broken |
+| `cloud/delete-song/delete-open-song` | same | same | broken |
+| `cloud/delete-song/delete-open-song-with-changes` | same | same | broken |
+| `cloud/import-and-export/cancel-import` | same | same | same |
+| `cloud/import-and-export/export` | same | same | same |
+| `cloud/import-and-export/import` | same | same | same |
+| `cloud/import-and-export/import-over-stored-song` | same | broken | broken |
+| `cloud/import-and-export/unsaved-asks-first` | same | same | same |
+| `cloud/open-song/new-song` | same | same | same |
+| `cloud/open-song/new-song-shortcuts` | same | same | same |
+| `cloud/open-song/open-from-list` | same | same | broken |
+| `cloud/open-song/shortcuts` | same | same | broken |
+| `cloud/open-song/sort-by-date` | same | broken | broken |
+| `cloud/open-song/sort-by-name` | same | same | same |
+| `cloud/open-song/unsaved-asks-first` | same | same | broken |
+| `cloud/publish-song/not-offered` | same | same | same |
+| `cloud/publish-song/publish` | same | same | same |
+| `cloud/publish-song/reopen-dialog` | same | same | same |
+| `cloud/publish-song/share-link` | same | same | same |
+| `cloud/publish-song/unpublish` | same | same | same |
+| `cloud/save-song/cancel-first-name` | same | broken | broken |
+| `cloud/save-song/cancel-name` | same | same | broken |
+| `cloud/save-song/menu-save` | same | same | broken |
+| `cloud/save-song/rename` | same | same | same |
+| `cloud/save-song/save-as` | same | same | same |
+| `cloud/save-song/shortcuts` | same | same | broken |
+| `cloud/sign-in/close-without-signing-in` | same | same | same |
+| `cloud/sign-in/community` | same | same | same |
+| `cloud/sign-in/file-menu` | same | same | same |
+| `cloud/sign-in/google` | same | same | same |
+| `cloud/sign-in/sign-out` | same | same | same |
+| `community/browse-songs/author-from-player` | same | same | same |
+| `community/browse-songs/author-from-song-page` | same | same | same |
+| `community/browse-songs/others-see-only-published` | same | same | same |
+| `community/browse-songs/own-page-from-menu` | same | same | same |
+| `community/browse-songs/recent-tracks` | same | same | same |
+| `community/browse-songs/song-page` | same | same | same |
+| `community/edit-profile/change-name-and-bio` | same | same | same |
+| `community/edit-profile/empty-name` | same | same | same |
+| `community/edit-profile/first-sign-in-on-profile` | same | same | same |
+| `community/edit-profile/leave-without-saving` | same | same | same |
+| `community/edit-profile/published-songs-keep-old-name` | same | same | same |
+| `community/edit-profile/saved-after-reload` | same | same | same |
+| `community/edit-profile/signed-out` | same | same | same |
+| `community/play-songs/list-starts-over` | same | same | same |
+| `community/play-songs/next-and-previous` | same | same | same |
+| `community/play-songs/pause-and-resume` | same | same | same |
+| `community/play-songs/pause-on-song-page` | same | same | same |
+| `community/play-songs/play-count` | same | same | same |
+| `community/play-songs/play-from-author-page` | same | same | same |
+| `community/play-songs/play-from-list` | same | same | same |
+| `community/play-songs/play-from-song-page` | same | same | same |
+| `community/share-and-download/copy-link` | same | same | same |
+| `community/share-and-download/download` | same | same | same |
+| `community/share-and-download/download-file-name` | same | same | same |
+| `community/share-and-download/private-song` | same | same | same |
+| `community/share-and-download/share-buttons` | same | same | same |
+| `community/share-and-download/visitor` | same | same | same |
+| `control-pane/copy-and-paste-events/context-menu` | same | same | same |
+| `control-pane/copy-and-paste-events/context-menu-cut-and-duplicate` | same | same | same |
+| `control-pane/copy-and-paste-events/copy-and-paste` | same | same | same |
+| `control-pane/copy-and-paste-events/cut-and-paste` | same | same | same |
+| `control-pane/copy-and-paste-events/duplicate` | same | same | same |
+| `control-pane/copy-and-paste-events/other-controller` | same | same | broken |
+| `control-pane/copy-and-paste-events/pencil-right-click` | same | same | same |
+| `control-pane/copy-and-paste-events/undo-and-redo` | same | same | same |
+| `control-pane/delete-events/backspace` | same | same | same |
+| `control-pane/delete-events/context-menu` | same | same | same |
+| `control-pane/delete-events/delete-key` | same | same | same |
+| `control-pane/delete-events/escape-deselects` | same | same | same |
+| `control-pane/delete-events/hidden-selection` | same | broken | same |
+| `control-pane/delete-events/undo-and-redo` | same | same | same |
+| `control-pane/draw-events/click` | same | same | broken |
+| `control-pane/draw-events/drag` | same | same | same |
+| `control-pane/draw-events/drag-from-point` | same | same | broken |
+| `control-pane/draw-events/drag-over-events` | same | same | broken |
+| `control-pane/draw-events/grid-spacing` | same | same | broken |
+| `control-pane/draw-events/pitch-bend-top` | same | same | same |
+| `control-pane/draw-events/preview` | same | same | broken |
+| `control-pane/draw-lines-and-curves/buttons` | same | same | broken |
+| `control-pane/draw-lines-and-curves/curve-wheel` | same | same | broken |
+| `control-pane/draw-lines-and-curves/curves` | same | same | broken |
+| `control-pane/draw-lines-and-curves/line` | same | same | broken |
+| `control-pane/draw-lines-and-curves/line-backward` | same | same | broken |
+| `control-pane/draw-lines-and-curves/line-click` | same | same | broken |
+| `control-pane/draw-lines-and-curves/selection-tool` | same | same | broken |
+| `control-pane/draw-lines-and-curves/snap-off` | same | same | broken |
+| `control-pane/edit-velocity/chord` | same | same | broken |
+| `control-pane/edit-velocity/drag-bar` | same | same | same |
+| `control-pane/edit-velocity/draw-across` | same | same | same |
+| `control-pane/edit-velocity/new-note-velocity` | same | same | same |
+| `control-pane/edit-velocity/selected-notes` | same | same | broken |
+| `control-pane/edit-velocity/undo-drag` | same | same | same |
+| `control-pane/edit-velocity/undo-drawing-across` | same | same | same |
+| `control-pane/move-events/click-leaves-empty-undo` | same | same | same |
+| `control-pane/move-events/drag-point` | same | same | same |
+| `control-pane/move-events/drag-selected-points` | same | same | same |
+| `control-pane/move-events/drop-on-point` | same | same | same |
+| `control-pane/move-events/merge-at-song-start` | same | same | broken |
+| `control-pane/move-events/shift-keeps-snapping` | same | same | same |
+| `control-pane/move-events/undo-and-redo` | same | same | same |
+| `control-pane/move-events/values-stop-at-top` | same | same | same |
+| `control-pane/set-event-value/axis-label-no-selection` | same | same | same |
+| `control-pane/set-event-value/axis-label-selected` | same | same | same |
+| `control-pane/set-event-value/cancel` | same | same | broken |
+| `control-pane/set-event-value/context-menu` | same | same | broken |
+| `control-pane/set-event-value/enter-and-range` | same | same | broken |
+| `control-pane/set-event-value/keys-after-dialog` | same | same | broken |
+| `control-pane/set-event-value/pitch-bend` | same | same | broken |
+| `control-pane/set-event-value/undo-and-redo` | same | same | broken |
+| `control-pane/switch-lane/add-tab` | same | same | same |
+| `control-pane/switch-lane/remove-tab` | same | same | same |
+| `control-pane/switch-lane/restore-defaults` | same | same | same |
+| `control-pane/switch-lane/tabs` | same | same | broken |
+| `control-pane/switch-lane/undo-tab-list` | same | same | same |
+| `desktop/cloud/cancel-import` | same | same | same |
+| `desktop/cloud/import` | same | broken | broken |
+| `desktop/cloud/import-after-new` | same | broken | broken |
+| `desktop/cloud/open-from-outside` | same | same | same |
+| `desktop/cloud/save-and-open` | same | same | broken |
+| `desktop/cloud/save-as-and-rename` | same | same | same |
+| `desktop/cloud/sign-in-and-out` | same | same | same |
+| `desktop/cloud/unsaved-changes` | same | same | broken |
+| `desktop/edit-menu/arrange-clipboard` | same | same | same |
+| `desktop/edit-menu/arrange-other-items` | same | same | broken |
+| `desktop/edit-menu/control-pane` | same | same | same |
+| `desktop/edit-menu/cut-copy-paste` | same | same | same |
+| `desktop/edit-menu/duplicate-and-delete` | same | same | broken |
+| `desktop/edit-menu/hidden-piano-roll-selection` | same | same | broken |
+| `desktop/edit-menu/octave` | same | same | same |
+| `desktop/edit-menu/quantize` | same | same | same |
+| `desktop/edit-menu/select-next-previous` | same | same | same |
+| `desktop/edit-menu/settings-and-help` | same | same | same |
+| `desktop/edit-menu/tempo-screen` | same | same | broken |
+| `desktop/edit-menu/transpose` | same | same | same |
+| `desktop/edit-menu/undo-redo` | same | same | same |
+| `desktop/edit-menu/velocity` | same | same | same |
+| `desktop/files/close-window` | same | same | same |
+| `desktop/files/export` | same | same | broken |
+| `desktop/files/new` | same | same | same |
+| `desktop/files/open` | same | same | same |
+| `desktop/files/open-cancel` | same | same | same |
+| `desktop/files/open-from-outside` | same | same | same |
+| `desktop/files/save` | same | same | same |
+| `desktop/files/save-as` | same | same | same |
+| `desktop/files/save-cancel` | same | same | same |
+| `desktop/soundfont-folders/add-again` | same | same | broken |
+| `desktop/soundfont-folders/add-and-choose` | same | same | broken |
+| `desktop/soundfont-folders/kept-after-reload` | same | same | broken |
+| `desktop/soundfont-folders/remove-folder` | same | same | broken |
+| `desktop/soundfont-folders/scan-again` | same | same | broken |
+| `event-list/delete-event/backspace-key` | same | same | same |
+| `event-list/delete-event/delete-key` | same | same | same |
+| `event-list/delete-event/field-focused` | same | same | same |
+| `event-list/delete-event/note-row` | same | same | same |
+| `event-list/delete-event/track-name-row` | same | same | same |
+| `event-list/delete-event/undo` | same | same | broken |
+| `event-list/edit-event/leave-field` | same | same | same |
+| `event-list/edit-event/limits` | same | same | same |
+| `event-list/edit-event/selected-notes` | same | same | same |
+| `event-list/edit-event/tick` | same | same | broken |
+| `event-list/edit-event/track-name` | same | same | same |
+| `event-list/edit-event/undo` | same | same | same |
+| `event-list/edit-event/value-and-duration` | same | same | same |
+| `file/download-song/counts-as-saved` | same | same | same |
+| `file/download-song/dropped-file` | same | same | same |
+| `file/download-song/keeps-original-file` | same | same | same |
+| `file/download-song/menu` | same | same | same |
+| `file/download-song/new-song-stays-without-file` | same | same | same |
+| `file/export-audio/cancel` | same | same | broken |
+| `file/export-audio/master-volume` | same | same | broken |
+| `file/export-audio/mp3` | same | same | broken |
+| `file/export-audio/mute-and-volume` | same | same | broken |
+| `file/export-audio/too-short` | same | same | broken |
+| `file/export-audio/unsaved` | same | same | broken |
+| `file/export-audio/wav` | same | same | broken |
+| `file/new-song/menu` | same | same | same |
+| `file/new-song/resets` | same | same | same |
+| `file/new-song/shortcut-alt-n` | same | same | same |
+| `file/new-song/shortcut-mod-n` | same | same | same |
+| `file/new-song/unsaved-asks-first` | same | same | same |
+| `file/open-song/cancel-dialog` | same | same | same |
+| `file/open-song/clears-undo` | same | same | same |
+| `file/open-song/drop-file` | same | same | same |
+| `file/open-song/menu` | same | same | same |
+| `file/open-song/resets` | same | same | same |
+| `file/open-song/shortcut-alt-o` | same | same | same |
+| `file/open-song/shortcut-mod-o` | same | same | same |
+| `file/open-song/unsaved-asks-first` | same | same | same |
+| `file/restore-song/after-save` | same | same | broken |
+| `file/restore-song/delete` | same | same | broken |
+| `file/restore-song/dismiss` | same | same | broken |
+| `file/restore-song/reload-after-restore` | same | same | broken |
+| `file/restore-song/restore` | same | same | broken |
+| `file/save-song/cancel-save-as` | same | same | same |
+| `file/save-song/dropped-song-has-no-file` | same | same | same |
+| `file/save-song/menu` | same | same | same |
+| `file/save-song/new-song-has-no-file` | same | same | same |
+| `file/save-song/save-as-menu` | same | same | same |
+| `file/save-song/shortcut-alt-s` | same | same | same |
+| `file/save-song/shortcut-alt-shift-s` | same | same | same |
+| `file/save-song/shortcut-mod-s` | same | same | same |
+| `file/save-song/shortcut-mod-shift-s` | same | same | same |
+| `file/save-song/undo-after-save` | same | same | broken |
+| `piano-roll/change-instrument/cancel` | same | same | same |
+| `piano-roll/change-instrument/category-first-instrument` | same | same | same |
+| `piano-roll/change-instrument/preview` | same | same | broken |
+| `piano-roll/change-instrument/rhythm-track` | same | same | broken |
+| `piano-roll/change-instrument/rhythm-track-off` | same | same | broken |
+| `piano-roll/change-instrument/toolbar-button` | same | same | same |
+| `piano-roll/change-instrument/track-list-icon` | same | same | same |
+| `piano-roll/change-instrument/undo-and-redo` | same | same | same |
+| `piano-roll/change-volume-and-pan/arrow-keys` | same | same | same |
+| `piano-roll/change-volume-and-pan/change-in-effect` | same | same | same |
+| `piano-roll/change-volume-and-pan/first-value-at-start` | same | same | same |
+| `piano-roll/change-volume-and-pan/only-edited-track` | same | same | same |
+| `piano-roll/change-volume-and-pan/pan-double-click` | same | same | broken |
+| `piano-roll/change-volume-and-pan/pan-slider` | same | same | same |
+| `piano-roll/change-volume-and-pan/sent-to-output` | same | same | broken |
+| `piano-roll/change-volume-and-pan/undo-two-changes` | same | same | broken |
+| `piano-roll/change-volume-and-pan/volume-slider` | same | same | same |
+| `piano-roll/copy-and-paste-notes/context-cut` | same | same | same |
+| `piano-roll/copy-and-paste-notes/context-menu` | same | same | same |
+| `piano-roll/copy-and-paste-notes/cut` | same | same | same |
+| `piano-roll/copy-and-paste-notes/edit-menu` | same | same | same |
+| `piano-roll/copy-and-paste-notes/edit-menu-cut` | same | same | broken |
+| `piano-roll/copy-and-paste-notes/keys` | same | same | same |
+| `piano-roll/copy-and-paste-notes/other-track` | same | same | same |
+| `piano-roll/copy-and-paste-notes/paste-at-position` | same | same | same |
+| `piano-roll/copy-and-paste-notes/paste-twice` | same | same | same |
+| `piano-roll/copy-and-paste-notes/several` | same | same | same |
+| `piano-roll/copy-and-paste-notes/undo` | same | same | same |
+| `piano-roll/delete-note/context-menu` | same | same | same |
+| `piano-roll/delete-note/delete-key` | same | same | same |
+| `piano-roll/delete-note/delete-selected-notes` | same | same | same |
+| `piano-roll/delete-note/edit-menu` | same | same | same |
+| `piano-roll/delete-note/empty-box-adds-undo` | same | same | broken |
+| `piano-roll/delete-note/event-list` | same | same | same |
+| `piano-roll/delete-note/nothing-selected` | same | same | same |
+| `piano-roll/delete-note/right-click` | same | same | same |
+| `piano-roll/delete-note/undo-and-redo` | same | same | same |
+| `piano-roll/draw-note/click-empty` | same | same | same |
+| `piano-roll/draw-note/drag-while-drawing` | same | same | same |
+| `piano-roll/draw-note/drum-track` | same | same | same |
+| `piano-roll/draw-note/grid` | same | same | same |
+| `piano-roll/draw-note/length-of-last-resize` | same | same | same |
+| `piano-roll/draw-note/pencil-tool` | same | same | same |
+| `piano-roll/draw-note/undo-and-redo` | same | same | same |
+| `piano-roll/draw-note/velocity-of-last-edit` | same | same | same |
+| `piano-roll/duplicate-notes/again` | same | same | same |
+| `piano-roll/duplicate-notes/box-keys` | same | same | same |
+| `piano-roll/duplicate-notes/click-then-keys` | same | same | broken |
+| `piano-roll/duplicate-notes/context-menu` | same | same | same |
+| `piano-roll/duplicate-notes/edit-menu` | same | same | same |
+| `piano-roll/duplicate-notes/mod-drag` | same | same | broken |
+| `piano-roll/duplicate-notes/undo` | same | same | same |
+| `piano-roll/insert-instrument-change/dialog-delete` | same | same | broken |
+| `piano-roll/insert-instrument-change/double-click-label` | same | same | broken |
+| `piano-roll/insert-instrument-change/drag-label` | same | same | broken |
+| `piano-roll/insert-instrument-change/insert-at-playback-position` | same | same | broken |
+| `piano-roll/insert-instrument-change/insert-button` | same | same | broken |
+| `piano-roll/insert-instrument-change/ok-after-change` | same | same | broken |
+| `piano-roll/insert-instrument-change/right-click-label` | same | same | broken |
+| `piano-roll/insert-instrument-change/same-time-twice` | same | same | broken |
+| `piano-roll/move-note/arrow-keys-change-pitch` | same | same | same |
+| `piano-roll/move-note/drag-center` | same | same | same |
+| `piano-roll/move-note/drag-selected-notes` | same | same | same |
+| `piano-roll/move-note/event-list` | same | same | same |
+| `piano-roll/move-note/shift-ignores-grid` | same | same | same |
+| `piano-roll/move-note/snap-to-grid` | same | same | same |
+| `piano-roll/move-note/stop-at-song-start` | same | same | same |
+| `piano-roll/move-note/undo-and-redo` | same | same | same |
+| `piano-roll/note-colors/drum-notes` | same | same | same |
+| `piano-roll/note-colors/position-line` | same | same | same |
+| `piano-roll/note-colors/same-color` | same | same | same |
+| `piano-roll/note-colors/selection` | same | same | broken |
+| `piano-roll/note-colors/track-color` | same | same | same |
+| `piano-roll/note-colors/velocity` | same | same | same |
+| `piano-roll/preview-pitch/drag` | same | same | broken |
+| `piano-roll/preview-pitch/edited-track` | same | same | same |
+| `piano-roll/preview-pitch/press` | same | same | same |
+| `piano-roll/quantize-notes/coarse-grid` | same | same | same |
+| `piano-roll/quantize-notes/context-menu` | same | same | same |
+| `piano-roll/quantize-notes/edit-menu` | same | same | same |
+| `piano-roll/quantize-notes/keys` | same | same | same |
+| `piano-roll/quantize-notes/selected-only` | same | same | same |
+| `piano-roll/quantize-notes/snap-off` | same | same | same |
+| `piano-roll/quantize-notes/undo` | same | same | same |
+| `piano-roll/resize-note/drag-left-edge` | same | same | same |
+| `piano-roll/resize-note/drag-right-edge` | same | same | same |
+| `piano-roll/resize-note/drag-selection-edge` | same | same | same |
+| `piano-roll/resize-note/event-list` | same | same | same |
+| `piano-roll/resize-note/several-notes` | same | same | same |
+| `piano-roll/resize-note/shift-ignores-grid` | same | same | same |
+| `piano-roll/resize-note/shortest-length` | same | same | same |
+| `piano-roll/resize-note/undo-and-redo` | same | same | same |
+| `piano-roll/scroll-and-zoom/arrow-keys` | same | same | broken |
+| `piano-roll/scroll-and-zoom/middle-drag` | same | same | broken |
+| `piano-roll/scroll-and-zoom/scroll-limits` | same | same | broken |
+| `piano-roll/scroll-and-zoom/scrollbar-buttons` | same | same | broken |
+| `piano-roll/scroll-and-zoom/wheel` | same | same | broken |
+| `piano-roll/scroll-and-zoom/zoom-buttons` | same | same | broken |
+| `piano-roll/scroll-and-zoom/zoom-wheel` | same | same | broken |
+| `piano-roll/select-notes/arrow-next` | same | same | same |
+| `piano-roll/select-notes/arrow-prev` | same | same | same |
+| `piano-roll/select-notes/escape` | same | same | same |
+| `piano-roll/select-notes/menu-all` | same | same | same |
+| `piano-roll/select-notes/menu-next` | same | same | same |
+| `piano-roll/select-notes/menu-prev` | same | same | same |
+| `piano-roll/select-notes/new-box` | same | same | same |
+| `piano-roll/select-notes/partial-overlap` | same | same | same |
+| `piano-roll/select-notes/pitch-range` | same | same | same |
+| `piano-roll/select-notes/select-all` | same | same | same |
+| `piano-roll/select-notes/selection-box` | same | same | same |
+| `piano-roll/select-notes/selection-click` | same | same | broken |
+| `piano-roll/select-notes/shift-click` | same | same | same |
+| `piano-roll/select-notes/shift-click-off` | same | same | same |
+| `piano-roll/select-notes/shift-drag-box` | same | same | same |
+| `piano-roll/set-note-velocity/cancel` | same | same | same |
+| `piano-roll/set-note-velocity/context-menu` | same | same | same |
+| `piano-roll/set-note-velocity/disabled` | same | same | broken |
+| `piano-roll/set-note-velocity/edit-menu` | same | same | same |
+| `piano-roll/set-note-velocity/limits` | same | same | same |
+| `piano-roll/set-note-velocity/multiply` | same | same | same |
+| `piano-roll/set-note-velocity/starting-value` | same | same | same |
+| `piano-roll/set-note-velocity/starting-value-new-notes` | same | same | same |
+| `piano-roll/set-note-velocity/undo-and-redo` | same | same | same |
+| `piano-roll/show-scale/choose` | same | same | same |
+| `piano-roll/show-scale/does-not-restrict` | same | same | same |
+| `piano-roll/show-scale/menu` | same | same | same |
+| `piano-roll/show-scale/whole-view` | same | same | same |
+| `piano-roll/snap-to-grid/default-grid` | same | same | same |
+| `piano-roll/snap-to-grid/dotted` | same | same | same |
+| `piano-roll/snap-to-grid/new-bar` | same | same | same |
+| `piano-roll/snap-to-grid/popup-arrows` | same | same | same |
+| `piano-roll/snap-to-grid/range` | same | same | same |
+| `piano-roll/snap-to-grid/triplet` | same | same | same |
+| `piano-roll/snap-to-grid/triplet-or-dotted` | same | same | same |
+| `piano-roll/snap-to-grid/turn-off` | same | same | same |
+| `piano-roll/snap-to-grid/wheel-value` | same | same | same |
+| `piano-roll/transpose-notes/arrows` | same | same | same |
+| `piano-roll/transpose-notes/bottom` | same | same | same |
+| `piano-roll/transpose-notes/close` | same | same | same |
+| `piano-roll/transpose-notes/context-menu` | same | same | same |
+| `piano-roll/transpose-notes/dialog-enter` | same | same | same |
+| `piano-roll/transpose-notes/dialog-key` | same | same | same |
+| `piano-roll/transpose-notes/dialog-menu` | same | same | same |
+| `piano-roll/transpose-notes/edit-menu` | same | same | same |
+| `piano-roll/transpose-notes/shift-arrows` | same | same | same |
+| `piano-roll/transpose-notes/top` | same | same | same |
+| `piano-roll/transpose-notes/undo` | same | same | same |
+| `playback/auto-scroll/button-on-other-screens` | same | same | same |
+| `playback/auto-scroll/follow` | same | broken | broken |
+| `playback/auto-scroll/not-playing` | same | same | broken |
+| `playback/auto-scroll/other-screens` | same | broken | same |
+| `playback/auto-scroll/scrolled-away` | same | same | broken |
+| `playback/auto-scroll/turn-off` | same | broken | broken |
+| `playback/loop/context-menu` | same | same | same |
+| `playback/loop/modifier-clicks` | same | same | same |
+| `playback/loop/one-point-only` | same | same | same |
+| `playback/loop/points-pass-each-other` | same | same | same |
+| `playback/loop/repeat` | same | same | same |
+| `playback/loop/start-past-end` | same | same | same |
+| `playback/loop/turn-off-and-stop` | same | same | same |
+| `playback/metronome/button` | same | same | same |
+| `playback/metronome/not-sent-to-midi` | same | same | same |
+| `playback/metronome/stays-on` | same | same | same |
+| `playback/move-position/arrange-click` | same | same | same |
+| `playback/move-position/grid-off` | same | same | same |
+| `playback/move-position/other-screens` | same | same | same |
+| `playback/move-position/ruler-click` | same | same | same |
+| `playback/move-position/selection-tool-click` | same | same | same |
+| `playback/move-position/time-signature-flag` | same | same | same |
+| `playback/move-position/while-playing` | same | same | broken |
+| `playback/play-and-pause/past-song-end` | same | same | same |
+| `playback/play-and-pause/play-button` | same | same | same |
+| `playback/play-and-pause/resume-from-pause` | same | same | broken |
+| `playback/play-and-pause/space-key` | same | same | same |
+| `playback/record/pause-and-stop-end-recording` | same | same | broken |
+| `playback/record/position-locked` | same | same | same |
+| `playback/record/r-key` | same | same | broken |
+| `playback/record/record-button` | same | same | broken |
+| `playback/record/undo` | same | same | broken |
+| `playback/skip-bars/buttons` | same | same | same |
+| `playback/skip-bars/from-middle-of-bar` | same | same | same |
+| `playback/skip-bars/keys` | same | same | same |
+| `playback/skip-bars/time-signature` | same | same | same |
+| `playback/skip-bars/view-follows` | same | same | broken |
+| `playback/skip-bars/while-playing` | same | same | broken |
+| `playback/stop/enter-key` | same | same | same |
+| `playback/stop/sounding-note` | same | same | broken |
+| `playback/stop/stop-button` | same | same | same |
+| `playback/stop/stop-while-paused` | same | same | same |
+| `playback/stop/view-returns-to-start` | same | same | broken |
+| `settings/change-effects/advanced` | same | same | broken |
+| `settings/change-effects/effect-levels` | same | same | broken |
+| `settings/change-effects/kept-after-reload` | same | same | broken |
+| `settings/change-effects/reset` | same | same | broken |
+| `settings/change-language/kept-after-reload` | same | same | broken |
+| `settings/change-language/select-language` | same | same | broken |
+| `settings/change-language/switch-back` | same | same | broken |
+| `settings/change-theme/arrange-colors` | same | same | same |
+| `settings/change-theme/colors` | same | same | same |
+| `settings/change-theme/kept-after-reload` | same | same | same |
+| `settings/change-theme/select-theme` | same | same | same |
+| `settings/choose-midi-devices/enable-input` | same | same | same |
+| `settings/choose-midi-devices/enable-output` | same | same | same |
+| `settings/choose-midi-devices/kept-after-reload` | same | same | broken |
+| `settings/choose-soundfont/add-and-choose` | same | same | broken |
+| `settings/choose-soundfont/kept-after-reload` | same | same | broken |
+| `settings/choose-soundfont/not-a-soundfont` | same | same | broken |
+| `settings/choose-soundfont/remove` | same | same | broken |
+| `settings/connect-bluetooth-keyboard/after-reload` | same | same | broken |
+| `settings/connect-bluetooth-keyboard/connect` | same | same | broken |
+| `settings/connect-bluetooth-keyboard/record` | same | same | broken |
+| `settings/connect-bluetooth-keyboard/uncheck` | same | same | broken |
+| `settings/show-note-labels/kept-after-reload` | same | same | broken |
+| `settings/show-note-labels/toggle` | same | same | broken |
+| `song/edit-time-signature/add` | same | same | same |
+| `song/edit-time-signature/change` | same | same | same |
+| `song/edit-time-signature/other-screens` | same | same | same |
+| `song/edit-time-signature/remove` | same | same | same |
+| `song/edit-time-signature/remove-first` | same | same | same |
+| `song/edit-time-signature/undo-after-remove` | same | same | same |
+| `song/edit-time-signature/undo-and-redo` | same | same | broken |
+| `song/undo-and-redo/across-tracks` | same | same | same |
+| `song/undo-and-redo/click-tempo-point` | same | same | same |
+| `song/undo-and-redo/edit-menu` | same | same | same |
+| `song/undo-and-redo/keys` | same | same | same |
+| `song/undo-and-redo/new-edit-drops-redo` | same | same | same |
+| `song/undo-and-redo/new-song` | same | same | broken |
+| `song/undo-and-redo/open-song` | same | same | broken |
+| `tempo/change-tempo/drag-a-point` | same | same | same |
+| `tempo/change-tempo/drag-point-over-another` | same | same | broken |
+| `tempo/change-tempo/draw-a-ramp` | same | same | same |
+| `tempo/change-tempo/draw-with-pencil` | same | same | same |
+| `tempo/change-tempo/mouse-wheel` | same | same | same |
+| `tempo/change-tempo/type-in-transport-bar` | same | same | same |
+| `tempo/change-tempo/undo-after-typing` | same | same | same |
+| `tempo/change-tempo/undo-and-redo` | same | same | same |
+| `tempo/copy-and-paste-points/copy-and-paste` | same | same | same |
+| `tempo/copy-and-paste-points/cut-and-paste` | same | same | same |
+| `tempo/copy-and-paste-points/duplicate` | same | same | same |
+| `tempo/copy-and-paste-points/duplicate-one-point` | same | same | same |
+| `tempo/copy-and-paste-points/paste-keeps-selection` | same | same | same |
+| `tempo/copy-and-paste-points/paste-replaces-a-point` | same | same | same |
+| `tempo/delete-points/backspace` | same | same | same |
+| `tempo/delete-points/delete-all` | same | same | same |
+| `tempo/delete-points/delete-first-point` | same | same | broken |
+| `tempo/delete-points/delete-key` | same | same | same |
+| `tempo/delete-points/escape-deselects` | same | same | same |
+| `tempo/delete-points/undo-and-redo` | same | same | same |
+| `tempo/move-points/drag-a-point` | same | same | same |
+| `tempo/move-points/drag-first-point` | same | same | broken |
+| `tempo/move-points/drag-outside-selection` | same | same | same |
+| `tempo/move-points/drag-past-start` | same | same | broken |
+| `tempo/move-points/drag-selected-points` | same | same | same |
+| `tempo/move-points/drop-on-another-point` | same | same | broken |
+| `tempo/move-points/undo-and-redo` | same | same | broken |
+| `tempo/scroll-and-zoom/own-position` | same | same | same |
+| `tempo/scroll-and-zoom/scrollbar-arrows` | same | same | same |
+| `tempo/scroll-and-zoom/wheel-and-middle-drag` | same | broken | same |
+| `tracks/add-track/button` | same | same | same |
+| `tracks/add-track/channel-after-delete` | same | same | same |
+| `tracks/add-track/many` | same | same | same |
+| `tracks/add-track/menu` | same | same | same |
+| `tracks/add-track/undo-and-redo` | same | same | same |
+| `tracks/change-channel/channel-label` | same | same | same |
+| `tracks/change-channel/menu` | same | same | same |
+| `tracks/change-channel/playback` | same | same | same |
+| `tracks/change-channel/rhythm` | same | same | same |
+| `tracks/change-channel/undo-and-redo` | same | same | broken |
+| `tracks/change-color/earlier-undo-drops-color` | same | same | same |
+| `tracks/change-color/menu` | same | same | same |
+| `tracks/change-color/no-undo-step` | same | same | broken |
+| `tracks/change-color/note-takes-color` | same | same | same |
+| `tracks/change-color/reset-and-close` | same | same | same |
+| `tracks/delete-track/last-track-stays` | same | same | same |
+| `tracks/delete-track/menu` | same | same | same |
+| `tracks/delete-track/next-is-chosen` | same | same | same |
+| `tracks/delete-track/undo-and-redo` | same | same | broken |
+| `tracks/delete-track/undo-key-after-menu` | same | same | broken |
+| `tracks/ghost-tracks/alt-click-all` | same | same | same |
+| `tracks/ghost-tracks/button` | same | same | same |
+| `tracks/ghost-tracks/colored-track-is-tinted` | same | same | same |
+| `tracks/ghost-tracks/comma-key` | same | same | same |
+| `tracks/ghost-tracks/ghost-notes-cannot-be-edited` | same | same | same |
+| `tracks/ghost-tracks/gray-notes` | same | same | same |
+| `tracks/ghost-tracks/toggle-drops-redo` | same | same | same |
+| `tracks/ghost-tracks/toggle-takes-an-undo-step` | same | same | same |
+| `tracks/rename-track/channel-label` | same | same | same |
+| `tracks/rename-track/empty-name` | same | same | same |
+| `tracks/rename-track/menu` | same | same | same |
+| `tracks/rename-track/toolbar-discard` | same | same | same |
+| `tracks/rename-track/toolbar-enter` | same | same | same |
+| `tracks/rename-track/unchanged-ok` | same | same | broken |
+| `tracks/rename-track/undo-and-redo` | same | same | broken |
+| `tracks/rename-track/undo-key-after-dialog` | same | same | broken |
+| `tracks/reorder-tracks/drag` | same | same | same |
+| `tracks/reorder-tracks/drag-down` | same | same | same |
+| `tracks/reorder-tracks/earlier-undo-drops-order` | same | broken | same |
+| `tracks/reorder-tracks/no-undo-step` | same | broken | broken |
+| `tracks/select-track/arrange-double-click` | same | same | same |
+| `tracks/select-track/buttons-do-not-choose` | same | same | same |
+| `tracks/select-track/click-track` | same | same | same |
+| `tracks/select-track/edits-go-to-chosen-track` | same | same | same |
+| `tracks/select-track/keys-next-and-previous` | same | same | same |
+| `tracks/select-track/right-click` | same | same | same |
+| `tracks/select-track/switching-drops-selection` | same | same | same |
+| `tracks/solo-and-mute/during-playback` | same | same | broken |
+| `tracks/solo-and-mute/keys` | same | same | same |
+| `tracks/solo-and-mute/mute-button` | same | same | broken |
+| `tracks/solo-and-mute/not-undoable` | same | same | same |
+| `tracks/solo-and-mute/opening-a-song-clears` | same | same | same |
+| `tracks/solo-and-mute/solo-button` | same | same | broken |
