@@ -84,16 +84,20 @@ export const installInput = () => {
     target: Element,
     type: string,
     { code, key, ...modifiers }: KeyPress,
-  ) =>
-    target.dispatchEvent(
-      new KeyboardEvent(type, {
-        code,
-        key,
-        ...modifiers,
-        bubbles: true,
-        cancelable: true,
-      }),
-    )
+  ) => {
+    // React ignores a keypress that has no character code
+    const characterCode = key === "Enter" ? 13 : key.charCodeAt(0)
+    const init: KeyboardEventInit & { charCode: number; keyCode: number } = {
+      code,
+      key,
+      ...modifiers,
+      charCode: type === "keypress" ? characterCode : 0,
+      keyCode: type === "keypress" ? characterCode : 0,
+      bubbles: true,
+      cancelable: true,
+    }
+    return target.dispatchEvent(new KeyboardEvent(type, init))
+  }
 
   const CLIPBOARD_EVENTS: Record<string, string> = {
     KeyC: "copy",
@@ -143,7 +147,11 @@ export const installInput = () => {
     if (element === null) {
       throw new Error("this place is off the screen")
     }
-    if (needsCanvas && !(element instanceof HTMLCanvasElement)) {
+    // some canvases leave the mouse to the element around them
+    const isCanvas =
+      element instanceof HTMLCanvasElement ||
+      element.querySelector(":scope > canvas") !== null
+    if (needsCanvas && !isCanvas) {
       throw new Error(
         "this place is covered by something else on the screen, use look to see it",
       )
@@ -232,13 +240,20 @@ export const installInput = () => {
         // Drawing gestures depend on how far the pointer jumps between events.
         const distance = Math.hypot(next.x - last.x, next.y - last.y)
         const moves = Math.max(4, Math.ceil(distance / PIXELS_PER_MOVE))
-        const init = { buttons, ...modifiersWhileMoving }
+        let previous = last
         for (let i = 1; i <= moves; i++) {
           const ratio = i / moves
           const point = {
             x: Math.round(last.x + (next.x - last.x) * ratio),
             y: Math.round(last.y + (next.y - last.y) * ratio),
           }
+          const init = {
+            buttons,
+            movementX: point.x - previous.x,
+            movementY: point.y - previous.y,
+            ...modifiersWhileMoving,
+          }
+          previous = point
           const target = targetAt(point)
           fire(target, "pointermove", point, init)
           fire(target, "mousemove", point, init)

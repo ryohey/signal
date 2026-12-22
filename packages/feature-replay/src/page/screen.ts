@@ -19,6 +19,8 @@ export type FoundElement = {
 export type PageScreen = {
   measure: () => ScreenLayout
   find: (query: ElementQuery) => FoundElement
+  // null if it is not on the screen
+  readValue: (query: ElementQuery) => FoundElement["value"] | null
   isVisible: (text: string) => boolean
   readDialog: () => string | null
   readMenu: () => string[]
@@ -421,8 +423,19 @@ export const installScreen = () => {
 
   // Text needs a rule of its own: a tab is selected or not, but a track name
   // inside a selected row is still a name.
-  const readElement = (query: ElementQuery, element: Element) =>
-    CURVE_TOOLS.includes(query.on)
+  const readElement = (
+    query: ElementQuery,
+    found: Element,
+  ): string | number | boolean => {
+    // the label of a check box or a radio button stands for it
+    const element =
+      (query.on === "text" &&
+        (found.closest("label")?.querySelector("[role=checkbox]") ??
+          found.parentElement?.parentElement?.querySelector(
+            ":scope > div > [data-radio-button]",
+          ))) ||
+      found
+    return CURVE_TOOLS.includes(query.on)
       ? isUnderlined(element)
       : query.on === "trackList.channel" ||
           query.on === "transport.position" ||
@@ -433,6 +446,7 @@ export const installScreen = () => {
           ? element.value
           : normalize(element.textContent ?? "")
         : readValue(element)
+  }
 
   const find = (query: ElementQuery): FoundElement => {
     const element = findElement(query)
@@ -540,6 +554,13 @@ export const installScreen = () => {
       editedTrackName: readTrackName(),
     }),
     find,
+    readValue: (query) => {
+      try {
+        return find(query).value
+      } catch {
+        return null
+      }
+    },
     isVisible: (text) => withText(text).some(isOnTop),
     readDialog: () => {
       const dialog = topDialog()

@@ -1,0 +1,12 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList","at":{"track":"strings"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Delete Track"}}
+{"see":"song.trackNames","is":["","piano","bass","drums"]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Undo"}}
+{"see":"song.trackNames","is":["","piano","strings","bass","drums"]}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":55,"duration":1920}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"see":"menu","is":["Redo","Paste","Select All"]}
+{"do":"click","on":"text","at":{"name":"Redo"}}
+{"see":"song.trackNames","is":["","piano","bass","drums"]}

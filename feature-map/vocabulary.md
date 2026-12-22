@@ -14,7 +14,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 | `{"do":"click","on":…,"at":…}` | Click a [place](#places) or a [button](#buttons-and-fields) |
 | `{"do":"drag","on":…,"from":…,"to":…}` | Drag |
 | `{"do":"wheel","on":…,"at":…,"direction":"up"}` | Turn the mouse wheel: `up`, `down`, `left`, `right`. `"notches":3` turns it further |
-| `{"do":"key","keys":"Mod+Shift+Z"}` | Press keys. `Mod` is Ctrl or ⌘. Others are `ArrowUp`, `Delete`, `Escape`, `Enter`, `Space`, `,`, `?` |
+| `{"do":"key","keys":"Mod+Shift+Z"}` | Press keys. `Mod` is Ctrl or ⌘. Others are `ArrowUp`, `Delete`, `Backspace`, `Escape`, `Enter`, `Space`, `,`, `?` |
 | `{"do":"input","on":…,"value":95}` | Put a value into a field, a list of choices, or a slider |
 | `{"do":"wait","seconds":2}` | Let time pass, for example while playing. It takes no real time |
 | `{"do":"midiKey","pitch":64,"seconds":0.5}` | Hold a key of the connected MIDI keyboard. `velocity` and `channel` are optional |
@@ -26,6 +26,8 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 
 - `click` and `drag` accept `"button":"right"` or `"middle"`. `click` accepts `"times":2` for a double click.
 - `click`, `drag`, and `wheel` accept `"hold":["Shift"]` with `Shift`, `Mod`, and `Alt`. To press the key only after the mouse button is down, give `drag` a `"holdWhileMoving":["Shift"]`.
+- `tool` presses the key 1 or 2, which only works after a click on the piano roll or the tempo graph. In the control pane, click `toolbar.pencil` or `toolbar.selection` instead.
+- A click on `toolbar.volume` or `toolbar.pan` hits the handle of the slider.
 - `input` leaves the field with a click next to it. To leave it with a key, add `"finish":"Enter"`, `"Escape"`, or `"Tab"`.
 - A choice in a list is given by the text it shows, not by its internal value.
 - After every step the replay saves the song to read it, so the app never has unsaved changes. If that matters, open the song with `"keepUnsaved":true`. Then the song is only saved by a `see` that starts with `song.`, which also gives a new song a file
@@ -55,10 +57,10 @@ These are drawn on a canvas and are given as positions in the song.
 - With the selection tool, the edges of the first and the last selected note belong to the box around the selection.
 - When dragging a note, `to` is where the grabbed part ends up. For `right`, give the tick at which the note should end.
 - Tracks go by the name they had when the song was opened, even if they are renamed on the way. When tracks are added, removed, or reordered, use `#1` for the first track after the conductor track, `#2` for the next, and so on.
-- A song with one track opens with the track list closed, one with more tracks opens with it open.
+- The track list is open after opening a song.
 - Places covered by something else or scrolled out of the screen cannot be used. A label with the instrument name covers the top left of the piano roll. Scroll with `wheel` first.
 - `wheel` works on `pianoRoll`, `control`, `arrange`, `tempo`, `toolbar.quantizeValue`, and `control.curve`.
-- `drag` also works on `trackList`, from `{"track":"piano"}` to `{"track":"bass"}`.
+- `drag` also works on `trackList`, from `{"track":"piano"}` to `{"track":"bass"}`, and on `text`, from one name to another.
 
 ## Buttons and fields
 
@@ -66,7 +68,7 @@ These are drawn on a canvas and are given as positions in the song.
 | --- | --- | --- |
 | `text` | `{"name":"File"}` | Anything that shows exactly this text: tabs, menus and their items, buttons, items of a list, check boxes. If it is there more than once, add `"index":2` |
 | `field` | `{"name":"Channel"}` | The field with this label in the open dialog. Without `name`, the `index`-th field of the dialog |
-| `eventList` | `{"row":1,"column":"Value"}` | A cell of the event list: `Tick`, `Event`, `Duration`, `Value`. Rows count from 1 and include everything that is not a note |
+| `eventList` | `{"row":1,"column":"Value"}` | A cell of the event list: `Tick`, `Event`, `Duration`, `Value`. Rows count from 1 and include all events of the track, not only notes |
 | `colorPicker` | `{"index":3}` | A color in the dialog for the track color |
 | `trackList` | `{"track":"piano"}` | A track in the track list |
 | `trackList.icon`, `.solo`, `.mute`, `.ghost`, `.channel` | `{"track":"piano"}` | Its instrument icon and its buttons |
@@ -92,7 +94,7 @@ The rest needs no `at`:
 | `song.tracks` | Name, channel, and color of every track |
 | `song.tempo` | All tempo changes |
 | `song.timeSignatures` | All time signatures |
-| `value`, with `on` and `at` | What a button or a field shows: a text, a number, or for a toggle, tab, or check box whether it is on |
+| `value`, with `on` and `at` | What a button or a field shows: a text, a number, or for a toggle, tab, or check box whether it is on. Null if it is not on the screen |
 | `screen` | The current screen |
 | `view` | The part of the song that is on the screen |
 | `loop` | Where the loop flags are on the ruler. Whether the loop is on is the value of `transport.loop` |

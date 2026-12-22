@@ -1,0 +1,6 @@
+{"do":"open","song":"off-grid"}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"pianoRoll","from":{"tick":0,"pitch":68},"to":{"tick":2400,"pitch":58}}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Quantize"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":500},{"tick":1200,"pitch":62,"duration":100},{"tick":1920,"pitch":64,"duration":700}]}

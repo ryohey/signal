@@ -1,0 +1,5 @@
+{"do":"open","song":"four-tracks"}
+{"do":"drag","on":"trackList","from":{"track":"drums"},"to":{"track":"piano"}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"see":"menu","is":["Paste","Select All"]}
+{"see":"song.trackNames","is":["","drums","piano","strings","bass"]}

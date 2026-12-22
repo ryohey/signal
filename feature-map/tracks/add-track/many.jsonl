@@ -1,0 +1,20 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"","channel":2,"color":null},{"name":"","channel":3,"color":null},{"name":"","channel":4,"color":null},{"name":"","channel":5,"color":null},{"name":"","channel":6,"color":null},{"name":"","channel":7,"color":null},{"name":"","channel":8,"color":null},{"name":"","channel":9,"color":null},{"name":"","channel":10,"color":null},{"name":"","channel":11,"color":null},{"name":"","channel":12,"color":null},{"name":"","channel":13,"color":null},{"name":"","channel":14,"color":null},{"name":"","channel":15,"color":null},{"name":"","channel":16,"color":null},{"name":"","channel":16,"color":null},{"name":"","channel":16,"color":null}]}
+{"see":"value","on":"trackList.channel","at":{"track":"#10"},"is":"CH 10"}

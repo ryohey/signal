@@ -1,0 +1,6 @@
+{"do":"open","song":"two-tracks"}
+{"do":"input","value":40,"on":"toolbar.volume"}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"controller 7","value":40},{"tick":0,"kind":"programChange","value":0},{"tick":960,"kind":"controller 11","value":90}]}
+{"see":"song.controls","track":"bass","is":[{"tick":0,"kind":"programChange","value":0}]}
+{"do":"click","on":"trackList","at":{"track":"bass"}}
+{"see":"value","on":"toolbar.volume","is":100}

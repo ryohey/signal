@@ -3,6 +3,8 @@ export type PageClock = {
   takeOver: () => void
   // runs everything that is due in the next `ms` milliseconds
   advance: (ms: number) => Promise<void>
+  // the next time the browser lays out the page, in real time
+  nextFrame: () => Promise<void>
 }
 
 // Replaces the clock of the page, so that playing a bar takes no real time and
@@ -22,6 +24,7 @@ export const installClock = () => {
   const realNow = performance.now.bind(performance)
   const realSetInterval = window.setInterval.bind(window)
   const realClearInterval = window.clearInterval.bind(window)
+  const realRequestFrame = window.requestAnimationFrame.bind(window)
   const realDateNow = Date.now.bind(Date)
   const RealDate = Date
   const startOfDate = realDateNow() - realNow()
@@ -113,6 +116,10 @@ export const installClock = () => {
   } as DateConstructor
 
   window.__clock = {
+    nextFrame: async () => {
+      await new Promise((resolve) => realRequestFrame(resolve))
+      await nextTask()
+    },
     takeOver: () => realClearInterval(follow),
     advance: async (ms) => {
       const end = now + ms

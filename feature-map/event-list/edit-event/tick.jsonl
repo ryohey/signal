@@ -1,0 +1,6 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"input","value":"2400","on":"eventList","at":{"row":2,"column":"Tick"}}
+{"see":"eventList","is":[["0","Track Name","","strings"],["0","Volume","","100"],["0","Note","1920","80"],["480","Expression","","40"],["960","Pitch Bend","","12288"],["960","Volume","","60"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1920","Volume","","90"],["1920","Note","1920","100"],["2400","Program Change","","48"]]}
+{"do":"input","value":"-5","on":"eventList","at":{"row":6,"column":"Tick"}}
+{"see":"eventList","is":[["0","Track Name","","strings"],["0","Volume","","100"],["0","Volume","","60"],["0","Note","1920","80"],["480","Expression","","40"],["960","Pitch Bend","","12288"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1920","Volume","","90"],["1920","Note","1920","100"],["2400","Program Change","","48"]]}

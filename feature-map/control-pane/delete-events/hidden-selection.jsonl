@@ -1,0 +1,8 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"text","at":{"name":"Volume"}}
+{"do":"click","on":"toolbar.selection"}
+{"do":"drag","on":"control","from":{"tick":960,"value":10},"to":{"tick":2160,"value":20}}
+{"do":"click","on":"text","at":{"name":"Expression"}}
+{"do":"click","on":"text","at":{"name":"Expression"}}
+{"do":"key","keys":"Delete"}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192}]}

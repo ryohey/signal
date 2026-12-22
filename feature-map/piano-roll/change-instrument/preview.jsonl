@@ -1,0 +1,13 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"toolbar.instrument"}
+{"do":"click","on":"text","at":{"name":"Electric Piano 1"}}
+{"do":"wait","seconds":1}
+{"see":"played.controls","is":[{"kind":"programChange","value":4,"channel":1}]}
+{"see":"played.notes","is":[{"at":0,"pitch":64,"seconds":0.5,"channel":1}],"within":{"at":0.02,"seconds":0.02}}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0}]}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"played.controls","is":[]}

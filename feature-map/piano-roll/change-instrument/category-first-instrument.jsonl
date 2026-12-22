@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.instrument"}
+{"do":"click","on":"text","at":{"name":"🎹 Organ"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":16}]}
+{"see":"value","on":"toolbar.instrument","is":"🎹Drawbar Organ"}

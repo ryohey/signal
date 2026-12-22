@@ -1,0 +1,5 @@
+{"do":"open","song":"off-grid"}
+{"do":"click","on":"pianoRoll.note","at":{"tick":1100,"pitch":62,"part":"center"}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Quantize"}}
+{"see":"song.notes","track":"piano","is":[{"tick":50,"pitch":60,"duration":500},{"tick":1200,"pitch":62,"duration":100},{"tick":1800,"pitch":64,"duration":700}]}

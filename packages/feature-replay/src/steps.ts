@@ -167,6 +167,7 @@ const dragSchemas = [
   drag("tempo", tempoPoint, tempoPoint),
   drag("tempo.point", onlyTick, z.strictObject({ tick, bpm: bpm.optional() })),
   drag("trackList", onlyTrack, onlyTrack),
+  drag("text", named, named),
 ] as const
 export type DragStep = z.infer<(typeof dragSchemas)[number]>
 
@@ -279,7 +280,7 @@ const noteState = z.strictObject({
 })
 // Graphs are drawn in pixels, so a dragged value is never exact.
 const within = z.record(z.string(), z.number().min(0)).optional()
-const shownValue = z.union([z.string(), z.number(), z.boolean()])
+const shownValue = z.union([z.string(), z.number(), z.boolean(), z.null()])
 
 const seeSchemas = [
   z.strictObject({
@@ -390,7 +391,7 @@ const seeValueSchemas = elementSchema.options.map(({ shape }) =>
 )
 export type SeeValueStep = ElementTarget & {
   see: "value"
-  is: string | number | boolean
+  is: string | number | boolean | null
 }
 
 export type SeeStep = z.infer<(typeof seeSchemas)[number]> | SeeValueStep

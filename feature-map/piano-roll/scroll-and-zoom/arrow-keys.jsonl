@@ -1,0 +1,11 @@
+{"do":"open","song":"one-track"}
+{"do":"tool","name":"selection"}
+{"do":"click","on":"pianoRoll","at":{"tick":5000,"pitch":60}}
+{"do":"key","keys":"Mod+ArrowRight"}
+{"see":"view","is":{"fromTick":240,"toTick":10230,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"key","keys":"Mod+ArrowUp"}
+{"see":"view","is":{"fromTick":240,"toTick":10230,"highestPitch":72,"lowestPitch":49.4},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"key","keys":"Mod+ArrowLeft"}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":72,"lowestPitch":49.4},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"key","keys":"Mod+ArrowDown"}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

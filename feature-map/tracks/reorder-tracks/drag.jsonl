@@ -1,0 +1,6 @@
+{"do":"open","song":"four-tracks"}
+{"do":"drag","on":"trackList","from":{"track":"drums"},"to":{"track":"piano"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"drums","channel":10,"color":null},{"name":"piano","channel":1,"color":null},{"name":"strings","channel":2,"color":null},{"name":"bass","channel":3,"color":null}]}
+{"see":"value","on":"toolbar.trackName","is":"drums"}
+{"see":"song.notes","track":"#1","is":[{"tick":0,"pitch":36,"duration":120},{"tick":480,"pitch":38,"duration":120},{"tick":960,"pitch":36,"duration":120},{"tick":1440,"pitch":38,"duration":120}]}
+{"see":"song.controls","track":"#3","is":[{"tick":0,"kind":"programChange","value":48}]}

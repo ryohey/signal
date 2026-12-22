@@ -1,0 +1,12 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"toolbar.trackName","times":2}
+{"do":"input","value":"melody","on":"toolbar.trackName"}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"do":"click","on":"toolbar.trackName","times":2}
+{"do":"input","value":"other","finish":"Escape","on":"toolbar.trackName"}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"see":"value","on":"toolbar.trackName","is":"piano"}
+{"do":"click","on":"trackList.channel","at":{"track":"bass"}}
+{"do":"input","value":"low","on":"field","at":{"name":"Track Name"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.trackNames","is":["","piano","low"]}

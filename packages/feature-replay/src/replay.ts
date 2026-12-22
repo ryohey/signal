@@ -110,6 +110,15 @@ const centerOf = ({ x, y, width, height }: Rect): Point => ({
   y: y + height / 2,
 })
 
+const pointOnSlider = (
+  rect: Rect,
+  { min, max }: { min: number; max: number },
+  value: number,
+): Point => ({
+  x: rect.x + (rect.width * (value - min)) / (max - min),
+  y: centerOf(rect).y,
+})
+
 const WHEEL_DELTA = {
   up: { x: 0, y: -100 },
   down: { x: 0, y: 100 },
@@ -251,6 +260,23 @@ class Replayer {
     })
   }
 
+  // Panes learn their size from the browser, a frame after it has changed.
+  private async waitForLayout() {
+    let last = ""
+    await this.waitFor("the layout to settle", async () => {
+      const layout = JSON.stringify(await this.measure())
+      if (layout === last) {
+        return true
+      }
+      last = layout
+      await this.page.evaluate(async () => {
+        await window.__clock.nextFrame()
+        await window.__input.settle()
+      })
+      return null
+    })
+  }
+
   // The app covers everything with a progress dialog while it starts.
   private async waitForStart() {
     await this.waitFor("the app to start", () =>
@@ -350,7 +376,10 @@ class Replayer {
   }
 
   private async pointAt(target: ElementTarget): Promise<Point> {
-    const { rect } = await this.find(target)
+    const { rect, range, value } = await this.find(target)
+    if (range !== null) {
+      return pointOnSlider(rect, range, Number(value))
+    }
     // the middle of a track belongs to its buttons
     return target.on === "trackList"
       ? { x: rect.x + rect.width / 2, y: rect.y + rect.height * 0.25 }
@@ -369,11 +398,11 @@ class Replayer {
   private async locateStep(
     step: ClickStep | DragStep | WheelStep,
   ): Promise<Location> {
-    if (step.do === "drag" && step.on === "trackList") {
+    if (step.do === "drag" && (step.on === "trackList" || step.on === "text")) {
       return {
         path: [
-          await this.pointAt({ on: "trackList", at: step.from }),
-          await this.pointAt({ on: "trackList", at: step.to }),
+          await this.pointAt({ on: step.on, at: step.from } as ElementTarget),
+          await this.pointAt({ on: step.on, at: step.to } as ElementTarget),
         ],
         surface: null,
       }
@@ -400,8 +429,7 @@ class Replayer {
     ) as ElementTarget
     const { rect, range } = await this.find(target)
     if (range !== null) {
-      const ratio = (Number(step.value) - range.min) / (range.max - range.min)
-      const at = { x: rect.x + rect.width * ratio, y: centerOf(rect).y }
+      const at = pointOnSlider(rect, range, Number(step.value))
       return this.point({ path: [at], surface: null })
     }
     return this.page.evaluate(
@@ -519,7 +547,13 @@ class Replayer {
     }
     switch (step.see) {
       case "value":
-        return (await this.find(step)).value
+        return this.page.evaluate(
+          (q) => window.__screen.readValue(q),
+          this.toQuery({
+            on: step.on,
+            ...("at" in step ? { at: step.at } : {}),
+          } as ElementTarget),
+        )
       case "visible":
         return this.page.evaluate(
           (text) => window.__screen.isVisible(text),
@@ -577,6 +611,7 @@ class Replayer {
           await this.perform(step)
           // lets the app do what it has put off
           await this.advance(SETTLING_TIME)
+          await this.waitForLayout()
           this.isStale = true
           if (!this.keepUnsaved) {
             await this.refreshSong()

@@ -1,0 +1,14 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"control.settings"}
+{"do":"click","on":"text","at":{"name":"Panpot"}}
+{"do":"click","on":"text","at":{"name":"Remove"}}
+{"do":"click","on":"text","at":{"name":"Balance"}}
+{"do":"click","on":"text","at":{"name":"Add"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"visible","text":"Panpot","is":false}
+{"see":"visible","text":"Balance","is":true}
+{"do":"click","on":"control.settings"}
+{"do":"click","on":"text","at":{"name":"Restore Defaults"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"visible","text":"Panpot","is":true}
+{"see":"visible","text":"Balance","is":false}
