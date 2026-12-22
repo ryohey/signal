@@ -182,7 +182,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
   const {
     channel,
     isConductorTrack,
-    programNumber,
+    patch: { programNumber, bankMSB, bankLSB },
     isRhythmTrack,
     color: trackColor,
     isMuted,
@@ -283,7 +283,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
           <IconInner data-selected={selected}>
             <InstrumentEmoji
               isRhythmTrack={isRhythmTrack}
-              programNumber={programNumber ?? 0}
+              programNumber={programNumber}
             />
           </IconInner>
         </Icon>
@@ -295,6 +295,8 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
             <Instrument>
               <InstrumentName
                 programNumber={programNumber}
+                bankMSB={bankMSB}
+                bankLSB={bankLSB}
                 isRhythmTrack={isRhythmTrack}
               />
             </Instrument>
