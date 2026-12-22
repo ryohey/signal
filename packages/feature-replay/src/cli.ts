@@ -356,16 +356,15 @@ const writeStatus = async () => {
   const targets = listTargets(workDir)
   const ids = listCases(mapDir)
   const verdicts = await checkCases(ids, targets, 1)
-  const labels = { same: "一致", different: "差あり", broken: "再生できず" }
   const row = (cells: string[]) => `| ${cells.join(" | ")} |`
   const lines = [
-    "# 版ごとの確認状況",
+    "# Status by Version",
     "",
-    "`pnpm replay status` が書き出すファイルです。手で編集しないでください。",
+    "Written by `pnpm replay status`. Do not edit by hand.",
     "",
-    row(["操作ログ", ...targets.map((t) => t.name)]),
+    row(["Log", ...targets.map((t) => t.name)]),
     row(["---", ...targets.map(() => "---")]),
-    row(["コミット", ...targets.map((t) => `\`${t.commit.slice(0, 8)}\``)]),
+    row(["Commit", ...targets.map((t) => `\`${t.commit.slice(0, 8)}\``)]),
     ...ids.map((id) =>
       row([
         `\`${id}\``,
@@ -373,7 +372,7 @@ const writeStatus = async () => {
           const verdict = verdicts.find(
             (v) => v.id === id && v.target === target,
           )
-          return verdict === undefined ? "" : labels[verdict.status]
+          return verdict === undefined ? "" : verdict.status
         }),
       ]),
     ),

@@ -10,7 +10,7 @@ import { isSeeStep, parseLog, type Step } from "./steps.ts"
 //   feature-map/<area>/<feature>/feature.md        the feature in words
 //   feature-map/<area>/<feature>/<case>.jsonl      operation logs
 
-const HEADINGS = ["## できること", "## 行き方", "## 守ること", "## 落とし穴"]
+const HEADINGS = ["## What it does", "## Ways in", "## Rules", "## Pitfalls"]
 const SEGMENT = "[a-z0-9]+(?:-[a-z0-9]+)*"
 const FEATURE_ID = new RegExp(`^${SEGMENT}/${SEGMENT}$`)
 const CASE_ID = new RegExp(`^(${SEGMENT}/${SEGMENT})/(${SEGMENT})$`)
@@ -88,16 +88,16 @@ const lintFeature = (mapDir: string, id: string): string[] => {
   }
 
   const logs = listCases(mapDir, [id]).map((c) => parseCaseId(c).name)
-  for (const bullet of bulletsOf(sectionOf(markdown, "## 行き方"))) {
+  for (const bullet of bulletsOf(sectionOf(markdown, "## Ways in"))) {
     if (
-      !bullet.includes("[未記録") &&
+      !bullet.includes("[unrecorded") &&
       !logs.some((log) => bullet.includes(`\`${log}\``))
     ) {
       problems.push(`${id}: no log for the way in "${bullet}"`)
     }
   }
   // names in backticks are logs, so a deleted log does not go unnoticed
-  for (const heading of ["## 行き方", "## 守ること"]) {
+  for (const heading of ["## Ways in", "## Rules"]) {
     for (const [, name] of sectionOf(markdown, heading).matchAll(
       /`([^`]+)`/g,
     )) {
@@ -106,9 +106,9 @@ const lintFeature = (mapDir: string, id: string): string[] => {
       }
     }
   }
-  for (const bullet of bulletsOf(sectionOf(markdown, "## 守ること"))) {
-    if (!/^- \[(観察|確定)\]/.test(bullet)) {
-      problems.push(`${id}: neither [観察] nor [確定]: "${bullet}"`)
+  for (const bullet of bulletsOf(sectionOf(markdown, "## Rules"))) {
+    if (!/^- \[(observed|confirmed)\]/.test(bullet)) {
+      problems.push(`${id}: neither [observed] nor [confirmed]: "${bullet}"`)
     }
   }
   for (const log of logs) {

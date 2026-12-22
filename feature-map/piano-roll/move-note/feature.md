@@ -1,28 +1,28 @@
-# 音符を動かす
+# Move a note
 
-## できること
+## What it does
 
-ピアノロールにある音符を、別の時刻や別の高さへ移します。長さと強さは変わりません。1つだけでも、選んだものをまとめてでも動かせます。
+Moves notes in the piano roll to another time or pitch. Length and velocity stay the same. Works on a single note or on several selected notes at once.
 
-## 行き方
+## Ways in
 
-- 音符の真ん中をつかんでドラッグする: `drag-center`
-- 選択ツールで音符を囲み、そのうちの1つをドラッグする: `drag-selected-notes`
-- 音符を選んで上下の矢印キーを押す（高さだけ）: `arrow-keys-change-pitch`
-- イベント一覧の数値を書き換える [未記録: イベント一覧を操作する言葉がない]
+- Grab the middle of a note and drag it: `drag-center`
+- Draw a box around notes with the selection tool, then drag one of them: `drag-selected-notes`
+- Select a note and press the up or down arrow key (pitch only): `arrow-keys-change-pitch`
+- Edit the numbers in the event list [unrecorded: no step for the event list]
 
-## 守ること
+## Rules
 
-- [観察] 動かしても、音符の長さと強さは変わらない。`drag-center`
-- [観察] 動かした先の時刻は、いちばん近い区切りにそろう。初期設定では8分音符の半分の位置で次の区切りへ移る。`snap-to-grid`
-- [観察] ドラッグ中に Shift を押すと、区切りにそろわない。`shift-ignores-grid`
-- [観察] まとめて動かすと、音符どうしの間隔と高さの差は保たれる。`drag-selected-notes`
-- [観察] まとめて曲の先頭より前へ動かそうとすると、先頭の音符が0に着いた所で全体が止まる。`stop-at-song-start`
-- [観察] 上下の矢印キーで半音、Shift を足すと1オクターブ動く。選んでいない音符は動かない。`arrow-keys-change-pitch`
-- [観察] 1回のドラッグは、元に戻す1回で戻り、やり直す1回で再び動く。`undo-and-redo`
+- [observed] Moving a note keeps its length and velocity. `drag-center`
+- [observed] The new time snaps to the nearest grid line. With the default setting, a note jumps to the next line once it is half an eighth note away. `snap-to-grid`
+- [observed] Pressing Shift during the drag turns snapping off. `shift-ignores-grid`
+- [observed] Notes moved together keep their distances in time and pitch. `drag-selected-notes`
+- [observed] When notes moved together would pass the start of the song, all of them stop as soon as the first one reaches it. `stop-at-song-start`
+- [observed] The up and down arrow keys move by a semitone, or by an octave with Shift. Unselected notes stay where they are. `arrow-keys-change-pitch`
+- [observed] One undo takes back one whole drag, and one redo repeats it. `undo-and-redo`
 
-## 落とし穴
+## Pitfalls
 
-- 音符の端をつかむと、移動ではなく長さの変更になる。
-- Shift を押しながら音符を押すと、選択への追加になり、動かせない。Shift は押した後に足す。
-- 左右の矢印キーは音符を動かさず、隣の音符を選ぶ。
+- Grabbing the edge of a note changes its length instead of moving it.
+- Pressing a note while Shift is already down adds it to the selection and does not move it. Press Shift after the mouse button.
+- The left and right arrow keys select the neighboring note. They do not move anything.

@@ -1,47 +1,47 @@
-# 操作の語彙
+# Vocabulary of Operation Logs
 
-操作ログは1行に1つの JSON です。`do` は操作、`see` は確かめることです。ここにない書き方は受け付けません。足りない言葉があれば、似た言葉で代用せず「語彙不足」として報告してください。
+A log holds one JSON object per line. `do` performs an operation and `see` checks the song. Nothing outside this page is accepted. If a word is missing, do not work around it with a similar one. Report it as missing vocabulary.
 
-曲の中の位置は、tick（4分音符が480）、`pitch`（中央のドが60）、トラック名、BPM で表します。
+Places in the song are given as ticks (480 per quarter note), `pitch` (60 is middle C), track names, and BPM.
 
-## 操作
+## Operations
 
-| 書き方 | 意味 |
+| Step | Meaning |
 | --- | --- |
-| `{"do":"open","song":"one-track"}` | [songs](songs) の曲を開く。最初の行は必ずこれ |
-| `{"do":"screen","name":"arrange"}` | 画面を切り替える。`pianoRoll` `arrange` `tempo` |
-| `{"do":"tool","name":"selection"}` | 道具を持ち替える。`pencil` `selection`。ピアノロールとテンポ画面だけ |
-| `{"do":"click","on":…,"at":…}` | クリックする |
-| `{"do":"drag","on":…,"from":…,"to":…}` | ドラッグする |
-| `{"do":"wheel","on":"tempo","at":{"tick":2400,"bpm":100},"direction":"up"}` | ホイールを1目盛り回す |
-| `{"do":"key","keys":"Mod+Shift+Z"}` | キーを押す。`Mod` は Ctrl または ⌘。矢印は `ArrowUp` など |
-| `{"do":"input","on":"transport.tempo","value":95}` | 再生バーの BPM 欄に入力する |
+| `{"do":"open","song":"one-track"}` | Open a song from [songs](songs). Always the first line |
+| `{"do":"screen","name":"arrange"}` | Switch the screen: `pianoRoll`, `arrange`, `tempo` |
+| `{"do":"tool","name":"selection"}` | Switch the tool: `pencil`, `selection`. Piano roll and tempo screen only |
+| `{"do":"click","on":…,"at":…}` | Click |
+| `{"do":"drag","on":…,"from":…,"to":…}` | Drag |
+| `{"do":"wheel","on":"tempo","at":{"tick":2400,"bpm":100},"direction":"up"}` | Turn the mouse wheel by one notch |
+| `{"do":"key","keys":"Mod+Shift+Z"}` | Press keys. `Mod` is Ctrl or ⌘. Arrow keys are `ArrowUp` and so on |
+| `{"do":"input","on":"transport.tempo","value":95}` | Type into the BPM field of the transport bar |
 
-`click` と `drag` には `"hold":["Shift"]` を付けられます。ボタンを押した後にだけキーを押すときは、`drag` に `"holdWhileMoving":["Shift"]` を付けます。
+`click` and `drag` accept `"hold":["Shift"]`. To press the key only after the mouse button is down, give `drag` a `"holdWhileMoving":["Shift"]`.
 
-## 場所
+## Places
 
-| `on` | 位置の書き方 | 指すもの |
+| `on` | Position | What it is |
 | --- | --- | --- |
-| `pianoRoll` | `{"tick":960,"pitch":60}` | ピアノロールの何もない所 |
-| `pianoRoll.note` | `{"tick":960,"pitch":60,"part":"center"}` | そこから始まる音符。`part` は `left` `center` `right` |
-| `arrange` | `{"tick":120,"track":"piano"}` | アレンジのそのトラックの行 |
-| `tempo` | `{"tick":960,"bpm":90}` | テンポのグラフの中 |
-| `tempo.point` | `{"tick":1920}` | そこにあるテンポの点 |
+| `pianoRoll` | `{"tick":960,"pitch":60}` | An empty place in the piano roll |
+| `pianoRoll.note` | `{"tick":960,"pitch":60,"part":"center"}` | The note that starts there. `part` is `left`, `center`, or `right` |
+| `arrange` | `{"tick":120,"track":"piano"}` | The row of that track in the arrange view |
+| `tempo` | `{"tick":960,"bpm":90}` | A place in the tempo graph |
+| `tempo.point` | `{"tick":1920}` | The tempo point at that time |
 
-- 音符をドラッグするときの `to` は、つかんだ端が着く位置です。`right` なら音符の終わりの tick を書きます。
-- トラックは、曲を開いたときの名前で呼びます。途中で名前が変わっても呼び方は変わりません。
-- ピアノロールに出ているのは、いつも曲の最初のトラックです。別のトラックを選ぶ言葉はまだありません。
-- ほかの物が重なっている所は操作できません。ピアノロールの左上には楽器名の札が重なっています。
-- 画面の外は操作できません。スクロールと拡大の言葉はまだありません。
+- When dragging a note, `to` is where the grabbed part ends up. For `right`, give the tick at which the note should end.
+- Tracks go by the name they had when the song was opened, even if they are renamed on the way.
+- The piano roll always shows the first track of the song. There is no step to select another track yet.
+- Places covered by something else cannot be used. A label with the instrument name covers the top left of the piano roll.
+- Places off the screen cannot be used. There are no steps to scroll or zoom yet.
 
-## 確かめること
+## Checks
 
-保存した曲の中身を見ます。画面の見た目は見ません。
+Checks look at the content of the saved song, not at the picture on the screen.
 
-| 書き方 | 確かめるもの |
+| Step | What it checks |
 | --- | --- |
-| `{"see":"song.notes","track":"piano","is":[…]}` | トラックの全部の音符 |
-| `{"see":"song.controls","track":"piano","is":[…]}` | トラックの音符以外（音色、音量など） |
-| `{"see":"song.trackNames","is":[…]}` | トラック名。先頭はテンポなどが入る指揮者トラック |
-| `{"see":"song.tempo","is":[…],"within":{"bpm":0.6}}` | 全部のテンポ。グラフで描いた値は1画素で約0.5変わるため、`within` でずれを許す |
+| `{"see":"song.notes","track":"piano","is":[…]}` | All notes of a track |
+| `{"see":"song.controls","track":"piano","is":[…]}` | Everything but the notes of a track, such as instrument and volume |
+| `{"see":"song.trackNames","is":[…]}` | Track names. The first one is the conductor track, which holds the tempo |
+| `{"see":"song.tempo","is":[…],"within":{"bpm":0.6}}` | All tempo changes. One pixel of the graph is about 0.5 BPM, so `within` allows for that |

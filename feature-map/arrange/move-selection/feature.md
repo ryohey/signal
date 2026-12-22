@@ -1,26 +1,26 @@
-# 選択範囲を動かす
+# Move a selection
 
-## できること
+## What it does
 
-アレンジ画面で囲んだ範囲を、中の音符や音量などの変化ごと、別の時刻や別のトラックへ移します。
+Moves everything in a selected range of the arrange view to another time or track: the notes, and changes such as volume.
 
-## 行き方
+## Ways in
 
-- 範囲をドラッグで囲み、その中をつかんで左右へドラッグする: `drag-in-time`
-- 同じように囲み、上下のトラックへドラッグする: `drag-to-another-track`
-- 目盛りの上をドラッグして全部のトラックを囲み、動かす [未記録: 目盛りを操作する言葉がない]
+- Drag to select a range, then grab the inside and drag it left or right: `drag-in-time`
+- Select a range the same way, then drag it up or down to another track: `drag-to-another-track`
+- Drag on the ruler to select a range across all tracks, then move it [unrecorded: no step for the ruler]
 
-## 守ること
+## Rules
 
-- [観察] 範囲の中の音符と、音量などの変化は一緒に動く。範囲の外と、選んでいないトラックは変わらない。`drag-in-time`
-- [観察] 囲む範囲も動かす先も、初期設定では小節の区切りにそろう。`snap-to-measure`
-- [観察] 動かした先にもとからあった音符は消えない。`drag-to-another-track`
-- [観察] 範囲がいちばん下のトラックに着いていたら、それより下へは動かない。左右には動く。`stop-at-last-track`
-- [観察] 1回の移動は、複数のトラックにまたがっていても、元に戻す1回で全部戻る。`undo-and-redo`
-- [観察] 要確認: 曲の先頭を含む範囲を別のトラックへ動かすと、トラック名も一緒に動く。元のトラックは名前がなくなり、動かした先の名前は上書きされる。`first-measure-to-another-track`
+- [observed] Notes and changes such as volume move together. Nothing changes outside the range or on unselected tracks. `drag-in-time`
+- [observed] With the default setting, both the selected range and its destination snap to measures. `snap-to-measure`
+- [observed] Notes that are already at the destination stay. `drag-to-another-track`
+- [observed] A range that reaches the last track cannot move further down. It still moves left and right. `stop-at-last-track`
+- [observed] One undo takes back the whole move, even across several tracks. `undo-and-redo`
+- [observed] Needs a decision: moving a range that includes the start of the song to another track also moves the track name. The original track loses its name, and the name of the destination track is overwritten. `first-measure-to-another-track`
 
-## 落とし穴
+## Pitfalls
 
-- 範囲の外を押すと、移動ではなく新しい範囲の選択になる。
-- 半小節に満たない移動は、もとの位置へそろうので何も変わらない。
-- 音色の指定は曲の先頭にあるため、先頭を含む範囲を動かすと音色の指定も動く。
+- Pressing outside the range starts a new selection instead of moving the old one.
+- A move of less than half a measure snaps back, so nothing changes.
+- The instrument is set at the start of the song, so moving a range that includes the start moves the instrument setting too.

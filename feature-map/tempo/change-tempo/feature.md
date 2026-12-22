@@ -1,29 +1,29 @@
-# テンポを変える
+# Change the tempo
 
-## できること
+## What it does
 
-曲の途中のどこからでもテンポを変えられます。テンポ画面ではグラフとして描き、再生バーでは数値で入れます。
+Changes the tempo from any point in the song. The tempo screen shows it as a graph to draw on, and the transport bar takes a number.
 
-## 行き方
+## Ways in
 
-- テンポ画面で、鉛筆ツールでグラフをクリックする: `draw-with-pencil`
-- テンポ画面で、鉛筆ツールでグラフをなぞる: `draw-a-ramp`
-- テンポ画面で、選択ツールで点をドラッグする: `drag-a-point`
-- テンポ画面で、グラフの上でホイールを回す: `mouse-wheel`
-- 再生バーの BPM 欄に数値を入れる: `type-in-transport-bar`
+- On the tempo screen, click the graph with the pencil tool: `draw-with-pencil`
+- On the tempo screen, drag across the graph with the pencil tool: `draw-a-ramp`
+- On the tempo screen, drag a point with the selection tool: `drag-a-point`
+- On the tempo screen, turn the mouse wheel over the graph: `mouse-wheel`
+- Type a number into the BPM field of the transport bar: `type-in-transport-bar`
 
-## 守ること
+## Rules
 
-- [観察] 何もない所をクリックすると新しい点ができ、点がある時刻をクリックするとその値が変わる。`draw-with-pencil`
-- [観察] なぞった区間には、区切りごとに点ができ、もとからあった点は置き換わる。`draw-a-ramp`
-- [観察] 点をほかの点に重ねると、動かした方だけが残る。`drag-point-over-another`
-- [観察] ホイール1目盛りで、その時刻に効いているテンポが1だけ変わる。`mouse-wheel`
-- [観察] 再生バーに入れた数値は、再生位置で効いているテンポを変える。ほかの点は変わらない。`type-in-transport-bar`
-- [観察] 点の移動は、元に戻す1回で戻り、やり直す1回で再び動く。`undo-and-redo`
-- [観察] 要確認: 再生バーでの変更は、元に戻す操作の1回に数えられない。そのあと元に戻すと、1つ前の操作と一緒に消える。`undo-after-typing`
+- [observed] Clicking an empty place adds a point. Clicking at the time of an existing point changes its value. `draw-with-pencil`
+- [observed] Drawing across a range puts a point on every grid line and replaces the points that were there. `draw-a-ramp`
+- [observed] When a point is dropped on another one, only the dragged point remains. `drag-point-over-another`
+- [observed] One notch of the wheel changes the tempo in effect at that time by 1 BPM. `mouse-wheel`
+- [observed] A number typed into the transport bar changes the tempo in effect at the playback position. Other points stay the same. `type-in-transport-bar`
+- [observed] One undo takes back moving a point, and one redo repeats it. `undo-and-redo`
+- [observed] Needs a decision: a change made in the transport bar does not count as a step for undo. The next undo removes it together with the operation before it. `undo-after-typing`
 
-## 落とし穴
+## Pitfalls
 
-- 点の丸の真上では、ホイールを回しても変わらない。少し離れた所で回す。
-- なぞって描いた値は、マウスを動かす速さで少し変わる。始点の値は、押した位置の値と同じにならないことがある。
-- グラフで描いた値は、画素の細かさのため、狙った BPM から0.5ほどずれる。
+- The wheel does nothing exactly on the circle of a point. Turn it a little away from the circle.
+- Values drawn with a drag depend slightly on how fast the mouse moves. The first value can differ from the place where the drag began.
+- Values set on the graph can be off by about 0.5 BPM because of the pixel size.

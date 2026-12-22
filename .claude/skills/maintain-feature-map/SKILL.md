@@ -1,55 +1,55 @@
 ---
 name: maintain-feature-map
-description: feature-map 全体の計画と取りまとめをする。索引に機能を足す、探索を分担させる、版の差を仕分ける、操作の語彙を増やすときに使う。1機能だけを調べるなら explore-feature を使う。
+description: Plan and coordinate the feature map as a whole. Use to add features to the index, hand out exploration, sort out differences between versions, or extend the vocabulary of operation logs. To explore a single feature, use explore-feature instead.
 ---
 
-# 機能の地図を手入れする
+# Maintain the feature map
 
-計画、分担、判断を受け持ちます。1機能ごとの操作は `explore-feature` に、失敗したログの調査は `repair-replay` に任せます。
+You plan, hand out work, and judge. Leave operating a single feature to `explore-feature`, and investigating a failing log to `repair-replay`.
 
-決まりごとは `feature-map/README.md`、言葉は `feature-map/vocabulary.md`、仕組みは `packages/feature-replay/README.md` にあります。先に読んでください。
+Read these first: `feature-map/README.md` for the conventions, `feature-map/vocabulary.md` for the words, and `packages/feature-replay/README.md` for the mechanism. Everything in the repository is written in English.
 
-## 機能を足す
+## Add features
 
-1. 画面、メニュー、ショートカットから機能を洗い出す。1機能は「利用者が1つの目的でする操作」の大きさにする。「音符を動かす」は1つ、「音符を編集する」は大きすぎる
-2. 索引に行を足す。ID は `<領域>/<機能>` で、あとから変えない
-3. 索引を人に見せる。機能の分け方と名前は人が決める
+1. Collect features from screens, menus, and shortcuts. One feature is what a user does for one purpose. "Move a note" is one feature. "Edit notes" is too big
+2. Add a line to the index. The ID is `<area>/<feature>` and never changes later
+3. Show the index to a person. People decide how features are divided and named
 
-## 探索を分担させる
+## Hand out exploration
 
-1. 索引にあってフォルダがない機能を選ぶ。1つずつ `explore-feature` に ID を渡す。書く場所が分かれているので同時に進めてよい。まず3つほどで試し、質を見てから増やす
-2. 戻ってきたものを確かめる
-   - `pnpm replay lint` と `pnpm replay check <ID> --times 3`
-   - 「守ること」の1つずつに、それを確かめるログがあるか
-   - ログの `see` が、その動きが壊れたら本当に落ちる内容か
-   - 見ていないことや推測が混ざっていないか
-3. 足りないところは、何が足りないかを書いてもう一度任せる
-4. 高速テストを足す。`packages/*-editor` で確かめられる動きだけを選び、`feature-map/<ID>/<機能>.test.ts` に書く。画面が要る動きは操作ログに任せる
+1. Choose features that are in the index but have no folder. Give each ID to its own `explore-feature`. They write to separate folders, so they can run at the same time. Try about three first, look at the quality, then do more
+2. Check what comes back
+   - `pnpm replay lint` and `pnpm replay check <ID> --times 3`
+   - Does every rule have a log that checks it?
+   - Would the `see` lines of the log really fail if that behavior broke?
+   - Is anything in the description a guess that nobody observed?
+3. If something is missing, say what, and hand it out again
+4. Add fast tests. Pick only behavior that `packages/*-editor` can show, and write it in `feature-map/<ID>/<feature>.test.ts`. Leave behavior that needs the screen to the logs
 
-## 語彙を増やす
+## Extend the vocabulary
 
-探索の報告に「語彙不足」が出たら、同じ言葉を2つ以上の機能が欲しがっているかを見ます。足すときは次を一緒に変えます。
+When explorations report missing vocabulary, see whether two or more features need the same word. To add one, change these together:
 
-- `packages/feature-replay/src/steps.ts`（形）と `driver.ts`（場所の求め方）
-- `driver.test.ts` と `feature-map/vocabulary.md`
+- `packages/feature-replay/src/steps.ts` (the form) and `driver.ts` (how to find the place)
+- `driver.test.ts` and `feature-map/vocabulary.md`
 
-位置の言葉は、曲の中の位置か、名前で書けるものにします。座標やセレクタが要るなら、言葉の選び方が間違っています。
+A place has to be a position in the song or a name. If it needs coordinates or a selector, it is the wrong word.
 
-## 版の差を仕分ける
+## Sort out differences between versions
 
-`pnpm replay check` が BROKEN や DIFFERENT を出したら、`repair-replay` で原因を調べ、次のように扱います。
+When `pnpm replay check` prints BROKEN or DIFFERENT, find the cause with `repair-replay`, then:
 
-- 動きが変わった: 人に見せて決めてもらう。意図した変更なら `feature-map/<ID>/differences.md` に理由と版を書く。意図しないなら不具合として報告する
-- 画面の配置が変わった: ドライバを直す。ログは変えない
-- 手順が変わった: 人が認めた新しい手順で、ログを録り直す
+- The behavior changed: show it to a person and let them decide. If it is intended, write the reason and the version in `feature-map/<ID>/differences.md`. If not, report it as a bug
+- The layout changed: fix the driver, not the log
+- The steps changed: record the log again with the new steps, once a person has accepted them
 
-決着したら `pnpm replay status` を実行し、`status.md` を更新します。
+When everything is settled, run `pnpm replay status` to update `status.md`.
 
-## 人だけが決めること
+## Only people decide
 
-- `[観察]` を `[確定]` に変えること
-- 機能の分け方と ID
-- 版の差を受け入れるか
-- 「要確認」の動きを、仕様とするか不具合とするか
+- Turning `[observed]` into `[confirmed]`
+- How features are divided, and their IDs
+- Whether a difference between versions is accepted
+- Whether behavior marked "Needs a decision" is intended or a bug
 
-まとめて質問できるように、要確認の一覧にして渡します。
+Collect these into one list, so they can be answered together.

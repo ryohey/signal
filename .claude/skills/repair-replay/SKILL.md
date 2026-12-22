@@ -1,50 +1,50 @@
 ---
 name: repair-replay
-description: 新しい版で再生できない、または結果が違う操作ログを調べ、原因を仕分ける。`pnpm replay check` が BROKEN や DIFFERENT を出したときに使う。
-argument-hint: <領域>/<機能>/<ログ名> <版の名前>
+description: Investigate an operation log that does not replay, or gives a different result, on a new version, and sort out the cause. Use when `pnpm replay check` prints BROKEN or DIFFERENT.
+argument-hint: <area>/<feature>/<log> <version>
 context: fork
 model: sonnet
 allowed-tools: Read, Glob, Grep, Bash(pnpm replay *)
 ---
 
-# 再生できない操作ログを調べる
+# Investigate a failing operation log
 
-対象: `$ARGUMENTS`（操作ログの ID と、うまくいかない版）
+Subject: `$ARGUMENTS` (the ID of the log, and the version it fails on)
 
-操作ログは基準の版（main）の動きの記録です。通すために記録を曲げると、壊れたことに気付けなくなります。**この作業の目的は、通すことではなく原因を当てることです。**
+A log records how the baseline (main) behaves. If you bend the log until it passes, nobody notices what broke. **The goal is to find the cause, not to make it pass.**
 
-## 手順
+## Steps
 
-1. `feature-map/<機能>/feature.md` と、対象の `.jsonl` を読む
-2. 両方の版で3回ずつ再生する
+1. Read `feature-map/<feature>/feature.md` and the `.jsonl` file
+2. Replay the log three times on both versions
    ```sh
-   pnpm replay check <ID> --target main --target <版> --times 3
+   pnpm replay check <ID> --target main --target <version> --times 3
    ```
-3. 最初に食い違った行を見つける。その行の手前までの下書きを両方の版で作り、画面を見比べる。画像は下書きの名前で保存されるので、版ごとに名前を分ける
+3. Find the first line that differs. On both versions, make a draft that ends just before that line, and compare the screens. Images are saved under the name of the draft, so use a separate name for each version
    ```sh
-   pnpm replay do repair/<版>/<ログ名> '<1行目>' '<2行目>' … --target <版>
-   pnpm replay look repair/<版>/<ログ名> --target <版>
+   pnpm replay do repair/<version>/<log> '<line 1>' '<line 2>' … --target <version>
+   pnpm replay look repair/<version>/<log> --target <version>
    ```
-   下書きの名前は小文字の英数字とハイフンだけにする
-4. 必要なら両方の版のソースを読み比べる。`.replay/worktrees/<版>/` にある
-5. 下の表で原因を1つに決める
+   Draft names may only contain lowercase letters, digits, and hyphens
+4. If you need to, compare the sources of both versions in `.replay/worktrees/<version>/`
+5. Choose one cause from this table
 
-| 見えたこと | 原因 | すること |
+| What you see | Cause | What to do |
 | --- | --- | --- |
-| main でも失敗する、または回によって結果が変わる | ログか再生の仕組みが不安定 | 何も変えずに報告する |
-| 操作は届いているが、曲の結果が違う | 動きが変わった | 何も変えずに「動きの違い」として報告する。関係していそうなコードの場所を添える。良いか悪いかは人が決める |
-| 位置がずれて、別の所を押している | 画面の配置が変わった | `packages/feature-replay/src/driver.ts` に要る変更を報告する |
-| 操作の手順そのものが変わった（ボタンがなくなった、など） | 入口が変わった | 新しい手順の案を報告する |
+| It fails on main too, or the result varies between runs | The log or the replay is unstable | Change nothing and report it |
+| The operation arrives, but the song is different | The behavior changed | Change nothing. Report it as a difference in behavior, with the code that seems related. A person decides whether it is fine |
+| The position is off and something else is pressed | The layout changed | Report what has to change in `packages/feature-replay/src/driver.ts` |
+| The steps themselves changed, for example a button is gone | The way in changed | Report a proposal for the new steps |
 
-## 守ること
+## Limits
 
-- `.jsonl` の `see` の値を、新しい版の結果に合わせて書き換えない
-- `feature.md`、`differences.md`、ドライバ、アプリを変えない。直す案を返すだけにする
-- 待ち時間や、やり直しを足して通さない
-- コミットしない
+- Do not change the `see` values of a log to match the new version
+- Do not change `feature.md`, `differences.md`, the driver, or the app. Return a proposal only
+- Do not add waits or retries to make it pass
+- Do not commit
 
-## 報告
+## Report
 
-- 原因（表の4つのどれか）と、そう判断した根拠。食い違った行と、両方の版の結果を添える
-- 配置か入口の変更なら、直す案。どのファイルをどう変えるか
-- 確信が持てないときは、そのことと、あと何が分かれば決められるか
+- The cause, one of the four in the table, and why you think so. Include the line that differs and the result on both versions
+- If the layout or the way in changed, a proposal: which file to change, and how
+- If you are not sure, say so, and say what you would need to know to decide

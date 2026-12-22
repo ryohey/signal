@@ -99,7 +99,7 @@ Representative core modules:
 **Feature Map (`/feature-map`)**
 
 - What the app can do: an index, one description per feature, operation logs, and fast tests
-- Consult the feature's `feature.md` before changing its behavior. Only people mark behavior as `[確定]`
+- Consult the feature's `feature.md` before changing its behavior. Only people mark behavior as `[confirmed]`
 
 **Electron Application (`/electron`)**
 
