@@ -27,6 +27,7 @@ const WarningIcon = styled.span`
   display: inline-flex;
   flex-shrink: 0;
   margin-left: 0.4rem;
+  color: var(--color-text-secondary);
 
   svg {
     width: 1rem;
