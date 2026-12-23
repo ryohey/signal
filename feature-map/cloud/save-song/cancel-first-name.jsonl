@@ -10,8 +10,8 @@
 {"see":"dialog","is":"Save As"}
 {"see":"value","on":"field","at":{"index":1},"is":""}
 {"do":"click","on":"text","at":{"name":"Cancel"}}
-{"see":"visible","text":"Song created","is":true}
+{"see":"visible","text":"Song created","is":false}
 {"do":"click","on":"text","at":{"name":"File"}}
-{"see":"menu","is":["New","Open","Save As","Rename","Import MIDI","Export MIDI","Publish","Export"]}
+{"see":"menu","is":["New","Open","Save","Import MIDI","Export MIDI","Export"]}
 {"do":"click","on":"text","at":{"name":"Open"}}
-{"see":"visible","text":"Untitled song","is":true}
+{"see":"visible","text":"Untitled song","is":false}

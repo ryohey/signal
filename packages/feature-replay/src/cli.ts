@@ -56,7 +56,7 @@ import {
 const USAGE = `Usage: pnpm replay <command>
 
 Builds under test
-  build <target> [--ref <ref>]   build main, remove-root-store, or any ref
+  build <target> [--ref <ref>]   build main, store, or any ref
   targets                        list the builds
 
 Recording a log (<case> is <area>/<feature>/<case>)
@@ -491,7 +491,7 @@ const loadFindings = (dir: string): Finding[] =>
 
 const fuzz = async () => {
   const baseline = requireTarget(BASELINE)
-  const target = requireTarget(options.target?.[0] ?? "remove-root-store")
+  const target = requireTarget(options.target?.[0] ?? "store")
   const deadline = Date.now() + Number(options.minutes) * 60_000
   const seed = Number(options.seed)
   const canUseCloud = await isCloudRunning()
@@ -646,7 +646,7 @@ const commands: Record<string, () => void | Promise<void>> = {
   build: () => {
     const [name] = args
     if (name === undefined) {
-      throw new Error("build what? main, remove-root-store, or a new name")
+      throw new Error("build what? main, store, or a new name")
     }
     const target = buildTarget(root, workDir, name, options.ref)
     console.log(`${target.name} is built from ${target.commit}`)

@@ -9,7 +9,6 @@ export const BASELINE = "main"
 
 const TARGET_REFS: Record<string, string> = {
   main: "origin/main",
-  "remove-root-store": "origin/remove-root-store",
   // What the packages of 0.4.0 in the stores contain. Their version was raised
   // later, but the renderer was not built again.
   store: "e70a665d",

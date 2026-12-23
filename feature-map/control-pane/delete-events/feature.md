@@ -16,7 +16,7 @@ Removes the selected points of the control pane.
 - [observed] All selected points are removed. Other points and other controllers stay. `delete-key`
 - [observed] Escape clears the selection, so Delete then removes nothing. `escape-deselects`
 - [observed] One undo brings back everything that was deleted at once, and one redo removes it again. `undo-and-redo`
-- [observed] Needs a decision: the selection survives switching to another controller tab, and Delete then removes the points that are no longer shown. `hidden-selection`
+- [observed] After switching to another controller tab, Delete does not remove points that are no longer shown. `hidden-selection`
 
 ## Pitfalls
 

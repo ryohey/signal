@@ -27,7 +27,6 @@
 {"do":"click","on":"text","at":{"name":"Open"}}
 {"do":"click","on":"text","at":{"name":"Created"}}
 {"do":"click","on":"text","at":{"name":"Modified"}}
-{"do":"key","keys":"Escape"}
 {"see":"dialog","is":"Files"}
 {"do":"click","on":"text","at":{"name":"one-track","index":1}}
 {"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}

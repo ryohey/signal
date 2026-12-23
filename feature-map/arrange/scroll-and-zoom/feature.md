@@ -22,7 +22,7 @@ Changes which part of the song the arrange view shows, and how large it is drawn
 - [observed] Dragging with the middle button moves the song along with the pointer, and stops at the start of the song. `middle-drag`
 - [observed] Plus zooms in, minus zooms out, and the dot returns to the zoom the view started with. `zoom-buttons`
 - [observed] The wheel with Ctrl (⌘) or Alt zooms in when turned up and out when turned down. The place under the pointer stays where it is, unless that would show something before the start. `modifier-wheel`
-- [observed] Needs a decision: turning the wheel without a key does not scroll the arrange view, neither sideways nor up and down, although the scroll bar can. `plain-wheel`
+- [observed] Turning the wheel without a key scrolls the arrange view. Turned sideways, it moves through the song. `plain-wheel`
 
 ## Pitfalls
 

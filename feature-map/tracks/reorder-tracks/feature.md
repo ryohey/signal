@@ -13,8 +13,8 @@ Moves a track to another place in the track list. The order is part of the song.
 - [observed] A dragged track takes the place of the track it is dropped on, and its contents move with it. `drag`
 - [observed] The dragged track becomes the chosen one. `drag`
 - [observed] Tracks keep their channels when the order changes. `drag-down`
-- [observed] Needs a decision: changing the order is not an undo step. `no-undo-step`
-- [observed] Needs a decision: undoing an earlier edit also puts the old order back, and redo brings both back. `earlier-undo-drops-order`
+- [observed] Changing the order can be undone. `undo-step`
+- [observed] Undo puts the old order back and keeps earlier edits. Redo brings the new order back. `undo-and-redo`
 
 ## Pitfalls
 

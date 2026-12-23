@@ -2,10 +2,10 @@
 {"do":"screen","name":"arrange"}
 {"do":"click","on":"transport.play"}
 {"do":"wait","seconds":14}
-{"see":"view","is":{"fromTick":8060,"toTick":19570},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"see":"view","is":{"fromTick":5290,"toTick":16800},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
 {"do":"click","on":"transport.stop"}
 {"do":"screen","name":"tempo"}
 {"do":"click","on":"transport.play"}
 {"do":"wait","seconds":14}
 {"see":"screen","is":"tempo"}
-{"see":"view","is":{"fromTick":8980,"toTick":21780},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"see":"view","is":{"fromTick":4000,"toTick":16800},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

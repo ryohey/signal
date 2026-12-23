@@ -22,7 +22,7 @@ While signed in, the File menu stores the song in the account of the user instea
 - [observed] Save As asks for a name, starting from the current one. The new name gets a copy with the changes, the old song stays as it was, and later saves go to the copy. `save-as`
 - [observed] Rename asks for a name in an empty field. It renames the stored song and saves the unsaved changes with it. `rename`
 - [observed] Cancel in the dialog of Save As or Rename changes nothing. `cancel-name`
-- [observed] Needs a decision: when a song without a name is saved, Cancel in the dialog that asks for the name does not stop the saving. The song is stored as "Untitled song". `cancel-first-name`
+- [observed] When a song without a name is saved, Cancel in the dialog that asks for the name stops the saving. The song stays unsaved. `cancel-first-name`
 
 ## Pitfalls
 

@@ -20,7 +20,7 @@ While signed in, Open shows the dialog Files with the songs stored in the accoun
 - [observed] Close closes the dialog. `shortcuts`
 - [observed] The list starts with the song created last on top. Saving a song does not move it. `sort-by-date`
 - [observed] The first click on Name sorts from Z to A, the next one from A to Z. `sort-by-name`
-- [observed] Needs a decision: choosing Created or Modified in the small menu of the date column also reverses the direction of the sorting. `sort-by-date`
+- [observed] Needs a decision: choosing Created or Modified in the small menu of the date column closes the menu, and also reverses the direction of the sorting. `sort-by-date`
 - [observed] With unsaved changes, Open and New in the menu first ask "Do you want to save your changes to the song?". Cancel keeps the song. No drops the changes. Yes saves them and goes on. `unsaved-asks-first`, `new-song`
 - [observed] Yes on a song that has no name first asks for one. `new-song`
 - [observed] Needs a decision: with unsaved changes, the shortcuts for New ask a different question than the menu. It is the warning of the browser that edits have not been saved, which offers no way to save them. `new-song-shortcuts`

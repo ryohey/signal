@@ -15,7 +15,7 @@ While signed in, Import MIDI reads a MIDI file from the computer and stores it a
 
 - [observed] An imported file replaces the current song and is stored in the cloud at once, under the name of the file. `import`
 - [observed] With unsaved changes, Import MIDI asks first whether to save them. Cancel keeps the song. No drops the changes and imports. `unsaved-asks-first`
-- [observed] Needs a decision: when the current song is already stored in the cloud, the imported song is not stored. The browser warns "This song is not loaded from the cloud". `import-over-stored-song`
+- [observed] When the current song is already stored in the cloud, the imported song is stored as another song. `import-over-stored-song`
 - [observed] Needs a decision: closing the file dialog without picking a file still stores the current song in the cloud. `cancel-import`
 - [observed] Export MIDI writes to a newly picked file and stores nothing in the cloud. `export`
 - [observed] Needs a decision: after Export MIDI the app no longer counts the song as unsaved. Save cannot be chosen, and New does not ask, although the changes are not in the cloud. `export`

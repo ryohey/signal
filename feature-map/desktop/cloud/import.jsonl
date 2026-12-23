@@ -9,6 +9,6 @@
 {"do":"click","on":"text","at":{"name":"Close"}}
 {"do":"chooseFile","song":"tempo-changes"}
 {"do":"desktopMenu","name":"Import"}
-{"see":"messages","is":["This song is not loaded from the cloud"]}
+{"see":"messages","is":[]}
 {"do":"desktopMenu","name":"Open"}
-{"see":"cloudFiles","is":["two-tracks"]}
+{"see":"cloudFiles","is":["tempo-changes","two-tracks"]}

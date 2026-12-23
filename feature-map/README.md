@@ -126,8 +126,8 @@ pnpm install
 pnpm --dir packages/feature-replay exec playwright install chromium   # first time only
 git fetch origin
 pnpm replay build main                # the baseline
-pnpm replay build remove-root-store   # the version to compare
 pnpm replay build store               # what is in the stores as 0.4.0
+pnpm replay build work --ref HEAD     # the version to compare, here the last commit
 pnpm replay check                     # replay every log on both and compare
 pnpm replay status                    # write the result to status.md
 ```
@@ -143,8 +143,8 @@ See [vocabulary.md](vocabulary.md) for how to write logs, and [packages/feature-
 ### Random operations
 
 ```sh
-pnpm replay fuzz --minutes 10 --target remove-root-store --seed 1
-pnpm replay fuzz control-pane --minutes 5   # start only from these logs
+pnpm replay fuzz --minutes 10 --target work --seed 1
+pnpm replay fuzz control-pane --target work --minutes 5   # start only from these logs
 ```
 
 Goes on from the end of the logs with random operations, in the baseline and the target side by side, until they show something different. It leaves out the steps that are not needed and writes what remains to `.replay/fuzz/<target>/`, as a log and, when only the pictures differ, with both pictures. Another seed gives other operations. What was found before is not reported again, so delete the findings of a bug once it is fixed.

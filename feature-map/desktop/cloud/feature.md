@@ -27,10 +27,10 @@ In the desktop app a person signs in with their browser. While signed in, the it
 - [observed] Closing the window with unsaved changes asks the same question as when signed out. `unsaved-changes`
 - [observed] A file opened from outside replaces the song, and the next save stores it as a new song in the cloud. `open-from-outside`
 - [observed] Needs a decision: opening from outside with unsaved changes only warns that edits have not been saved, and offers no way to save them, unlike Open. `open-from-outside`
-- [observed] Import replaces the song with the picked file and stores it in the cloud, if the current song was not stored yet. `import`
-- [observed] Needs a decision: when the current song is already stored in the cloud, the imported song is not stored, and the browser warns "This song is not loaded from the cloud". `import`
+- [observed] Import replaces the song with the picked file and stores it in the cloud. `import`
+- [observed] When the current song is already stored in the cloud, the imported song is stored as another song. `import`
 - [observed] Needs a decision: with unsaved changes, answering No and then closing the file dialog still stores the current song in the cloud. `cancel-import`
-- [observed] Needs a decision: Import right after New also opens the dialog Save As with an empty field. `import-after-new`
+- [observed] Import right after New stores the picked file under its own name, without asking for one. `import-after-new`
 
 ## Pitfalls
 
