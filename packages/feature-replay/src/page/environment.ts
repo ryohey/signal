@@ -63,7 +63,9 @@ export const installEnvironment = () => {
   const errors: string[] = []
 
   window.addEventListener("error", (e) => errors.push(String(e.message)))
-  window.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)))
+  window.addEventListener("unhandledrejection", (e) =>
+    errors.push(String(e.reason)),
+  )
   window.alert = (message) => {
     if (isRefusing) {
       isRefusing = false

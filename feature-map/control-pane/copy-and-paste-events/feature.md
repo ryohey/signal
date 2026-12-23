@@ -22,7 +22,7 @@ Copies or cuts the selected points of the control pane and pastes them at the pl
 - [observed] Points can only be pasted into the controller they were copied from. `other-controller`
 - [observed] One undo takes back one paste, and one redo repeats it. `undo-and-redo`
 - [observed] Needs a decision: Duplicate puts the first copy on the time of the last selected point, which is overwritten. The copies become the selection. With a single point selected, nothing changes. `duplicate`
-- [observed] Needs a decision: with the pencil tool, right-clicking the graph to open the menu also draws an event there. `pencil-right-click`
+- [observed] With the pencil tool, right-clicking the graph opens the menu and draws nothing. `pencil-right-click`
 
 ## Pitfalls
 
