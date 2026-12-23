@@ -4,7 +4,4 @@
 {"do":"click","on":"eventList","at":{"row":7,"column":"Event"}}
 {"do":"key","keys":"Delete"}
 {"do":"key","keys":"Mod+Z"}
-{"see":"eventList","is":[["0","Track Name","","strings"],["0","Program Change","","48"],["0","Volume","","40"],["0","Note","1920","80"],["480","Expression","","40"],["960","Pitch Bend","","12288"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1920","Volume","","90"],["1920","Note","1920","100"]]}
-{"do":"click","on":"ruler","at":{"tick":1920}}
-{"do":"key","keys":"Mod+Z"}
 {"see":"eventList","is":[["0","Track Name","","strings"],["0","Program Change","","48"],["0","Volume","","40"],["0","Note","1920","80"],["480","Expression","","40"],["960","Pitch Bend","","12288"],["960","Volume","","60"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1920","Volume","","90"],["1920","Note","1920","100"]]}

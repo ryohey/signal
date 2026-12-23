@@ -9,8 +9,8 @@ const Editor = () => {
   useKeyboardFocusFallback()
   return (
     <div
-      role="application"
       ref={ref}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: stands in for an editor
       tabIndex={0}
       onKeyDown={onKeyDown}
       data-testid="editor"

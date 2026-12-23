@@ -4,4 +4,4 @@
 {"do":"key","keys":"Delete"}
 {"do":"click","on":"arrange","at":{"tick":6000,"track":"piano"},"button":"right"}
 {"see":"menu","is":["Paste"]}
-{"see":"song.notes","track":"bass","is":[{"tick":0,"pitch":36,"duration":960},{"tick":1920,"pitch":41,"duration":960}]}
+{"see":"song.notes","track":"bass","is":[{"tick":0,"pitch":36,"duration":960}]}

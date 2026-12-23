@@ -15,7 +15,7 @@ Removes everything in a selected range of the arrange view: the notes, and chang
 - [observed] Everything in the range is removed on all selected tracks. Other tracks and other times stay the same. `delete-key`
 - [observed] One undo brings everything back across tracks, and one redo removes it again. `delete-key`
 - [observed] Changes such as volume are removed together with the notes. Changes before the range stay. `changes-in-range`
-- [observed] Needs a decision: deleting a range that includes the start of the song also removes the track name and instrument setting. The track is then listed under a default name. `first-measure`
+- [observed] Deleting a range that includes the start of the song also removes the instrument setting. The track keeps its name. `first-measure`
 
 ## Pitfalls
 

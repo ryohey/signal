@@ -15,7 +15,7 @@ The arrange view shows the notes of each track as thin blue lines in the row of 
 ## Rules
 
 - [observed] The notes of every track are the same blue, drum tracks included. A low velocity or muting the track does not change it. `blue-notes`
-- [observed] Needs a decision: a track with a color of its own is still drawn blue here, although its notes take that color in the piano roll. `track-color`
+- [observed] The notes of a track with a color of its own are drawn in that color. Notes of other tracks are blue. `track-color`
 - [observed] A selected range is tinted in the rows it covers and not in other rows. Escape removes the tint. `selection`
 - [observed] Dragging a range highlights the name of the track the drag started in. `selection`
 - [observed] Clicking a track name highlights that name alone. `track-row`

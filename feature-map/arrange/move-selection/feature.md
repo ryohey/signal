@@ -16,7 +16,7 @@ Moves everything in a selected range of the arrange view to another time or trac
 - [observed] Notes that are already at the destination stay. `drag-to-another-track`
 - [observed] A range that reaches the last track cannot move further down. It still moves left and right. `stop-at-last-track`
 - [observed] One undo takes back the whole move, even across several tracks. `undo-and-redo`
-- [observed] Needs a decision: moving a range that includes the start of the song to another track also moves the track name. The original track loses its name, and the name of the destination track is overwritten. `first-measure-to-another-track`
+- [observed] Moving a range that includes the start of the song to another track also moves the instrument setting. Both tracks keep their names. `first-measure-to-another-track`
 
 ## Pitfalls
 
