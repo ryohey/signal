@@ -5,10 +5,37 @@ import type { IpcMainAPI } from "./ipcMain"
 
 type Tail<T extends unknown[]> = T extends [unknown, ...infer Rest] ? Rest : []
 
+const textFieldCommands = [
+  "onUndo",
+  "onRedo",
+  "onCut",
+  "onCopy",
+  "onPaste",
+  "onSelectAll",
+] as const
+export type TextFieldCommand = (typeof textFieldCommands)[number]
+
 const isTextField = (element: Element | null) =>
   element?.matches(
     "textarea, [contenteditable], input:not([type=range], [type=checkbox], [type=radio], [type=button])",
   )
+
+// Whether a key of the menu bar belongs to a field, not to the notes behind it
+const isForTextField = (byKey: boolean) =>
+  byKey && isTextField(document.activeElement)
+
+// On macOS a field does not handle these keys by itself, but leaves them to the
+// menu bar. Several parts of the page listen to the same event, so this must
+// not be done in register.
+if (process.platform === "darwin") {
+  for (const name of textFieldCommands) {
+    ipcRenderer.on(name, (_event, _value, byKey: boolean) => {
+      if (isForTextField(byKey)) {
+        ipcRenderer.invoke("editTextField", name)
+      }
+    })
+  }
+}
 
 const register =
   <T extends IpcEvent["name"]>(name: T) =>
@@ -18,11 +45,9 @@ const register =
       value: ParamsForEvent<T>,
       byKey: boolean,
     ) => {
-      if (byKey && isTextField(document.activeElement)) {
-        // the field has handled the key by itself
-        return
+      if (!isForTextField(byKey)) {
+        callback(value)
       }
-      callback(value)
     }
     ipcRenderer.on(name, listener)
     return () => {

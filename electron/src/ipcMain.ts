@@ -11,6 +11,7 @@ import { isAbsolute, join } from "path"
 import { getArgument } from "./arguments"
 import { signInWithBrowser } from "./auth"
 import type { FirebaseCredential } from "./FirebaseCredential"
+import type { TextFieldCommand } from "./preload"
 
 interface Callbacks {
   getMainWindow: () => BrowserWindow | null
@@ -112,6 +113,25 @@ const api = ({
   },
   authStateChanged: (_e: IpcMainInvokeEvent, isLoggedIn: boolean) => {
     onAuthStateChanged(isLoggedIn)
+  },
+  editTextField: (
+    { sender }: IpcMainInvokeEvent,
+    command: TextFieldCommand,
+  ) => {
+    switch (command) {
+      case "onUndo":
+        return sender.undo()
+      case "onRedo":
+        return sender.redo()
+      case "onCut":
+        return sender.cut()
+      case "onCopy":
+        return sender.copy()
+      case "onPaste":
+        return sender.paste()
+      case "onSelectAll":
+        return sender.selectAll()
+    }
   },
   closeMainWindow: () => {
     onMainWindowClose()
