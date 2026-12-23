@@ -1,12 +1,12 @@
 import type { VelocityEditor } from "@signal-app/velocity-editor"
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 
 export const VelocityEditorContext = createContext<VelocityEditor | undefined>(
   undefined,
 )
 
 export function useVelocityEditor(): VelocityEditor {
-  const velocityEditor = useContext(VelocityEditorContext)
+  const velocityEditor = use(VelocityEditorContext)
   if (velocityEditor === undefined) {
     throw new Error(
       "useVelocityEditor must be used within a VelocityEditorProvider",

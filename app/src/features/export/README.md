@@ -6,7 +6,7 @@ Export a song as audio.
 
 ## Entry Point
 
-`ExportProgressDialog` shows export progress with a cancel button. The `useExport` hook starts the export and drives the dialog.
+`ExportProgressDialog` shows export progress with a cancel button. The `useExportSong` hook starts the export, and `useExport` holds the dialog state.
 
 ## Responsibilities
 

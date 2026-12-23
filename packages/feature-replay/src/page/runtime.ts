@@ -47,7 +47,7 @@ const skipDrawing = () => {
 
 // Animations run in real time, and some dialogs stay until theirs has ended.
 const skipAnimations = () => {
-  addEventListener("DOMContentLoaded", () => {
+  window.addEventListener("DOMContentLoaded", () => {
     const style = document.createElement("style")
     style.textContent =
       "*, ::before, ::after { animation: none !important; transition: none !important }"

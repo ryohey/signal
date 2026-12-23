@@ -1,23 +1,13 @@
-import { type FC, useMemo } from "react"
-import { Helmet } from "react-helmet-async"
-import { useSong } from "../../hooks/useSong"
+import type { FC } from "react"
+import { useSongSelector } from "../../hooks/useSongSelector"
 
 export const Head: FC = () => {
-  const { filepath, name, isSaved } = useSong()
+  const filepath = useSongSelector((song) => song.filepath)
+  const name = useSongSelector((song) => song.name)
+  const isSaved = useSongSelector((song) => song.isSaved)
 
-  const songName = useMemo(() => {
-    if (filepath.length > 0) {
-      return filepath
-    }
-    if (name.length > 0) {
-      return name
-    }
-    return "New song"
-  }, [filepath, name])
+  const songName =
+    filepath.length > 0 ? filepath : name.length > 0 ? name : "New song"
 
-  return (
-    <Helmet>
-      <title>{`${songName}${isSaved ? "" : " *"} - signal`}</title>
-    </Helmet>
-  )
+  return <title>{`${songName}${isSaved ? "" : " *"} - signal`}</title>
 }

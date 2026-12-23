@@ -2,8 +2,8 @@ import { useTheme } from "@emotion/react"
 import { BorderedCircles, HitArea, Rectangles } from "@ryohey/webgl-react"
 import type { Point, Rect } from "@signal-app/geometry"
 import Color from "color"
-import { partition } from "lodash"
-import { type FC, useCallback } from "react"
+import { partition } from "lodash-es"
+import type { FC } from "react"
 import { colorToVec4 } from "../../../../gl/color"
 import { joinObjects } from "../../../../helpers/array"
 
@@ -104,12 +104,9 @@ const LineGraphItemHitArea: FC<{
   zIndex: number
   onMouseDown?: ((e: MouseEvent, itemId: number) => void) | undefined
 }> = ({ bounds, itemId, zIndex, onMouseDown }) => {
-  const handleMouseDown = useCallback(
-    (e: MouseEvent) => {
-      onMouseDown?.(e, itemId)
-    },
-    [itemId, onMouseDown],
-  )
+  const handleMouseDown = (e: MouseEvent) => {
+    onMouseDown?.(e, itemId)
+  }
   return (
     <HitArea bounds={bounds} zIndex={zIndex} onMouseDown={handleMouseDown} />
   )

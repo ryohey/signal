@@ -6,7 +6,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@signal-app/ui"
-import { type FC, useCallback, useState } from "react"
+import { type FC, useState } from "react"
 import { useRootView } from "../../../hooks/useRootView"
 import { Localized } from "../../../localize/useLocalization"
 import { MIDIDeviceView } from "../../midi-device/components/MIDIDeviceView"
@@ -29,6 +29,7 @@ const RouteContent: FC<{ route: SettingRoute }> = ({ route }) => {
 }
 const Content = styled.div`
   flex-grow: 1;
+  min-width: 0;
   min-height: 24rem;
 `
 
@@ -36,10 +37,7 @@ export const SettingDialog: FC = () => {
   const { openSettingDialog: open, setOpenSettingDialog } = useRootView()
   const [route, setRoute] = useState<SettingRoute>("general")
 
-  const onClose = useCallback(
-    () => setOpenSettingDialog(false),
-    [setOpenSettingDialog],
-  )
+  const onClose = () => setOpenSettingDialog(false)
 
   return (
     <Dialog

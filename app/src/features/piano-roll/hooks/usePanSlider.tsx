@@ -4,58 +4,56 @@ import {
   type Track,
   type TrackId,
 } from "@signal-app/core"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import { useHistory } from "../../../hooks/useHistory"
-import { usePlayer } from "../../../hooks/usePlayer"
+import { usePlayer, usePlayerPosition } from "../../../hooks/usePlayer"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { usePianoRoll } from "./usePianoRoll"
 
 const PAN_CENTER = 64
 
 function useCurrentPan(trackId: TrackId) {
-  const { position } = usePlayer()
-  const query = useCallback(
-    (track: Track) => track?.getPan(position)?.value,
-    [position],
-  )
+  const position = usePlayerPosition()
+  const query = (track: Track) => track?.getPan(position)?.value
   return useSyncTrackQuery(trackId, query, isPanEvent)
 }
 
 export function usePanSlider() {
   const { selectedTrackId: trackId } = usePianoRoll()
-  const { position, sendEvent } = usePlayer()
+  const { sendEvent, getPosition } = usePlayer()
   const { pushHistory } = useHistory()
-  const { channel, setPan } = useTrack(trackId)
+  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const setPan = useTrackCallback(trackId, (track, pan: number, tick: number) =>
+    track.setPan(pan, tick),
+  )
   const [isDragging, setIsDragging] = useState(false)
   const currentPan = useCurrentPan(trackId)
 
-  const setTrackPan = useCallback(
-    (pan: number) => {
-      if (!isDragging) {
-        // record history for the keyboard event (no dragging)
-        pushHistory()
-      }
+  const setTrackPan = (pan: number) => {
+    if (!isDragging) {
+      // record history for the keyboard event (no dragging)
+      pushHistory()
+    }
 
-      setPan(pan, position)
+    setPan(pan, getPosition())
 
-      if (channel !== undefined) {
-        sendEvent(panMidiEvent(0, channel, pan))
-      }
-    },
-    [pushHistory, setPan, position, sendEvent, channel, isDragging],
-  )
+    if (channel !== undefined) {
+      sendEvent(panMidiEvent(0, channel, pan))
+    }
+  }
 
   return {
     value: currentPan ?? PAN_CENTER,
     setValue: setTrackPan,
     defaultValue: PAN_CENTER,
-    onPointerDown: useCallback(() => {
+    onPointerDown: () => {
       pushHistory()
       setIsDragging(true)
-    }, [pushHistory]),
-    onPointerUp: useCallback(() => {
+    },
+    onPointerUp: () => {
       setIsDragging(false)
-    }, []),
+    },
   }
 }

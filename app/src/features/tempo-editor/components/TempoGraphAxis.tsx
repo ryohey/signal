@@ -1,10 +1,10 @@
 import styled from "@emotion/styled"
-import { Positioned } from "@signal-app/ui"
-import range from "lodash/range"
+import { range } from "lodash-es"
 import type { FC } from "react"
 import type { TempoCoordTransform } from "../entities/TempoCoordTransform"
 
-const Container = styled(Positioned)`
+const Container = styled.div`
+  position: absolute;
   height: 100%;
   background: var(--color-background);
   pointer-events: none;
@@ -14,16 +14,16 @@ const Container = styled(Positioned)`
 
 const Values = styled.div`
   position: relative;
+`
 
-  & > div {
-    position: absolute;
-    text-align: right;
-    width: 100%;
-    padding-right: 1em;
-    box-sizing: border-box;
-    font-size: 90%;
-    margin-top: -0.5em;
-  }
+const Value = styled.div`
+  position: absolute;
+  text-align: right;
+  width: 100%;
+  padding-right: 1em;
+  box-sizing: border-box;
+  font-size: 90%;
+  margin-top: -0.5em;
 `
 
 interface TempoGraphAxisProps {
@@ -38,14 +38,14 @@ export const TempoGraphAxis: FC<TempoGraphAxisProps> = ({
   offset,
 }) => {
   return (
-    <Container width={width} top={offset}>
+    <Container style={{ width, top: offset }}>
       <Values>
         {range(30, transform.maxBPM, 30).map((t) => {
           const top = Math.round(transform.getY(t))
           return (
-            <Positioned top={top} key={t}>
+            <Value key={t} style={{ top }}>
               {t}
-            </Positioned>
+            </Value>
           )
         })}
       </Values>

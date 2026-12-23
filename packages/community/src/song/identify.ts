@@ -1,11 +1,8 @@
 import type {
   ControllerEvent,
-  EndOfTrackEvent,
   PitchBendEvent,
   ProgramChangeEvent,
-  SequencerSpecificEvent,
   SetTempoEvent,
-  TimeSignatureEvent,
 } from "midifile-ts"
 import type { TrackEvent, TrackEventOf } from "./Song.js"
 
@@ -19,20 +16,10 @@ export const isPitchBendEvent = (
 ): e is TrackEventOf<PitchBendEvent> =>
   "subtype" in e && e.subtype === "pitchBend"
 
-export const isEndOfTrackEvent = (
-  e: TrackEvent,
-): e is TrackEventOf<EndOfTrackEvent> =>
-  "subtype" in e && e.subtype === "endOfTrack"
-
 export const isSetTempoEvent = (
   e: TrackEvent,
 ): e is TrackEventOf<SetTempoEvent> =>
   "subtype" in e && e.subtype === "setTempo"
-
-export const isTimeSignatureEvent = (
-  e: TrackEvent,
-): e is TrackEventOf<TimeSignatureEvent> =>
-  "subtype" in e && e.subtype === "timeSignature"
 
 export const isControllerEvent = (
   e: TrackEvent,
@@ -43,13 +30,3 @@ export const isControllerEventWithType =
   (controllerType: number) =>
   (e: TrackEvent): e is TrackEventOf<ControllerEvent> =>
     isControllerEvent(e) && e.controllerType === controllerType
-
-export const isVolumeEvent = isControllerEventWithType(7)
-export const isPanEvent = isControllerEventWithType(10)
-export const isModulationEvent = isControllerEventWithType(1)
-export const isExpressionEvent = isControllerEventWithType(0x0b)
-
-export const isSequencerSpecificEvent = (
-  e: TrackEvent,
-): e is TrackEventOf<SequencerSpecificEvent> =>
-  "subtype" in e && e.subtype === "sequencerSpecific"

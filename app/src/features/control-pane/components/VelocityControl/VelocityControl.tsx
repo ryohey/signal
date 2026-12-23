@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import React, { type FC } from "react"
+import type { FC } from "react"
 import { GraphAxis } from "../LineGraph/GraphAxis"
 import { VelocityControlCanvas } from "./VelocityControlCanvas"
 
@@ -33,4 +33,4 @@ const PianoVelocityControl: FC<PianoVelocityControlProps> = ({
   )
 }
 
-export default React.memo(PianoVelocityControl)
+export default PianoVelocityControl

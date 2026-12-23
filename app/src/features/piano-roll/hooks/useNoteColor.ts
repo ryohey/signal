@@ -2,12 +2,12 @@ import { useTheme } from "@emotion/react"
 import { trackColorToCSSColor } from "@signal-app/core"
 import Color from "color"
 import { colorToVec4, enhanceContrast } from "../../../gl/color"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { usePianoRoll } from "./usePianoRoll"
 
 export function useNoteColor() {
   const { selectedTrackId } = usePianoRoll()
-  const { color: trackColor } = useTrack(selectedTrackId)
+  const trackColor = useTrackSelector(selectedTrackId, (track) => track.color)
   const theme = useTheme()
 
   const baseColor = Color(

@@ -1,7 +1,6 @@
 import type { Track, TrackEvent, TrackId } from "@signal-app/core"
-import { useCallback } from "react"
+import { useTrackInstance } from "./internal/useTrackInstance"
 import { useDerivedValue } from "./useDerivedValue"
-import { useSong } from "./useSong"
 
 const noopSubscribe = () => {}
 
@@ -10,15 +9,11 @@ export function useSyncTrackQueryInternal<T>(
   query: (track: Track) => T,
   predicate: (event: TrackEvent) => boolean,
 ): T | undefined {
-  const subscribeSource = useCallback(
-    (listener: () => void) =>
-      track?.subscribeEventsChanged(predicate, listener) ?? noopSubscribe,
-    [track, predicate],
-  )
+  const subscribeSource = (listener: () => void) =>
+    track?.subscribeEventsChanged(predicate, listener) ?? noopSubscribe
 
-  return useDerivedValue(
-    subscribeSource,
-    useCallback(() => (track ? query(track) : undefined), [track, query]),
+  return useDerivedValue(subscribeSource, () =>
+    track ? query(track) : undefined,
   )
 }
 
@@ -27,7 +22,6 @@ export function useSyncTrackQuery<T>(
   query: (track: Track) => T,
   predicate: (event: TrackEvent) => boolean,
 ): T | undefined {
-  const { getTrack } = useSong()
-  const track = getTrack(trackId)
+  const track = useTrackInstance(trackId)
   return useSyncTrackQueryInternal(track, query, predicate)
 }

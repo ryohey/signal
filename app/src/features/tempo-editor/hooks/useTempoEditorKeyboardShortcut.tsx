@@ -1,4 +1,3 @@
-import { useCallback, useMemo } from "react"
 import { useKeyboardShortcut } from "../../../hooks/useKeyboardShortcut"
 import {
   useCopyTempoSelection,
@@ -18,55 +17,44 @@ export const useTempoEditorKeyboardShortcut = () => {
   const duplicateTempoSelection = useDuplicateTempoSelection()
   const pasteTempoSelection = usePasteTempoSelection()
 
-  const actions = useMemo(
-    () => [
-      {
-        code: "Digit1",
-        run: () => setMouseMode("pencil"),
-      },
-      {
-        code: "Digit2",
-        run: () => setMouseMode("selection"),
-      },
-      { code: "Escape", run: resetSelection },
-      { code: "Backspace", run: deleteTempoSelection },
-      { code: "Delete", run: deleteTempoSelection },
-      {
-        code: "KeyC",
-        metaKey: true,
-        run: copyTempoSelection,
-      },
-      {
-        code: "KeyV",
-        metaKey: true,
-        run: () => pasteTempoSelection(),
-      },
-      {
-        code: "KeyX",
-        metaKey: true,
-        run: cutTempoSelection,
-      },
-      {
-        code: "KeyD",
-        metaKey: true,
-        run: duplicateTempoSelection,
-      },
-    ],
-    [
-      setMouseMode,
-      resetSelection,
-      deleteTempoSelection,
-      copyTempoSelection,
-      duplicateTempoSelection,
-      pasteTempoSelection,
-      cutTempoSelection,
-    ],
-  )
+  const actions = [
+    {
+      code: "Digit1",
+      run: () => setMouseMode("pencil"),
+    },
+    {
+      code: "Digit2",
+      run: () => setMouseMode("selection"),
+    },
+    { code: "Escape", run: resetSelection },
+    { code: "Backspace", run: deleteTempoSelection },
+    { code: "Delete", run: deleteTempoSelection },
+    {
+      code: "KeyC",
+      metaKey: true,
+      run: copyTempoSelection,
+    },
+    {
+      code: "KeyV",
+      metaKey: true,
+      run: () => pasteTempoSelection(),
+    },
+    {
+      code: "KeyX",
+      metaKey: true,
+      run: cutTempoSelection,
+    },
+    {
+      code: "KeyD",
+      metaKey: true,
+      run: duplicateTempoSelection,
+    },
+  ]
 
-  const onCut = useCallback(() => {
+  const onCut = () => {
     copyTempoSelection()
     deleteTempoSelection()
-  }, [copyTempoSelection, deleteTempoSelection])
+  }
 
   return useKeyboardShortcut({
     actions,

@@ -1,27 +1,28 @@
-import { useMemo } from "react"
+import { atom } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 import { MaxNoteNumber } from "../../../Constants"
+import { tickScrollSlice } from "../../../hooks/useTickScroll"
 import { KeyTransform } from "../../piano-roll/entities/KeyTransform"
 import { NoteCoordTransform } from "../../piano-roll/entities/NoteCoordTransform"
-import { useArrangeTickScroll, useArrangeTrackScroll } from "./useArrangeView"
+import { trackScrollSlice } from "./useTrackScroll"
 
-export function useArrangeNoteTransform() {
-  return {
-    get transform() {
-      const { transform: tickTransform } = useArrangeTickScroll()
-      const { trackHeight } = useArrangeTrackScroll()
-      const bottomBorderWidth = 1
-      const keyTransform = useMemo(
-        () =>
+const bottomBorderWidth = 1
+
+const arrangeNoteTransformSlice = atomSlice({
+  state: {
+    transform: atom(
+      (get) =>
+        new NoteCoordTransform(
+          get(tickScrollSlice.state.transform),
           new KeyTransform(
-            (trackHeight - bottomBorderWidth) / MaxNoteNumber,
+            (get(trackScrollSlice.state.trackHeight) - bottomBorderWidth) /
+              MaxNoteNumber,
             MaxNoteNumber,
           ),
-        [trackHeight],
-      )
-      return useMemo(
-        () => new NoteCoordTransform(tickTransform, keyTransform),
-        [tickTransform, keyTransform],
-      )
-    },
-  }
-}
+        ),
+    ),
+  },
+})
+
+export const useArrangeNoteTransform = () =>
+  useAtomSlice(arrangeNoteTransformSlice)

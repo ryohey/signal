@@ -21,7 +21,7 @@ export const installCloud = () => {
   const now = performance.now.bind(performance)
 
   const redirect = (address: string): string => {
-    const url = new URL(address, location.href)
+    const url = new URL(address, window.location.href)
     switch (url.hostname) {
       case "identitytoolkit.googleapis.com":
       case "securetoken.googleapis.com":
@@ -91,7 +91,7 @@ export const installCloud = () => {
     }
     if (/\/v1\/projects\?/.test(url)) {
       // the emulator only knows of localhost
-      return Response.json({ authorizedDomains: [location.hostname] })
+      return Response.json({ authorizedDomains: [window.location.hostname] })
     }
     const isCounted = !isStream(url)
     noteActivity()
@@ -170,11 +170,11 @@ export const installCloud = () => {
   // the IDs and the port are different in every replay
   const withoutIds = (text: string) =>
     text
-      .replaceAll(location.origin, "")
+      .replaceAll(window.location.origin, "")
       .replace(/\/(users|songs)\/[^/?&#]+/g, "/$1/<id>")
 
   let openedPages: string[] = []
-  addEventListener("click", (e) => {
+  window.addEventListener("click", (e) => {
     const link =
       e.target instanceof Element ? e.target.closest("a[target=_blank]") : null
     if (link instanceof HTMLAnchorElement) {
@@ -189,7 +189,7 @@ export const installCloud = () => {
     }
   })
   window.open = (address) => {
-    const url = new URL(String(address ?? ""), location.href)
+    const url = new URL(String(address ?? ""), window.location.href)
     if (!url.pathname.endsWith("/__/auth/handler")) {
       openedPages.push(withoutIds(decodeURIComponent(url.href)))
       return null

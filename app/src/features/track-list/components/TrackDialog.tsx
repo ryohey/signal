@@ -10,9 +10,10 @@ import {
   Select,
   TextField,
 } from "@signal-app/ui"
-import { range } from "lodash"
-import { type FC, useEffect, useState } from "react"
-import { useTrack } from "../../../hooks/useTrack"
+import { range } from "lodash-es"
+import { type FC, useEffect, useEffectEvent, useState } from "react"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { Localized } from "../../../localize/useLocalization"
 import { useSetTrackName } from "../hooks/useSetTrackName"
 import { TrackName } from "./TrackName"
@@ -55,17 +56,26 @@ export const TrackDialog: FC<TrackDialogProps> = ({
   onClose,
 }) => {
   const setName = useSetTrackName(trackId)
-  const { name, channel, setChannel } = useTrack(trackId)
+  const name = useTrackSelector(trackId, (track) => track.name)
+  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const setChannel = useTrackCallback(
+    trackId,
+    (track, channel: number | undefined) => {
+      track.channel = channel
+    },
+  )
   const [_name, _setName] = useState(name)
   const [_channel, _setChannel] = useState(channel)
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
-  useEffect(() => {
-    if (!open) {
-      return
-    }
+  const onOpen = useEffectEvent(() => {
     _setName(name)
     _setChannel(channel)
+  })
+
+  useEffect(() => {
+    if (open) {
+      onOpen()
+    }
   }, [trackId, open])
 
   return (

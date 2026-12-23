@@ -1,3 +1,4 @@
+import { isRunningInElectron } from "@signal-app/core"
 import { ActionDialog, ProgressDialog, PromptDialog } from "@signal-app/ui"
 import {
   DialogProvider,
@@ -6,16 +7,14 @@ import {
   ToastProvider,
 } from "dialog-hooks"
 import React from "react"
-import { HelmetProvider } from "react-helmet-async"
 import { ArrangeViewProvider } from "../../features/arrange/hooks/useArrangeView"
+import { ControlSelectionProvider } from "../../features/control-pane/hooks/useControlSelection"
 import { MIDIDeviceProvider } from "../../features/midi-device/hooks/useMIDIDevice"
 import { PianoRollProvider } from "../../features/piano-roll/context/PianoRollProvider"
 import { TempoEditorProvider } from "../../features/tempo-editor/context/TempoEditorProvider"
-import { isRunningInElectron } from "../../helpers/platform"
+import { TrackListProvider } from "../../features/track-list/hooks/useTrackList"
 import { AuthProvider } from "../../hooks/useAuth"
-import { StoreContext } from "../../hooks/useStores"
 import { TrackMuteProvider } from "../../hooks/useTrackMute"
-import RootStore from "../../stores/RootStore"
 import { ThemeProvider } from "../../theme/ThemeProvider"
 import { RootView } from "../RootView/RootView"
 import { GlobalCSS } from "../Theme/GlobalCSS"
@@ -23,23 +22,21 @@ import { Toast } from "../ui/Toast"
 import { ElectronCallbackHandler } from "./ElectronCallbackHandler"
 import { LocalizationProvider } from "./LocalizationProvider"
 
-const rootStore = new RootStore()
-
 export function App() {
   return (
     <React.StrictMode>
-      <StoreContext.Provider value={rootStore}>
-        <ThemeProvider>
-          <HelmetProvider>
-            <ToastProvider component={Toast}>
-              <PromptProvider component={PromptDialog}>
-                <DialogProvider component={ActionDialog}>
-                  <ProgressProvider component={ProgressDialog}>
-                    <LocalizationProvider>
-                      <AuthProvider>
-                        <MIDIDeviceProvider>
-                          <TrackMuteProvider>
-                            <PianoRollProvider>
+      <ThemeProvider>
+        <ToastProvider component={Toast}>
+          <PromptProvider component={PromptDialog}>
+            <DialogProvider component={ActionDialog}>
+              <ProgressProvider component={ProgressDialog}>
+                <LocalizationProvider>
+                  <AuthProvider>
+                    <MIDIDeviceProvider>
+                      <TrackMuteProvider>
+                        <TrackListProvider>
+                          <PianoRollProvider>
+                            <ControlSelectionProvider>
                               <ArrangeViewProvider>
                                 <TempoEditorProvider>
                                   <GlobalCSS />
@@ -49,18 +46,18 @@ export function App() {
                                   <RootView />
                                 </TempoEditorProvider>
                               </ArrangeViewProvider>
-                            </PianoRollProvider>
-                          </TrackMuteProvider>
-                        </MIDIDeviceProvider>
-                      </AuthProvider>
-                    </LocalizationProvider>
-                  </ProgressProvider>
-                </DialogProvider>
-              </PromptProvider>
-            </ToastProvider>
-          </HelmetProvider>
-        </ThemeProvider>
-      </StoreContext.Provider>
+                            </ControlSelectionProvider>
+                          </PianoRollProvider>
+                        </TrackListProvider>
+                      </TrackMuteProvider>
+                    </MIDIDeviceProvider>
+                  </AuthProvider>
+                </LocalizationProvider>
+              </ProgressProvider>
+            </DialogProvider>
+          </PromptProvider>
+        </ToastProvider>
+      </ThemeProvider>
     </React.StrictMode>
   )
 }

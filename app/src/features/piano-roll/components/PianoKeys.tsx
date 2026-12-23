@@ -2,7 +2,8 @@ import { useTheme } from "@emotion/react"
 import styled from "@emotion/styled"
 import { Point } from "@signal-app/geometry"
 import Color from "color"
-import React, { type FC, useCallback, useMemo } from "react"
+import type React from "react"
+import type { FC } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import { KeySignature } from "../../../entities/scale/KeySignature"
@@ -239,16 +240,14 @@ const DrumKeyLabel: FC<{
   name: string
 }> = ({ noteNumber, name }) => {
   const { transform } = useKeyScroll()
-  const style = useMemo(
-    () => ({
-      top: transform.getY(noteNumber),
-      height: transform.pixelsPerKey,
-    }),
-    [noteNumber, transform],
-  )
-
   return (
-    <DrumKeyLabelBody style={style} data-highlighted={noteNumber % 12 === 0}>
+    <DrumKeyLabelBody
+      style={{
+        top: transform.getY(noteNumber),
+        height: transform.pixelsPerKey,
+      }}
+      data-highlighted={noteNumber % 12 === 0}
+    >
       {name}
     </DrumKeyLabelBody>
   )
@@ -259,10 +258,8 @@ const DrumKeys: FC<{ width: number; keyNames: Map<number, string> }> = ({
   keyNames,
 }) => {
   const drumKeyNames = Array.from(keyNames.entries())
-  const style = useMemo(() => ({ width: width - 1 }), [width])
-
   return (
-    <DrumKeysContainer style={style}>
+    <DrumKeysContainer style={{ width: width - 1 }}>
       {drumKeyNames.map(([noteNumber, name]) => (
         <DrumKeyLabel key={noteNumber} noteNumber={noteNumber} name={name} />
       ))}
@@ -275,23 +272,20 @@ const PianoKeysCanvas: FC<{ style: React.CSSProperties }> = ({ style }) => {
   const blackKeyWidth = Layout.keyWidth * Layout.blackKeyWidthRatio
   const { keySignature, keyHeight, numberOfKeys, selectedKeys } = usePianoKeys()
 
-  const draw = useCallback(
-    (ctx: CanvasRenderingContext2D) => {
-      const scale =
-        keySignature !== null ? KeySignature.getIntervals(keySignature) : []
-      drawKeys(
-        ctx,
-        blackKeyWidth,
-        Layout.keyWidth,
-        keyHeight,
-        numberOfKeys,
-        theme,
-        selectedKeys,
-        scale,
-      )
-    },
-    [numberOfKeys, theme, selectedKeys, keySignature, keyHeight, blackKeyWidth],
-  )
+  const draw = (ctx: CanvasRenderingContext2D) => {
+    const scale =
+      keySignature !== null ? KeySignature.getIntervals(keySignature) : []
+    drawKeys(
+      ctx,
+      blackKeyWidth,
+      Layout.keyWidth,
+      keyHeight,
+      numberOfKeys,
+      theme,
+      selectedKeys,
+      scale,
+    )
+  }
 
   return (
     <DrawCanvas
@@ -307,7 +301,7 @@ export interface PianoKeysProps {
   width: number
 }
 
-const _PianoKeys: FC<PianoKeysProps> = ({ width }) => {
+export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
   const blackKeyWidth = Layout.keyWidth * Layout.blackKeyWidthRatio
   const { onContextMenu, menuProps } = useContextMenu()
   const {
@@ -319,94 +313,73 @@ const _PianoKeys: FC<PianoKeysProps> = ({ width }) => {
     onMouseUpKey,
   } = usePianoKeys()
 
-  const onMouseDown = useCallback(
-    (e: React.MouseEvent) => {
-      if (e.button !== 0) {
-        return
+  const onMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0) {
+      return
+    }
+
+    const blackKeyArea = keyNames
+      ? Layout.drumKeysWidth + blackKeyWidth
+      : blackKeyWidth
+
+    function posToNoteNumber(x: number, y: number): number {
+      const noteNumberFloat = numberOfKeys - y / keyHeight
+      const noteNumber = Math.floor(noteNumberFloat)
+      const isBlack = Colors[noteNumber % Colors.length] !== 0
+
+      // If you are on the white tab below a black key, round to the nearest
+      // white note.
+      if (x > blackKeyArea && isBlack) {
+        const touchingNextWhite =
+          Math.round(noteNumberFloat) - Math.floor(noteNumberFloat)
+        return touchingNextWhite ? noteNumber + 1 : noteNumber - 1
       }
+      return noteNumber
+    }
 
-      const blackKeyArea = keyNames
-        ? Layout.drumKeysWidth + blackKeyWidth
-        : blackKeyWidth
+    const startPosition = {
+      x: e.nativeEvent.offsetX,
+      y: e.nativeEvent.offsetY,
+    }
 
-      function posToNoteNumber(x: number, y: number): number {
-        const noteNumberFloat = numberOfKeys - y / keyHeight
-        const noteNumber = Math.floor(noteNumberFloat)
-        const isBlack = Colors[noteNumber % Colors.length] !== 0
+    let prevNoteNumber = posToNoteNumber(startPosition.x, startPosition.y)
+    onMouseDownKey(prevNoteNumber)
 
-        // If you are on the white tab below a black key, round to the nearest
-        // white note.
-        if (x > blackKeyArea && isBlack) {
-          const touchingNextWhite =
-            Math.round(noteNumberFloat) - Math.floor(noteNumberFloat)
-          return touchingNextWhite ? noteNumber + 1 : noteNumber - 1
+    observeDrag2(e.nativeEvent, {
+      onMouseMove(_e, delta) {
+        const pos = Point.add(startPosition, delta)
+        const noteNumber = posToNoteNumber(pos.x, pos.y)
+        if (noteNumber !== prevNoteNumber) {
+          onMouseMoveKey(noteNumber)
+          prevNoteNumber = noteNumber
         }
-        return noteNumber
-      }
-
-      const startPosition = {
-        x: e.nativeEvent.offsetX,
-        y: e.nativeEvent.offsetY,
-      }
-
-      let prevNoteNumber = posToNoteNumber(startPosition.x, startPosition.y)
-      onMouseDownKey(prevNoteNumber)
-
-      observeDrag2(e.nativeEvent, {
-        onMouseMove(_e, delta) {
-          const pos = Point.add(startPosition, delta)
-          const noteNumber = posToNoteNumber(pos.x, pos.y)
-          if (noteNumber !== prevNoteNumber) {
-            onMouseMoveKey(noteNumber)
-            prevNoteNumber = noteNumber
-          }
-        },
-        onMouseUp() {
-          onMouseUpKey()
-        },
-      })
-    },
-    [
-      numberOfKeys,
-      keyHeight,
-      blackKeyWidth,
-      onMouseDownKey,
-      onMouseMoveKey,
-      onMouseUpKey,
-      keyNames,
-    ],
-  )
-
-  const style: React.CSSProperties = useMemo(
-    () => ({ width, height: keyHeight * numberOfKeys }),
-    [width, keyHeight, numberOfKeys],
-  )
-
-  const canvasStyle: React.CSSProperties = useMemo(
-    () => ({
-      position: "absolute",
-      top: 0,
-      left: keyNames ? Layout.drumKeysWidth : 0,
-      pointerEvents: "none",
-    }),
-    [keyNames],
-  )
+      },
+      onMouseUp() {
+        onMouseUpKey()
+      },
+    })
+  }
 
   return (
     <>
       <Wrapper
         onMouseDown={onMouseDown}
         onContextMenu={onContextMenu}
-        style={style}
+        style={{ width, height: keyHeight * numberOfKeys }}
       >
         {keyNames && (
           <DrumKeys width={Layout.drumKeysWidth} keyNames={keyNames} />
         )}
-        <PianoKeysCanvas style={canvasStyle} />
+        <PianoKeysCanvas
+          style={{
+            position: "absolute",
+            top: 0,
+            left: keyNames ? Layout.drumKeysWidth : 0,
+            pointerEvents: "none",
+          }}
+        />
       </Wrapper>
       <PianoKeysContextMenu {...menuProps} />
     </>
   )
 }
-
-export const PianoKeys = React.memo(_PianoKeys)

@@ -17,11 +17,11 @@
   "author": "ryohey",
   "license": "MIT",
   "peerDependencies": {
-    "lodash": "catalog:",
+    "lodash-es": "catalog:",
     "midifile-ts": "catalog:"
   },
   "devDependencies": {
-    "@types/lodash": "catalog:",
+    "@types/lodash-es": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

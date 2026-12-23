@@ -1,5 +1,5 @@
 import { Mp3Encoder } from "@breezystack/lamejs"
-import { max } from "lodash"
+import { max } from "lodash-es"
 import { encode } from "wav-encoder"
 
 export const encodeMp3 = async (audioBuffer: AudioBuffer) => {

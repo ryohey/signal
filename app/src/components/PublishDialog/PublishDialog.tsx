@@ -11,13 +11,13 @@ import {
 } from "@signal-app/ui"
 import { useToast } from "dialog-hooks"
 import OpenInNewIcon from "mdi-react/OpenInNewIcon"
-import { type FC, useCallback, useEffect, useState } from "react"
+import { type FC, useEffect, useEffectEvent, useState } from "react"
 import {
   usePublishSong,
   useUnpublishSong,
 } from "../../features/cloud-file/hooks/cloudSong"
 import { useRootView } from "../../hooks/useRootView"
-import { useSong } from "../../hooks/useSong"
+import { useSongSelector } from "../../hooks/useSongSelector"
 import { Localized, useLocalization } from "../../localize/useLocalization"
 import { cloudSongRepository } from "../../services/repositories"
 import { LinkShare } from "../ui/LinkShare"
@@ -26,7 +26,7 @@ type PublishState = "publishable" | "published" | "notPublishable"
 
 export const PublishDialog: FC = () => {
   const { openPublishDialog: open, setOpenPublishDialog } = useRootView()
-  const { cloudSongId, getSong } = useSong()
+  const cloudSongId = useSongSelector((song) => song.cloudSongId)
   const publishSong = usePublishSong()
   const unpublishSong = useUnpublishSong()
   const [publishState, setPublishState] =
@@ -36,52 +36,48 @@ export const PublishDialog: FC = () => {
   const theme = useTheme()
   const localized = useLocalization()
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
+  const onOpen = useEffectEvent(async () => {
+    setIsLoading(true)
+    if (cloudSongId === null) {
+      setPublishState("notPublishable")
+      setIsLoading(false)
+      return
+    }
+    const cloudSong = await cloudSongRepository.get(cloudSongId)
+    setPublishState(cloudSong?.isPublic ? "published" : "publishable")
+    setIsLoading(false)
+  })
+
   useEffect(() => {
-    ;(async () => {
-      if (open) {
-        setIsLoading(true)
-        if (cloudSongId === null) {
-          setPublishState("notPublishable")
-          setIsLoading(false)
-          return
-        }
-        const cloudSong = await cloudSongRepository.get(cloudSongId)
-        setPublishState(cloudSong?.isPublic ? "published" : "publishable")
-        setIsLoading(false)
-      }
-    })()
+    if (open) {
+      onOpen()
+    }
   }, [open])
 
-  const onClose = useCallback(
-    () => setOpenPublishDialog(false),
-    [setOpenPublishDialog],
-  )
+  const onClose = () => setOpenPublishDialog(false)
 
   const onClickPublish = async () => {
     try {
       setIsLoading(true)
-      await publishSong(getSong())
+      await publishSong()
       setPublishState("published")
       toast.success(localized["song-published"])
     } catch (e) {
       toast.error((e as Error).message)
-    } finally {
-      setIsLoading(false)
     }
+    setIsLoading(false)
   }
 
   const onClickUnpublish = async () => {
     try {
       setIsLoading(true)
-      await unpublishSong(getSong())
+      await unpublishSong()
       setPublishState("publishable")
       toast.success(localized["song-unpublished"])
     } catch (e) {
       toast.error((e as Error).message)
-    } finally {
-      setIsLoading(false)
     }
+    setIsLoading(false)
   }
 
   return (

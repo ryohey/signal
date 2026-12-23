@@ -1,6 +1,6 @@
 import type { Rect } from "@signal-app/geometry"
 import type { NotePoint } from "@signal-app/pianoroll-editor"
-import { clamp } from "lodash"
+import { clamp } from "lodash-es"
 import { MaxNoteNumber } from "../../../Constants"
 import type { NoteCoordTransform } from "./NoteCoordTransform"
 

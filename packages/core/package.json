@@ -17,7 +17,7 @@
     }
   },
   "devDependencies": {
-    "@types/lodash": "catalog:",
+    "@types/lodash-es": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
@@ -26,7 +26,7 @@
     "@signal-app/observable": "workspace:*",
     "@signal-app/player": "workspace:*",
     "gl-matrix": "catalog:",
-    "lodash": "catalog:",
+    "lodash-es": "catalog:",
     "web-ble-midi": "catalog:"
   },
   "peerDependencies": {

@@ -58,4 +58,23 @@ describe("TrackMute", () => {
     expect(TrackMute.isSolo(getTrackId(1))(t)).toBeFalsy()
     expect(TrackMute.isSoloMode(t)).toBeFalsy()
   })
+
+  it("removeTrack leaves solo mode when the only solo track is removed", () => {
+    let t: TrackMute = TrackMute.empty
+    t = TrackMute.solo(getTrackId(1))(t)
+    expect(TrackMute.shouldPlayTrack(getTrackId(2))(t)).toBeFalsy()
+
+    t = TrackMute.removeTrack(getTrackId(1))(t)
+    expect(TrackMute.isSoloMode(t)).toBeFalsy()
+    expect(TrackMute.shouldPlayTrack(getTrackId(2))(t)).toBeTruthy()
+  })
+
+  it("removeTrack drops the mute state of the removed track", () => {
+    let t: TrackMute = TrackMute.empty
+    t = TrackMute.mute(getTrackId(1))(t)
+    t = TrackMute.mute(getTrackId(2))(t)
+
+    t = TrackMute.removeTrack(getTrackId(1))(t)
+    expect(t.mutes).toEqual({ [getTrackId(2)]: true })
+  })
 })

@@ -1,4 +1,4 @@
-import { last } from "lodash"
+import { last } from "lodash-es"
 import type { ControllerEvent, ProgramChangeEvent } from "midifile-ts"
 import { controllerMidiEvent, programChangeMidiEvent } from "../../../midi"
 import {

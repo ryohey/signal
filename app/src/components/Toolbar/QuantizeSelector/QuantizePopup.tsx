@@ -2,13 +2,7 @@ import styled from "@emotion/styled"
 import { composeEventHandlers } from "@radix-ui/primitive"
 import * as Popover from "@radix-ui/react-popover"
 import { Checkbox } from "@signal-app/ui"
-import {
-  type ComponentPropsWithoutRef,
-  type ElementRef,
-  forwardRef,
-  type ReactNode,
-  useRef,
-} from "react"
+import { type ComponentProps, type ReactNode, useRef } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { NumberPicker } from "./NumberPicker"
 
@@ -113,10 +107,11 @@ export function QuantizePopup({
 }
 
 // https://github.com/radix-ui/primitives/discussions/3319#discussioncomment-11844283
-const FocusFixedContent = forwardRef<
-  ElementRef<typeof Popover.Content>,
-  ComponentPropsWithoutRef<typeof Popover.Content>
->(({ ...props }, ref) => {
+const FocusFixedContent = ({
+  ref,
+  ...props
+}: ComponentProps<typeof Popover.Content>) => {
+  "use no memo"
   const previousActiveElement = useRef<HTMLElement | null>(null)
 
   return (
@@ -133,4 +128,4 @@ const FocusFixedContent = forwardRef<
       {...props}
     />
   )
-})
+}

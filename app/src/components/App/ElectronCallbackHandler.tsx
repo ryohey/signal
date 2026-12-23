@@ -11,18 +11,28 @@ import type { FirebaseCredential } from "../../../../electron/src/FirebaseCreden
 import { useSetSong } from "../../actions"
 import { songFromArrayBuffer } from "../../actions/file"
 import { useCloudFile } from "../../features/cloud-file/hooks/useCloudFile"
-import { useExport } from "../../features/export/hooks/useExport"
+import { useExportSong } from "../../features/export/hooks/useExport"
 import { auth } from "../.././firebase/firebase"
 import { useAuth } from "../../hooks/useAuth"
 import { useHistory } from "../../hooks/useHistory"
 import { useRootView } from "../../hooks/useRootView"
-import { useSong } from "../../hooks/useSong"
+import { useSongCallback } from "../../hooks/useSongCallback"
 import { useSongFile } from "../../hooks/useSongFile"
 import { useLocalization } from "../../localize/useLocalization"
 import { ElectronCallback } from "./ElectronCallback"
 
 export const ElectronCallbackHandler: FC = () => {
-  const { isSaved, filepath, getSong, setSaved, setFilepath } = useSong()
+  const isSaved = useSongCallback((song) => song.isSaved)
+  const getFilepath = useSongCallback((song) => song.filepath)
+  const setFilepath = useSongCallback((song, filepath: string) => {
+    song.filepath = filepath
+  })
+  const markSongAsSaved = useSongCallback((song) => {
+    song.isSaved = true
+  })
+  const getMidiData = useSongCallback(
+    (song) => songToMidi(song).buffer as ArrayBuffer,
+  )
   const { isLoggedIn } = useAuth()
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
   const localized = useLocalization()
@@ -31,7 +41,7 @@ export const ElectronCallbackHandler: FC = () => {
   const toast = useToast()
   const { undo, redo } = useHistory()
   const setSong = useSetSong()
-  const { exportSong } = useExport()
+  const exportSong = useExportSong()
 
   const saveFileAs = async () => {
     try {
@@ -40,9 +50,9 @@ export const ElectronCallbackHandler: FC = () => {
         return // canceled
       }
       const { path } = res
-      const data = songToMidi(getSong()).buffer as ArrayBuffer
+      const data = getMidiData()
       setFilepath(path)
-      setSaved(true)
+      markSongAsSaved()
       await window.electronAPI.saveFile(path, data)
       window.electronAPI.addRecentDocument(path)
     } catch (e) {
@@ -62,31 +72,33 @@ export const ElectronCallbackHandler: FC = () => {
       onClickOpenFile={async () => {
         if (isLoggedIn) {
           await cloudSongFile.openSong()
-        } else {
-          try {
-            if (isSaved || confirm(localized["confirm-open"])) {
-              const res = await window.electronAPI.showOpenDialog()
-              if (res === null) {
-                return // canceled
-              }
-              const { path, content } = res
-              const song = songFromArrayBuffer(content, path)
-              setSong(song)
-              window.electronAPI.addRecentDocument(path)
-            }
-          } catch (e) {
-            alert((e as Error).message)
+          return
+        }
+        if (!isSaved() && !window.confirm(localized["confirm-open"])) {
+          return
+        }
+        try {
+          const res = await window.electronAPI.showOpenDialog()
+          if (res === null) {
+            return // canceled
           }
+          const { path, content } = res
+          const song = songFromArrayBuffer(content, path)
+          setSong(song)
+          window.electronAPI.addRecentDocument(path)
+        } catch (e) {
+          alert((e as Error).message)
         }
       }}
       onOpenFile={async ({ filePath }) => {
+        if (!isSaved() && !window.confirm(localized["confirm-open"])) {
+          return
+        }
         try {
-          if (isSaved || confirm(localized["confirm-open"])) {
-            const data = await window.electronAPI.readFile(filePath)
-            const song = songFromArrayBuffer(data, filePath)
-            setSong(song)
-            window.electronAPI.addRecentDocument(filePath)
-          }
+          const data = await window.electronAPI.readFile(filePath)
+          const song = songFromArrayBuffer(data, filePath)
+          setSong(song)
+          window.electronAPI.addRecentDocument(filePath)
         } catch (e) {
           alert((e as Error).message)
         }
@@ -96,10 +108,11 @@ export const ElectronCallbackHandler: FC = () => {
           await cloudSongFile.saveSong()
         } else {
           try {
+            const filepath = getFilepath()
             if (filepath) {
-              const data = songToMidi(getSong()).buffer as ArrayBuffer
+              const data = getMidiData()
               await window.electronAPI.saveFile(filepath, data)
-              setSaved(true)
+              markSongAsSaved()
             } else {
               await saveFileAs()
             }

@@ -359,6 +359,7 @@ export const InstrumentEmoji: FC<{
   isRhythmTrack: boolean
   programNumber: number
 }> = ({ isRhythmTrack, programNumber }) => {
+  "use memo"
   return isRhythmTrack
     ? "🥁"
     : categoryEmojis[getCategoryIndex(programNumber ?? 0)]

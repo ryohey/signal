@@ -8,7 +8,7 @@ import {
   type VertexArray,
 } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
-import isEqual from "lodash/isEqual"
+import { isEqual } from "lodash-es"
 
 export class HorizontalGridBuffer implements Buffer<Rect, "position"> {
   constructor(readonly vertexArray: VertexArray<"position">) {}

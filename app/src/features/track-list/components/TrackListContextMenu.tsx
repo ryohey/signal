@@ -1,12 +1,12 @@
-import type { TrackId } from "@signal-app/core"
+import type { TrackColor, TrackId } from "@signal-app/core"
 import { ContextMenu, type ContextMenuProps, MenuItem } from "@signal-app/ui"
 import Color from "color"
-import { type FC, useCallback, useState } from "react"
+import { type FC, useState } from "react"
 import { useRemoveTrack } from "../../../actions"
 import { ColorPicker } from "../../../components/ColorPicker/ColorPicker"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { Localized } from "../../../localize/useLocalization"
-import { useTrackList } from "../hooks/useTrackList"
+import { useAddTrack } from "../hooks/useAddTrack"
 import { TrackDialog } from "./TrackDialog"
 
 export interface TrackListContextMenuProps extends ContextMenuProps {
@@ -17,18 +17,18 @@ export const TrackListContextMenu: FC<TrackListContextMenuProps> = ({
   trackId,
   ...props
 }) => {
-  const { setColor } = useTrack(trackId)
-  const { addTrack } = useTrackList()
+  const setColor = useTrackCallback(
+    trackId,
+    (track, color: TrackColor | null) => track.setColor(color),
+  )
+  const addTrack = useAddTrack()
   const removeTrack = useRemoveTrack()
 
   const [isDialogOpened, setDialogOpened] = useState(false)
   const [isColorPickerOpened, setColorPickerOpened] = useState(false)
 
   const onClickAdd = addTrack
-  const onClickDelete = useCallback(
-    () => removeTrack(trackId),
-    [trackId, removeTrack],
-  )
+  const onClickDelete = () => removeTrack(trackId)
   const onClickProperty = () => setDialogOpened(true)
   const onClickChangeTrackColor = () => setColorPickerOpened(true)
 

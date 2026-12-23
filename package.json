@@ -15,6 +15,7 @@
     "check": "turbo check",
     "typecheck": "turbo typecheck",
     "replay": "node packages/feature-replay/src/cli.ts",
+    "knip": "knip --include files,exports,types",
     "firebase": "npm --prefix functions run build && firebase emulators:start",
     "firebase:deploy": "firebase deploy",
     "dev:electron": "concurrently \"pnpm --dir app dev\" \"npm run dev --prefix electron\"",
@@ -46,7 +47,8 @@
     "cpx": "catalog:",
     "rimraf": "catalog:",
     "turbo": "catalog:",
-    "concurrently": "catalog:"
+    "concurrently": "catalog:",
+    "knip": "catalog:"
   },
   "packageManager": "pnpm@10.34.5"
 }

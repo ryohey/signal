@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "ignore": ["scripts/**", "electron/**", "functions/**"],
+  "workspaces": {
+    "app": {
+      "project": ["src/**/*.{ts,tsx}"]
+    }
+  }
+}

@@ -1,25 +1,8 @@
-import { useAtomValue, useSetAtom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
 import { focusAtom } from "jotai-optics"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 import type { Language } from "../../../localize/useLocalization"
 import type { ThemeType } from "../../../theme/Theme"
-
-export function useSettings() {
-  return {
-    get language() {
-      return useAtomValue(languageAtom)
-    },
-    get showNoteLabels() {
-      return useAtomValue(showNoteLabelsAtom)
-    },
-    get themeType() {
-      return useAtomValue(themeTypeAtom)
-    },
-    setLanguage: useSetAtom(languageAtom),
-    setShowNoteLabels: useSetAtom(showNoteLabelsAtom),
-    setThemeType: useSetAtom(themeTypeAtom),
-  }
-}
 
 // atoms with storage
 const settingStorageAtom = atomWithStorage<{
@@ -35,13 +18,14 @@ const themeStorageAtom = atomWithStorage<{
   themeType: "dark",
 })
 
-// focused atoms
-const languageAtom = focusAtom(settingStorageAtom, (optic) =>
-  optic.prop("language"),
-)
-const showNoteLabelsAtom = focusAtom(settingStorageAtom, (optic) =>
-  optic.prop("showNoteLabels"),
-)
-const themeTypeAtom = focusAtom(themeStorageAtom, (optic) =>
-  optic.prop("themeType"),
-)
+const settingsSlice = atomSlice({
+  state: {
+    language: focusAtom(settingStorageAtom, (optic) => optic.prop("language")),
+    showNoteLabels: focusAtom(settingStorageAtom, (optic) =>
+      optic.prop("showNoteLabels"),
+    ),
+    themeType: focusAtom(themeStorageAtom, (optic) => optic.prop("themeType")),
+  },
+})
+
+export const useSettings = () => useAtomSlice(settingsSlice)

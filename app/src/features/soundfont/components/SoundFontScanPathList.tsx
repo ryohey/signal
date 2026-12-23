@@ -49,6 +49,11 @@ export const SoundFontScanPathList: FC = () => {
 }
 
 const ScanPathLabel = styled.span`
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 0.8rem;
   color: var(--color-text-secondary);
 `
@@ -71,7 +76,7 @@ interface ScanPathRowProps {
 const ScanPathRow: FC<ScanPathRowProps> = ({ path, onClickDelete }) => {
   return (
     <RowWrapper>
-      <ScanPathLabel>{path}</ScanPathLabel>
+      <ScanPathLabel title={path}>{path}</ScanPathLabel>
       <Button
         style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}
         onClick={onClickDelete}

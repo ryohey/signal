@@ -1,11 +1,10 @@
-import type { SoundFontSynth } from "@signal-app/player"
 import { useDialog } from "dialog-hooks"
 import { atom, useAtomValue, useSetAtom } from "jotai"
 import { selectAtom } from "jotai/utils"
 import { useCallback, useMemo } from "react"
 import { reloadPage } from "../../../helpers/reloadPage"
-import { useStores } from "../../../hooks/useStores"
 import { useLocalization } from "../../../localize/useLocalization"
+import { chosenSampleRate, synth } from "../../../services/services"
 import {
   defaultAdvancedParameters,
   loadSynthesizerParameters,
@@ -20,7 +19,6 @@ import {
 export function useSynthesizerParameter<K extends keyof SynthesizerParameters>(
   key: K,
 ) {
-  const { synth } = useStores()
   const applyParameters = useSetAtom(applyParametersAtom)
   const value = useAtomValue(
     useMemo(() => selectAtom(parametersAtom, (p) => p[key]), [key]),
@@ -31,23 +29,19 @@ export function useSynthesizerParameter<K extends keyof SynthesizerParameters>(
     // Applies right away without saving, for values that change continuously
     preview: useCallback(
       (value: SynthesizerParameters[K]) =>
-        applyParameters(synth, { [key]: value }, false),
-      [applyParameters, synth, key],
+        applyParameters({ [key]: value }, false),
+      [applyParameters, key],
     ),
-    save: useCallback(
-      () => applyParameters(synth, {}, true),
-      [applyParameters, synth],
-    ),
+    save: useCallback(() => applyParameters({}, true), [applyParameters]),
     set: useCallback(
       (value: SynthesizerParameters[K]) =>
-        applyParameters(synth, { [key]: value }, true),
-      [applyParameters, synth, key],
+        applyParameters({ [key]: value }, true),
+      [applyParameters, key],
     ),
   }
 }
 
 export function useSynthesizerSettings() {
-  const rootStore = useStores()
   const dialog = useDialog()
   const localized = useLocalization()
   const applyParameters = useSetAtom(applyParametersAtom)
@@ -55,8 +49,8 @@ export function useSynthesizerSettings() {
   return {
     // Both only change with a reload, so there is nothing to subscribe to
     sampleRate: {
-      chosen: rootStore.sampleRate,
-      current: rootStore.synth.sampleRate,
+      chosen: chosenSampleRate,
+      current: synth.sampleRate,
     },
     setSampleRate: useCallback(
       async (sampleRate: number | null) => {
@@ -91,8 +85,8 @@ export function useSynthesizerSettings() {
     ),
     // The effect levels are on another screen, so they are left alone
     resetAdvancedParameters: useCallback(
-      () => applyParameters(rootStore.synth, defaultAdvancedParameters, true),
-      [applyParameters, rootStore],
+      () => applyParameters(defaultAdvancedParameters, true),
+      [applyParameters],
     ),
   }
 }
@@ -101,13 +95,7 @@ const parametersAtom = atom(loadSynthesizerParameters())
 
 const applyParametersAtom = atom(
   null,
-  (
-    get,
-    set,
-    synth: SoundFontSynth,
-    parameters: Partial<SynthesizerParameters>,
-    persist: boolean,
-  ) => {
+  (get, set, parameters: Partial<SynthesizerParameters>, persist: boolean) => {
     const newParameters = { ...get(parametersAtom), ...parameters }
     set(parametersAtom, newParameters)
     synth.setSystemParameters(parameters)

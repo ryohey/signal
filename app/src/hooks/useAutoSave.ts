@@ -1,26 +1,24 @@
-import { useCallback } from "react"
 import { useSetSong } from "../actions"
-import { useStores } from "./useStores"
+import { autoSaveService } from "../services/services"
 
 export function useAutoSave() {
-  const { autoSaveService } = useStores()
   const setSong = useSetSong()
 
   return {
     onUserExplicitAction: autoSaveService.onUserExplicitAction,
-    shouldShowAutoSaveDialog: useCallback(() => {
+    shouldShowAutoSaveDialog: () => {
       return (
         autoSaveService.getShouldOfferRestore() &&
         autoSaveService.hasAutoSavedSong()
       )
-    }, [autoSaveService]),
-    restoreAutoSave: useCallback(() => {
+    },
+    restoreAutoSave: () => {
       const restoredSong = autoSaveService.restore()
       if (restoredSong) {
         setSong(restoredSong)
         autoSaveService.clearAutoSave()
       }
-    }, [autoSaveService, setSong]),
+    },
     getLastSaveTime: autoSaveService.getLastSaveTime,
   }
 }

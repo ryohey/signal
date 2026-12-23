@@ -4,58 +4,57 @@ import {
   type TrackId,
   volumeMidiEvent,
 } from "@signal-app/core"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import { useHistory } from "../../../hooks/useHistory"
-import { usePlayer } from "../../../hooks/usePlayer"
+import { usePlayer, usePlayerPosition } from "../../../hooks/usePlayer"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 
 const DEFAULT_VOLUME = 100
 
 function useCurrentVolume(trackId: TrackId) {
-  const { position } = usePlayer()
-  const query = useCallback(
-    (track: Track) => track.getVolume(position)?.value,
-    [position],
-  )
+  const position = usePlayerPosition()
+  const query = (track: Track) => track.getVolume(position)?.value
   return useSyncTrackQuery(trackId, query, isVolumeEvent)
 }
 
 export function useVolumeSlider() {
   const { selectedTrackId: trackId } = usePianoRoll()
-  const { position, sendEvent } = usePlayer()
+  const { sendEvent, getPosition } = usePlayer()
   const { pushHistory } = useHistory()
-  const { channel, setVolume } = useTrack(trackId)
+  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const setVolume = useTrackCallback(
+    trackId,
+    (track, volume: number, tick: number) => track.setVolume(volume, tick),
+  )
   const [isDragging, setIsDragging] = useState(false)
   const currentVolume = useCurrentVolume(trackId)
 
-  const setTrackVolume = useCallback(
-    (volume: number) => {
-      if (!isDragging) {
-        // record history for the keyboard event (no dragging)
-        pushHistory()
-      }
+  const setTrackVolume = (volume: number) => {
+    if (!isDragging) {
+      // record history for the keyboard event (no dragging)
+      pushHistory()
+    }
 
-      setVolume(volume, position)
+    setVolume(volume, getPosition())
 
-      if (channel !== undefined) {
-        sendEvent(volumeMidiEvent(0, channel, volume))
-      }
-    },
-    [pushHistory, setVolume, position, sendEvent, channel, isDragging],
-  )
+    if (channel !== undefined) {
+      sendEvent(volumeMidiEvent(0, channel, volume))
+    }
+  }
 
   return {
     value: currentVolume ?? DEFAULT_VOLUME,
     setValue: setTrackVolume,
-    onPointerDown: useCallback(() => {
+    onPointerDown: () => {
       // record history only when dragging starts
       pushHistory()
       setIsDragging(true)
-    }, [pushHistory]),
-    onPointerUp: useCallback(() => {
+    },
+    onPointerUp: () => {
       setIsDragging(false)
-    }, []),
+    },
   }
 }

@@ -1,6 +1,5 @@
 import { ArrangeEventsClipboardDataSchema } from "@signal-app/arrange-editor"
 import type { BatchUpdateOperation } from "@signal-app/core"
-import { useCallback } from "react"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import {
@@ -15,33 +14,30 @@ export const useArrangeCopySelection = () => {
   const { selection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
 
-  return useCallback(() => {
+  return () => {
     if (selection === null) {
       return
     }
     writeClipboardData(arrangeEditor.getEventsClipboardData(selection))
-  }, [arrangeEditor, selection])
+  }
 }
 
 export const useArrangePasteSelection = () => {
-  const { position } = usePlayer()
+  const { getPosition } = usePlayer()
   const { pushHistory } = useHistory()
   const { selectedTrackIndex } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
 
-  return useCallback(
-    async (e?: ClipboardEvent) => {
-      const obj = e ? readJSONFromClipboard(e) : await readClipboardData()
-      const { data, error } = ArrangeEventsClipboardDataSchema.safeParse(obj)
-      if (!data) {
-        console.error("Invalid clipboard data", error)
-        return
-      }
-      pushHistory()
-      arrangeEditor.pasteEventsAt(data, position, selectedTrackIndex)
-    },
-    [arrangeEditor, position, pushHistory, selectedTrackIndex],
-  )
+  return async (e?: ClipboardEvent) => {
+    const obj = e ? readJSONFromClipboard(e) : await readClipboardData()
+    const { data, error } = ArrangeEventsClipboardDataSchema.safeParse(obj)
+    if (!data) {
+      console.error("Invalid clipboard data", error)
+      return
+    }
+    pushHistory()
+    arrangeEditor.pasteEventsAt(data, getPosition(), selectedTrackIndex)
+  }
 }
 
 export const useArrangeDeleteSelection = () => {
@@ -49,24 +45,24 @@ export const useArrangeDeleteSelection = () => {
   const { setSelection, selection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
 
-  return useCallback(() => {
+  return () => {
     if (selection === null) {
       return
     }
     pushHistory()
     arrangeEditor.removeSelection(selection)
     setSelection(null)
-  }, [arrangeEditor, pushHistory, selection, setSelection])
+  }
 }
 
 export const useArrangeCutSelection = () => {
   const arrangeCopySelection = useArrangeCopySelection()
   const arrangeDeleteSelection = useArrangeDeleteSelection()
 
-  return useCallback(() => {
+  return () => {
     arrangeCopySelection()
     arrangeDeleteSelection()
-  }, [arrangeCopySelection, arrangeDeleteSelection])
+  }
 }
 
 export const useArrangeTransposeSelection = () => {
@@ -74,16 +70,13 @@ export const useArrangeTransposeSelection = () => {
   const { selection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
 
-  return useCallback(
-    (deltaPitch: number) => {
-      if (selection === null) {
-        return
-      }
-      pushHistory()
-      arrangeEditor.transposeSelection(selection, deltaPitch)
-    },
-    [arrangeEditor, pushHistory, selection],
-  )
+  return (deltaPitch: number) => {
+    if (selection === null) {
+      return
+    }
+    pushHistory()
+    arrangeEditor.transposeSelection(selection, deltaPitch)
+  }
 }
 
 export const useArrangeDuplicateSelection = () => {
@@ -91,13 +84,13 @@ export const useArrangeDuplicateSelection = () => {
   const { selection, setSelection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
 
-  return useCallback(() => {
+  return () => {
     if (selection === null) {
       return
     }
     pushHistory()
     setSelection(arrangeEditor.duplicateSelection(selection) ?? null)
-  }, [arrangeEditor, selection, pushHistory, setSelection])
+  }
 }
 
 export const useArrangeBatchUpdateSelectedNotesVelocity = () => {
@@ -105,14 +98,11 @@ export const useArrangeBatchUpdateSelectedNotesVelocity = () => {
   const { selection } = useArrangeView()
   const arrangeEditor = useArrangeEditor()
 
-  return useCallback(
-    (operation: BatchUpdateOperation) => {
-      if (selection === null) {
-        return
-      }
-      pushHistory()
-      arrangeEditor.batchUpdateSelectionVelocity(selection, operation)
-    },
-    [arrangeEditor, pushHistory, selection],
-  )
+  return (operation: BatchUpdateOperation) => {
+    if (selection === null) {
+      return
+    }
+    pushHistory()
+    arrangeEditor.batchUpdateSelectionVelocity(selection, operation)
+  }
 }

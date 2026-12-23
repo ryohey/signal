@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
 import {
@@ -13,27 +12,27 @@ export function useArrangeViewGlobalKeyboardShortcut() {
   const arrangeDeleteSelection = useArrangeDeleteSelection()
   const arrangePasteSelection = useArrangePasteSelection()
 
-  const onCut = useCallback(() => {
+  const onCut = () => {
     if (path !== "/arrange") {
       return
     }
     arrangeCopySelection()
     arrangeDeleteSelection()
-  }, [path, arrangeCopySelection, arrangeDeleteSelection])
+  }
 
-  const onCopy = useCallback(() => {
+  const onCopy = () => {
     if (path !== "/arrange") {
       return
     }
     arrangeCopySelection()
-  }, [path, arrangeCopySelection])
+  }
 
-  const onPaste = useCallback(() => {
+  const onPaste = () => {
     if (path !== "/arrange") {
       return
     }
     arrangePasteSelection()
-  }, [path, arrangePasteSelection])
+  }
 
   useGlobalClipboardEvents({
     onCut,

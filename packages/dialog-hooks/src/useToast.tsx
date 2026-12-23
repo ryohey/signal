@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type FC,
-  type ReactNode,
-  useContext,
-  useState,
-} from "react"
+import { createContext, type FC, type ReactNode, use, useState } from "react"
 
 export type ToastSeverity = "warning" | "error" | "info" | "success"
 
@@ -34,7 +28,7 @@ export const ToastProvider: FC<{
     setMessages((arr) => arr.filter((m) => m.key !== key))
 
   return (
-    <ToastContext.Provider
+    <ToastContext
       value={{
         addMessage(message) {
           setMessages((arr) => [...arr, message])
@@ -50,12 +44,12 @@ export const ToastProvider: FC<{
           onExited={() => removeMessage(m.key)}
         />
       ))}
-    </ToastContext.Provider>
+    </ToastContext>
   )
 }
 
 export const useToast = () => {
-  const { addMessage } = useContext(ToastContext)
+  const { addMessage } = use(ToastContext)
 
   const show = (message: string, options: { severity: ToastSeverity }) => {
     addMessage({ message, ...options, key: Date.now() })

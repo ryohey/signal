@@ -1,5 +1,4 @@
-import { partition } from "lodash"
-import groupBy from "lodash/groupBy"
+import { groupBy, partition } from "lodash-es"
 import {
   type AnyEvent,
   type EndOfTrackEvent,

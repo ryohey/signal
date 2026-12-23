@@ -1,4 +1,4 @@
-import { isNumber } from "lodash"
+import { isNumber } from "lodash-es"
 import type { TrackEvent } from "./TrackEvent"
 
 export const validateMidiEvent = (e: TrackEvent) => {

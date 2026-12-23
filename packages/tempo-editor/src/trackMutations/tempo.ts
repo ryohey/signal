@@ -14,11 +14,6 @@ export const addTempoItem =
     return setTempoEventToTempoItem(addedEvent)
   }
 
-export const addTempoItems =
-  (items: readonly Omit<TempoItem, "id">[]) =>
-  (context: TrackEventStore): readonly TempoItem[] =>
-    items.map((item) => addTempoItem(item)(context))
-
 export const updateTempoItem =
   (item: TempoItem) => (context: TrackEventStore) => {
     context.updateEvent(item.id, tempoItemToSetTempoEvent(item))

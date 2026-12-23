@@ -1,15 +1,14 @@
 import type { InterpolationPoint } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
-import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import { useControlEditor } from "../hooks/useControlEditor"
-import { useControlPane } from "../hooks/useControlPane"
+import { useControlSelection } from "../hooks/useControlSelection"
 
 export type CurveDragState = { start: Point; end: Point }
 
@@ -27,78 +26,62 @@ const useUpdateValueEventsWithCurve = (curveType: CurveType) => {
   const controlEditor = useControlEditor()
   const easing = curveEasings[curveType]
 
-  return useCallback(
-    (from: InterpolationPoint, to: InterpolationPoint) => {
-      controlEditor.updateItemsInRangeWithEasing(
-        from,
-        to,
-        quantizeFloor,
-        quantizeUnit,
-        easing,
-      )
-    },
-    [controlEditor, quantizeFloor, quantizeUnit, easing],
-  )
+  return (from: InterpolationPoint, to: InterpolationPoint) => {
+    controlEditor.updateItemsInRangeWithEasing(
+      from,
+      to,
+      quantizeFloor,
+      quantizeUnit,
+      easing,
+    )
+  }
 }
 
 export const useCurveGesture = (curveType: CurveType) => {
-  const { setSelection: setPianoRollSelection, setSelectedNoteIds } =
-    usePianoRoll()
-  const { setSelectedEventIds, setSelection } = useControlPane()
+  const { setSelectedEventIds, setSelection } = useControlSelection()
   const { pushHistory } = useHistory()
   const updateValueEvents = useUpdateValueEventsWithCurve(curveType)
   const [curveDragState, setCurveDragState] = useState<CurveDragState | null>(
     null,
   )
 
-  const gesture: MouseDownHandler<[Point, ControlCoordTransform]> = useCallback(
-    (e, startPoint, transform) => {
-      pushHistory()
+  const gesture: MouseDownHandler<[Point, ControlCoordTransform]> = (
+    e,
+    startPoint,
+    transform,
+  ) => {
+    pushHistory()
 
-      setSelectedEventIds([])
-      setSelection(null)
-      setPianoRollSelection(null)
-      setSelectedNoteIds([])
+    setSelectedEventIds([])
+    setSelection(null)
 
-      const startClientPos = getClientPos(e)
-      setCurveDragState({ start: startPoint, end: startPoint })
+    const startClientPos = getClientPos(e)
+    setCurveDragState({ start: startPoint, end: startPoint })
 
-      observeDrag({
-        onMouseMove(e) {
-          const posPx = getClientPos(e)
-          const deltaPx = Point.sub(posPx, startClientPos)
-          const endPoint = Point.add(startPoint, deltaPx)
-          setCurveDragState({ start: startPoint, end: endPoint })
-        },
-        onMouseUp(e) {
-          const posPx = getClientPos(e)
-          const deltaPx = Point.sub(posPx, startClientPos)
-          const endPoint = Point.add(startPoint, deltaPx)
+    observeDrag({
+      onMouseMove(e) {
+        const posPx = getClientPos(e)
+        const deltaPx = Point.sub(posPx, startClientPos)
+        const endPoint = Point.add(startPoint, deltaPx)
+        setCurveDragState({ start: startPoint, end: endPoint })
+      },
+      onMouseUp(e) {
+        const posPx = getClientPos(e)
+        const deltaPx = Point.sub(posPx, startClientPos)
+        const endPoint = Point.add(startPoint, deltaPx)
 
-          const startPos = transform.fromPosition(startPoint)
-          const endValue = Math.max(
-            0,
-            Math.min(
-              transform.maxValue,
-              transform.fromPosition(endPoint).value,
-            ),
-          )
-          const endTick = transform.getTick(endPoint.x)
+        const startPos = transform.fromPosition(startPoint)
+        const endValue = Math.max(
+          0,
+          Math.min(transform.maxValue, transform.fromPosition(endPoint).value),
+        )
+        const endTick = transform.getTick(endPoint.x)
 
-          updateValueEvents(startPos, { tick: endTick, value: endValue })
-          setCurveDragState(null)
-        },
-      })
-    },
-    [
-      pushHistory,
-      setPianoRollSelection,
-      setSelectedEventIds,
-      setSelection,
-      setSelectedNoteIds,
-      updateValueEvents,
-    ],
-  )
+        updateValueEvents(startPos, { tick: endTick, value: endValue })
+        setCurveDragState(null)
+      },
+    })
+  }
 
   return { gesture, curveDragState }
 }

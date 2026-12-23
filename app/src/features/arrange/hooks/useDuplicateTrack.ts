@@ -1,17 +1,15 @@
 import type { TrackId } from "@signal-app/core"
-import { useCallback } from "react"
 import { useHistory } from "../../../hooks/useHistory"
-import { useSong } from "../../../hooks/useSong"
+import { useSongCallback } from "../../../hooks/useSongCallback"
 
 export const useDuplicateTrack = () => {
   const { pushHistory } = useHistory()
-  const { duplicateTrack } = useSong()
+  const duplicateTrack = useSongCallback((song, trackId: TrackId) => {
+    song.duplicateTrack(trackId)
+  })
 
-  return useCallback(
-    (trackId: TrackId) => {
-      pushHistory()
-      duplicateTrack(trackId)
-    },
-    [duplicateTrack, pushHistory],
-  )
+  return (trackId: TrackId) => {
+    pushHistory()
+    duplicateTrack(trackId)
+  }
 }

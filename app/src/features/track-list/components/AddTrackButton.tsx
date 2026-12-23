@@ -2,7 +2,7 @@ import styled from "@emotion/styled"
 import Add from "mdi-react/AddIcon"
 import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
-import { useTrackList } from "../hooks/useTrackList"
+import { useAddTrack } from "../hooks/useAddTrack"
 
 const Wrapper = styled.div`
   display: flex;
@@ -29,7 +29,7 @@ const Label = styled.div`
 `
 
 export const AddTrackButton: FC = () => {
-  const { addTrack } = useTrackList()
+  const addTrack = useAddTrack()
 
   return (
     <Wrapper onClick={addTrack}>

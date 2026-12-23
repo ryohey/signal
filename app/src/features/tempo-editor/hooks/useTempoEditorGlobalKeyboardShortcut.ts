@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
 import {
@@ -13,27 +12,27 @@ export function useTempoEditorGlobalKeyboardShortcut() {
   const deleteTempoSelection = useDeleteTempoSelection()
   const pasteTempoSelection = usePasteTempoSelection()
 
-  const onCut = useCallback(() => {
+  const onCut = () => {
     if (path !== "/tempo") {
       return
     }
     copyTempoSelection()
     deleteTempoSelection()
-  }, [path, copyTempoSelection, deleteTempoSelection])
+  }
 
-  const onCopy = useCallback(() => {
+  const onCopy = () => {
     if (path !== "/tempo") {
       return
     }
     copyTempoSelection()
-  }, [path, copyTempoSelection])
+  }
 
-  const onPaste = useCallback(() => {
+  const onPaste = () => {
     if (path !== "/tempo") {
       return
     }
     pasteTempoSelection()
-  }, [path, pasteTempoSelection])
+  }
 
   useGlobalClipboardEvents({
     onCut,

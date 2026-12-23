@@ -1,4 +1,3 @@
-import React from "react"
 import { useCreateOrUpdateControlEventsValue } from "../../hooks/control"
 import { GraphAxis } from "./GraphAxis"
 import { LineGraphCanvas } from "./LineGraphCanvas"
@@ -19,6 +18,8 @@ export interface LineGraphProps {
   axisLabelFormatter?: (value: number) => string
 }
 
+const defaultValueFormatter = (v: number) => v.toString()
+
 const LineGraph = ({
   maxValue,
   width,
@@ -27,7 +28,7 @@ const LineGraph = ({
   circleRadius = 4,
   axis,
   axisWidth,
-  axisLabelFormatter = (v) => v.toString(),
+  axisLabelFormatter = defaultValueFormatter,
 }: LineGraphProps) => {
   const createOrUpdateControlEventsValue = useCreateOrUpdateControlEventsValue()
 
@@ -54,4 +55,4 @@ const LineGraph = ({
   )
 }
 
-export default React.memo(LineGraph)
+export default LineGraph

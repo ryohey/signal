@@ -1,4 +1,4 @@
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { Selection } from "../../../../components/GLNodes/Selection"
 import { TempoSelection } from "../../entities/TempoSelection"
 import { useTempoEditor } from "../../hooks/useTempoEditor"
@@ -14,11 +14,8 @@ export const TempoGraphSelection: FC<TempoGraphSelectionProps> = ({
   const { selection } = useTempoEditor()
   const { transform } = useTempoTransform()
 
-  const selectionRect = useMemo(
-    () =>
-      selection != null ? TempoSelection.getBounds(selection, transform) : null,
-    [selection, transform],
-  )
+  const selectionRect =
+    selection != null ? TempoSelection.getBounds(selection, transform) : null
 
   return <Selection rect={selectionRect} zIndex={zIndex} isActive={true} />
 }

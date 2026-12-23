@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { useMoveDraggableGesture } from "./useMoveDraggableGesture"
 
@@ -7,21 +6,18 @@ export const useDragSelectionLeftEdgeGesture = (): MouseDownHandler<
 > => {
   const moveDraggableAction = useMoveDraggableGesture()
 
-  return useCallback(
-    (e, selectedNoteIds) => {
-      moveDraggableAction(
-        e,
-        {
-          type: "selection",
-          position: "left",
-        },
-        selectedNoteIds.map((noteId) => ({
-          type: "note",
-          position: "left",
-          noteId,
-        })),
-      )
-    },
-    [moveDraggableAction],
-  )
+  return (e, selectedNoteIds) => {
+    moveDraggableAction(
+      e,
+      {
+        type: "selection",
+        position: "left",
+      },
+      selectedNoteIds.map((noteId) => ({
+        type: "note",
+        position: "left",
+        noteId,
+      })),
+    )
+  }
 }

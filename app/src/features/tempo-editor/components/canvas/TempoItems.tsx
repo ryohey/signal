@@ -1,6 +1,6 @@
 import { HitArea } from "@ryohey/webgl-react"
 import { Rect } from "@signal-app/geometry"
-import { type FC, useCallback, useMemo } from "react"
+import type { FC } from "react"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { LineGraphItems } from "../../../control-pane/components/LineGraph/LineGraphItems"
 import { transformEvents } from "../../helpers/transformEvents"
@@ -26,41 +26,32 @@ export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
   const dragSelectionGesture = useDragSelectionGesture()
   const changeTempo = useChangeTempo()
 
-  const items = useMemo(
-    () => transformEvents(tempoItems, transform, contentWidth),
-    [tempoItems, transform, contentWidth],
-  )
+  const items = transformEvents(tempoItems, transform, contentWidth)
 
   // draggable hit areas for each tempo changes
-  const controlPoints = useMemo(
-    () =>
-      items.map((p) => ({
-        ...Rect.fromPointWithSize(p.bounds, CIRCLE_RADIUS * 2),
-        id: p.id,
-        original: p,
-      })),
-    [items],
-  )
+  const controlPoints = items.map((p) => ({
+    ...Rect.fromPointWithSize(p.bounds, CIRCLE_RADIUS * 2),
+    id: p.id,
+    original: p,
+  }))
 
-  const handleMouseDownItem = useCallback(
-    (e: MouseEvent, itemId: number) => {
-      if (mouseMode !== "selection") {
-        return
-      }
-      e.stopPropagation()
-      dragSelectionGesture(e, itemId)
-    },
-    [mouseMode, dragSelectionGesture],
-  )
+  const handleMouseDownItem = (e: MouseEvent, itemId: number) => {
+    if (mouseMode !== "selection") {
+      return
+    }
+    e.stopPropagation()
+    dragSelectionGesture(e, itemId)
+  }
 
-  const handleWheelItem = useCallback(
-    (e: WheelEvent, item: TempoGraphItem) => {
-      const event = items.filter((ev) => ev.id === item.id)[0]
-      const movement = e.deltaY > 0 ? -1 : 1
-      changeTempo(event.id, Math.max(1, Math.floor(event.bpm + movement)))
-    },
-    [items, changeTempo],
-  )
+  const handleWheelItem = (e: WheelEvent, item: TempoGraphItem) => {
+    // Shift + wheel scrolls the graph horizontally
+    if (e.shiftKey) {
+      return
+    }
+    const event = items.filter((ev) => ev.id === item.id)[0]
+    const movement = e.deltaY > 0 ? -1 : 1
+    changeTempo(event.id, Math.max(1, Math.floor(event.bpm + movement)))
+  }
 
   return (
     <>
@@ -94,20 +85,14 @@ const TempoItemWheelArea: FC<{
   zIndex: number
   onWheel: (e: WheelEvent, item: TempoGraphItem) => void
 }> = ({ bounds, item, zIndex, onWheel }) => {
-  const handleWheel = useCallback(
-    (e: WheelEvent) => {
-      onWheel(e, item)
-    },
-    [onWheel, item],
-  )
-  const hitBounds = useMemo(
-    () => ({
-      x: bounds.x,
-      y: 0,
-      width: bounds.width,
-      height: Number.MAX_SAFE_INTEGER, // full height
-    }),
-    [bounds.x, bounds.width],
-  )
+  const handleWheel = (e: WheelEvent) => {
+    onWheel(e, item)
+  }
+  const hitBounds = {
+    x: bounds.x,
+    y: 0,
+    width: bounds.width,
+    height: Number.MAX_SAFE_INTEGER, // full height
+  }
   return <HitArea bounds={hitBounds} zIndex={zIndex} onWheel={handleWheel} />
 }

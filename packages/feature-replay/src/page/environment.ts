@@ -62,8 +62,8 @@ export const installEnvironment = () => {
     null
   const errors: string[] = []
 
-  addEventListener("error", (e) => errors.push(String(e.message)))
-  addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)))
+  window.addEventListener("error", (e) => errors.push(String(e.message)))
+  window.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)))
   window.alert = (message) => {
     if (isRefusing) {
       isRefusing = false
@@ -137,7 +137,7 @@ export const installEnvironment = () => {
   })
 
   // file dialogs that belong to a field of the page
-  addEventListener("click", (e) => {
+  window.addEventListener("click", (e) => {
     const field = e.target
     if (!(field instanceof HTMLInputElement) || field.type !== "file") {
       return
@@ -254,7 +254,7 @@ export const installEnvironment = () => {
       // the desktop app asks by itself
       isWindowOpen =
         event.defaultPrevented ||
-        (event.returnValue !== "" && !confirm("Leave site?"))
+        (event.returnValue !== "" && !window.confirm("Leave site?"))
     },
     isNextFileDialogCancelled,
     takeFileToOpen: () => (isNextFileDialogCancelled() ? null : fileToOpen),

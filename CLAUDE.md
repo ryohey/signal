@@ -61,6 +61,7 @@ Signal is a web-based music sequencer built with React and TypeScript, with cros
 
 - Core keeps its internal state implementation private
 - App synchronization is done via `useSyncExternalStore`-compatible subscriptions
+- In components, read core values with `useSongSelector`/`useTrackSelector` and mutate in handlers with `useSongCallback`/`useTrackCallback` (see `ARCHITECTURE.md` §5.5)
 
 Representative core modules:
 
@@ -119,7 +120,7 @@ Note: The static website project has been moved to a separate repository and is 
 
 **Audio Pipeline:**
 
-- Web Audio API context management in `RootStore`
+- App-wide services (Web Audio context, player, MIDI I/O) are module singletons in `app/src/services/services.ts`, started by `initServices`
 - SoundFont-based synthesis via `SoundFontSynth`
 - Real-time MIDI input/output through `MIDIInput`/`MIDIDeviceOutput`
 - Audio rendering for export via `renderAudio`

@@ -60,7 +60,7 @@ export const installDesktop = () => {
   const methods: Record<string, (...args: never[]) => unknown> = {
     ready: () => {},
     showMessageBox: async ({ message }: { message: string }) =>
-      confirm(message) ? 0 : 1,
+      window.confirm(message) ? 0 : 1,
     showOpenDialog: async () => {
       const file = environment.takeFileToOpen()
       if (file === null) {
