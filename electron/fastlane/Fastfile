@@ -1,0 +1,35 @@
+default_platform(:mac)
+
+platform :mac do
+  desc "Upload the pkg to App Store Connect, and submit it when STORE_AUTO_SUBMIT is true"
+  lane :release do
+    submit = ENV["STORE_AUTO_SUBMIT"] == "true"
+    encryption = ENV["APPLE_USES_NON_EXEMPT_ENCRYPTION"]
+    if submit && !["true", "false"].include?(encryption)
+      UI.user_error!("Set APPLE_USES_NON_EXEMPT_ENCRYPTION to true or false")
+    end
+
+    packages = Dir[File.expand_path("../out/make/*.pkg", __dir__)]
+    UI.user_error!("Expected one pkg, found #{packages.length}") unless packages.length == 1
+
+    app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+      key_content: ENV.fetch("APP_STORE_CONNECT_KEY_P8")
+    )
+
+    upload_to_app_store(
+      app_identifier: "jp.codingcafe.signal",
+      platform: "osx",
+      pkg: packages.first,
+      app_version: ENV.fetch("VERSION"),
+      release_notes: { "default" => File.read(File.expand_path("release_notes.txt", __dir__)) },
+      skip_screenshots: true,
+      force: true,
+      run_precheck_before_submit: false,
+      submit_for_review: submit,
+      automatic_release: submit,
+      submission_information: submit ? { export_compliance_uses_encryption: encryption == "true" } : nil
+    )
+  end
+end

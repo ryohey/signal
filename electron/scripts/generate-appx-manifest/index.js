@@ -1,7 +1,7 @@
 import dotenv from "dotenv" // Import dotenv to handle environment variables
 import { readFile, writeFile } from "fs/promises" // Use fs/promises for asynchronous file operations
 import { Builder, parseStringPromise } from "xml2js" // ES module format for xml2js
-import packageJson from "../../package.json" assert { type: "json" } // Import version from package.json
+import packageJson from "../../package.json" with { type: "json" } // Import version from package.json
 
 dotenv.config({ path: "../../.env" }) // Load environment variables from .env file
 
@@ -19,6 +19,17 @@ try {
   const packageIdentityName = process.env.WINDOWS_PACKAGE_IDENTITY_NAME
   const packageDisplayName = process.env.WINDOWS_PACKAGE_DISPLAY_NAME
   const packageDescription = process.env.WINDOWS_PACKAGE_DESCRIPTION
+
+  const missing = [
+    "WINDOWS_PUBLISHER",
+    "WINDOWS_PUBLISHER_DISPLAY_NAME",
+    "WINDOWS_PACKAGE_IDENTITY_NAME",
+    "WINDOWS_PACKAGE_DISPLAY_NAME",
+    "WINDOWS_PACKAGE_DESCRIPTION",
+  ].filter((name) => !process.env[name])
+  if (missing.length > 0) {
+    throw new Error(`Missing environment variables: ${missing.join(", ")}`)
+  }
 
   // Read the appxmanifest.xml file asynchronously
   const data = await readFile(appxManifestPath, "utf8")
@@ -60,4 +71,5 @@ try {
   )
 } catch (err) {
   console.error("Error updating appxmanifest.xml:", err)
+  process.exitCode = 1
 }

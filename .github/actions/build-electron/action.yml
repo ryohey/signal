@@ -1,0 +1,24 @@
+name: Build Electron sources
+description: Install dependencies and build the web UI and the Electron main process
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    - run: pnpm exec turbo run build --filter="./packages/*"
+      shell: bash
+    # Always rebuild the UI here. Running only the electron scripts would
+    # package whatever happens to be in electron/dist_renderer.
+    - run: pnpm run build:electron
+      shell: bash
+    - run: npm ci
+      shell: bash
+      working-directory: electron
+    - run: npm run build
+      shell: bash
+      working-directory: electron

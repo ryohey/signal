@@ -77,6 +77,10 @@ By setting these constraints, signal aims to offer a streamlined and distraction
    ```
 2. The application should now be accessible on [http://localhost:3000](http://localhost:3000).
 
+## Store Releases
+
+See [electron/RELEASE.md](electron/RELEASE.md) for how the Microsoft Store and Mac App Store versions are released.
+
 ## Contribution
 
 As the creator of signal, I, [@ryohey](https://github.com/ryohey), welcome any form of contribution to this music sequencer application. Your support, whether it's through code improvements, bug fixes, or feedback, is invaluable in enhancing and evolving signal.
