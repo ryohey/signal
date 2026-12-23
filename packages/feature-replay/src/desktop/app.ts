@@ -329,7 +329,7 @@ export const startDesktopApp = async ({
     waitForEnd: () => waitUntil("the app to end", () => hasEnded),
     kill: async () => {
       if (!hasEnded) {
-        if (process.platform === "win32" && !process.env["OLD_KILL"]) {
+        if (process.platform === "win32") {
           // Ending only the app leaves its helpers running there. They pile
           // up until the machine is too busy to go on.
           execFileSync("taskkill", ["/PID", `${pid}`, "/T", "/F"])

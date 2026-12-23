@@ -27,8 +27,8 @@ fail() {
 
 folder="$(mktemp -d "$HOME/Documents/signal.XXXXXX")"
 trap 'rm -rf "$folder"' EXIT
-# an empty song: one track that only ends
-printf 'MThd\0\0\0\006\0\001\0\001\001\340MTrk\0\0\0\004\0\377/\0' > "$folder/song.mid"
+# a song with one note
+printf 'MThd\0\0\0\006\0\001\0\001\001\340MTrk\0\0\0\014\0\220\074\144\140\200\074\0\0\377/\0' > "$folder/song.mid"
 touch -t 202001010000 "$folder/song.mid"
 
 ask() {
