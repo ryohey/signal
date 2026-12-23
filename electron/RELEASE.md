@@ -35,7 +35,7 @@ Create an environment named `store-release` in Settings > Environments. Under "D
 | Name | Value |
 | --- | --- |
 | `PARTNER_CENTER_TENANT_ID`, `PARTNER_CENTER_CLIENT_ID`, `PARTNER_CENTER_CLIENT_SECRET` | A Microsoft Entra application that has the Manager role in Partner Center |
-| `PARTNER_CENTER_SELLER_ID` | The seller ID in the Partner Center account settings |
+| `PARTNER_CENTER_SELLER_ID` | The seller ID in Partner Center, under Account settings > Legal info > Developer |
 | `APPLE_CERTIFICATES_P12_BASE64` | The distribution and installer certificates with their private keys, exported from Keychain Access as one `.p12` and encoded with `base64 -i` |
 | `APPLE_CERTIFICATES_PASSWORD` | The password of that `.p12` |
 | `APPLE_PROVISIONING_PROFILE_BASE64` | The Mac App Store provisioning profile, encoded with `base64 -i` |
