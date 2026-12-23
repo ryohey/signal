@@ -33,6 +33,7 @@ In the desktop app the File menu of the menu bar starts a new song, opens and sa
 - [observed] Open, Save, and Save As read and write the files of the computer, also with spaces and Japanese characters in the name. The title of the window shows the file, and a star while there are unsaved changes. `real-files`
 - [observed] Needs a decision: after a click in the app, the key of Save does not do the same as Save in the menu bar. It asks where to save a new file, with the dialog of the web version, even when the song was opened from a file. That file is not written. `save-key`
 - [observed] Needs a decision: when a file cannot be opened, the warning shows an internal message in English, "Error invoking remote method 'showOpenDialog'". `missing-file`
+- [observed] Needs a decision: Save in the menu bar does not remove the copy that the app keeps of unsaved work. The next start offers to restore it, although everything was saved. `restore-after-saving`
 
 ## Pitfalls
 
