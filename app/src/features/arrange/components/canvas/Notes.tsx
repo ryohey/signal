@@ -6,14 +6,20 @@ import { colorToVec4 } from "../../../../gl/color"
 import { useArrangeNotes } from "../../hooks/useArrangeNotes"
 
 export const Notes: FC<{ zIndex: number }> = ({ zIndex }) => {
-  const notes = useArrangeNotes()
+  const tracks = useArrangeNotes()
   const theme = useTheme()
+  const defaultColor = colorToVec4(Color(theme.themeColor))
 
   return (
-    <Rectangles
-      rects={notes}
-      color={colorToVec4(Color(theme.themeColor))}
-      zIndex={zIndex}
-    />
+    <>
+      {tracks.map(({ trackId, color, rects }) => (
+        <Rectangles
+          key={trackId}
+          rects={rects}
+          color={color ?? defaultColor}
+          zIndex={zIndex}
+        />
+      ))}
+    </>
   )
 }
