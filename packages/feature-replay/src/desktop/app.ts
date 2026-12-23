@@ -3,7 +3,7 @@ import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 import { _electron, type ElectronApplication, type Page } from "playwright"
 import { pressKeys } from "./keyboard.ts"
-import { isRunning, waitUntil } from "./script.ts"
+import { waitUntil } from "./script.ts"
 
 // Starts the packaged desktop app and operates it from outside. The main
 // process, the menu bar, the keys, and the files are real. Only the dialogs of
@@ -142,6 +142,13 @@ export const startDesktopApp = async ({
   })
   // on Windows the app is the child of a shell, so ask the app itself
   const pid = await electron.evaluate(() => process.pid)
+  // The number of a process that has ended can belong to another one soon,
+  // above all on Windows. So never ask the system about it, or end it by it,
+  // after this.
+  let hasEnded = false
+  electron.on("close", () => {
+    hasEnded = true
+  })
   await installStandIns(electron)
   const page = await electron.firstWindow()
   page.setDefaultTimeout(10_000)
@@ -296,11 +303,13 @@ export const startDesktopApp = async ({
       electron.evaluate(({ app }: Electron) => {
         setTimeout(() => app.quit(), 0)
       }),
+    isRunning: () => !hasEnded,
+    waitForEnd: () => waitUntil("the app to end", () => hasEnded),
     kill: async () => {
-      if (isRunning(pid)) {
+      if (!hasEnded) {
         process.kill(pid, "SIGKILL")
       }
-      await waitUntil("the app to end", () => !isRunning(pid))
+      await waitUntil("the app to end", () => hasEnded)
       // the processes of the pages let go of the settings a little later
       await sleep(1000)
     },

@@ -1,10 +1,6 @@
 import assert from "node:assert/strict"
 import { setTimeout as sleep } from "node:timers/promises"
-import {
-  defineDesktopScript,
-  isRunning,
-  waitUntil,
-} from "@signal-app/feature-replay"
+import { defineDesktopScript } from "@signal-app/feature-replay"
 
 export default defineDesktopScript({
   run: async ({ platform, start }) => {
@@ -20,9 +16,9 @@ export default defineDesktopScript({
       // only the window is gone
       await app.waitForNoWindow()
       await sleep(2000)
-      assert(isRunning(app.pid))
+      assert(app.isRunning())
       await app.quit()
     }
-    await waitUntil("the app to end", () => !isRunning(app.pid))
+    await app.waitForEnd()
   },
 })

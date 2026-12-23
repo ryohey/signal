@@ -1,9 +1,5 @@
 import assert from "node:assert/strict"
-import {
-  defineDesktopScript,
-  isRunning,
-  waitUntil,
-} from "@signal-app/feature-replay"
+import { defineDesktopScript } from "@signal-app/feature-replay"
 
 export default defineDesktopScript({
   run: async ({ platform, start }) => {
@@ -18,9 +14,9 @@ export default defineDesktopScript({
     await app.closeWindow()
     if (platform === "mac") {
       await app.waitForNoWindow()
-      assert(isRunning(app.pid))
+      assert(app.isRunning())
     } else {
-      await waitUntil("the app to end", () => !isRunning(app.pid))
+      await app.waitForEnd()
     }
   },
 })
