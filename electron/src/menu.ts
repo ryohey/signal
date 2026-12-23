@@ -2,6 +2,8 @@ import { app, type MenuItemConstructorOptions } from "electron"
 
 const isMac = process.platform === "darwin"
 
+type ClickHandler = NonNullable<MenuItemConstructorOptions["click"]>
+
 export interface MenuTemplateProps {
   isLoggedIn: boolean
   onClickNew: () => void
@@ -12,20 +14,20 @@ export interface MenuTemplateProps {
   onClickImport: () => void
   onClickExportWav: () => void
   onClickExportMp3: () => void
-  onClickUndo: () => void
-  onClickRedo: () => void
-  onClickCut: () => void
-  onClickCopy: () => void
-  onClickPaste: () => void
-  onClickDuplicate: () => void
-  onClickDelete: () => void
-  onClickSelectAll: () => void
-  onClickSelectNextNote: () => void
-  onClickSelectPreviousNote: () => void
+  onClickUndo: ClickHandler
+  onClickRedo: ClickHandler
+  onClickCut: ClickHandler
+  onClickCopy: ClickHandler
+  onClickPaste: ClickHandler
+  onClickDuplicate: ClickHandler
+  onClickDelete: ClickHandler
+  onClickSelectAll: ClickHandler
+  onClickSelectNextNote: ClickHandler
+  onClickSelectPreviousNote: ClickHandler
   onClickTransposeUpOctave: () => void
   onClickTransposeDownOctave: () => void
-  onClickTranspose: () => void
-  onClickQuantize: () => void
+  onClickTranspose: ClickHandler
+  onClickQuantize: ClickHandler
   onClickVelocity: () => void
   onClickSetting: () => void
   onClickHelp: () => void
@@ -155,8 +157,13 @@ export const menuTemplate = ({
   {
     label: "View",
     submenu: [
-      { role: "reload" },
-      { role: "forceReload" },
+      // for development. It would drop the song.
+      ...((app.isPackaged
+        ? []
+        : [
+            { role: "reload" },
+            { role: "forceReload" },
+          ]) as MenuItemConstructorOptions[]),
       { role: "toggleDevTools" },
       { type: "separator" },
       { role: "resetZoom" },

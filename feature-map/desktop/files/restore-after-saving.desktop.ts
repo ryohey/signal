@@ -1,3 +1,4 @@
+import assert from "node:assert/strict"
 import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 import { defineDesktopScript } from "@signal-app/feature-replay"
@@ -16,8 +17,11 @@ export default defineDesktopScript({
     await sleep(2000)
     await app.kill()
 
-    // offered although everything was saved
     const again = await start()
-    await again.page.getByText("Restore Auto Saved Song").waitFor()
+    await sleep(2000)
+    assert.equal(
+      await again.page.getByText("Restore Auto Saved Song").count(),
+      0,
+    )
   },
 })

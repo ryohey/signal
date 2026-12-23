@@ -31,13 +31,13 @@ In the desktop app the File menu of the menu bar starts a new song, opens and sa
 - [observed] Export writes song.wav or song.mp3 of the whole song, and shows "Exporting audio..." meanwhile. `export`
 - [observed] Exporting does not save the song: closing the window still asks. `export`
 - [observed] Open, Save, and Save As read and write the files of the computer, also with spaces and Japanese characters in the name. The title of the window shows the file, and a star while there are unsaved changes. `real-files`
-- [observed] Needs a decision: after a click in the app, the key of Save does not do the same as Save in the menu bar. It asks where to save a new file, with the dialog of the web version, even when the song was opened from a file. That file is not written. `save-key`
+- [observed] The keys of Open, Save, and Save As do the same as the items, also after a click in the app. `save-key`
 - [observed] Needs a decision: when a file cannot be opened, the warning shows an internal message in English, "Error invoking remote method 'showOpenDialog'". `missing-file`
-- [observed] Needs a decision: Save in the menu bar does not remove the copy that the app keeps of unsaved work. The next start offers to restore it, although everything was saved. `restore-after-saving`
+- [observed] After saving, the next start does not offer to restore the song. `restore-after-saving`
 
 ## Pitfalls
 
 - In replays a file written for the first time is always called untitled.mid.
 - A check of the song saves it in the desktop app, so changes made before it no longer count as unsaved.
 - Cancel in the warnings is chosen with an answer step before the operation.
-- Before anything in the app is clicked, the key of Save reaches the menu bar and works like the item.
+- Before anything in the app is clicked, these keys reach the menu bar. After a click the page takes them first, so try both.

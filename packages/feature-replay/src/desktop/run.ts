@@ -1,15 +1,17 @@
-import { execFileSync } from "node:child_process"
+import { execFile, execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 import { pathToFileURL } from "node:url"
+import { promisify } from "node:util"
 import { listDesktopScripts, loadSong } from "../featureMap.ts"
 import { midiToSongState, songFileToMidi } from "../song.ts"
 import {
   type DesktopApp,
   makeFolder,
   packagedApp,
+  startArguments,
   startDesktopApp,
 } from "./app.ts"
 import type { DesktopContext, DesktopScript, Platform } from "./script.ts"
@@ -31,6 +33,7 @@ const runScript = async (
     path.join(fs.realpathSync.native(os.tmpdir()), "signal-desktop-"),
   )
   const folder = makeFolder(parent)
+  const userData = path.join(parent, "settings")
   const started: DesktopApp[] = []
   const context: DesktopContext = {
     platform,
@@ -48,11 +51,22 @@ const runScript = async (
       const app = await startDesktopApp({
         electronDir,
         folder,
-        userData: path.join(parent, "settings"),
+        userData,
         ...options,
       })
       started.push(app)
       return app
+    },
+    startAgain: async (file) => {
+      await promisify(execFile)(
+        packagedApp(electronDir).executable,
+        [
+          // Playwright starts the first one like this too
+          ...(platform === "linux" ? ["--no-sandbox"] : []),
+          ...startArguments(userData, file),
+        ],
+        { timeout: 30_000 },
+      )
     },
     openFromSystem: (file) => {
       const { bundle } = packagedApp(electronDir)

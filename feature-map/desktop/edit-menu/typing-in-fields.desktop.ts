@@ -14,18 +14,22 @@ export default defineDesktopScript({
     const name = app.page.locator('[role="dialog"] input').first()
     await name.fill("")
     await name.focus()
-    await app.press("X")
-    assert.equal(await name.inputValue(), "x")
+    await app.press("T", "Q")
+    assert.equal(await name.inputValue(), "tq")
+    assert.equal(
+      await app.page.getByText("Transpose", { exact: true }).count(),
+      0,
+    )
+
+    // the text, not the notes behind the dialog
+    await app.press("Mod+A", "Mod+X")
+    assert.equal(await name.inputValue(), "")
+    await app.press("Mod+V", "Mod+V")
+    assert.equal(await name.inputValue(), "tqtq")
+    await app.press("Mod+Z")
+    assert.equal(await name.inputValue(), "tq")
+    await app.press("Mod+A", "Delete")
+    assert.equal(await name.inputValue(), "")
     assert.deepEqual(await app.titles(), ["song.mid - signal"])
-
-    // quantizes the notes behind the dialog
-    await app.press("Q")
-    assert.equal(await name.inputValue(), "xq")
-    await app.waitForTitle("song.mid * - signal")
-
-    // opens another dialog on top
-    await app.press("T")
-    assert.equal(await name.inputValue(), "xqt")
-    await app.page.getByText("Transpose", { exact: true }).waitFor()
   },
 })

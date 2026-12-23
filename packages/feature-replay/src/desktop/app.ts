@@ -141,6 +141,12 @@ const read = async <T>(ask: () => Promise<T>): Promise<T> => {
   }
 }
 
+// never the songs and settings of whoever runs this
+export const startArguments = (userData: string, file?: string) => [
+  `--user-data-dir=${userData}`,
+  ...(file === undefined ? [] : [file]),
+]
+
 export type DesktopApp = Awaited<ReturnType<typeof startDesktopApp>>
 
 export const startDesktopApp = async ({
@@ -148,21 +154,15 @@ export const startDesktopApp = async ({
   folder,
   userData,
   file,
-  waitUntilLoaded = true,
 }: {
   electronDir: string
   folder: string
   userData: string
   file?: string
-  waitUntilLoaded?: boolean
 }) => {
   const electron = await _electron.launch({
     executablePath: packagedApp(electronDir).executable,
-    // never the songs and settings of whoever runs this
-    args: [
-      `--user-data-dir=${userData}`,
-      ...(file === undefined ? [] : [file]),
-    ],
+    args: startArguments(userData, file),
   })
   // on Windows the app is the child of a shell, so ask the app itself
   const pid = await electron.evaluate(() => process.pid)
@@ -186,9 +186,7 @@ export const startDesktopApp = async ({
       })
     }
   })
-  if (waitUntilLoaded) {
-    await waitUntilReady(page)
-  }
+  await waitUntilReady(page)
 
   const windows = () =>
     read(() =>
@@ -206,7 +204,6 @@ export const startDesktopApp = async ({
   return {
     page,
     pid,
-    waitUntilReady: () => waitUntilReady(page),
     warnings,
     // of every window. Shows the file, and a star while it is not saved
     titles,
@@ -278,7 +275,7 @@ export const startDesktopApp = async ({
           throw new Error(`no item ${labels.join(" > ")} in the menu bar`)
         }
         const window = BrowserWindow.getAllWindows()[0]
-        item.click(undefined, window, window?.webContents)
+        item.click({}, window, window?.webContents)
       }, labels),
     press: async (...keys: string[]) => {
       await electron.evaluate(({ app, BrowserWindow }: Electron) => {

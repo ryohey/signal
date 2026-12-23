@@ -1,4 +1,4 @@
-import type { BrowserWindow } from "electron"
+import type { WebContents } from "electron"
 import type { FirebaseCredential } from "./FirebaseCredential"
 
 export type IpcEvent =
@@ -37,12 +37,15 @@ export type ParamsForEvent<T extends IpcEvent["name"]> =
   Extract<IpcEvent, { name: T }> extends { params: infer P } ? P : undefined
 
 export class Ipc {
-  mainWindow: BrowserWindow | null = null
+  webContents: WebContents | null = null
 
-  send<T extends IpcEvent["name"]>(name: T, params?: ParamsForEvent<T>): void {
-    if (this.mainWindow === null) {
-      throw new Error("mainWindow is not set")
-    }
-    this.mainWindow.webContents.send(name, params)
+  // byKey tells that a key of the menu bar was pressed, which may have been
+  // meant for a text field
+  send<T extends IpcEvent["name"]>(
+    name: T,
+    params?: ParamsForEvent<T>,
+    byKey = false,
+  ): void {
+    this.webContents?.send(name, params, byKey)
   }
 }

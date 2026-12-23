@@ -28,33 +28,31 @@ export const songFileSchema = z.strictObject({
   timeSignatures: z
     .array(timeSignatureSchema)
     .default([{ tick: 0, numerator: 4, denominator: 4 }]),
-  tracks: z
-    .array(
-      z.strictObject({
-        name: z.string().min(1),
-        channel: z.int().min(0).max(15),
-        program: z.int().min(0).max(127).default(0),
-        notes: z.array(noteSchema),
-        controls: z
-          .array(
-            z.strictObject({
-              tick: z.int().min(0),
-              controller: z.int().min(0).max(127),
-              value: z.int().min(0).max(127),
-            }),
-          )
-          .default([]),
-        pitchBends: z
-          .array(
-            z.strictObject({
-              tick: z.int().min(0),
-              value: z.int().min(0).max(16383),
-            }),
-          )
-          .default([]),
-      }),
-    )
-    .min(1),
+  tracks: z.array(
+    z.strictObject({
+      name: z.string().min(1),
+      channel: z.int().min(0).max(15),
+      program: z.int().min(0).max(127).default(0),
+      notes: z.array(noteSchema),
+      controls: z
+        .array(
+          z.strictObject({
+            tick: z.int().min(0),
+            controller: z.int().min(0).max(127),
+            value: z.int().min(0).max(127),
+          }),
+        )
+        .default([]),
+      pitchBends: z
+        .array(
+          z.strictObject({
+            tick: z.int().min(0),
+            value: z.int().min(0).max(16383),
+          }),
+        )
+        .default([]),
+    }),
+  ),
 })
 
 export type SongFile = z.infer<typeof songFileSchema>

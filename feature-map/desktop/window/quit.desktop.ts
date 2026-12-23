@@ -1,9 +1,8 @@
 import assert from "node:assert/strict"
-import { setTimeout as sleep } from "node:timers/promises"
 import { defineDesktopScript } from "@signal-app/feature-replay"
 
 export default defineDesktopScript({
-  run: async ({ platform, start }) => {
+  run: async ({ start }) => {
     const app = await start()
     await app.drawNote()
     await app.answerNext("Cancel", "Close")
@@ -12,13 +11,6 @@ export default defineDesktopScript({
     assert.deepEqual(await app.titles(), ["New song * - signal"])
 
     await app.quit()
-    if (platform === "mac") {
-      // only the window is gone
-      await app.waitForNoWindow()
-      await sleep(2000)
-      assert(app.isRunning())
-      await app.quit()
-    }
     await app.waitForEnd()
   },
 })

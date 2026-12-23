@@ -38,6 +38,8 @@ export default defineDesktopScript({
       "Quantize",
       "Velocity",
     ])
+    // only for development
+    assert(!itemsOf("View").some((item) => /reload/i.test(item)))
     assert.equal(itemsOf("signal").includes("Settings"), mac)
 
     await app.choose("Help", "Support")

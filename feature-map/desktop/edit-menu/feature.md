@@ -40,7 +40,7 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 - [observed] Needs a decision: on the tempo screen, Delete, Duplicate, and Select All do nothing to the tempo points. `tempo-screen`
 - [observed] The menu bar has the same items on macOS and Windows, except that macOS also has Settings in the menu of the app and Close Window instead of Exit. Support opens the support page in the browser. `menu-bar`
 - [observed] The keys of Undo, Redo, Select All, Copy, Paste, Duplicate, Delete, and Transpose do the same as the items. `keys`
-- [observed] Needs a decision: typing q or t into a field, such as the name of a track, also chooses Quantize or Transpose. Q changes the selected notes behind the dialog without a sign, and T opens another dialog on top. `typing-in-fields`
+- [observed] In a field, such as the name of a track, letters and the keys of Undo, Cut, Copy, Paste, Delete, and Select All work on the text, and never on the notes behind the dialog. `typing-in-fields`
 
 ## Pitfalls
 

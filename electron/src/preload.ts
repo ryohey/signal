@@ -5,13 +5,24 @@ import type { IpcMainAPI } from "./ipcMain"
 
 type Tail<T extends unknown[]> = T extends [unknown, ...infer Rest] ? Rest : []
 
+const isTextField = (element: Element | null) =>
+  element?.matches(
+    "textarea, [contenteditable], input:not([type=range], [type=checkbox], [type=radio], [type=button])",
+  )
+
 const register =
   <T extends IpcEvent["name"]>(name: T) =>
   (callback: (params: ParamsForEvent<T>) => void) => {
     const listener = (
       _event: Electron.IpcRendererEvent,
       value: ParamsForEvent<T>,
+      byKey: boolean,
     ) => {
+      if (byKey && isTextField(document.activeElement)) {
+        // the key belongs to the field, not to the notes behind it
+        ipcRenderer.invoke("editTextField", name)
+        return
+      }
       callback(value)
     }
     ipcRenderer.on(name, listener)

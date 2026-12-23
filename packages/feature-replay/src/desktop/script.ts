@@ -15,10 +15,9 @@ export type DesktopContext = {
   /** how many notes each track of a file has */
   countNotes: (file: string) => number[]
   /** starts the app. It keeps its settings when it is started again */
-  start: (options?: {
-    file?: string
-    waitUntilLoaded?: boolean
-  }) => Promise<DesktopApp>
+  start: (options?: { file?: string }) => Promise<DesktopApp>
+  /** starts the app while it is running, and waits until this second one ends */
+  startAgain: (file?: string) => Promise<void>
   /** opens a file the way the operating system does while the app is running */
   openFromSystem: (file: string) => void
 }

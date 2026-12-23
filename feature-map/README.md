@@ -107,7 +107,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`desktop/cloud`](desktop/cloud/feature.md) | Sign in and use cloud files in the desktop app | Menu bar of the desktop app |
 | [`desktop/soundfont-folders`](desktop/soundfont-folders/feature.md) | Use the SoundFonts of a folder | Settings dialog of the desktop app |
 | [`desktop/open-from-computer`](desktop/open-from-computer/feature.md) | Open the desktop app with a MIDI file | Finder, Explorer |
-| [`desktop/window`](desktop/window/feature.md) | Close, quit and reload the desktop app | Window of the desktop app |
+| [`desktop/window`](desktop/window/feature.md) | Close and quit the desktop app | Window of the desktop app |
 | [`app/switch-screen`](app/switch-screen/feature.md) | Switch between the screens | Every screen |
 | [`app/open-help`](app/open-help/feature.md) | Look up the keyboard shortcuts | Every screen |
 
