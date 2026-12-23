@@ -174,16 +174,16 @@ export const startDesktopApp = async ({
     warnings,
     // of every window. Shows the file, and a star while it is not saved
     titles,
-    waitForTitle: (title: string) =>
-      waitUntil(`the title "${title}"`, async () =>
-        (await titles()).includes(title),
-      ),
-    windows,
-    waitForNoWindow: () =>
-      waitUntil(
-        "the window to close",
-        async () => (await windows()).length === 0,
-      ),
+    waitForTitle: async (title: string) => {
+      try {
+        await waitUntil(`the title "${title}"`, async () =>
+          (await titles()).includes(title),
+        )
+      } catch (e) {
+        const now = JSON.stringify({ titles: await titles(), warnings })
+        throw new Error(`${(e as Error).message}. There is ${now}`)
+      }
+    },
     standIns: () => electron.evaluate(() => globalThis.__standIns),
     openNext: (file: string) =>
       electron.evaluate((_, file) => {

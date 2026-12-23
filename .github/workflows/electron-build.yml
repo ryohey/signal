@@ -65,6 +65,8 @@ jobs:
       - uses: ./.github/actions/build-electron
       - run: ./electron/scripts/make-windows-store.ps1
         shell: pwsh
+      - run: ./electron/scripts/check-windows-store-app.ps1
+        shell: pwsh
 
   mac:
     runs-on: macos-latest
@@ -84,6 +86,8 @@ jobs:
           app=out/signal-mas-universal/signal.app
           lipo -archs "$app/Contents/MacOS/signal"
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist")" = jp.codingcafe.signal
+      - run: ./electron/scripts/check-mac-store-app.sh "$PWD/electron/out/signal-mas-universal/signal.app"
+        timeout-minutes: 5
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"

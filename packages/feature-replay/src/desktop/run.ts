@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { setTimeout as sleep } from "node:timers/promises"
 import { pathToFileURL } from "node:url"
 import { listDesktopScripts, loadSong } from "../featureMap.ts"
 import { midiToSongState, songFileToMidi } from "../song.ts"
@@ -18,6 +19,8 @@ const PLATFORMS: Partial<Record<NodeJS.Platform, Platform>> = {
   win32: "windows",
 }
 const platform = PLATFORMS[process.platform] ?? "linux"
+
+const TIMEOUT = 120_000
 
 const runScript = async (
   mapDir: string,
@@ -60,7 +63,12 @@ const runScript = async (
     },
   }
   try {
-    await script.run(context)
+    await Promise.race([
+      script.run(context),
+      sleep(TIMEOUT, undefined, { ref: false }).then(() => {
+        throw new Error(`not finished after ${TIMEOUT / 1000} seconds`)
+      }),
+    ])
   } finally {
     for (const app of started) {
       await app.kill()

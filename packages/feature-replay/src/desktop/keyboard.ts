@@ -76,13 +76,18 @@ const LINUX_MODIFIERS: Record<string, string> = {
   Alt: "alt",
 }
 
+// a dialog of the system in front could keep them waiting forever
+const press = (command: string, args: string[]) => {
+  execFileSync(command, args, { timeout: 20_000 })
+}
+
 export const pressKeys = (pid: number, keys: string) => {
   const { key, modifiers } = parse(keys)
   switch (process.platform) {
     case "darwin": {
       const using = modifiers.map((m) => MAC_MODIFIERS[m]).join(", ")
       const code = MAC_KEY_CODES[key]
-      execFileSync("osascript", [
+      press("osascript", [
         "-e",
         `tell application "System Events" to ${
           code === undefined
@@ -93,14 +98,14 @@ export const pressKeys = (pid: number, keys: string) => {
       return
     }
     case "win32":
-      execFileSync("powershell", [
+      press("powershell", [
         "-NoProfile",
         "-Command",
         windowsScript(pid, key, modifiers),
       ])
       return
     default:
-      execFileSync("xdotool", [
+      press("xdotool", [
         "key",
         [
           ...modifiers.map((m) => LINUX_MODIFIERS[m]),

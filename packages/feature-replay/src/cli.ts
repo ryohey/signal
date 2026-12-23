@@ -688,9 +688,9 @@ const commands: Record<string, () => void | Promise<void>> = {
   status: writeStatus,
   desktop: async () => {
     const electronDir = path.join(root, "electron")
-    if ((await runDesktopScripts(mapDir, electronDir, args)) > 0) {
-      process.exitCode = 1
-    }
+    const failures = await runDesktopScripts(mapDir, electronDir, args)
+    // on Windows, what is left of the apps would keep this process alive
+    setTimeout(() => process.exit(failures > 0 ? 1 : 0), 500)
   },
   fuzz,
 }
