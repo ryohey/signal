@@ -41,7 +41,7 @@ export default defineDesktopScript({
     assert.equal(itemsOf("signal").includes("Settings"), mac)
 
     await app.choose("Help", "Support")
-    assert.deepEqual((await app.standIns()).links, [
+    assert.deepEqual(await app.openedLinks(), [
       "https://signalmidi.app/support",
     ])
   },

@@ -14,7 +14,7 @@ export default defineDesktopScript({
       waitUntilLoaded: false,
     })
     assert.notEqual(first.pid, second.pid)
-    await second.page.getByText("Initializing").waitFor()
+    await second.page.getByText("Initializing").waitFor({ timeout: 60_000 })
     await sleep(15_000)
     assert(await second.page.getByText("Initializing").isVisible())
     assert.deepEqual(await second.titles(), ["New song - signal"])

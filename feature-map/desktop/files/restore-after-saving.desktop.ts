@@ -1,3 +1,4 @@
+import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 import { defineDesktopScript } from "@signal-app/feature-replay"
 
@@ -7,7 +8,7 @@ export default defineDesktopScript({
     await app.drawNote()
     // the app copies unsaved work every 10 seconds
     await sleep(12_000)
-    await app.saveNext(`${folder}/song.mid`)
+    await app.saveNext(path.join(folder, "song.mid"))
     await app.choose("File", "Save")
     await app.waitForTitle("song.mid - signal")
     await sleep(1000)

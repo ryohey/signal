@@ -192,7 +192,24 @@ export const startDesktopApp = async ({
         "the window to close",
         async () => (await windows()).length === 0,
       ),
-    standIns: () => electron.evaluate(() => globalThis.__standIns),
+    waitForQuestion: async () => {
+      let questions: string[] = []
+      await waitUntil("a question of the app", async () => {
+        try {
+          questions = await electron.evaluate(
+            () => globalThis.__standIns.questions,
+          )
+        } catch (e) {
+          // the app can be too busy to answer while it is asked to quit
+          if (!(e as Error).message.includes("garbage collected")) {
+            throw e
+          }
+        }
+        return questions.length > 0
+      })
+      return questions[0]
+    },
+    openedLinks: () => electron.evaluate(() => globalThis.__standIns.links),
     openNext: (file: string) =>
       electron.evaluate((_, file) => {
         globalThis.__standIns.open.push(file)

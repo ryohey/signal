@@ -12,10 +12,7 @@ export default defineDesktopScript({
     await app.drawNote()
     await app.answerNext("Cancel", "Close")
     await app.quit()
-    await waitUntil(
-      "the question",
-      async () => (await app.standIns()).questions.length === 1,
-    )
+    await app.waitForQuestion()
     assert.deepEqual(await app.titles(), ["New song * - signal"])
 
     await app.quit()

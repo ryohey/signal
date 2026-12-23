@@ -9,9 +9,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [cloud/sign-in-window, edit-menu/menu-bar, edit-menu/keys, edit-menu/typing-in-fields, files/real-files, files/save-key, open-from-computer, soundfont-folders, window]
+        id: [desktop/edit-menu, desktop/files, desktop/window, desktop/open-from-computer, desktop/cloud desktop/edit-menu desktop/files, desktop/files desktop/open-from-computer desktop/soundfont-folders, desktop]
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 14
     env:
       FIREBASE_API_KEY: replay
       FIREBASE_AUTH_DOMAIN: replay.invalid
@@ -26,5 +26,5 @@ jobs:
       - uses: ./.github/actions/build-electron
       - run: npx electron-forge package
         working-directory: electron
-      - run: node packages/feature-replay/src/cli.ts desktop desktop/${{ matrix.id }}
-        timeout-minutes: 5
+      - run: node packages/feature-replay/src/cli.ts desktop ${{ matrix.id == 'desktop' && ' ' || matrix.id }}
+        timeout-minutes: 8

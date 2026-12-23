@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import path from "node:path"
 import { defineDesktopScript } from "@signal-app/feature-replay"
 
 export default defineDesktopScript({
@@ -15,7 +16,7 @@ export default defineDesktopScript({
     await app.waitForTitle("日本語 song.mid - signal")
     assert.deepEqual(countNotes(song), [0, 4, 1])
 
-    const copy = `${folder}/copy.mid`
+    const copy = path.join(folder, "copy.mid")
     await app.saveNext(copy)
     await app.choose("File", "Save As")
     await app.waitForTitle("copy.mid - signal")
