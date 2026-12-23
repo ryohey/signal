@@ -10,7 +10,6 @@ export interface NumberInputProps {
   allowNegative?: boolean
   onChange: (value: number) => void
   onEnter?: () => void
-  onFocus?: () => void
   style?: React.CSSProperties
   className?: string
 }
@@ -24,7 +23,6 @@ export const NumberInput: FC<NumberInputProps> = ({
   allowNegative = false,
   onChange,
   onEnter,
-  onFocus,
   style,
   className,
 }) => {
@@ -42,7 +40,6 @@ export const NumberInput: FC<NumberInputProps> = ({
       allowNegative={allowNegative}
       style={style}
       className={className}
-      onFocus={onFocus}
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           onEnter?.()

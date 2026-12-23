@@ -49,7 +49,8 @@ export const TempoForm: FC = () => {
   const { pushHistory } = useHistory()
 
   return (
-    <TempoWrapper>
+    // What is typed until the field loses focus is one step for undo
+    <TempoWrapper onFocus={pushHistory}>
       <label htmlFor="tempo-input">BPM</label>
       <TempoInput
         id="tempo-input"
@@ -57,8 +58,6 @@ export const TempoForm: FC = () => {
         max={512}
         value={Math.round(tempo * 100) / 100}
         step={1}
-        // What is typed until the field loses focus is one step for undo
-        onFocus={pushHistory}
         onChange={changeTempo}
       />
     </TempoWrapper>
