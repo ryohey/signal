@@ -19,8 +19,7 @@ const register =
       byKey: boolean,
     ) => {
       if (byKey && isTextField(document.activeElement)) {
-        // the key belongs to the field, not to the notes behind it
-        ipcRenderer.invoke("editTextField", name)
+        // the field has handled the key by itself
         return
       }
       callback(value)

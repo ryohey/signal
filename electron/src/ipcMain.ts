@@ -11,7 +11,6 @@ import { isAbsolute, join } from "path"
 import { getArgument } from "./arguments"
 import { signInWithBrowser } from "./auth"
 import type { FirebaseCredential } from "./FirebaseCredential"
-import type { IpcEvent } from "./ipc"
 
 interface Callbacks {
   getMainWindow: () => BrowserWindow | null
@@ -113,27 +112,6 @@ const api = ({
   },
   authStateChanged: (_e: IpcMainInvokeEvent, isLoggedIn: boolean) => {
     onAuthStateChanged(isLoggedIn)
-  },
-  editTextField: ({ sender }: IpcMainInvokeEvent, name: IpcEvent["name"]) => {
-    // Elsewhere the field has already handled the key by itself. On macOS that
-    // is up to the menu bar.
-    if (process.platform !== "darwin") {
-      return
-    }
-    switch (name) {
-      case "onUndo":
-        return sender.undo()
-      case "onRedo":
-        return sender.redo()
-      case "onCut":
-        return sender.cut()
-      case "onCopy":
-        return sender.copy()
-      case "onPaste":
-        return sender.paste()
-      case "onSelectAll":
-        return sender.selectAll()
-    }
   },
   closeMainWindow: () => {
     onMainWindowClose()
