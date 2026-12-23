@@ -3,6 +3,9 @@
   "ignoreExportsUsedInFile": true,
   "ignore": ["scripts/**", "electron/**", "functions/**"],
   "workspaces": {
+    "feature-map": {
+      "entry": ["**/*.desktop.ts"]
+    },
     "app": {
       "project": ["src/**/*.{ts,tsx}"]
     }

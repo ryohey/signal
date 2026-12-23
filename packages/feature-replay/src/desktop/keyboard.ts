@@ -51,10 +51,14 @@ const windowsScript = (pid: number, key: string, modifiers: string[]) => {
     `Add-Type 'using System; using System.Runtime.InteropServices; public class K { [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra); [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint code, uint type); }'`,
     `[void](New-Object -ComObject WScript.Shell).AppActivate(${pid})`,
     "Start-Sleep -Milliseconds 200",
-    ...held.map((vk) => `[K]::keybd_event(${vk}, ${scanOf(vk)}, 0, 0)`),
-    `[K]::keybd_event(${code}, ${keyScan}, ${extended}, 0)`,
-    `[K]::keybd_event(${code}, ${keyScan}, ${extended + 2}, 0)`,
-    ...held.map((vk) => `[K]::keybd_event(${vk}, ${scanOf(vk)}, 2, 0)`),
+    ...held.map(
+      (vk) => `[K]::keybd_event(${vk}, ${scanOf(vk)}, 0, [UIntPtr]::Zero)`,
+    ),
+    `[K]::keybd_event(${code}, ${keyScan}, ${extended}, [UIntPtr]::Zero)`,
+    `[K]::keybd_event(${code}, ${keyScan}, ${extended + 2}, [UIntPtr]::Zero)`,
+    ...held.map(
+      (vk) => `[K]::keybd_event(${vk}, ${scanOf(vk)}, 2, [UIntPtr]::Zero)`,
+    ),
   ].join("; ")
 }
 

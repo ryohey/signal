@@ -1,5 +1,5 @@
-# Checks that the store packages can still be built. Uses no secrets and
-# uploads nothing.
+# Checks that the store packages can still be built, and that the desktop app
+# works on macOS and Windows. Uses no secrets and uploads nothing.
 name: Electron build
 
 on:
@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - "electron/**"
+      - "feature-map/desktop/**"
+      - "packages/feature-replay/src/desktop/**"
       - "app/vite-electron.config.mts"
       - "package.json"
       - ".github/actions/build-electron/**"
@@ -21,6 +23,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      SKIP_SIGNING: "true"
+      # The app does not start without values. The scripts never reach Firebase.
+      FIREBASE_API_KEY: replay
+      FIREBASE_AUTH_DOMAIN: replay.invalid
+      FIREBASE_PROJECT_ID: replay
+      FIREBASE_STORAGE_BUCKET: replay
+      FIREBASE_MESSAGING_SENDER_ID: "0"
+      FIREBASE_APP_ID: replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: npx electron-forge package
+        working-directory: electron
+      - run: pnpm replay desktop
+        timeout-minutes: 15
+
   windows:
     runs-on: windows-latest
     timeout-minutes: 45

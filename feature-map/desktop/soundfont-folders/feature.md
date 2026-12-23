@@ -22,6 +22,7 @@ In the desktop app a person can add folders of the computer to the settings. The
 - [observed] Removing a folder takes its SoundFonts off the list. `remove-folder`
 - [observed] Needs a decision: when the chosen SoundFont was in the removed folder, no SoundFont is shown as chosen, but it goes on being used for exports. `remove-folder`
 - [observed] Needs a decision: after a reload that follows, a warning says that the SoundFont was not found, and Export does nothing, without saying why. `remove-folder`
+- [observed] Needs a decision: only files whose name ends in .sf2 are listed. UPPER.SF2 is left out. `real-folder`
 
 ## Pitfalls
 

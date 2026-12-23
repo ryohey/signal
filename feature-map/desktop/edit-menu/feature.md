@@ -16,8 +16,8 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 - Choose Quantize: `quantize`
 - Choose Velocity: `velocity`
 - Choose Settings or Help: `settings-and-help`
-- Choose Support in the Help menu [unrecorded: the replays cannot choose it]
-- The keys that the desktop app shows next to these items [unrecorded: replays only choose the item of the menu]
+- Choose Support in the Help menu: `menu-bar`
+- Press the keys that the desktop app shows next to these items: `keys`, `typing-in-fields`
 
 ## Rules
 
@@ -38,6 +38,9 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 - [observed] Needs a decision: in the control pane, Select All selects the notes of the piano roll, so Delete then removes all notes and keeps the controller events. `control-pane`
 - [observed] On the tempo screen, Cut, Copy, and Paste work on the selected tempo points. `tempo-screen`
 - [observed] Needs a decision: on the tempo screen, Delete, Duplicate, and Select All do nothing to the tempo points. `tempo-screen`
+- [observed] The menu bar has the same items on macOS and Windows, except that macOS also has Settings in the menu of the app and Close Window instead of Exit. Support opens the support page in the browser. `menu-bar`
+- [observed] The keys of Undo, Redo, Select All, Copy, Paste, Duplicate, Delete, and Transpose do the same as the items. `keys`
+- [observed] Needs a decision: typing q or t into a field, such as the name of a track, also chooses Quantize or Transpose. Q changes the selected notes behind the dialog without a sign, and T opens another dialog on top. `typing-in-fields`
 
 ## Pitfalls
 

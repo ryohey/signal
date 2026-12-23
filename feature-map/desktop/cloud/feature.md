@@ -12,7 +12,8 @@ In the desktop app a person signs in with their browser. While signed in, the it
 - Choose Save As or Rename: `save-as-and-rename`
 - Choose Import: `import`
 - Open a MIDI file with the app from outside: `open-from-outside`
-- The sign-in in the browser of the user [unrecorded: outside of the page]
+- Close the sign-in window without signing in: `sign-in-window`
+- The rest of the sign-in on signalmidi.app [unrecorded: needs a real account]
 - Export MIDI while signed in [unrecorded: the desktop app has no item for it]
 
 ## Rules
@@ -31,6 +32,7 @@ In the desktop app a person signs in with their browser. While signed in, the it
 - [observed] When the current song is already stored in the cloud, the imported song is stored as another song. `import`
 - [observed] Needs a decision: with unsaved changes, answering No and then closing the file dialog still stores the current song in the cloud. `cancel-import`
 - [observed] Import right after New stores the picked file under its own name, without asking for one. `import-after-new`
+- [observed] Sign In opens a window of the app with signalmidi.app. Closing it changes nothing and shows no message. `sign-in-window`
 
 ## Pitfalls
 

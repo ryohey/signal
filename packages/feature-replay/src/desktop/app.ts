@@ -1,133 +1,289 @@
 import fs from "node:fs"
 import path from "node:path"
+import { setTimeout as sleep } from "node:timers/promises"
 import { _electron, type ElectronApplication, type Page } from "playwright"
 import { pressKeys } from "./keyboard.ts"
+import { isRunning, waitUntil } from "./script.ts"
 
-// Starts the packaged desktop app and stands in only for the dialogs of the
-// operating system. The main process, the menu bar and the files are real.
+// Starts the packaged desktop app and operates it from outside. The main
+// process, the menu bar, the keys, and the files are real. Only the dialogs of
+// the operating system and the browser are stood in for.
 
-type MessageBox = { message: string; buttons: string[] }
+type StandIns = {
+  open: string[]
+  save: string[]
+  answers: number[]
+  questions: string[]
+  links: string[]
+}
 
 declare global {
-  var __realDialogs: () => void
-  var __dialogs: {
-    open: string[][]
-    save: (string | null)[]
-    message: number[]
-    shown: MessageBox[]
-    links: string[]
-  }
+  var __standIns: StandIns
 }
 
-export type DesktopApp = Awaited<ReturnType<typeof launchDesktopApp>>
+// The parts of Electron that are used here. Its own types come with the whole
+// application, which is only installed in electron/.
+type Bounds = { x: number; y: number; width: number; height: number }
+type ElectronWindow = {
+  getTitle: () => string
+  getBounds: () => Bounds
+  setBounds: (bounds: Bounds) => void
+  focus: () => void
+  close: () => void
+  webContents: { getURL: () => string }
+}
+type ElectronMenu = {
+  items: {
+    label: string
+    type: string
+    submenu?: ElectronMenu | null
+    click: (event: unknown, window: unknown, webContents: unknown) => void
+  }[]
+}
+type Electron = {
+  app: {
+    focus: (options: { steal: boolean }) => void
+    quit: () => void
+    emit: (event: string) => void
+  }
+  BrowserWindow: { getAllWindows: () => ElectronWindow[] }
+  Menu: { getApplicationMenu: () => ElectronMenu | null }
+  dialog: object
+  shell: { openExternal: (url: string) => Promise<void> }
+}
 
-const appPath = (electronDir: string) => {
-  const out = path.join(electronDir, "out")
-  const dir = process.env.DESKTOP_DIR ?? `signal-${process.platform}-${process.arch}`
+export const packagedApp = (electronDir: string) => {
+  const dir = path.join(
+    electronDir,
+    "out",
+    `signal-${process.platform}-${process.arch}`,
+  )
   switch (process.platform) {
     case "darwin":
-      return path.join(out, dir, "signal.app/Contents/MacOS/signal")
+      return {
+        executable: path.join(dir, "signal.app/Contents/MacOS/signal"),
+        bundle: path.join(dir, "signal.app"),
+      }
     case "win32":
-      return path.join(out, dir, "signal.exe")
+      return { executable: path.join(dir, "signal.exe"), bundle: null }
     default:
-      return path.join(out, dir, "signal")
+      return { executable: path.join(dir, "signal"), bundle: null }
   }
 }
 
-const standInForDialogs = (app: ElectronApplication) =>
-  app.evaluate(({ dialog, shell }) => {
-    const state = { open: [], save: [], message: [], shown: [], links: [] }
-    globalThis.__dialogs = state
-    const queues = globalThis.__dialogs
-    const real = { ...dialog }
-    globalThis.__realDialogs = () => {
-      Object.assign(dialog, real)
+const installStandIns = (electron: ElectronApplication) =>
+  electron.evaluate(({ dialog, shell }: Electron) => {
+    globalThis.__standIns = {
+      open: [],
+      save: [],
+      answers: [],
+      questions: [],
+      links: [],
     }
-    dialog.showOpenDialog = (async () => {
-      const filePaths = queues.open.shift() ?? []
-      return { canceled: filePaths.length === 0, filePaths }
-    }) as typeof dialog.showOpenDialog
-    dialog.showSaveDialog = (async () => {
-      const filePath = queues.save.shift() ?? null
-      return { canceled: filePath === null, filePath: filePath ?? "" }
-    }) as typeof dialog.showSaveDialog
-    dialog.showMessageBox = (async (_window: unknown, options: MessageBox) => {
-      queues.shown.push({ message: options.message, buttons: options.buttons })
-      return { response: queues.message.shift() ?? 1, checkboxChecked: false }
-    }) as unknown as typeof dialog.showMessageBox
+    const standIns = globalThis.__standIns
+    Object.assign(dialog, {
+      showOpenDialog: async () => {
+        const file = standIns.open.shift()
+        return {
+          canceled: file === undefined,
+          filePaths: file === undefined ? [] : [file],
+        }
+      },
+      showSaveDialog: async () => {
+        const file = standIns.save.shift()
+        return { canceled: file === undefined, filePath: file ?? "" }
+      },
+      showMessageBox: async (
+        _window: unknown,
+        { message, buttons }: { message: string; buttons: string[] },
+      ) => {
+        standIns.questions.push(`${message} [${buttons.join(", ")}]`)
+        return {
+          response: standIns.answers.shift() ?? 1,
+          checkboxChecked: false,
+        }
+      },
+    })
     shell.openExternal = async (url: string) => {
-      queues.links.push(url)
+      standIns.links.push(url)
     }
   })
 
-export const launchDesktopApp = async ({
+const waitUntilReady = async (page: Page) => {
+  await page.waitForFunction(() => document.title.endsWith("- signal"))
+  await page
+    .getByText("Initializing")
+    .waitFor({ state: "detached", timeout: 60_000 })
+  await sleep(300)
+}
+
+export type DesktopApp = Awaited<ReturnType<typeof startDesktopApp>>
+
+export const startDesktopApp = async ({
   electronDir,
+  folder,
   userData,
-  args = [],
+  file,
+  waitUntilLoaded = true,
 }: {
   electronDir: string
+  folder: string
   userData: string
-  args?: string[]
+  file?: string
+  waitUntilLoaded?: boolean
 }) => {
-  fs.mkdirSync(userData, { recursive: true })
   const electron = await _electron.launch({
-    executablePath: appPath(electronDir),
-    args: [`--user-data-dir=${userData}`, ...args],
+    executablePath: packagedApp(electronDir).executable,
+    // never the songs and settings of whoever runs this
+    args: [
+      `--user-data-dir=${userData}`,
+      ...(file === undefined ? [] : [file]),
+    ],
   })
-  await standInForDialogs(electron)
-  const page = await electron.firstWindow()
-  const confirms: string[] = []
-  const answers: boolean[] = []
-  page.on("dialog", (dialog) => {
-    confirms.push(dialog.message())
-    const answer = answers.shift() ?? true
-    void (answer ? dialog.accept() : dialog.dismiss()).catch(() => {})
-  })
-  await waitUntilReady(page)
-  // on Windows, Playwright starts the app through a shell
+  // on Windows the app is the child of a shell, so ask the app itself
   const pid = await electron.evaluate(() => process.pid)
+  await installStandIns(electron)
+  const page = await electron.firstWindow()
+  page.setDefaultTimeout(10_000)
+  const warnings: string[] = []
+  page.on("dialog", (dialog) => {
+    // closing asks the page first, which the app answers by itself
+    if (dialog.type() !== "beforeunload") {
+      warnings.push(dialog.message())
+      dialog.accept().catch(() => {})
+    }
+  })
+  if (waitUntilLoaded) {
+    await waitUntilReady(page)
+  }
+
+  const windows = () =>
+    electron.evaluate(({ BrowserWindow }: Electron) =>
+      BrowserWindow.getAllWindows().map((window) => ({
+        title: window.getTitle(),
+        url: window.webContents.getURL(),
+        bounds: window.getBounds(),
+      })),
+    )
+  const titles = async () =>
+    (await windows()).map(({ title }) => title.replace(folder + path.sep, ""))
 
   return {
-    electron,
     page,
-    confirms,
-    answers,
     pid,
-    title: () =>
-      electron.evaluate(({ BrowserWindow }) =>
-        BrowserWindow.getAllWindows().map((window) => window.getTitle()),
+    warnings,
+    // of every window. Shows the file, and a star while it is not saved
+    titles,
+    waitForTitle: (title: string) =>
+      waitUntil(`the title "${title}"`, async () =>
+        (await titles()).includes(title),
       ),
-    chooseMenu: (...labels: string[]) =>
-      electron.evaluate(({ Menu, BrowserWindow }, labels) => {
-        let items = Menu.getApplicationMenu()?.items ?? []
-        for (const [i, label] of labels.entries()) {
-          const item = items.find((item) => item.label === label)
-          if (item === undefined) {
-            throw new Error(`no menu item ${labels.join(" > ")}`)
-          }
-          if (i === labels.length - 1) {
-            const window = BrowserWindow.getAllWindows()[0]
-            item.click(undefined, window, window?.webContents)
-          }
-          items = item.submenu?.items ?? []
+    windows,
+    waitForNoWindow: () =>
+      waitUntil(
+        "the window to close",
+        async () => (await windows()).length === 0,
+      ),
+    standIns: () => electron.evaluate(() => globalThis.__standIns),
+    openNext: (file: string) =>
+      electron.evaluate((_, file) => {
+        globalThis.__standIns.open.push(file)
+      }, file),
+    saveNext: (file: string) =>
+      electron.evaluate((_, file) => {
+        globalThis.__standIns.save.push(file)
+      }, file),
+    answerNext: (...buttons: ("Close" | "Cancel")[]) =>
+      electron.evaluate(
+        (_, answers) => {
+          globalThis.__standIns.answers.push(...answers)
+        },
+        buttons.map((button) => (button === "Close" ? 0 : 1)),
+      ),
+    menu: () =>
+      electron.evaluate(({ Menu }: Electron) => {
+        const read = (menu: ElectronMenu, parents: string[]): string[] =>
+          menu.items.flatMap((item) => {
+            const path = [...parents, item.label]
+            return item.submenu != null
+              ? read(item.submenu, path)
+              : item.type === "separator"
+                ? []
+                : [path.join(" > ")]
+          })
+        const menu = Menu.getApplicationMenu()
+        return menu === null ? [] : read(menu, [])
+      }),
+    choose: (...labels: string[]) =>
+      electron.evaluate(({ BrowserWindow, Menu }: Electron, labels) => {
+        let menu = Menu.getApplicationMenu()
+        let item: ElectronMenu["items"][number] | undefined
+        for (const label of labels) {
+          item = menu?.items.find((item) => item.label === label)
+          menu = item?.submenu ?? null
         }
+        if (item === undefined) {
+          throw new Error(`no item ${labels.join(" > ")} in the menu bar`)
+        }
+        const window = BrowserWindow.getAllWindows()[0]
+        item.click(undefined, window, window?.webContents)
       }, labels),
-    focus: async () => {
-      await electron.evaluate(({ app, BrowserWindow }) => {
+    press: async (...keys: string[]) => {
+      await electron.evaluate(({ app, BrowserWindow }: Electron) => {
         app.focus({ steal: true })
         BrowserWindow.getAllWindows()[0]?.focus()
       })
-      await page.waitForTimeout(300)
+      await sleep(300)
+      for (const key of keys) {
+        pressKeys(pid, key)
+        await sleep(400)
+      }
     },
-    press: (keys: string) => pressKeys(pid, keys),
+    // clicks the middle of the piano roll, which draws a note there
+    drawNote: async () => {
+      const middle = await page.evaluate(() => {
+        const [largest] = [...document.querySelectorAll("canvas")]
+          .map((canvas) => canvas.getBoundingClientRect())
+          .sort((a, b) => b.width * b.height - a.width * a.height)
+        return {
+          x: largest.x + largest.width / 2,
+          y: largest.y + largest.height / 2,
+        }
+      })
+      await page.mouse.click(middle.x, middle.y)
+      await sleep(200)
+    },
+    closeWindow: (url = "") =>
+      electron.evaluate(({ BrowserWindow }: Electron, url) => {
+        BrowserWindow.getAllWindows()
+          .find((window) => window.webContents.getURL().includes(url))
+          ?.close()
+      }, url),
+    setBounds: (bounds: Bounds) =>
+      electron.evaluate(({ BrowserWindow }: Electron, bounds) => {
+        BrowserWindow.getAllWindows()[0].setBounds(bounds)
+      }, bounds),
+    clickDockIcon: () =>
+      electron.evaluate(({ app }: Electron) => {
+        app.emit("activate")
+      }),
+    quit: () =>
+      electron.evaluate(({ app }: Electron) => {
+        setTimeout(() => app.quit(), 0)
+      }),
+    kill: async () => {
+      if (isRunning(pid)) {
+        process.kill(pid, "SIGKILL")
+      }
+      await waitUntil("the app to end", () => !isRunning(pid))
+      // the processes of the pages let go of the settings a little later
+      await sleep(1000)
+    },
   }
 }
 
-export const waitUntilReady = async (page: Page) => {
-  await page.waitForFunction(() => document.title.endsWith("- signal"))
-  // the overlay that covers the app until the sounds are loaded
-  await page
-    .getByText("Initializing", { exact: false })
-    .waitFor({ state: "detached", timeout: 60_000 })
-  await page.waitForTimeout(500)
+export const makeFolder = (parent: string) => {
+  const folder = path.join(parent, "my songs")
+  fs.mkdirSync(folder, { recursive: true })
+  return folder
 }
