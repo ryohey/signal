@@ -22,18 +22,40 @@ const MAC_MODIFIERS: Record<string, string> = {
   Alt: "option down",
 }
 
-const WINDOWS_KEYS: Record<string, string> = {
-  Delete: "{DEL}",
-  Backspace: "{BS}",
-  Escape: "{ESC}",
-  Enter: "{ENTER}",
-  ArrowUp: "{UP}",
-  ArrowDown: "{DOWN}",
+// virtual key, scan code, and 1 for the keys next to the number pad
+const WINDOWS_KEYS: Record<string, [number, number, number]> = {
+  Delete: [0x2e, 0x53, 1],
+  Backspace: [0x08, 0x0e, 0],
+  Escape: [0x1b, 0x01, 0],
+  Enter: [0x0d, 0x1c, 0],
+  ArrowUp: [0x26, 0x48, 1],
+  ArrowDown: [0x28, 0x50, 1],
 }
-const WINDOWS_MODIFIERS: Record<string, string> = {
-  Mod: "^",
-  Shift: "+",
-  Alt: "%",
+const WINDOWS_MODIFIERS: Record<string, number> = {
+  Mod: 0x11,
+  Shift: 0x10,
+  Alt: 0x12,
+}
+// The app looks at the position of a key, so the scan code has to be there.
+// SendKeys leaves it out.
+const windowsScript = (pid: number, key: string, modifiers: string[]) => {
+  const [code, scan, extended] = WINDOWS_KEYS[key] ?? [
+    key.toUpperCase().charCodeAt(0),
+    -1,
+    0,
+  ]
+  const scanOf = (vk: number) => `[byte][K]::MapVirtualKey(${vk}, 0)`
+  const keyScan = scan < 0 ? scanOf(code) : `${scan}`
+  const held = modifiers.map((m) => WINDOWS_MODIFIERS[m])
+  return [
+    `Add-Type 'using System; using System.Runtime.InteropServices; public class K { [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra); [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint code, uint type); }'`,
+    `[void](New-Object -ComObject WScript.Shell).AppActivate(${pid})`,
+    "Start-Sleep -Milliseconds 200",
+    ...held.map((vk) => `[K]::keybd_event(${vk}, ${scanOf(vk)}, 0, 0)`),
+    `[K]::keybd_event(${code}, ${keyScan}, ${extended}, 0)`,
+    `[K]::keybd_event(${code}, ${keyScan}, ${extended + 2}, 0)`,
+    ...held.map((vk) => `[K]::keybd_event(${vk}, ${scanOf(vk)}, 2, 0)`),
+  ].join("; ")
 }
 
 const LINUX_KEYS: Record<string, string> = {
@@ -66,17 +88,13 @@ export const pressKeys = (pid: number, keys: string) => {
       ])
       return
     }
-    case "win32": {
-      const text = `${modifiers.map((m) => WINDOWS_MODIFIERS[m]).join("")}${
-        WINDOWS_KEYS[key] ?? key.toLowerCase()
-      }`
+    case "win32":
       execFileSync("powershell", [
         "-NoProfile",
         "-Command",
-        `$shell = New-Object -ComObject WScript.Shell; [void]$shell.AppActivate(${pid}); Start-Sleep -Milliseconds 200; $shell.SendKeys('${text}')`,
+        windowsScript(pid, key, modifiers),
       ])
       return
-    }
     default:
       execFileSync("xdotool", [
         "key",

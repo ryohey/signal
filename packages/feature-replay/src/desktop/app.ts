@@ -23,7 +23,7 @@ export type DesktopApp = Awaited<ReturnType<typeof launchDesktopApp>>
 
 const appPath = (electronDir: string) => {
   const out = path.join(electronDir, "out")
-  const dir = `signal-${process.platform}-${process.arch}`
+  const dir = process.env.DESKTOP_DIR ?? `signal-${process.platform}-${process.arch}`
   switch (process.platform) {
     case "darwin":
       return path.join(out, dir, "signal.app/Contents/MacOS/signal")
@@ -84,7 +84,8 @@ export const launchDesktopApp = async ({
     void (answer ? dialog.accept() : dialog.dismiss()).catch(() => {})
   })
   await waitUntilReady(page)
-  const pid = electron.process().pid as number
+  // on Windows, Playwright starts the app through a shell
+  const pid = await electron.evaluate(() => process.pid)
 
   return {
     electron,

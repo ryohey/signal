@@ -27,10 +27,67 @@ jobs:
       - uses: ./.github/actions/build-electron
       - run: npx electron-forge package
         working-directory: electron
-      - run: node packages/feature-replay/src/desktop/probe.ts
+      - run: node packages/feature-replay/src/desktop/probe.ts save-keys save-key-opened open-key rename-track real-dialogs undo-keys field-keys second-start autosave-and-file autosave close-then-open real-quit-key
         timeout-minutes: 15
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: shots-${{ matrix.os }}
+          path: probe-shots
+
+  mas:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      SKIP_SIGNING: "true"
+      FIREBASE_API_KEY: replay
+      FIREBASE_AUTH_DOMAIN: replay.invalid
+      FIREBASE_PROJECT_ID: replay
+      FIREBASE_STORAGE_BUCKET: replay
+      FIREBASE_MESSAGING_SENDER_ID: "0"
+      FIREBASE_APP_ID: replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: npx electron-forge package --platform=mas
+        working-directory: electron
+      - run: bash packages/feature-replay/src/desktop/probe-mas.sh
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-mas
+          path: probe-shots
+
+  msix:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      WINDOWS_PUBLISHER: CN=signal-ci
+      WINDOWS_PUBLISHER_DISPLAY_NAME: signal-ci
+      WINDOWS_PACKAGE_IDENTITY_NAME: signal-ci
+      WINDOWS_PACKAGE_DISPLAY_NAME: signal
+      WINDOWS_PACKAGE_DESCRIPTION: MIDI Editor
+      FIREBASE_API_KEY: replay
+      FIREBASE_AUTH_DOMAIN: replay.invalid
+      FIREBASE_PROJECT_ID: replay
+      FIREBASE_STORAGE_BUCKET: replay
+      FIREBASE_MESSAGING_SENDER_ID: "0"
+      FIREBASE_APP_ID: replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: ./electron/scripts/make-windows-store.ps1
+        shell: pwsh
+      - run: ./packages/feature-replay/src/desktop/probe-msix.ps1
+        shell: pwsh
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-msix
           path: probe-shots

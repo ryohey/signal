@@ -7,8 +7,8 @@ import { midiToSongState, songFileToMidi } from "../song.ts"
 import { type DesktopApp, launchDesktopApp, waitUntilReady } from "./app.ts"
 
 const root = path.resolve(import.meta.dirname, "../../../..")
-const electronDir = path.join(root, "electron")
-const work = fs.mkdtempSync(path.join(os.tmpdir(), "signal probe "))
+const electronDir = process.env.ELECTRON_DIR ?? path.join(root, "electron")
+const work = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), "signal probe "))
 const shots = path.join(root, "probe-shots")
 fs.mkdirSync(shots, { recursive: true })
 const mac = process.platform === "darwin"
@@ -336,7 +336,7 @@ await probe("sign-in", async (a) => {
   log("after closing", [await a.title(), await a.page.evaluate(() => document.body.innerText.slice(0, 150))])
 })
 await probe("autosave", async (a, ud) => {
-  await drawNote(a); await sleep(35_000)
+  await drawNote(a); await sleep(45_000)
   try { process.kill(a.pid, "SIGKILL") } catch {}
   await sleep(1000)
   const b = await launchDesktopApp({ electronDir, userData: ud })
@@ -344,13 +344,74 @@ await probe("autosave", async (a, ud) => {
   try { process.kill(b.pid, "SIGKILL") } catch {}
 })
 
+
+await probe("field-keys", async (a) => {
+  const f = song("off-grid", "field.mid")
+  await a.electron.evaluate((_, t) => { globalThis.__dialogs.open.push([t]) }, f)
+  await a.chooseMenu("File", "Open"); await sleep(1500)
+  await a.chooseMenu("Edit", "Select All"); await sleep(300)
+  const ticks = async () => { await a.chooseMenu("File", "Save"); await sleep(600); return midiToSongState(new Uint8Array(fs.readFileSync(f))).tracks.map((t) => t.notes.map((n) => n.tick)) }
+  log("ticks", await ticks())
+  await a.page.getByText("CH 1", { exact: true }).first().click(); await sleep(600)
+  const field = a.page.locator('[role="dialog"] input').first()
+  await field.fill("abc"); await a.focus(); await field.focus()
+  a.press("Q"); await sleep(500); log("typed q", [await field.inputValue(), await ticks()])
+  await field.fill("abc"); await field.focus()
+  await a.electron.evaluate(({ clipboard }) => clipboard.writeText("before"))
+  a.press("Mod+A"); await sleep(400)
+  log("selection", await field.evaluate((i: HTMLInputElement) => [i.selectionStart, i.selectionEnd]))
+  await field.selectText()
+  a.press("Mod+C"); await sleep(400); log("clipboard", (await a.electron.evaluate(({ clipboard }) => clipboard.readText())).slice(0, 40))
+  await a.electron.evaluate(({ clipboard }) => clipboard.writeText("PASTED"))
+  a.press("Mod+V"); await sleep(400); log("pasted", await field.inputValue())
+  await field.fill("abc"); await field.selectText()
+  a.press("Mod+X"); await sleep(400); log("cut", await field.inputValue())
+  await field.fill("abc"); await field.press("Home")
+  a.press("Delete"); await sleep(400); log("delete", [await field.inputValue(), await ticks()])
+})
+await probe("second-start", async (a, ud) => {
+  const f = song("two-tracks", "second start.mid")
+  const exe = process.platform === "win32" ? path.join(electronDir, "out/signal-win32-x64/signal.exe") : path.join(electronDir, `out/signal-darwin-${process.arch}/signal.app/Contents/MacOS/signal`)
+  log("before", titles())
+  const c = spawn(exe, [`--user-data-dir=${ud}`, f], { stdio: "ignore", detached: true }); c.unref()
+  for (const s of [6, 10, 20]) { await sleep(s * 1000); log(`after +${s}s`, titles()) }
+  screen("second-start")
+  try { process.kill(c.pid as number, "SIGKILL") } catch {}
+})
+await probe("autosave-and-file", async (a, ud) => {
+  await drawNote(a); await sleep(45_000)
+  try { process.kill(a.pid, "SIGKILL") } catch {}
+  await sleep(3000)
+  const f = song("two-tracks", "autosave file.mid")
+  if (mac) spawn("open", ["-n", "-a", path.join(electronDir, `out/signal-darwin-${process.arch}/signal.app`), f, "--args", `--user-data-dir=${ud}`], { stdio: "ignore" })
+  else spawn(path.join(electronDir, "out/signal-win32-x64/signal.exe"), [`--user-data-dir=${ud}`, f], { stdio: "ignore", detached: true }).unref()
+  await sleep(12_000); log("titles", titles()); screen("autosave-and-file")
+})
+if (mac) {
+  await probe("close-then-open", async (a) => {
+    const f = song("one-track", "after close 2.mid")
+    a.press("Mod+W"); await sleep(1500)
+    log("windows", await a.title())
+    execFileSync("open", ["-a", path.join(electronDir, `out/signal-darwin-${process.arch}/signal.app`), f]); await sleep(5000)
+    log("after open", await a.title())
+    log("after dock click", osa('tell application "signal" to reopen')); await sleep(6000)
+    log("windows", await a.title())
+  })
+  await probe("real-quit-key", async (a) => {
+    await drawNote(a); await a.electron.evaluate(() => { globalThis.__dialogs.message.push(0) })
+    await a.focus(); a.press("Mod+Q"); await sleep(3000)
+    log("windows", await a.title().catch((e) => `gone ${String(e).slice(0, 60)}`))
+    let alive = true; try { process.kill(a.pid, 0) } catch { alive = false }
+    log("still running", alive)
+  })
+}
 // Black box: started the way the system starts it, without Playwright
-const titles = () => {
+function titles() {
   if (mac) return osa('tell application "System Events" to get name of windows of (every process whose name is "signal")')
   if (process.platform === "win32") return execFileSync("powershell", ["-NoProfile", "-Command", "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Process signal -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | ForEach-Object MainWindowTitle"], { encoding: "utf8" }).trim()
   try { return execFileSync("xdotool", ["search", "--name", " - signal$", "getwindowname", "%@"], { encoding: "utf8" }).trim() } catch { return "" }
 }
-if (only.length === 0 || only.includes("cold")) {
+if (only.includes("cold")) {
   console.log("\n## cold start with a file")
   const f = song("two-tracks", "cold start.mid")
   const g = song("one-track", "second.mid")
