@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import type { EventInputProp } from "@signal-app/event-list-editor"
-import { type FC, useState } from "react"
+import { type FC, useRef, useState } from "react"
 
 type EventListInputProps = EventInputProp & {
   type: "number" | "text"
@@ -34,9 +34,12 @@ export const EventListInput: FC<EventListInputProps> = ({
 }) => {
   const [isFocus, setFocus] = useState(false)
   const [inputValue, setInputValue] = useState("")
+  const isCancelled = useRef(false)
 
   const sendChange = () => {
-    onChange(inputValue)
+    if (inputValue !== value) {
+      onChange(inputValue)
+    }
   }
 
   const onKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (e) => {
@@ -48,18 +51,19 @@ export const EventListInput: FC<EventListInputProps> = ({
       ).filter((e) => !e.disabled)
       const index = inputs.indexOf(e.currentTarget)
       const elm = inputs[index + 1]
-      elm?.focus()
-      elm?.select()
+      if (elm !== undefined) {
+        // leaving this input sends the change
+        elm.focus()
+        elm.select()
+      } else {
+        sendChange()
+      }
       e.preventDefault()
     }
 
     if (e.key === "Escape") {
-      // TODO: Reset inputValue to value
+      isCancelled.current = true
       e.currentTarget.blur()
-    }
-
-    if (e.key === "Enter" || e.key === "Tab") {
-      sendChange()
     }
   }
 
@@ -68,12 +72,15 @@ export const EventListInput: FC<EventListInputProps> = ({
       type={type}
       value={isFocus ? inputValue : value}
       onFocus={() => {
+        isCancelled.current = false
         setFocus(true)
         setInputValue(value)
       }}
       onBlur={() => {
         setFocus(false)
-        sendChange()
+        if (!isCancelled.current) {
+          sendChange()
+        }
       }}
       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
         if (isFocus) {

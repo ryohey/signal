@@ -69,7 +69,7 @@ export function getEventController<T extends TrackEvent>(
             value: {
               type: "number",
               value: e.value.toFixed(0),
-              update: intConverter(0, 16384, (value) => ({ value })),
+              update: intConverter(0, 16383, (value) => ({ value })),
             },
           }
         default:

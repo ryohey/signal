@@ -17,15 +17,6 @@ const axisForType = (type: ValueEventType) => {
   }
 }
 
-const maxValueForType = (type: ValueEventType) => {
-  switch (type.type) {
-    case "controller":
-      return 127
-    case "pitchBend":
-      return 0x4000
-  }
-}
-
 const labelFormatterForType =
   (type: ValueEventType) =>
   (v: number): string =>
@@ -38,7 +29,7 @@ export const ValueEventGraph: FC<ValueEventGraphProps> = ({
   axisWidth,
 }) => {
   const axis = axisForType(type)
-  const maxValue = maxValueForType(type)
+  const maxValue = ValueEventType.getValueRange(type).max
   const labelFormatter = labelFormatterForType(type)
 
   return (

@@ -81,11 +81,17 @@ export const LineGraphCanvas = ({
   })
 
   const pencilMouseDown: MouseEventHandler = (ev) => {
+    if (ev.button !== 0) {
+      return
+    }
     const local = getLocal(ev.nativeEvent)
     handlePencilMouseDown(ev.nativeEvent, local, controlTransform)
   }
 
   const curveMouseDown: MouseEventHandler = (ev) => {
+    if (ev.button !== 0) {
+      return
+    }
     const local = getLocal(ev.nativeEvent)
     curveGesture(ev.nativeEvent, local, controlTransform)
   }
