@@ -22,6 +22,15 @@ concurrency:
   group: electron-build-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # The app does not start without values. The checks never reach Firebase.
+  FIREBASE_API_KEY: replay
+  FIREBASE_AUTH_DOMAIN: replay.invalid
+  FIREBASE_PROJECT_ID: replay
+  FIREBASE_STORAGE_BUCKET: replay
+  FIREBASE_MESSAGING_SENDER_ID: "0"
+  FIREBASE_APP_ID: replay
+
 jobs:
   desktop:
     strategy:
@@ -33,13 +42,6 @@ jobs:
     timeout-minutes: 45
     env:
       SKIP_SIGNING: "true"
-      # The app does not start without values. The scripts never reach Firebase.
-      FIREBASE_API_KEY: replay
-      FIREBASE_AUTH_DOMAIN: replay.invalid
-      FIREBASE_PROJECT_ID: replay
-      FIREBASE_STORAGE_BUCKET: replay
-      FIREBASE_MESSAGING_SENDER_ID: "0"
-      FIREBASE_APP_ID: replay
     steps:
       - uses: actions/checkout@v4
         with:
