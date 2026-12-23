@@ -1,0 +1,89 @@
+import { execFileSync } from "node:child_process"
+
+// Presses keys the way a person does, through the operating system. Keys that
+// Playwright sends go straight to the page and never reach the menu bar.
+
+const parse = (keys: string) => {
+  const parts = keys.split("+")
+  return { key: parts[parts.length - 1], modifiers: parts.slice(0, -1) }
+}
+
+const MAC_KEY_CODES: Record<string, number> = {
+  Delete: 117,
+  Backspace: 51,
+  Escape: 53,
+  Enter: 36,
+  ArrowUp: 126,
+  ArrowDown: 125,
+}
+const MAC_MODIFIERS: Record<string, string> = {
+  Mod: "command down",
+  Shift: "shift down",
+  Alt: "option down",
+}
+
+const WINDOWS_KEYS: Record<string, string> = {
+  Delete: "{DEL}",
+  Backspace: "{BS}",
+  Escape: "{ESC}",
+  Enter: "{ENTER}",
+  ArrowUp: "{UP}",
+  ArrowDown: "{DOWN}",
+}
+const WINDOWS_MODIFIERS: Record<string, string> = {
+  Mod: "^",
+  Shift: "+",
+  Alt: "%",
+}
+
+const LINUX_KEYS: Record<string, string> = {
+  Delete: "Delete",
+  Escape: "Escape",
+  Backspace: "BackSpace",
+  Enter: "Return",
+  ArrowUp: "Up",
+  ArrowDown: "Down",
+}
+const LINUX_MODIFIERS: Record<string, string> = {
+  Mod: "ctrl",
+  Shift: "shift",
+  Alt: "alt",
+}
+
+export const pressKeys = (pid: number, keys: string) => {
+  const { key, modifiers } = parse(keys)
+  switch (process.platform) {
+    case "darwin": {
+      const using = modifiers.map((m) => MAC_MODIFIERS[m]).join(", ")
+      const code = MAC_KEY_CODES[key]
+      execFileSync("osascript", [
+        "-e",
+        `tell application "System Events" to ${
+          code === undefined
+            ? `keystroke "${key.toLowerCase()}"`
+            : `key code ${code}`
+        }${using === "" ? "" : ` using {${using}}`}`,
+      ])
+      return
+    }
+    case "win32": {
+      const text = `${modifiers.map((m) => WINDOWS_MODIFIERS[m]).join("")}${
+        WINDOWS_KEYS[key] ?? key.toLowerCase()
+      }`
+      execFileSync("powershell", [
+        "-NoProfile",
+        "-Command",
+        `$shell = New-Object -ComObject WScript.Shell; [void]$shell.AppActivate(${pid}); Start-Sleep -Milliseconds 200; $shell.SendKeys('${text}')`,
+      ])
+      return
+    }
+    default:
+      execFileSync("xdotool", [
+        "key",
+        [
+          ...modifiers.map((m) => LINUX_MODIFIERS[m]),
+          LINUX_KEYS[key] ?? key.toLowerCase(),
+        ].join("+"),
+      ])
+  }
+}

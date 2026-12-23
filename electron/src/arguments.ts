@@ -1,10 +1,8 @@
 import { app } from "electron"
 
+// The file the app was started with, as with a double click on it on Windows.
 export const getArgument = () => {
-  const argsArray = process.argv.slice(app.isPackaged ? 1 : 2)
-  if (argsArray.length >= 2) {
-    const filePath = process.argv[1]
-    return filePath
-  }
-  return null
+  // while developing, the first argument is the folder of the app
+  const args = process.argv.slice(app.isPackaged ? 1 : 2)
+  return args.find((arg) => !arg.startsWith("-")) ?? null
 }
