@@ -48,9 +48,21 @@ const windowsScript = (pid: number, key: string, modifiers: string[]) => {
   const keyScan = scan < 0 ? scanOf(code) : `${scan}`
   const held = modifiers.map((m) => WINDOWS_MODIFIERS[m])
   return [
-    `Add-Type 'using System; using System.Runtime.InteropServices; public class K { [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra); [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint code, uint type); }'`,
-    `[void](New-Object -ComObject WScript.Shell).AppActivate(${pid})`,
-    "Start-Sleep -Milliseconds 200",
+    `Add-Type 'using System; using System.Runtime.InteropServices; public class K { ${[
+      "void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra)",
+      "uint MapVirtualKey(uint code, uint type)",
+      "IntPtr GetForegroundWindow()",
+      "uint GetWindowThreadProcessId(IntPtr window, out uint pid)",
+    ]
+      .map((f) => `[DllImport("user32.dll")] public static extern ${f};`)
+      .join(
+        " ",
+      )} public static uint Front() { uint pid; GetWindowThreadProcessId(GetForegroundWindow(), out pid); return pid; } }'`,
+    // Keys for another window could do anything there. In the console of the
+    // CI runner, they stop the whole job.
+    "$shell = New-Object -ComObject WScript.Shell",
+    `foreach ($i in 1..20) { if ([K]::Front() -eq ${pid}) { break }; [void]$shell.AppActivate(${pid}); Start-Sleep -Milliseconds 200 }`,
+    `if ([K]::Front() -ne ${pid}) { throw "signal is not in front, but $((Get-Process -Id ([K]::Front())).Name)" }`,
     ...held.map(
       (vk) => `[K]::keybd_event(${vk}, ${scanOf(vk)}, 0, [UIntPtr]::Zero)`,
     ),
