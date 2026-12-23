@@ -1,0 +1,12 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"input","value":"110","on":"transport.tempo"}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":0.33}
+{"do":"click","on":"trackList.solo","at":{"track":"piano"}}
+{"do":"wait","seconds":1}
+{"do":"click","on":"transport.stop"}
+{"see":"played.notes","is":[],"within":{"at":0.02,"seconds":0.02}}

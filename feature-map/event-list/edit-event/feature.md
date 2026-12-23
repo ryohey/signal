@@ -15,9 +15,9 @@ Shows the events of the track being edited as a list next to the piano roll, wit
 - [observed] The Value of a note is its velocity and the Duration is its length. The Value of a controller event is its value. `value-and-duration`
 - [observed] A new Tick moves the event and the list stays in time order. A negative Tick becomes 0. `tick`
 - [observed] Numbers outside the range are brought to the nearest limit: a velocity is at least 1 and a volume at most 127. Text that is not a number changes nothing. `limits`
-- [observed] Needs a decision: a pitch bend can be typed up to 16384, one more than the control pane goes, and the saved song then holds 0. `limits`
+- [observed] A pitch bend can be typed up to 16383, the highest value. `limits`
 - [observed] Enter and Tab keep the typed value. `leave-field`
-- [observed] Needs a decision: Escape keeps the typed value too. `leave-field`
+- [observed] Escape drops the typed value. `leave-field`
 - [observed] The name of the track is a row of the list, and editing it renames the track. `track-name`
 - [observed] While notes are selected, the list shows only those. `selected-notes`
 - [observed] Needs a decision: an edit in the list is not an undo step of its own. Undo takes it back only together with the step before it. `undo`

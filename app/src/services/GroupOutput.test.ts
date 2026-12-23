@@ -24,7 +24,7 @@ const setup = () => {
       "subtype" in event ? event.subtype : event.type,
       trackId,
     ])
-  return { output, send, sent }
+  return { output, sendEvent, send, sent }
 }
 
 describe("GroupOutput", () => {
@@ -45,16 +45,35 @@ describe("GroupOutput", () => {
   ])("ends notes that sound when the track is silenced by %s", (_, silence) => {
     const { output, send, sent } = setup()
 
+    send(noteOnMidiEvent(0, 0, 60, 100), piano)
     send(noteOnMidiEvent(0, 1, 40, 100), bass)
     output.trackMute = silence(TrackMute.empty)
+    // the note has ended already
     send(noteOffMidiEvent(0, 1, 40, 0), bass)
-    // these belong to notes that were never sent
-    send(noteOffMidiEvent(0, 1, 40, 0), bass)
-    send(noteOffMidiEvent(0, 1, 41, 0), bass)
 
     expect(sent()).toEqual([
+      ["noteOn", piano],
       ["noteOn", bass],
       ["noteOff", bass],
     ])
+  })
+
+  it("ends a note that was sent ahead of time once it has started", () => {
+    vi.useFakeTimers({ now: 1000, toFake: ["performance"] })
+    const { output, sendEvent, sent } = setup()
+    const now = performance.now()
+
+    output.sendEvent(noteOnMidiEvent(0, 1, 40, 100), 0.08, now, bass)
+    output.trackMute = TrackMute.solo(piano)(TrackMute.empty)
+    vi.useRealTimers()
+
+    // the last one releases the sustain pedal
+    expect(sent().map(([subtype]) => subtype)).toEqual([
+      "noteOn",
+      "noteOff",
+      "controller",
+    ])
+    expect(sendEvent.mock.calls[1][1]).toBeCloseTo(0.08)
+    expect(sendEvent.mock.calls[2][1]).toBeCloseTo(0.08)
   })
 })

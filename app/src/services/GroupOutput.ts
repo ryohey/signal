@@ -1,5 +1,10 @@
-import type { TrackId } from "@signal-app/core"
+import {
+  controllerMidiEvent,
+  noteOffMidiEvent,
+  type TrackId,
+} from "@signal-app/core"
 import type { SendableEvent, SynthOutput } from "@signal-app/player"
+import { MIDIControlEvents } from "midifile-ts"
 import { METRONOME_TRACK_ID } from "../player/EventSource"
 import { TrackMute } from "../trackMute/TrackMute"
 
@@ -8,30 +13,34 @@ export interface SynthEntry {
   isEnabled: boolean
 }
 
-const isNoteOff = (event: SendableEvent) =>
-  event.type === "channel" &&
-  (event.subtype === "noteOff" ||
-    (event.subtype === "noteOn" && event.velocity === 0))
+type NoteEvent = Extract<
+  SendableEvent,
+  { type: "channel"; subtype: "noteOn" | "noteOff" }
+>
 
-// null for events that are not notes of a track of the song
-const noteKey = (
-  event: SendableEvent,
-  trackId: TrackId | undefined,
-): string | null =>
-  trackId !== undefined &&
-  trackId !== METRONOME_TRACK_ID &&
+interface SoundingNote {
+  trackId: TrackId
+  channel: number
+  noteNumber: number
+  // when the last one starts, which can be later than now
+  startTime: number
+  count: number
+}
+
+const isNoteEvent = (event: SendableEvent): event is NoteEvent =>
   event.type === "channel" &&
   (event.subtype === "noteOn" || event.subtype === "noteOff")
-    ? `${trackId}:${event.channel}:${event.noteNumber}`
-    : null
+
+const isNoteOff = (event: NoteEvent) =>
+  event.subtype === "noteOff" || event.velocity === 0
 
 // Routing of MIDI events to multiple SynthOutputs and muting of tracks
 export class GroupOutput implements SynthOutput {
   outputs: SynthEntry[] = []
-  trackMute = TrackMute.empty
 
-  // How many notes of each track and pitch were sent and not ended yet
-  private readonly soundingNotes = new Map<string, number>()
+  private _trackMute = TrackMute.empty
+  // Notes of the tracks of the song that were sent and not ended yet
+  private readonly soundingNotes = new Map<string, SoundingNote>()
 
   private _isMetronomeEnabled = false
   private isMetronomeEnabledListeners = new Set<() => void>()
@@ -55,6 +64,15 @@ export class GroupOutput implements SynthOutput {
       this._isMetronomeEnabled = enabled
       this.emitIsMetronomeEnabledChanged()
     }
+  }
+
+  get trackMute() {
+    return this._trackMute
+  }
+
+  set trackMute(trackMute: TrackMute) {
+    this._trackMute = trackMute
+    this.endSilencedNotes()
   }
 
   activate() {
@@ -84,39 +102,69 @@ export class GroupOutput implements SynthOutput {
     timestampNow: number,
     trackId?: TrackId,
   ): void {
-    // A track can be silenced while its notes sound, so the notes that were
-    // sent before still need to end.
-    const outputs = this.endsSoundingNote(event, trackId)
-      ? this.enabledOutputs
-      : this.getOutputs(trackId)
-    if (outputs.length > 0) {
-      this.countSoundingNotes(event, trackId)
+    const outputs = this.getOutputs(trackId)
+    if (
+      outputs.length > 0 &&
+      trackId !== undefined &&
+      trackId !== METRONOME_TRACK_ID &&
+      isNoteEvent(event)
+    ) {
+      this.trackNote(event, trackId, timestampNow + delayTime * 1000)
     }
     outputs.forEach((synth) =>
       synth.sendEvent(event, delayTime, timestampNow, trackId),
     )
   }
 
-  private endsSoundingNote(event: SendableEvent, trackId: TrackId | undefined) {
-    const key = noteKey(event, trackId)
-    return isNoteOff(event) && key !== null && this.soundingNotes.has(key)
-  }
-
-  private countSoundingNotes(
-    event: SendableEvent,
-    trackId: TrackId | undefined,
-  ) {
-    const key = noteKey(event, trackId)
-    if (key === null) {
-      return
-    }
-    const count = this.soundingNotes.get(key) ?? 0
+  private trackNote(event: NoteEvent, trackId: TrackId, time: number) {
+    const { channel, noteNumber } = event
+    const key = `${trackId}:${channel}:${noteNumber}`
+    const count = this.soundingNotes.get(key)?.count ?? 0
     if (!isNoteOff(event)) {
-      this.soundingNotes.set(key, count + 1)
+      this.soundingNotes.set(key, {
+        trackId,
+        channel,
+        noteNumber,
+        startTime: time,
+        count: count + 1,
+      })
     } else if (count > 1) {
-      this.soundingNotes.set(key, count - 1)
+      const note = this.soundingNotes.get(key)
+      if (note !== undefined) {
+        note.count--
+      }
     } else {
       this.soundingNotes.delete(key)
+    }
+  }
+
+  // The note offs of a silenced track are not sent anymore, so its notes have to
+  // end here. Events are sent ahead of time: some notes may not have started yet,
+  // and turning off all sounds now would not stop them.
+  private endSilencedNotes() {
+    const now = performance.now()
+    for (const [key, note] of this.soundingNotes) {
+      if (TrackMute.shouldPlayTrack(note.trackId)(this._trackMute)) {
+        continue
+      }
+      this.soundingNotes.delete(key)
+      const { trackId, channel, noteNumber, startTime, count } = note
+      const isUpcoming = startTime > now
+      const events: SendableEvent[] = [
+        ...Array.from({ length: count }, () =>
+          noteOffMidiEvent(0, channel, noteNumber),
+        ),
+        // a held pedal would keep the note sounding
+        ...(isUpcoming
+          ? [controllerMidiEvent(0, channel, MIDIControlEvents.SUSTAIN, 0)]
+          : []),
+      ]
+      const delayTime = Math.max(0, startTime - now) / 1000
+      for (const event of events) {
+        this.enabledOutputs.forEach((synth) =>
+          synth.sendEvent(event, delayTime, now, trackId),
+        )
+      }
     }
   }
 

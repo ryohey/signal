@@ -354,6 +354,10 @@ export const installInput = () => {
     await settle()
     if (finish !== null) {
       await pressOn(element, finish)
+      if (finish.key === "Tab" && document.activeElement === element) {
+        // the browser moves the focus by itself, but not for a made-up key
+        moveFocus(element.parentElement ?? document.body)
+      }
     } else {
       // like a click right next to the field
       moveFocus(element.parentElement ?? document.body)
