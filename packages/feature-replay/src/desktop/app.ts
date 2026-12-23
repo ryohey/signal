@@ -97,6 +97,11 @@ const installStandIns = (electron: ElectronApplication) =>
         _window: unknown,
         { message, buttons }: { message: string; buttons: string[] },
       ) => {
+        // Electron shows the warnings of the page this way too. Those are
+        // answered through the browser, which must not be overtaken from here.
+        if (buttons[0] === "OK") {
+          return new Promise(() => {})
+        }
         standIns.questions.push(`${message} [${buttons.join(", ")}]`)
         return {
           response: standIns.answers.shift() ?? 1,
@@ -115,6 +120,24 @@ const waitUntilReady = async (page: Page) => {
     .getByText("Initializing")
     .waitFor({ state: "detached", timeout: 60_000 })
   await sleep(300)
+}
+
+// Reads something from the app. While windows open and close, the answer
+// sometimes gets lost on the way, so asks again.
+const read = async <T>(ask: () => Promise<T>): Promise<T> => {
+  for (let attempts = 1; ; attempts++) {
+    try {
+      return await ask()
+    } catch (e) {
+      if (
+        attempts === 5 ||
+        !(e as Error).message.includes("garbage collected")
+      ) {
+        throw e
+      }
+      await sleep(200)
+    }
+  }
 }
 
 export type DesktopApp = Awaited<ReturnType<typeof startDesktopApp>>
@@ -167,12 +190,14 @@ export const startDesktopApp = async ({
   }
 
   const windows = () =>
-    electron.evaluate(({ BrowserWindow }: Electron) =>
-      BrowserWindow.getAllWindows().map((window) => ({
-        title: window.getTitle(),
-        url: window.webContents.getURL(),
-        bounds: window.getBounds(),
-      })),
+    read(() =>
+      electron.evaluate(({ BrowserWindow }: Electron) =>
+        BrowserWindow.getAllWindows().map((window) => ({
+          title: window.getTitle(),
+          url: window.webContents.getURL(),
+          bounds: window.getBounds(),
+        })),
+      ),
     )
   const titles = async () =>
     (await windows()).map(({ title }) => title.replace(folder + path.sep, ""))
@@ -180,6 +205,7 @@ export const startDesktopApp = async ({
   return {
     page,
     pid,
+    waitUntilReady: () => waitUntilReady(page),
     warnings,
     // of every window. Shows the file, and a star while it is not saved
     titles,
@@ -202,16 +228,9 @@ export const startDesktopApp = async ({
     waitForQuestion: async () => {
       let questions: string[] = []
       await waitUntil("a question of the app", async () => {
-        try {
-          questions = await electron.evaluate(
-            () => globalThis.__standIns.questions,
-          )
-        } catch (e) {
-          // the app can be too busy to answer while it is asked to quit
-          if (!(e as Error).message.includes("garbage collected")) {
-            throw e
-          }
-        }
+        questions = await read(() =>
+          electron.evaluate(() => globalThis.__standIns.questions),
+        )
         return questions.length > 0
       })
       return questions[0]
@@ -283,7 +302,9 @@ export const startDesktopApp = async ({
         }
       })
       await page.mouse.click(middle.x, middle.y)
-      await sleep(200)
+      await waitUntil("a note, which leaves the song unsaved", async () =>
+        (await titles()).some((title) => title.endsWith(" * - signal")),
+      )
     },
     closeWindow: (url = "") =>
       electron.evaluate(({ BrowserWindow }: Electron, url) => {

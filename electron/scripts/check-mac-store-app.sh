@@ -31,12 +31,24 @@ trap 'rm -rf "$folder"' EXIT
 printf 'MThd\0\0\0\006\0\001\0\001\001\340MTrk\0\0\0\004\0\377/\0' > "$folder/song.mid"
 touch -t 202001010000 "$folder/song.mid"
 
-open -a "$app" "$folder/song.mid"
-sleep 15
+ask() {
+  osascript -e "tell application \"System Events\" to $1" 2> /dev/null
+}
 
-# Save writes without asking only if the song was opened from a file.
-# This version has no title bar, so its title does not tell the file.
-osascript -e 'tell application "System Events" to tell process "signal" to click menu item "Save" of menu 1 of menu bar item "File" of menu bar 1' > /dev/null ||
+open -a "$app" "$folder/song.mid"
+
+# The sound output of a CI runner can also record, so macOS asks for the
+# microphone. The window stays empty until that is answered.
+for _ in $(seq 60); do
+  ask 'click button "Allow" of window 1 of process "UserNotificationCenter"' > /dev/null || true
+  title="$(ask 'get name of window 1 of process "signal"' || true)"
+  if [[ "$title" == *"song.mid - signal" ]]; then break; fi
+  sleep 1
+done
+[[ "$title" == *"song.mid - signal" ]] || fail "the song did not open, the title is \"$title\""
+
+# Save writes without asking only if the song was opened from a file
+ask 'click menu item "Save" of menu 1 of menu bar item "File" of menu bar 1 of process "signal"' > /dev/null ||
   fail "the menu bar did not appear"
 sleep 3
 test -n "$(find "$folder" -name song.mid -newermt 2021-01-01)" || fail "the song was not saved"

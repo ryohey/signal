@@ -6,7 +6,7 @@ export default defineDesktopScript({
     const app = await start()
     await app.choose("View", "Reload")
     await sleep(1000)
-    await app.page.getByText("Piano Roll", { exact: true }).waitFor()
+    await app.waitUntilReady()
     await app.waitForTitle("New song - signal")
 
     // asks as if the window was closed, and then closes it

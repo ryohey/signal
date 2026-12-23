@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        key: ["", "replay"]
+        key: [""]
     runs-on: macos-15-intel
     timeout-minutes: 30
     env:
@@ -30,19 +30,9 @@ jobs:
       - run: |
           app=$(ls -d "$PWD"/electron/out/signal-mas-*/signal.app)
           ./electron/scripts/check-mac-store-app.sh "$app" || true
-          pkill -f "$app/Contents/MacOS" || true
-          sleep 2
-          mkdir -p ~/Documents/dbg
-          printf 'MThd\0\0\0\006\0\001\0\001\001\340MTrk\0\0\0\004\0\377/\0' > ~/Documents/dbg/song.mid
-          touch /tmp/err.txt
-          open --stderr /tmp/err.txt --stdout /tmp/out.txt -a "$app" ~/Documents/dbg/song.mid --args --enable-logging
-          for i in 5 15 30; do
-            sleep 12
-            echo "TITLE $(osascript -e 'tell application "System Events" to tell process "signal" to get name of every window')"
-          done
-          echo "== stderr"; tail -c 6000 /tmp/err.txt
-          echo "== stdout"; tail -c 3000 /tmp/out.txt
-          echo "== logs"; find ~/Library/Containers/jp.codingcafe.signal/Data/Library/Logs -name "*.log" -exec tail -40 {} + || true
+          osascript -e 'tell application "System Events" to get {name, name of every window} of every process whose visible is true' || true
+          osascript -e 'tell application "System Events" to get entire contents of process "UserNotificationCenter"' || true
+          echo "== logs"; find ~/Library/Containers/jp.codingcafe.signal/Data/Library/Logs -name "*.log" -exec tail -20 {} + || true
           screencapture -x /tmp/s.png; sips -Z 900 -s format jpeg -s formatOptions 40 /tmp/s.png --out /tmp/s.jpg > /dev/null
           echo "IMG $(base64 < /tmp/s.jpg | tr -d '\n')"
         timeout-minutes: 10
