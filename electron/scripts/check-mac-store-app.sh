@@ -19,18 +19,9 @@ find "$app/Contents" -depth \( -name "*.app" -o -name "*.framework" -o -name "*.
   done
 codesign --force --sign - --entitlements "$entitlements" "$app"
 
-title() {
-  osascript -e 'tell application "System Events" to get name of windows of (every process whose name is "signal")'
-}
-wait_for_title() {
-  for _ in $(seq 30); do
-    if [[ "$(title)" == *"$1"* ]]; then return; fi
-    sleep 1
-  done
-  echo "expected the title \"$1\", found \"$(title)\"" >&2
-  pgrep -fl "$app" >&2 || echo "the app is not running" >&2
-  log show --last 1m --style compact --predicate 'process == "signal" OR eventMessage CONTAINS "signal("' |
-    grep -i "error\|deny\|fatal\|crash" | head -20 >&2
+fail() {
+  echo "$1" >&2
+  pgrep -fl "$app/Contents/MacOS" >&2 || echo "the app is not running" >&2
   exit 1
 }
 
@@ -41,20 +32,20 @@ printf 'MThd\0\0\0\006\0\001\0\001\001\340MTrk\0\0\0\004\0\377/\0' > "$folder/so
 touch -t 202001010000 "$folder/song.mid"
 
 open -a "$app" "$folder/song.mid"
-wait_for_title "song.mid - signal"
-test -d "$HOME/Library/Containers/jp.codingcafe.signal"
-echo "opened a file in the sandbox"
+sleep 15
 
-osascript -e 'tell application "System Events" to tell process "signal" to click menu item "Save" of menu 1 of menu bar item "File" of menu bar 1'
+# Save writes without asking only if the song was opened from a file.
+# This version has no title bar, so its title does not tell the file.
+osascript -e 'tell application "System Events" to tell process "signal" to click menu item "Save" of menu 1 of menu bar item "File" of menu bar 1' > /dev/null ||
+  fail "the menu bar did not appear"
 sleep 3
-test "$(find "$folder" -name song.mid -newermt 2021-01-01)"
-wait_for_title "song.mid - signal"
-echo "saved the file"
+test -n "$(find "$folder" -name song.mid -newermt 2021-01-01)" || fail "the song was not saved"
+test -d "$HOME/Library/Containers/jp.codingcafe.signal" || fail "the app is not in the sandbox"
+echo "opened and saved a file in the sandbox"
 
 osascript -e 'tell application id "jp.codingcafe.signal" to quit'
 for _ in $(seq 10); do
-  if ! pgrep -x signal > /dev/null; then echo "quit"; exit; fi
+  if ! pgrep -f "$app/Contents/MacOS" > /dev/null; then exit; fi
   sleep 1
 done
-echo "the app did not quit" >&2
-exit 1
+fail "the app did not quit"
