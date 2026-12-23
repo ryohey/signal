@@ -4,7 +4,7 @@ Written by `pnpm replay status`. Do not edit by hand.
 
 | Log | main | remove-root-store | store |
 | --- | --- | --- | --- |
-| Commit | `af3c0377` | `39f37b94` | `e70a665d` |
+| Commit | `af3c0377` | `09972969` | `e70a665d` |
 | `app/open-help/button` | same | same | same |
 | `app/open-help/question-mark` | same | same | same |
 | `app/switch-screen/keeps` | same | same | same |
@@ -28,6 +28,7 @@ Written by `pnpm replay status`. Do not edit by hand.
 | `arrange/manage-tracks/add-track` | same | same | same |
 | `arrange/manage-tracks/conductor-track` | same | same | same |
 | `arrange/manage-tracks/delete-track` | same | same | same |
+| `arrange/manage-tracks/duplicate-below-selection` | same | same | same |
 | `arrange/manage-tracks/duplicate-track` | same | same | same |
 | `arrange/manage-tracks/only-track` | same | same | same |
 | `arrange/move-selection/drag-in-time` | same | same | same |
@@ -340,6 +341,7 @@ Written by `pnpm replay status`. Do not edit by hand.
 | `piano-roll/move-note/stop-at-song-start` | same | same | same |
 | `piano-roll/move-note/undo-and-redo` | same | same | same |
 | `piano-roll/note-colors/drum-notes` | same | same | same |
+| `piano-roll/note-colors/empty-selection` | same | same | broken |
 | `piano-roll/note-colors/position-line` | same | same | same |
 | `piano-roll/note-colors/same-color` | same | same | same |
 | `piano-roll/note-colors/selection` | same | same | broken |
@@ -484,6 +486,7 @@ Written by `pnpm replay status`. Do not edit by hand.
 | `settings/connect-bluetooth-keyboard/record` | same | same | broken |
 | `settings/connect-bluetooth-keyboard/uncheck` | same | same | broken |
 | `settings/show-note-labels/kept-after-reload` | same | same | broken |
+| `settings/show-note-labels/on-notes` | same | same | broken |
 | `settings/show-note-labels/toggle` | same | same | broken |
 | `song/edit-time-signature/add` | same | same | same |
 | `song/edit-time-signature/change` | same | same | same |
