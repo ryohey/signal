@@ -227,40 +227,37 @@ export function PencilModeSelector() {
           <LineIcon />
         </ModeButton>
       </Tooltip>
-      <Tooltip title={<Localized name="control-curve-tool" />}>
-        <CurveSplitButton
-          selected={controlPencilMode === "curve"}
-          onWheel={onWheelCurveButton}
-        >
+      <CurveSplitButton
+        selected={controlPencilMode === "curve"}
+        onWheel={onWheelCurveButton}
+      >
+        {/* The menu stays outside, its events would bring the tooltip back */}
+        <Tooltip title={<Localized name="control-curve-tool" />}>
           <CurveMainButton
             onMouseDown={onSelectCurveMode}
             selected={controlPencilMode === "curve"}
           >
             <CurveIcon type={controlCurveType} />
           </CurveMainButton>
-          <Menu
-            trigger={
-              <CurveDropdownButton>
-                <ArrowDropDownIcon />
-              </CurveDropdownButton>
-            }
-          >
-            {curveTypes.map((type) => (
-              <MenuItem key={type} onClick={() => onSelectCurveType(type)}>
-                <CurveMenuItemContent>
-                  {controlCurveType === type ? (
-                    <CheckMark />
-                  ) : (
-                    <CheckMarkSpace />
-                  )}
-                  <CurveIcon type={type} />
-                  <CurveLabel type={type} />
-                </CurveMenuItemContent>
-              </MenuItem>
-            ))}
-          </Menu>
-        </CurveSplitButton>
-      </Tooltip>
+        </Tooltip>
+        <Menu
+          trigger={
+            <CurveDropdownButton>
+              <ArrowDropDownIcon />
+            </CurveDropdownButton>
+          }
+        >
+          {curveTypes.map((type) => (
+            <MenuItem key={type} onClick={() => onSelectCurveType(type)}>
+              <CurveMenuItemContent>
+                {controlCurveType === type ? <CheckMark /> : <CheckMarkSpace />}
+                <CurveIcon type={type} />
+                <CurveLabel type={type} />
+              </CurveMenuItemContent>
+            </MenuItem>
+          ))}
+        </Menu>
+      </CurveSplitButton>
     </Wrapper>
   )
 }
