@@ -22,7 +22,8 @@ Writes the song to a MIDI file on the computer. Save writes to the file the song
 - [observed] A new song has no file. Save cannot be chosen in the menu, but the shortcut asks for a file. `new-song-has-no-file`
 - [observed] A dropped song has no file either. After the shortcut has saved it to a picked file, Save can be chosen. `dropped-song-has-no-file`
 - [observed] After saving, starting a new song does not ask about unsaved changes. `menu`
-- [observed] Needs a decision: after a change, a save, and an undo, the app does not count the song as unsaved, although it now differs from the file. `undo-after-save`
+- [observed] After a change, a save, and an undo, the song counts as unsaved, because it differs from the file. `undo-after-save`
+- [observed] Undo does not forget the file: saving after an undo still overwrites it. `save-after-undo`
 - [observed] Closing the dialog of Save As without picking a file writes nothing, and the song keeps its file. `cancel-save-as`
 
 ## Pitfalls

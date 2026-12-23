@@ -16,7 +16,7 @@ Plays the song and writes what is played on a connected MIDI keyboard into it.
 - [observed] The play button and the stop button also end recording. Keys played afterwards are not written. `pause-and-stop-end-recording`
 - [observed] While recording, the position cannot be moved, for example with the ruler or the fast forward button. `position-locked`
 - [observed] Needs a decision: the stop button pressed during recording ends it but leaves the position where it was. A second press goes to the start. `pause-and-stop-end-recording`
-- [observed] Needs a decision: recording adds no undo step of its own. Right after only recording, the Edit menu offers no Undo, and an undo after an earlier edit takes away what was recorded since together with that edit. `undo`
+- [observed] Everything recorded from start to stop is one step for undo. `undo`
 
 ## Pitfalls
 

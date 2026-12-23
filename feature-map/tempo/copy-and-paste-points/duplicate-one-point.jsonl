@@ -6,6 +6,4 @@
 {"do":"key","keys":"Mod+D"}
 {"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":960,"bpm":90.15},{"tick":1920,"bpm":160}],"within":{"bpm":0.6}}
 {"do":"key","keys":"Mod+Z"}
-{"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":960,"bpm":90.15},{"tick":1920,"bpm":160}],"within":{"bpm":0.6}}
-{"do":"key","keys":"Mod+Z"}
 {"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":1920,"bpm":160}],"within":{"bpm":0.6}}

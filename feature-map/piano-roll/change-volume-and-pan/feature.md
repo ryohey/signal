@@ -22,7 +22,7 @@ Sets the volume and the left-right position (pan) of the track being edited, wit
 - [observed] When the song has volume changes, the slider shows the one in effect at the playback position, and setting it changes that one instead of adding another. `change-in-effect`
 - [observed] Only the track being edited changes, and the sliders follow the selected track. Without a value they show volume 100. `only-edited-track`
 - [observed] With a MIDI output enabled, the new value is sent to it at once. `sent-to-output`
-- [observed] Needs a decision: after two clicks on the volume slider, getting back takes three undos, and the second one changes nothing. The same happens after a double click on the pan handle: more undos change nothing before the earlier value is taken back. `undo-two-changes`, `pan-double-click`
+- [observed] Each change is one step for undo. A click or double click that leaves the value as it was adds none. `undo-two-changes`, `pan-double-click`
 
 ## Pitfalls
 

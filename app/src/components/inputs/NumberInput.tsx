@@ -10,6 +10,7 @@ export interface NumberInputProps {
   allowNegative?: boolean
   onChange: (value: number) => void
   onEnter?: () => void
+  onFocus?: () => void
   style?: React.CSSProperties
   className?: string
 }
@@ -23,6 +24,7 @@ export const NumberInput: FC<NumberInputProps> = ({
   allowNegative = false,
   onChange,
   onEnter,
+  onFocus,
   style,
   className,
 }) => {
@@ -30,8 +32,9 @@ export const NumberInput: FC<NumberInputProps> = ({
     <NumericFormat
       // @ts-expect-error - React 19 type compatibility issue with react-number-format
       value={value}
-      onValueChange={({ floatValue }) => {
-        if (floatValue !== undefined) {
+      onValueChange={({ floatValue }, { source }) => {
+        // It also notifies when the value prop changes, which is no input
+        if (source === "event" && floatValue !== undefined) {
           onChange(floatValue)
         }
       }}
@@ -39,6 +42,7 @@ export const NumberInput: FC<NumberInputProps> = ({
       allowNegative={allowNegative}
       style={style}
       className={className}
+      onFocus={onFocus}
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           onEnter?.()

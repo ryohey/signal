@@ -20,7 +20,8 @@ Changes the tempo from any point in the song. The tempo screen shows it as a gra
 - [observed] One notch of the wheel changes the tempo in effect at that time by 1 BPM. `mouse-wheel`
 - [observed] A number typed into the transport bar changes the tempo in effect at the playback position. Other points stay the same. `type-in-transport-bar`
 - [observed] One undo takes back moving a point, and one redo repeats it. `undo-and-redo`
-- [observed] Needs a decision: a change made in the transport bar does not count as a step for undo. The next undo removes it together with the operation before it. `undo-after-typing`
+- [observed] A number typed into the transport bar is one step for undo. `undo-after-typing`
+- [observed] Moving the playback position onto a point shows its tempo in the transport bar and does not change the song. `playhead-on-a-point`
 
 ## Pitfalls
 

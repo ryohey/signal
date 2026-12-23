@@ -9,4 +9,4 @@
 {"do":"click","on":"pianoRoll.instrument","at":{"tick":2880},"button":"right"}
 {"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0}]}
 {"do":"key","keys":"Mod+Z"}
-{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":1920,"kind":"programChange","value":40}]}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":2880,"kind":"programChange","value":40}]}

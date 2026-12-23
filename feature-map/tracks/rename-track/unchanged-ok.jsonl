@@ -4,7 +4,4 @@
 {"do":"click","on":"text","at":{"name":"OK"}}
 {"do":"click","on":"text","at":{"name":"Edit"}}
 {"do":"click","on":"text","at":{"name":"Undo"}}
-{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}
-{"do":"click","on":"text","at":{"name":"Edit"}}
-{"do":"click","on":"text","at":{"name":"Undo"}}
 {"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

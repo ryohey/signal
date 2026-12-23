@@ -18,7 +18,7 @@ The Velocity tab of the control pane shows a bar for each note. Dragging changes
 - [observed] Of notes that start together, dragging the bar changes only one, and drawing across changes all of them. `chord`
 - [observed] A note drawn afterwards gets the velocity that was last set with a bar. `new-note-velocity`
 - [observed] Needs a decision: one undo does not take back a whole drag of a bar, only its last small movement. `undo-drag`
-- [observed] Needs a decision: drawing across the graph has no undo step of its own. Undo takes it back together with the edit made before it, and does nothing if there was none. `undo-drawing-across`
+- [observed] Drawing across the graph is one step for undo. `undo-drawing-across`
 
 ## Pitfalls
 
