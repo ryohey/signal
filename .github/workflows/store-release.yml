@@ -1,0 +1,159 @@
+# Pushing a tag such as v1.2.3 releases that commit to the Microsoft Store and
+# the Mac App Store. See electron/RELEASE.md for the setup.
+#
+# This repository is public: never upload the packages as artifacts or to
+# GitHub Releases, because the store versions are paid.
+name: Store release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  # To retry one store, choose the tag in "Use workflow from".
+  workflow_dispatch:
+    inputs:
+      store:
+        description: Store to release to
+        type: choice
+        options: [both, windows, mac]
+        default: both
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Read the version from the tag
+        id: version
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [[ ! "$REF" =~ ^refs/tags/v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::Run this workflow on a tag such as v1.2.3, not $REF"
+            exit 1
+          fi
+          echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:app
+      - run: pnpm test
+
+  windows:
+    needs: test
+    if: github.event_name == 'push' || inputs.store != 'mac'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    environment: store-release
+    env:
+      VERSION: ${{ needs.test.outputs.version }}
+      FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+      FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
+      FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+      FIREBASE_STORAGE_BUCKET: ${{ vars.FIREBASE_STORAGE_BUCKET }}
+      FIREBASE_MESSAGING_SENDER_ID: ${{ vars.FIREBASE_MESSAGING_SENDER_ID }}
+      FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+      WINDOWS_PUBLISHER: ${{ vars.WINDOWS_PUBLISHER }}
+      WINDOWS_PUBLISHER_DISPLAY_NAME: ${{ vars.WINDOWS_PUBLISHER_DISPLAY_NAME }}
+      WINDOWS_PACKAGE_IDENTITY_NAME: ${{ vars.WINDOWS_PACKAGE_IDENTITY_NAME }}
+      WINDOWS_PACKAGE_DISPLAY_NAME: ${{ vars.WINDOWS_PACKAGE_DISPLAY_NAME }}
+      WINDOWS_PACKAGE_DESCRIPTION: ${{ vars.WINDOWS_PACKAGE_DESCRIPTION }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the settings
+        shell: bash
+        run: ./electron/scripts/check-env.sh VERSION FIREBASE_API_KEY FIREBASE_AUTH_DOMAIN FIREBASE_PROJECT_ID FIREBASE_STORAGE_BUCKET FIREBASE_MESSAGING_SENDER_ID FIREBASE_APP_ID WINDOWS_PUBLISHER WINDOWS_PUBLISHER_DISPLAY_NAME WINDOWS_PACKAGE_IDENTITY_NAME WINDOWS_PACKAGE_DISPLAY_NAME WINDOWS_PACKAGE_DESCRIPTION
+      - name: Set the version
+        shell: bash
+        working-directory: electron
+        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+      - uses: ./.github/actions/build-electron
+      - name: Make the package
+        shell: pwsh
+        run: ./electron/scripts/make-windows-store.ps1
+      - uses: microsoft/microsoft-store-apppublisher@v1.1
+      - name: Publish to the Microsoft Store
+        shell: pwsh
+        env:
+          PARTNER_CENTER_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
+          PARTNER_CENTER_SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
+          PARTNER_CENTER_CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
+          PARTNER_CENTER_CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
+          WINDOWS_STORE_PRODUCT_ID: 9NTLRJSL8SZC
+          # The price is sent with every release, so a price changed only in
+          # Partner Center is reverted. Tier1122 is USD 19.99.
+          WINDOWS_STORE_PRICE_ID: Tier1122
+          STORE_AUTO_SUBMIT: ${{ vars.STORE_AUTO_SUBMIT }}
+        run: ./electron/scripts/publish-windows-store.ps1
+
+  mac:
+    needs: test
+    if: github.event_name == 'push' || inputs.store != 'windows'
+    runs-on: macos-latest
+    timeout-minutes: 120
+    environment: store-release
+    env:
+      VERSION: ${{ needs.test.outputs.version }}
+      FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+      FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
+      FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+      FIREBASE_STORAGE_BUCKET: ${{ vars.FIREBASE_STORAGE_BUCKET }}
+      FIREBASE_MESSAGING_SENDER_ID: ${{ vars.FIREBASE_MESSAGING_SENDER_ID }}
+      FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+      APPLE_DISTRIBUTION_CERTIFICATE_NAME: ${{ vars.APPLE_DISTRIBUTION_CERTIFICATE_NAME }}
+      APPLE_INSTALLER_CERTIFICATE_NAME: ${{ vars.APPLE_INSTALLER_CERTIFICATE_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the settings
+        shell: bash
+        run: ./electron/scripts/check-env.sh VERSION FIREBASE_API_KEY FIREBASE_AUTH_DOMAIN FIREBASE_PROJECT_ID FIREBASE_STORAGE_BUCKET FIREBASE_MESSAGING_SENDER_ID FIREBASE_APP_ID APPLE_DISTRIBUTION_CERTIFICATE_NAME APPLE_INSTALLER_CERTIFICATE_NAME
+      - name: Set the version
+        working-directory: electron
+        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+      - uses: ./.github/actions/build-electron
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: electron
+      - name: Install the certificates
+        env:
+          APPLE_CERTIFICATES_P12_BASE64: ${{ secrets.APPLE_CERTIFICATES_P12_BASE64 }}
+          APPLE_CERTIFICATES_PASSWORD: ${{ secrets.APPLE_CERTIFICATES_PASSWORD }}
+          APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: ./electron/scripts/install-mac-certificates.sh
+      - name: Make the package
+        working-directory: electron
+        run: |
+          # Must be higher than every earlier build (the last manual one was
+          # about 24) and must also change when the job is re-run.
+          export BUILD_VERSION="$((100 + GITHUB_RUN_NUMBER)).${GITHUB_RUN_ATTEMPT}"
+          npx electron-forge make --arch=universal --platform=mas
+      - name: Publish to the Mac App Store
+        working-directory: electron
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          APPLE_USES_NON_EXEMPT_ENCRYPTION: ${{ vars.APPLE_USES_NON_EXEMPT_ENCRYPTION }}
+          STORE_AUTO_SUBMIT: ${{ vars.STORE_AUTO_SUBMIT }}
+          FASTLANE_SKIP_UPDATE_CHECK: "true"
+          FASTLANE_OPT_OUT_USAGE: "true"
+        run: bundle exec fastlane mac release

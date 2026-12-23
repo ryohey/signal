@@ -1,0 +1,65 @@
+# Checks that the store packages can still be built. Uses no secrets and
+# uploads nothing.
+name: Electron build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "electron/**"
+      - "app/vite-electron.config.mts"
+      - "package.json"
+      - ".github/actions/build-electron/**"
+      - ".github/workflows/electron-build.yml"
+      - ".github/workflows/store-release.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: electron-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      WINDOWS_PUBLISHER: CN=signal-ci
+      WINDOWS_PUBLISHER_DISPLAY_NAME: signal-ci
+      WINDOWS_PACKAGE_IDENTITY_NAME: signal-ci
+      WINDOWS_PACKAGE_DISPLAY_NAME: signal
+      WINDOWS_PACKAGE_DESCRIPTION: MIDI Editor
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: ./electron/scripts/make-windows-store.ps1
+        shell: pwsh
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      SKIP_SIGNING: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: npx electron-forge package --arch=universal --platform=mas
+        working-directory: electron
+      - name: Check the app bundle
+        working-directory: electron
+        run: |
+          app=out/signal-mas-universal/signal.app
+          lipo -archs "$app/Contents/MacOS/signal"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist")" = jp.codingcafe.signal
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: electron
+      - run: bundle exec fastlane lanes
+        working-directory: electron
