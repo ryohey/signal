@@ -9,11 +9,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3, 4]
+        n: [1, 2, 3]
+        old: ["", "1"]
     runs-on: windows-latest
     timeout-minutes: 12
     env:
       SKIP_SIGNING: "true"
+      OLD_KILL: ${{ matrix.old }}
       FIREBASE_API_KEY: replay
       FIREBASE_AUTH_DOMAIN: replay.invalid
       FIREBASE_PROJECT_ID: replay
@@ -27,6 +29,12 @@ jobs:
       - uses: ./.github/actions/build-electron
       - run: npx electron-forge package
         working-directory: electron
+      - if: always()
+        shell: pwsh
+        timeout-minutes: 1
+        run: |
+          Get-Process | Sort-Object CPU -Descending | Select-Object -First 14 Id, Name, CPU, WS, StartTime | Format-Table -AutoSize
+          Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory, NumberOfProcesses | Format-List
       - run: pnpm replay desktop desktop/cloud/sign-in-window
         if: always()
         timeout-minutes: 3
@@ -42,33 +50,51 @@ jobs:
       - run: pnpm replay desktop desktop/files/missing-file
         if: always()
         timeout-minutes: 3
+      - if: always()
+        shell: pwsh
+        timeout-minutes: 1
+        run: |
+          Get-Process | Sort-Object CPU -Descending | Select-Object -First 14 Id, Name, CPU, WS, StartTime | Format-Table -AutoSize
+          Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory, NumberOfProcesses | Format-List
       - run: pnpm replay desktop desktop/files/real-files
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
       - run: pnpm replay desktop desktop/files/restore-after-saving
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
       - run: pnpm replay desktop desktop/files/save-key
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
       - run: pnpm replay desktop desktop/open-from-computer/start-twice
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
       - run: pnpm replay desktop desktop/open-from-computer/start-with-file
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
+      - if: matrix.old == ''
+        shell: pwsh
+        timeout-minutes: 1
+        run: |
+          Get-Process | Sort-Object CPU -Descending | Select-Object -First 14 Id, Name, CPU, WS, StartTime | Format-Table -AutoSize
+          Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory, NumberOfProcesses | Format-List
       - run: pnpm replay desktop desktop/soundfont-folders/real-folder
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
       - run: pnpm replay desktop desktop/window/close
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
       - run: pnpm replay desktop desktop/window/quit
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
       - run: pnpm replay desktop desktop/window/reload
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
       - run: pnpm replay desktop desktop/window/size-and-position
-        if: always()
+        if: matrix.old == ''
         timeout-minutes: 3
+      - if: matrix.old == ''
+        shell: pwsh
+        timeout-minutes: 1
+        run: |
+          Get-Process | Sort-Object CPU -Descending | Select-Object -First 14 Id, Name, CPU, WS, StartTime | Format-Table -AutoSize
+          Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory, NumberOfProcesses | Format-List

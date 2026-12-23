@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
@@ -328,7 +329,13 @@ export const startDesktopApp = async ({
     waitForEnd: () => waitUntil("the app to end", () => hasEnded),
     kill: async () => {
       if (!hasEnded) {
-        process.kill(pid, "SIGKILL")
+        if (process.platform === "win32" && !process.env["OLD_KILL"]) {
+          // Ending only the app leaves its helpers running there. They pile
+          // up until the machine is too busy to go on.
+          execFileSync("taskkill", ["/PID", `${pid}`, "/T", "/F"])
+        } else {
+          process.kill(pid, "SIGKILL")
+        }
       }
       await waitUntil("the app to end", () => hasEnded)
       // the processes of the pages let go of the settings a little later

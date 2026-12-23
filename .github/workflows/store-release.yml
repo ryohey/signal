@@ -139,6 +139,8 @@ jobs:
           APPLE_CERTIFICATES_PASSWORD: ${{ secrets.APPLE_CERTIFICATES_PASSWORD }}
           APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
         run: ./electron/scripts/install-mac-certificates.sh
+      - name: Download Electron
+        run: node electron/scripts/download-mac-electron.mjs
       - name: Make the package
         working-directory: electron
         run: |

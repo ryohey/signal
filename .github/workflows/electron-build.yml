@@ -82,6 +82,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/build-electron
+      - run: node electron/scripts/download-mac-electron.mjs
       - run: npx electron-forge package --arch=universal --platform=mas
         working-directory: electron
       - name: Check the app bundle
