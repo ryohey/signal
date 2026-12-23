@@ -15,6 +15,11 @@ import { updateVelocitiesInRange } from "./trackMutations/note"
 // query) rather than point-free primitives/composed mutators, since there's no
 // batch business logic to compose here beyond single delegations to core Track
 // mutators.
+export interface NoteVelocity {
+  id: number
+  velocity: number
+}
+
 export class TrackVelocityEditor {
   constructor(private readonly track: Track) {}
 
@@ -29,6 +34,22 @@ export class TrackVelocityEditor {
 
   setVelocity = (noteIds: readonly number[], velocity: number): void => {
     this.track.updateEvents(noteIds.map((id) => ({ id, velocity })))
+  }
+
+  getVelocities = (noteIds: readonly number[]): NoteVelocity[] => {
+    const velocitiesById = new Map(
+      this.track.events
+        .filter(isNoteEvent)
+        .map((e) => [e.id, e.velocity] as const),
+    )
+    return noteIds.flatMap((id) => {
+      const velocity = velocitiesById.get(id)
+      return velocity === undefined ? [] : [{ id, velocity }]
+    })
+  }
+
+  setVelocities = (items: readonly NoteVelocity[]): void => {
+    this.track.updateEvents(items.map(({ id, velocity }) => ({ id, velocity })))
   }
 
   updateVelocityInRange = (
