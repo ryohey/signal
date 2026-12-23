@@ -7,7 +7,13 @@ import { useTrackSelector } from "../../../hooks/useTrackSelector"
 export const useSetTrackInstrument = (trackId: TrackId, eventId?: number) => {
   const { sendEvent, getPosition } = usePlayer()
   const { pushHistory } = useHistory()
-  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const trackChannel = useTrackSelector(trackId, (track) => track.channel)
+  const setChannel = useTrackCallback(
+    trackId,
+    (track, channel: number | undefined) => {
+      track.channel = channel
+    },
+  )
   const setPatchAt = useTrackCallback(
     trackId,
     (track, tick: number, patch: Patch) => track.setPatchAt(tick, patch),
@@ -22,9 +28,11 @@ export const useSetTrackInstrument = (trackId: TrackId, eventId?: number) => {
     (track, tick: number) => track.hasProgramChangeEventAfter(tick),
   )
 
-  return (patch: Patch) => {
+  // Moves the track to `channel` in the same step for undo
+  return (patch: Patch, channel = trackChannel) => {
     const position = getPosition()
     pushHistory()
+    setChannel(channel)
 
     const targetEvent =
       eventId === undefined

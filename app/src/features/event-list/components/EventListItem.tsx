@@ -1,6 +1,7 @@
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
 import { isEqual } from "lodash-es"
 import React, { type FC } from "react"
+import { useHistory } from "../../../hooks/useHistory"
 import { useEventListEditor } from "../hooks/useEventListEditor"
 import { Cell, Row } from "./EventList"
 import { EventListInput } from "./EventListInput"
@@ -22,16 +23,23 @@ const equalEventListItemProps = (
 export const EventListItem: FC<EventListItemProps> = React.memo(
   ({ item, style, onClick }) => {
     const editor = useEventListEditor()
+    const { pushHistory } = useHistory()
     const { controller } = item
 
+    const updateEvent = (update: Parameters<typeof editor.updateEvent>[1]) => {
+      pushHistory()
+      editor.updateEvent(item.id, update)
+    }
+
     const onDelete = (target: EventListItemData) => {
+      pushHistory()
       editor.removeEvent(target.id)
     }
 
     const onChangeTick = (input: string) => {
       const value = parseInt(input, 10)
       if (!Number.isNaN(value)) {
-        editor.updateEvent(item.id, { tick: Math.max(0, value) })
+        updateEvent({ tick: Math.max(0, value) })
       }
     }
 
@@ -41,7 +49,7 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
       }
       const obj = controller.gate.update(value)
       if (obj !== null) {
-        editor.updateEvent(item.id, obj)
+        updateEvent(obj)
       }
     }
 
@@ -51,7 +59,7 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
       }
       const obj = controller.value.update(value)
       if (obj !== null) {
-        editor.updateEvent(item.id, obj)
+        updateEvent(obj)
       }
     }
 

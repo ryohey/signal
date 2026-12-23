@@ -2,6 +2,7 @@ import { Point } from "@signal-app/geometry"
 import { usePianoRoll } from "../../../features/piano-roll/hooks/usePianoRoll"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag2 } from "../../../helpers/observeDrag"
+import { useHistory } from "../../../hooks/useHistory"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import type { VelocityTransform } from "../entities/VelocityTransform"
 import { useVelocityEditor } from "../hooks/useVelocityEditor"
@@ -13,6 +14,7 @@ export const useVelocityPaintGesture = (
   const { scrollLeft } = useTickScroll()
   const { selectedNoteIds } = usePianoRoll()
   const velocityEditor = useVelocityEditor()
+  const { pushHistory } = useHistory()
 
   return (ev: React.MouseEvent) => {
     const e = ev.nativeEvent
@@ -29,6 +31,8 @@ export const useVelocityPaintGesture = (
 
     let lastTick = transform.getTick(startPoint.x)
     let lastValue = calcValue(e)
+
+    pushHistory()
 
     observeDrag2(e, {
       onMouseMove: (e, delta) => {

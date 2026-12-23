@@ -5,6 +5,7 @@ import {
   MenuItem,
 } from "@signal-app/ui"
 import { type FC, useState } from "react"
+import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { envString } from "../../../localize/envString"
 import { Localized } from "../../../localize/useLocalization"
@@ -24,6 +25,7 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
 }) => {
   const { setLoopBegin, setLoopEnd } = usePlayer()
   const { removeTimeSignatures } = useRulerEditor()
+  const { pushHistory } = useHistory()
   const addTimeSignature = useAddTimeSignature()
   const [isOpenTimeSignatureDialog, setOpenTimeSignatureDialog] =
     useState(false)
@@ -35,6 +37,7 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   }
 
   const onClickRemoveTimeSignature = () => {
+    pushHistory()
     removeTimeSignatures(Array.from(selectedTimeSignatureEventIds))
   }
 
