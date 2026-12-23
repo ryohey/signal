@@ -9,8 +9,8 @@ import {
   Select,
   TextField,
 } from "@signal-app/ui"
-import { range } from "lodash"
-import React, { type FC, useEffect, useState } from "react"
+import { range } from "lodash-es"
+import { type FC, useEffect, useState } from "react"
 import { Localized } from "../../../localize/useLocalization"
 
 export interface TimeSignatureDialogProps {
@@ -33,7 +33,7 @@ const NumberInput = styled(TextField)`
   }
 `
 
-const _TimeSignatureDialog: FC<TimeSignatureDialogProps> = ({
+export const TimeSignatureDialog: FC<TimeSignatureDialogProps> = ({
   initialNumerator = 4,
   initialDenominator = 4,
   open,
@@ -124,5 +124,3 @@ const _TimeSignatureDialog: FC<TimeSignatureDialogProps> = ({
     </Dialog>
   )
 }
-
-export const TimeSignatureDialog = React.memo(_TimeSignatureDialog)

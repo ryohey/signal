@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
-import { type FC, useCallback, useEffect, useRef } from "react"
+import { type FC, useEffect, useRef } from "react"
 import { Layout } from "../../../Constants"
 import {
   BAR_WIDTH,
@@ -50,13 +50,20 @@ export const TempoGraph: FC = () => {
   const ref = useRef(null)
   const size = useComponentSize(ref)
 
-  const setScrollLeft = useCallback(
-    (x: number) => {
-      setScrollLeftInPixels(x)
-      setAutoScroll(false)
-    },
-    [setScrollLeftInPixels, setAutoScroll],
-  )
+  const setScrollLeft = (x: number) => {
+    setScrollLeftInPixels(x)
+    setAutoScroll(false)
+  }
+
+  const onWheel = (e: React.WheelEvent) => {
+    if (e.shiftKey) {
+      // horizontal scroll; some browsers report Shift + wheel as deltaY
+      const deltaX = e.deltaX !== 0 ? e.deltaX : e.deltaY
+      setScrollLeftInPixels((prev) => prev + deltaX)
+    } else {
+      setScrollLeftInPixels((prev) => prev + e.deltaX)
+    }
+  }
 
   const scrollLeft = Math.floor(_scrollLeft)
 
@@ -71,7 +78,7 @@ export const TempoGraph: FC = () => {
   }, [containerWidth, contentHeight, setCanvasWidth, setCanvasHeight])
 
   return (
-    <Wrapper ref={ref}>
+    <Wrapper ref={ref} onWheel={onWheel}>
       <StyledRuler />
       <StyledGraphCanvas width={containerWidth} height={contentHeight} />
       <TempoGraphAxis

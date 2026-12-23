@@ -1,8 +1,7 @@
 import { useTheme } from "@emotion/react"
 import type { LoopSetting } from "@signal-app/player"
-import { findLast } from "lodash"
 import type React from "react"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import type { TickTransform } from "../../../entities/transform/TickTransform"
@@ -166,68 +165,45 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   const { quantizeRound } = useQuantizer()
   const height = Layout.rulerHeight
 
-  const getTick = useCallback(
-    (offsetX: number) => transform.getTick(offsetX + scrollLeft),
-    [transform, scrollLeft],
-  )
+  const getTick = (offsetX: number) => transform.getTick(offsetX + scrollLeft)
 
-  const getQuantizedTick = useCallback(
-    (offsetX: number) => quantizeRound(getTick(offsetX)),
-    [quantizeRound, getTick],
-  )
+  const getQuantizedTick = (offsetX: number) => quantizeRound(getTick(offsetX))
 
-  const timeSignatureHitTest = useCallback(
-    (offsetX: number) => {
-      const x = offsetX + scrollLeft
-      return findLast(
-        timeSignatures,
-        (e) => e.x < x && e.x + TIME_SIGNATURE_HIT_WIDTH >= x,
-      )
-    },
-    [timeSignatures, scrollLeft],
-  )
+  const timeSignatureHitTest = (offsetX: number) => {
+    const x = offsetX + scrollLeft
+    return timeSignatures.findLast(
+      (e) => e.x < x && e.x + TIME_SIGNATURE_HIT_WIDTH >= x,
+    )
+  }
 
-  const onMouseDown: React.MouseEventHandler<HTMLCanvasElement> = useCallback(
-    (e) => {
-      const timeSignature = timeSignatureHitTest(e.nativeEvent.offsetX)
-      const tick = getQuantizedTick(e.nativeEvent.offsetX)
+  const onMouseDown: React.MouseEventHandler<HTMLCanvasElement> = (e) => {
+    const timeSignature = timeSignatureHitTest(e.nativeEvent.offsetX)
+    const tick = getQuantizedTick(e.nativeEvent.offsetX)
 
-      if (timeSignature !== undefined) {
-        onClickTimeSignature(e, timeSignature, tick)
+    if (timeSignature !== undefined) {
+      onClickTimeSignature(e, timeSignature, tick)
+    } else {
+      if (e.button === 2) {
+        onRightClick(e, tick)
       } else {
-        if (e.button === 2) {
-          onRightClick(e, tick)
-        } else {
-          onClickRuler(e, tick)
-        }
+        onClickRuler(e, tick)
       }
+    }
 
-      _onMouseDown?.(e)
-    },
-    [
-      getQuantizedTick,
-      timeSignatureHitTest,
-      onClickTimeSignature,
-      onClickRuler,
-      onRightClick,
-      _onMouseDown,
-    ],
-  )
+    _onMouseDown?.(e)
+  }
 
-  const draw = useCallback(
-    (ctx: CanvasRenderingContext2D) => {
-      ctx.clearRect(0, 0, width, height)
-      ctx.save()
-      ctx.translate(-scrollLeft + 0.5, 0)
-      drawRuler(ctx, height, rulerBeats, theme)
-      if (loop !== null) {
-        drawLoopPoints(ctx, loop, height, transform, theme)
-      }
-      drawTimeSignatures(ctx, height, timeSignatures, theme)
-      ctx.restore()
-    },
-    [width, transform, scrollLeft, rulerBeats, timeSignatures, loop, theme],
-  )
+  const draw = (ctx: CanvasRenderingContext2D) => {
+    ctx.clearRect(0, 0, width, height)
+    ctx.save()
+    ctx.translate(-scrollLeft + 0.5, 0)
+    drawRuler(ctx, height, rulerBeats, theme)
+    if (loop !== null) {
+      drawLoopPoints(ctx, loop, height, transform, theme)
+    }
+    drawTimeSignatures(ctx, height, timeSignatures, theme)
+    ctx.restore()
+  }
 
   return (
     <DrawCanvas

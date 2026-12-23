@@ -6,7 +6,7 @@ import {
   DialogTitle,
   LinearProgress,
 } from "@signal-app/ui"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useExport } from "../hooks/useExport"
 
@@ -18,10 +18,10 @@ export const ExportProgressDialog: FC = () => {
     cancelExport,
   } = useExport()
 
-  const onClickCancel = useCallback(() => {
+  const onClickCancel = () => {
     setOpen(false)
     cancelExport()
-  }, [setOpen, cancelExport])
+  }
 
   return (
     <Dialog

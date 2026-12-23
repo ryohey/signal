@@ -29,7 +29,87 @@
         "useNodejsImportProtocol": "off",
         "useTemplate": "off",
         "useBlockStatements": "error",
-        "useExportType": "error"
+        "useExportType": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["**/hooks/internal/*", "./internal/*"],
+                "message": "Core instances are internal. Read values with useSongSelector/useTrackSelector, write with useSongCallback/useTrackCallback, or build editor facades with useSongEditor/useTrackEditor."
+              },
+              {
+                "group": ["**/services/services"],
+                "message": "Components must not touch app services directly. Use hooks (useSongSelector, usePlayer, ...) so render reads stay subscribed."
+              }
+            ]
+          }
+        },
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+            "addEventListener": "Use window.addEventListener to refer to the browser global",
+            "blur": "Use window.blur to refer to the browser global",
+            "close": "Use window.close to refer to the browser global",
+            "closed": "Use window.closed to refer to the browser global",
+            "confirm": "Use window.confirm to refer to the browser global",
+            "defaultStatus": "Use window.defaultStatus to refer to the browser global",
+            "defaultstatus": "Use window.defaultstatus to refer to the browser global",
+            "event": "Use window.event to refer to the browser global",
+            "external": "Use window.external to refer to the browser global",
+            "find": "Use window.find to refer to the browser global",
+            "focus": "Use window.focus to refer to the browser global",
+            "frameElement": "Use window.frameElement to refer to the browser global",
+            "frames": "Use window.frames to refer to the browser global",
+            "history": "Use window.history to refer to the browser global",
+            "innerHeight": "Use window.innerHeight to refer to the browser global",
+            "innerWidth": "Use window.innerWidth to refer to the browser global",
+            "length": "Use window.length to refer to the browser global",
+            "location": "Use window.location to refer to the browser global",
+            "locationbar": "Use window.locationbar to refer to the browser global",
+            "menubar": "Use window.menubar to refer to the browser global",
+            "moveBy": "Use window.moveBy to refer to the browser global",
+            "moveTo": "Use window.moveTo to refer to the browser global",
+            "name": "Use window.name to refer to the browser global",
+            "onblur": "Use window.onblur to refer to the browser global",
+            "onerror": "Use window.onerror to refer to the browser global",
+            "onfocus": "Use window.onfocus to refer to the browser global",
+            "onload": "Use window.onload to refer to the browser global",
+            "onresize": "Use window.onresize to refer to the browser global",
+            "onunload": "Use window.onunload to refer to the browser global",
+            "open": "Use window.open to refer to the browser global",
+            "opener": "Use window.opener to refer to the browser global",
+            "opera": "Use window.opera to refer to the browser global",
+            "outerHeight": "Use window.outerHeight to refer to the browser global",
+            "outerWidth": "Use window.outerWidth to refer to the browser global",
+            "pageXOffset": "Use window.pageXOffset to refer to the browser global",
+            "pageYOffset": "Use window.pageYOffset to refer to the browser global",
+            "parent": "Use window.parent to refer to the browser global",
+            "print": "Use window.print to refer to the browser global",
+            "removeEventListener": "Use window.removeEventListener to refer to the browser global",
+            "resizeBy": "Use window.resizeBy to refer to the browser global",
+            "resizeTo": "Use window.resizeTo to refer to the browser global",
+            "screen": "Use window.screen to refer to the browser global",
+            "screenLeft": "Use window.screenLeft to refer to the browser global",
+            "screenTop": "Use window.screenTop to refer to the browser global",
+            "screenX": "Use window.screenX to refer to the browser global",
+            "screenY": "Use window.screenY to refer to the browser global",
+            "scroll": "Use window.scroll to refer to the browser global",
+            "scrollbars": "Use window.scrollbars to refer to the browser global",
+            "scrollBy": "Use window.scrollBy to refer to the browser global",
+            "scrollTo": "Use window.scrollTo to refer to the browser global",
+            "scrollX": "Use window.scrollX to refer to the browser global",
+            "scrollY": "Use window.scrollY to refer to the browser global",
+            "self": "Use window.self to refer to the browser global",
+            "status": "Use window.status to refer to the browser global",
+            "statusbar": "Use window.statusbar to refer to the browser global",
+            "stop": "Use window.stop to refer to the browser global",
+            "toolbar": "Use window.toolbar to refer to the browser global",
+            "top": "Use window.top to refer to the browser global"
+            }
+          }
+        }
       },
       "correctness": {},
       "a11y": {
@@ -59,6 +139,52 @@
       "trailingCommas": "all"
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "app/src/hooks/**",
+        "app/src/actions/**",
+        "app/src/services/**",
+        "app/src/features/*/hooks/**",
+        "app/src/features/*/context/**",
+        "app/src/**/*.test.ts",
+        "app/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/hooks/internal/*", "./internal/*"],
+                    "message": "Core instances are internal. Read values with useSongSelector/useTrackSelector, write with useSongCallback/useTrackCallback, or build editor facades with useSongEditor/useTrackEditor."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "app/src/hooks/internal/**",
+        "app/src/hooks/useSongEditor.ts",
+        "app/src/hooks/useTrackEditor.ts",
+        "app/src/hooks/useSyncTrackQuery.ts",
+        "app/src/features/piano-roll/hooks/useEventView.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    }
+  ],
   "json": {
     "formatter": {
       "enabled": true

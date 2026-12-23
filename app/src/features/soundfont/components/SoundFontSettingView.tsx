@@ -1,4 +1,5 @@
 import styled from "@emotion/styled"
+import { isRunningInElectron } from "@signal-app/core"
 import {
   Alert,
   Button,
@@ -7,7 +8,6 @@ import {
 } from "@signal-app/ui"
 import type { ChangeEvent, FC } from "react"
 import { FileInput } from "../../../components/Navigation/LegacyFileMenu"
-import { isRunningInElectron } from "../../../helpers/platform"
 import { Localized } from "../../../localize/useLocalization"
 import { useSoundFont } from "../hooks/useSoundFont"
 import { SoundFontList } from "./SoundFontList"
@@ -47,7 +47,7 @@ export const SoundFontSettingsView: FC = () => {
           <>
             <FileInput
               onChange={onOpenSoundFont}
-              accept=".sf2,.sf3,.dls,.sfogg"
+              accept=".sf2,.sf3,.sf4,.dls,.sfogg"
             >
               <OpenFileButton as="div">
                 <Localized name="add" />

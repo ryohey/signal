@@ -1,27 +1,25 @@
-import { useCallback, useMemo } from "react"
+import { atom } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
+import { tickScrollSlice } from "../../../hooks/useTickScroll"
 import { ArrangeCoordTransform } from "../entities/ArrangeCoordTransform"
-import { useArrangeTickScroll, useArrangeTrackScroll } from "./useArrangeView"
+import { trackScrollSlice } from "./useTrackScroll"
 
-export function useArrangeTransform() {
-  return {
-    get trackTransform() {
-      const { transform: tickTransform } = useArrangeTickScroll()
-      const { transform: trackTransform } = useArrangeTrackScroll()
-      return useMemo(
-        () => new ArrangeCoordTransform(tickTransform, trackTransform),
-        [tickTransform, trackTransform],
-      )
-    },
-    get scrollBy() {
-      const { setScrollLeftInPixels } = useArrangeTickScroll()
-      const { setScrollTop } = useArrangeTrackScroll()
-      return useCallback(
-        (x: number, y: number) => {
-          setScrollLeftInPixels((prev) => prev - x)
-          setScrollTop((prev) => prev - y)
-        },
-        [setScrollLeftInPixels, setScrollTop],
-      )
-    },
-  }
-}
+const arrangeTransformSlice = atomSlice({
+  state: {
+    trackTransform: atom(
+      (get) =>
+        new ArrangeCoordTransform(
+          get(tickScrollSlice.state.transform),
+          get(trackScrollSlice.state.transform),
+        ),
+    ),
+  },
+  actions: {
+    scrollBy: atom(null, (_get, set, x: number, y: number) => {
+      set(tickScrollSlice.actions.setScrollLeftInPixels, (prev) => prev - x)
+      set(trackScrollSlice.state.scrollTop, (prev) => prev - y)
+    }),
+  },
+})
+
+export const useArrangeTransform = () => useAtomSlice(arrangeTransformSlice)

@@ -1,5 +1,5 @@
 import { DialogContext, type DialogProps } from "dialog-hooks"
-import { useContext } from "react"
+import { use } from "react"
 import { Button } from "../Button"
 import {
   Dialog,
@@ -10,7 +10,7 @@ import {
 } from "./Dialog"
 
 export const ActionDialog = <T extends KeyType>(props: DialogProps<T>) => {
-  const { setDialog } = useContext(DialogContext)
+  const { setDialog } = use(DialogContext)
 
   const close = (key: T | null) => {
     props.callback(key)

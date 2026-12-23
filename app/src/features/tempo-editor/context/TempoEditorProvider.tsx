@@ -1,13 +1,18 @@
 import { createTempoEditor } from "@signal-app/tempo-editor"
 import { useStore } from "jotai"
-import { useCallback, useMemo, useSyncExternalStore } from "react"
+import { useEffect, useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
-import { useStores } from "../../../hooks/useStores"
-import { createTickScrollScope } from "../../../hooks/useTickScroll"
+import { useConductorTrackEditor } from "../../../hooks/useSongEditor"
+import {
+  createTickScrollScope,
+  useTickScroll,
+} from "../../../hooks/useTickScroll"
+import { player, songStore } from "../../../services/services"
 import {
   TempoEditorContext,
   TempoEditorStoreContext,
+  useTempoEditor,
 } from "../hooks/useTempoEditor"
 
 export function TempoEditorProvider({
@@ -16,11 +21,6 @@ export function TempoEditorProvider({
   children: React.ReactNode
 }) {
   const store = useStore()
-  const { songStore } = useStores()
-  const song = useSyncExternalStore(
-    songStore.onSongChanged.subscribe,
-    useCallback(() => songStore.song, [songStore]),
-  )
 
   const tempoEditorStore = useMemo(() => {
     // should match the order in TempoEditorScope
@@ -34,24 +34,33 @@ export function TempoEditorProvider({
     }
   }, [store])
 
-  const conductorTrack = song.conductorTrack
-  const tempoEditor = useMemo(
-    () =>
-      conductorTrack !== undefined
-        ? createTempoEditor(conductorTrack)
-        : undefined,
-    [conductorTrack],
+  const { scrollToShowTick } = useTickScroll(tempoEditorStore.tickScrollScope)
+
+  // keep the playhead in sight when the player seeks
+  useEffect(
+    () => player.onSeek.subscribe(({ tick }) => scrollToShowTick(tick)),
+    [scrollToShowTick],
   )
+
+  const { resetSelection } = useTempoEditor()
+
+  // event ids belong to the conductor track of the previous song
+  useEffect(
+    () => songStore.subscribeSongLoaded(() => resetSelection()),
+    [resetSelection],
+  )
+
+  const tempoEditor = useConductorTrackEditor(createTempoEditor)
 
   if (tempoEditor === undefined) {
     return <div>No conductor track found</div>
   }
 
   return (
-    <TempoEditorContext.Provider value={tempoEditor}>
-      <TempoEditorStoreContext.Provider value={tempoEditorStore}>
+    <TempoEditorContext value={tempoEditor}>
+      <TempoEditorStoreContext value={tempoEditorStore}>
         {children}
-      </TempoEditorStoreContext.Provider>
-    </TempoEditorContext.Provider>
+      </TempoEditorStoreContext>
+    </TempoEditorContext>
   )
 }

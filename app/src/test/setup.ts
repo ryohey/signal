@@ -1,6 +1,9 @@
 import "@testing-library/jest-dom"
 import { beforeAll } from "vitest"
 
+// jsdom has no Web Audio. services.ts creates an AudioContext on import.
+globalThis.AudioContext ??= class {} as unknown as typeof AudioContext
+
 beforeAll(() => {
   // Mock navigator.language
   Object.defineProperty(globalThis.navigator, "language", {

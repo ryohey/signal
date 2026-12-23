@@ -2,11 +2,9 @@ import {
   createContext,
   type FC,
   type ReactNode,
-  useCallback,
-  useContext,
+  use,
   useEffect,
   useId,
-  useMemo,
   useState,
 } from "react"
 
@@ -25,7 +23,7 @@ const EditMenuChildrenContext =
   createContext<EditMenuChildrenContextValue | null>(null)
 
 const useEditMenuChildrenContext = () => {
-  const context = useContext(EditMenuChildrenContext)
+  const context = use(EditMenuChildrenContext)
 
   if (context === null) {
     throw new Error(
@@ -41,7 +39,7 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
 }) => {
   const [entries, setEntries] = useState<EditMenuEntry[]>([])
 
-  const register = useCallback((id: string, children: ReactNode) => {
+  const register = (id: string, children: ReactNode) => {
     setEntries((prev) => {
       const index = prev.findIndex((entry) => entry.id === id)
 
@@ -57,21 +55,16 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
       next[index] = { id, children }
       return next
     })
-  }, [])
+  }
 
-  const unregister = useCallback((id: string) => {
+  const unregister = (id: string) => {
     setEntries((prev) => prev.filter((entry) => entry.id !== id))
-  }, [])
+  }
 
-  const value = useMemo(
-    () => ({ entries, register, unregister }),
-    [entries, register, unregister],
-  )
+  const value = { entries, register, unregister }
 
   return (
-    <EditMenuChildrenContext.Provider value={value}>
-      {children}
-    </EditMenuChildrenContext.Provider>
+    <EditMenuChildrenContext value={value}>{children}</EditMenuChildrenContext>
   )
 }
 

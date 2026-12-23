@@ -1,5 +1,3 @@
-import { MIDIControlEventNames } from "midifile-ts"
-
 const NOTE_NAMES = [
   "C",
   "C#",
@@ -21,12 +19,4 @@ function noteNameWithOctString(noteNumber: number): string {
   return `${NOTE_NAMES[key]}${oct}`
 }
 
-function noteNumberString(noteNumber: number): string {
-  return `${noteNameWithOctString(noteNumber)} (${noteNumber})`
-}
-
-function controllerTypeString(controllerType: number): string {
-  return MIDIControlEventNames[controllerType]
-}
-
-export { noteNameWithOctString, noteNumberString, controllerTypeString }
+export { noteNameWithOctString }

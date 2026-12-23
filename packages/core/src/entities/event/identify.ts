@@ -57,6 +57,8 @@ export const isVolumeEvent = isControllerEventWithType(7)
 export const isPanEvent = isControllerEventWithType(10)
 export const isModulationEvent = isControllerEventWithType(1)
 export const isExpressionEvent = isControllerEventWithType(0x0b)
+export const isBankMSBEvent = isControllerEventWithType(0)
+export const isBankLSBEvent = isControllerEventWithType(32)
 
 export const isSequencerSpecificEvent = (
   e: TrackEvent,

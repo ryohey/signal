@@ -6,10 +6,9 @@ import {
   type TrackId,
 } from "@signal-app/core"
 import type { NoteEvent } from "@signal-app/pianoroll-editor"
-import { useCallback, useMemo } from "react"
 import { useSyncTrackQuery } from "../../../hooks/useSyncTrackQuery"
 import { useTickScroll } from "../../../hooks/useTickScroll"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { useNoteCoordTransform } from "./useNoteCoordTransform"
 
 const ghostNotesQuery =
@@ -20,30 +19,24 @@ const ghostNotesQuery =
 export function useGhostNotes(trackId: TrackId) {
   const { transform } = useNoteCoordTransform()
   const { tickRange } = useTickScroll()
-  const { isRhythmTrack } = useTrack(trackId)
-  const query = useMemo(() => ghostNotesQuery(tickRange), [tickRange])
+  const isRhythmTrack =
+    useTrackSelector(trackId, (track) => track.isRhythmTrack) ?? false
+  const query = ghostNotesQuery(tickRange)
   const noteEvents = useSyncTrackQuery(trackId, query, isNoteEvent) ?? []
 
-  const getRect = useCallback(
-    (e: NoteEvent) =>
-      isRhythmTrack ? transform.getDrumRect(e) : transform.getRect(e),
-    [transform, isRhythmTrack],
-  )
+  const getRect = (e: NoteEvent) =>
+    isRhythmTrack ? transform.getDrumRect(e) : transform.getRect(e)
 
-  const notes = useMemo(
-    () =>
-      noteEvents.map((e) => {
-        const rect = getRect(e)
-        return {
-          ...rect,
-          id: e.id,
-          velocity: 127, // draw opaque when ghost
-          noteNumber: e.noteNumber,
-          isSelected: false,
-        }
-      }),
-    [noteEvents, getRect],
-  )
+  const notes = noteEvents.map((e) => {
+    const rect = getRect(e)
+    return {
+      ...rect,
+      id: e.id,
+      velocity: 127, // draw opaque when ghost
+      noteNumber: e.noteNumber,
+      isSelected: false,
+    }
+  })
 
   return { notes, isRhythmTrack }
 }

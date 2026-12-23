@@ -1,7 +1,8 @@
 import styled from "@emotion/styled"
 import type { FC } from "react"
 import { DraggableList } from "../../../components/DraggableList/DraggableList"
-import { useTrackList } from "../hooks/useTrackList"
+import { useMoveTrack } from "../hooks/useMoveTrack"
+import { useNonConductorTrackIds } from "../hooks/useNonConductorTrackIds"
 import { AddTrackButton } from "./AddTrackButton"
 import { TrackListItem } from "./TrackListItem"
 
@@ -13,7 +14,8 @@ const List = styled.div`
 `
 
 export const TrackList: FC = () => {
-  const { moveTrack, trackIds } = useTrackList()
+  const moveTrack = useMoveTrack()
+  const trackIds = useNonConductorTrackIds()
 
   return (
     <List>

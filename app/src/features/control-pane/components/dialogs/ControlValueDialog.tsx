@@ -6,13 +6,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@signal-app/ui"
-import {
-  type FC,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useState,
-} from "react"
+import { type FC, type ReactNode, useEffect, useState } from "react"
 import { StyledNumberInput } from "../../../../components/ui/StyledNumberInput"
 import { Localized } from "../../../../localize/useLocalization"
 
@@ -48,17 +42,17 @@ export const ControlValueDialog: FC<ControlValueDialogProps> = ({
 }) => {
   const [value, setValue] = useState(initialValue)
 
+  // reset only when the dialog opens
   useEffect(() => {
     if (open) {
       setValue(initialValue)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
-  const _onClickOK = useCallback(() => {
+  const _onClickOK = () => {
     onClickOK(value)
     onClose()
-  }, [value, onClickOK, onClose])
+  }
 
   return (
     <Dialog open={open} onOpenChange={onClose} style={{ minWidth: "20rem" }}>

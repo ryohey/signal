@@ -1,22 +1,30 @@
-import type { MIDIController } from "spessasynth_core"
+import { ObservableValue } from "@signal-app/observable"
+import type { GlobalSystemParameter, MIDIController } from "spessasynth_core"
 import { WorkletSynthesizer } from "spessasynth_lib"
 import type { SoundFont } from "./SoundFont.js"
 import type { SendableEvent, SynthOutput } from "./SynthOutput.js"
+import { applySystemParameters } from "./systemParameters.js"
 
 export class SoundFontSynth implements SynthOutput {
   private synth: WorkletSynthesizer | null = null
 
-  private _loadedSoundFont: SoundFont | null = null
+  private readonly _loadedSoundFont = new ObservableValue<SoundFont | null>(
+    null,
+  )
+  public readonly onLoadedSoundFontChanged = this._loadedSoundFont.onChanged
+
   get loadedSoundFont(): SoundFont | null {
-    return this._loadedSoundFont
+    return this._loadedSoundFont.value
   }
 
   get isLoaded(): boolean {
-    return this._loadedSoundFont !== null
+    return this._loadedSoundFont.value !== null
   }
 
   private setupPromise: Promise<void> | null = null
   private syxBuffer: number[] = []
+  // Kept here because the synth is only created with the first SoundFont
+  private _systemParameters: Partial<GlobalSystemParameter> = {}
 
   constructor(private readonly context: AudioContext) {}
 
@@ -36,14 +44,30 @@ export class SoundFontSynth implements SynthOutput {
     if (this.synth === null) {
       this.synth = new WorkletSynthesizer(this.context)
       this.synth.connect(this.context.destination)
+      applySystemParameters(this.synth, this._systemParameters)
     }
 
     await this.synth.soundBankManager.addSoundBank(
       soundFont.data.slice(0),
       "main",
     )
-    this._loadedSoundFont = soundFont
+    this._loadedSoundFont.set(soundFont)
     await this.synth.isReady
+  }
+
+  public get systemParameters() {
+    return this._systemParameters
+  }
+
+  public get sampleRate() {
+    return this.context.sampleRate
+  }
+
+  public setSystemParameters(parameters: Partial<GlobalSystemParameter>) {
+    this._systemParameters = { ...this._systemParameters, ...parameters }
+    if (this.synth !== null) {
+      applySystemParameters(this.synth, parameters)
+    }
   }
 
   private handleSysExEvent(

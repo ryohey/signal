@@ -1,12 +1,12 @@
 import type { ControlEditor } from "@signal-app/control-editor"
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 
 export const ControlEditorContext = createContext<ControlEditor | undefined>(
   undefined,
 )
 
 export function useControlEditor(): ControlEditor {
-  const controlEditor = useContext(ControlEditorContext)
+  const controlEditor = use(ControlEditorContext)
   if (controlEditor === undefined) {
     throw new Error(
       "useControlEditor must be used within a ControlEditorProvider",

@@ -1,4 +1,4 @@
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import { type PianoNotesClipboardData, toNotesClipboardData } from "../entities"
 import { getNotesByIds } from "./queries"
 import type { PianoRollEditorQuery } from "./type"

@@ -1,4 +1,4 @@
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import { isNotUndefined } from "../../../helpers"
 import { getRedundantEvents } from "../../event/selectors"
 import type { TrackEvent } from "../../event/TrackEvent"

@@ -5,7 +5,7 @@ import {
   ObservableValue,
   type Unsubscribe,
 } from "@signal-app/observable"
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import type { TimeSignatureEvent } from "midifile-ts"
 import {
   deserializeTickOrderedArray,
@@ -22,7 +22,10 @@ import {
   getVolume,
 } from "../event"
 import {
+  isBankLSBEvent,
+  isBankMSBEvent,
   isNoteEvent,
+  isProgramChangeEvent,
   isTimeSignatureEvent,
   isTrackNameEvent,
 } from "../event/identify"
@@ -33,12 +36,16 @@ import {
 import type { TrackEvent, TrackEventOf } from "../event/TrackEvent"
 import type { TrackEventsMutator } from "./mutations"
 import * as Mutations from "./mutations"
+import type { Patch } from "./Patch"
 import type { TrackEventsQuery } from "./queries"
 import * as Queries from "./queries"
 import type { TrackEventStore } from "./TrackEventStore"
 
 export type TrackId = Branded<number, "TrackId">
 export const UNASSIGNED_TRACK_ID = -1 as TrackId
+
+const isPatchEvent = (event: TrackEvent) =>
+  isProgramChangeEvent(event) || isBankMSBEvent(event) || isBankLSBEvent(event)
 
 type TrackEventPredicate = (event: TrackEvent) => boolean
 
@@ -64,12 +71,26 @@ export class Track implements TrackEventStore {
   private readonly _timeSignatureEvents = new ObservableValue<
     TrackEventOf<TimeSignatureEvent>[]
   >([])
+  // program changes and bank selects, which make up the patches of the track
+  private readonly _patchEvents = new ObservableValue<readonly TrackEvent[]>([])
   private readonly _endOfTrack = new ObservableValue<number>(0)
   private readonly _channel = new ObservableValue<number | undefined>(undefined)
 
   private readonly _onEventsChanged = new Emitter()
   private readonly _onIsRhythmTrackChanged = new Emitter()
   private readonly _onIsConductorTrackChanged = new Emitter()
+
+  // Notifies when any track attribute changes. Events are not included.
+  readonly subscribe = combineSubscription([
+    this._id.onChanged.subscribe,
+    this._name.onChanged.subscribe,
+    this._color.onChanged.subscribe,
+    this._channel.onChanged.subscribe,
+    this._endOfTrack.onChanged.subscribe,
+    this._timeSignatureEvents.onChanged.subscribe,
+    this._onIsRhythmTrackChanged.subscribe,
+    this._onIsConductorTrackChanged.subscribe,
+  ])
   private readonly _onChanged: Observable
   private readonly _filteredEventsObservers = new Set<FilteredEventsObserver>()
 
@@ -118,6 +139,9 @@ export class Track implements TrackEventStore {
     if (changedEvents.some(isTimeSignatureEvent)) {
       this._timeSignatureEvents.set(this.events.filter(isTimeSignatureEvent))
     }
+    if (changedEvents.some(isPatchEvent)) {
+      this._patchEvents.set(this.events.filter(isPatchEvent))
+    }
   }
 
   private emitFilteredEventsChanged(changedEvents: readonly TrackEvent[]) {
@@ -140,7 +164,7 @@ export class Track implements TrackEventStore {
     this.setupReactions()
   }
 
-  get onChanged(): Observable {
+  get onAnyChangeIncludingEvents(): Observable {
     return this._onChanged
   }
 
@@ -194,6 +218,15 @@ export class Track implements TrackEventStore {
       this._filteredEventsObservers.delete(observer)
     }
   }
+
+  get onPatchEventsChanged(): Observable {
+    return this._patchEvents.onChanged
+  }
+
+  // Patch in effect at `tick`. Cheap enough to call for every position of the
+  // player, since it only looks at the cached events.
+  getPatch = (tick: number): Patch =>
+    Queries.findPatchAtOrBefore(tick)(this._patchEvents.value)
 
   get timeSignatureEvents() {
     return this._timeSignatureEvents.value
@@ -291,9 +324,13 @@ export class Track implements TrackEventStore {
   createOrUpdate = this.bindMutation(Mutations.createOrUpdate)
   setColor = this.bindMutation(Mutations.setColor)
   setName = this.bindMutation(Mutations.setName)
-  setProgramNumberAt = this.bindMutation(Mutations.setProgramNumberAt)
-  insertProgramChangeAt = this.bindMutation(Mutations.insertProgramChangeAt)
-  setProgramNumberById = this.bindMutation(Mutations.setProgramNumberById)
+  public setPatchAt = this.bindMutation(Mutations.setPatchAt)
+  public insertPatchAt = this.bindMutation(Mutations.insertPatchAt)
+  public setPatchById = this.bindMutation(Mutations.setPatchById)
+  public getBankSelectIds = this.bindQuery(Queries.getBankSelectIds)
+  public dragProgramChange = this.bindMutation(Mutations.dragProgramChange)
+  public moveProgramChange = this.bindMutation(Mutations.moveProgramChange)
+  public removeProgramChange = this.bindMutation(Mutations.removeProgramChange)
   setPan = this.bindMutation(Mutations.setPan)
   setVolume = this.bindMutation(Mutations.setVolume)
   batchUpdateNotesVelocity = Mutations.batchUpdateNotesVelocity(this)

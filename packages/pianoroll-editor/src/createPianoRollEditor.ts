@@ -1,7 +1,6 @@
-import type { Song, TrackId } from "@signal-app/core"
+import type { Track } from "@signal-app/core"
 import { dragNote, getDraggableArea, getDraggablePosition } from "./draggable"
 import type { NoteEvent } from "./entities"
-import { getTrackOrThrow } from "./getTrackOrThrow"
 import {
   addClipboardNotes,
   cloneNotes,
@@ -20,8 +19,7 @@ import {
 } from "./queries"
 import { TrackNoteMapper } from "./TrackNoteMapper"
 
-export const createPianoRollEditor = (song: Song, trackId: TrackId) => {
-  const track = getTrackOrThrow(song, trackId)
+export const createPianoRollEditor = (track: Track) => {
   const mapper = new TrackNoteMapper(track)
 
   const bindQuery =

@@ -9,6 +9,9 @@ import Stop from "mdi-react/StopIcon"
 import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useSoundFont } from "../../soundfont/hooks/useSoundFont"
+import { useCurrentMBTTime } from "../hooks/useCurrentMBTTime"
+import { useIsMetronomeEnabled } from "../hooks/useIsMetronomeEnabled"
+import { useIsRecording } from "../hooks/useIsRecording"
 import { useTransportPanel } from "../hooks/useTransportPanel"
 import { CircleButton } from "./CircleButton"
 import { PlayButton } from "./PlayButton"
@@ -52,7 +55,7 @@ const TimestampText = styled.div`
 `
 
 const Timestamp: FC = () => {
-  const { currentMBTTime } = useTransportPanel()
+  const currentMBTTime = useCurrentMBTTime()
   return <TimestampText>{currentMBTTime}</TimestampText>
 }
 
@@ -75,15 +78,15 @@ export const TransportPanel: FC = () => {
     stop,
     play,
     isPlaying,
-    isRecording,
     toggleRecording,
     toggleEnableLoop,
     toggleMetronome,
     isLoopEnabled,
     isLoopActive,
-    isMetronomeEnabled,
     canRecording,
   } = useTransportPanel()
+  const isRecording = useIsRecording()
+  const isMetronomeEnabled = useIsMetronomeEnabled()
   const { isLoading: isSynthLoading } = useSoundFont()
 
   return (

@@ -2,7 +2,6 @@ import styled from "@emotion/styled"
 import type { User } from "@signal-app/api"
 import { observer } from "mobx-react-lite"
 import { type FC, useState } from "react"
-import { Helmet } from "react-helmet-async"
 import { Alert } from "../components/Alert.js"
 import { CircularProgress } from "../components/CircularProgress.js"
 import { UserSongList } from "../components/UserSongList.js"
@@ -78,9 +77,7 @@ export const UserPage: FC<UserPageProps> = observer(({ userId }) => {
 
   return (
     <PageLayout>
-      <Helmet>
-        <title>{`${user.name} - signal`}</title>
-      </Helmet>
+      <title>{`${user.name} - signal`}</title>
       <PageTitle>{user.name}</PageTitle>
       <Bio>{user.bio}</Bio>
       <SectionTitle>

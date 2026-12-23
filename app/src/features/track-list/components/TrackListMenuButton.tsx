@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import ArrowLeft from "mdi-react/MenuLeftIcon"
-import { type FC, useCallback, useRef } from "react"
+import { type FC, useRef } from "react"
 import { useTrackList } from "../hooks/useTrackList"
 
 const NavBackButton = styled.button`
@@ -32,8 +32,8 @@ const ArrowIcon: FC<ArrowIconProps> = ({ isOpen }) => (
 )
 
 export const TrackListMenuButton: FC = () => {
-  const { isOpen, setOpen } = useTrackList()
-  const onClickNavBack = useCallback(() => setOpen((prev) => !prev), [setOpen])
+  const { open: isOpen, setOpen } = useTrackList()
+  const onClickNavBack = () => setOpen((prev) => !prev)
   const ref = useRef<HTMLButtonElement>(null)
 
   return (

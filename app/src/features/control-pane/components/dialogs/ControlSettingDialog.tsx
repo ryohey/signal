@@ -7,10 +7,10 @@ import {
   DialogContent,
   DialogTitle,
 } from "@signal-app/ui"
-import { range } from "lodash"
+import { range } from "lodash-es"
 import ChevronDoubleLeftIcon from "mdi-react/ChevronDoubleLeftIcon"
 import ChevronDoubleRightIcon from "mdi-react/ChevronDoubleRightIcon"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import { DraggableList } from "../../../../components/DraggableList/DraggableList"
 import { useRootView } from "../../../../hooks/useRootView"
 import { Localized } from "../../../../localize/useLocalization"
@@ -103,10 +103,7 @@ export const ControlSettingDialog = () => {
       selectedRightMode !== null && isEqualControlMode(mode, selectedRightMode),
   }))
 
-  const onClose = useCallback(
-    () => setOpenControlSettingDialog(false),
-    [setOpenControlSettingDialog],
-  )
+  const onClose = () => setOpenControlSettingDialog(false)
 
   const onClickAdd = () => {
     if (selectedRightMode) {

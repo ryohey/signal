@@ -14,11 +14,12 @@ import {
   VisuallyHidden,
 } from "@signal-app/ui"
 import type { ProgramChangeEvent } from "midifile-ts"
-import React, { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
-import { InstrumentName } from "../../track-list/components/InstrumentName"
 import { useInstrumentBrowser } from "../hooks/useInstrumentBrowser"
+import { useShowBank } from "../hooks/useShowBank"
 import { DrumKitCategoryName, FancyCategoryName } from "./CategoryName"
+import { InstrumentLabel } from "./InstrumentLabel"
 import { SelectBox } from "./SelectBox"
 
 const Finder = styled.div`
@@ -26,16 +27,48 @@ const Finder = styled.div`
 `
 
 const Left = styled.div`
-  width: 15rem;
+  width: 13rem;
   display: flex;
   flex-direction: column;
 `
 
 const Right = styled.div`
-  width: 21rem;
+  width: 18.5rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+`
+
+const Bank = styled.div`
+  width: 13rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+`
+
+const Header = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.5rem;
+  margin-bottom: 0.5rem;
+`
+
+const TextButton = styled(Button)`
+  height: auto;
+  padding: 0;
+  color: var(--color-text-secondary);
+
+  &:hover,
+  &:active {
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--color-text);
+    outline-offset: 0.2rem;
+  }
 `
 
 const Footer = styled.div`
@@ -50,7 +83,9 @@ export interface InstrumentBrowserProps {
   showInsertButton?: boolean
 }
 
-const _InstrumentBrowser: FC<InstrumentBrowserProps> = ({
+const dialogStyle = { maxWidth: "calc(100vw - 2rem)" }
+
+export const InstrumentBrowser: FC<InstrumentBrowserProps> = ({
   isOpen,
   onOpenChange,
   ...props
@@ -59,6 +94,8 @@ const _InstrumentBrowser: FC<InstrumentBrowserProps> = ({
     open={isOpen}
     onOpenChange={onOpenChange}
     aria-describedby={undefined}
+    // The bank lists make the dialog wider than the default max width
+    style={dialogStyle}
   >
     {isOpen && (
       <InstrumentBrowserContent
@@ -69,8 +106,6 @@ const _InstrumentBrowser: FC<InstrumentBrowserProps> = ({
   </Dialog>
 )
 
-export const InstrumentBrowser = React.memo(_InstrumentBrowser)
-
 // Mounted only while open, so the draft state starts from the latest track state
 const InstrumentBrowserContent: FC<
   Omit<InstrumentBrowserProps, "isOpen" | "onOpenChange"> & {
@@ -78,51 +113,85 @@ const InstrumentBrowserContent: FC<
   }
 > = ({ trackId, targetEvent, showInsertButton = false, onClose }) => {
   const {
-    programNumber,
+    patch,
     isRhythmTrack,
     selectedCategoryIndex,
-    categoryFirstProgramEvents,
+    categoryIndices,
     categoryInstruments,
+    bankMSBs,
+    bankLSBs,
+    choosePatch,
+    selectCategory,
     selectInstrument,
+    selectBankMSB,
+    selectBankLSB,
     changeRhythmTrack,
     applyInstrument,
     insertInstrumentAtCurrentPosition,
     deleteTargetEvent,
   } = useInstrumentBrowser(trackId, targetEvent)
+  const [showBank, setShowBank] = useShowBank()
 
-  const handleChangeRhythmTrack = useCallback(
-    (state: CheckedState) => changeRhythmTrack(state === true),
-    [changeRhythmTrack],
-  )
+  const handleChangeRhythmTrack = (state: CheckedState) =>
+    changeRhythmTrack(state === true)
 
-  const categoryOptions = categoryFirstProgramEvents.map((preset, i) => ({
+  const categoryOptions = categoryIndices.map((i) => ({
     value: i,
     label: isRhythmTrack ? (
       <DrumKitCategoryName />
     ) : (
-      <FancyCategoryName programNumber={preset} />
+      <FancyCategoryName programNumber={i * 8} />
     ),
   }))
 
+  // The instrument list names the program whatever bank is chosen for it
   const instrumentOptions = categoryInstruments.map((p) => ({
     value: p,
-    label: <InstrumentName programNumber={p} isRhythmTrack={isRhythmTrack} />,
+    label: (
+      <InstrumentLabel patch={choosePatch(p)} isRhythmTrack={isRhythmTrack} />
+    ),
   }))
 
-  const handleClickOK = useCallback(() => {
+  const bankMSBOptions = bankMSBs.map((bankMSB) => ({
+    value: bankMSB,
+    label: (
+      <InstrumentLabel
+        patch={
+          bankMSB === patch.bankMSB
+            ? patch
+            : choosePatch(patch.programNumber, bankMSB)
+        }
+        isRhythmTrack={isRhythmTrack}
+        bankNumber={bankMSB}
+      />
+    ),
+  }))
+
+  const bankLSBOptions = bankLSBs.map((bankLSB) => ({
+    value: bankLSB,
+    label: (
+      <InstrumentLabel
+        patch={{ ...patch, bankLSB }}
+        isRhythmTrack={isRhythmTrack}
+        bankNumber={bankLSB}
+      />
+    ),
+  }))
+
+  const handleClickOK = () => {
     applyInstrument()
     onClose()
-  }, [applyInstrument, onClose])
+  }
 
-  const handleClickInsert = useCallback(() => {
+  const handleClickInsert = () => {
     insertInstrumentAtCurrentPosition()
     onClose()
-  }, [insertInstrumentAtCurrentPosition, onClose])
+  }
 
-  const handleClickDelete = useCallback(() => {
+  const handleClickDelete = () => {
     deleteTargetEvent()
     onClose()
-  }, [deleteTargetEvent, onClose])
+  }
 
   return (
     <>
@@ -134,25 +203,65 @@ const InstrumentBrowserContent: FC<
       <DialogContent className="InstrumentBrowser">
         <Finder>
           <Left>
-            <Label style={{ marginBottom: "0.5rem" }}>
-              <Localized name="categories" />
-            </Label>
+            <Header>
+              <Label>
+                <Localized name="categories" />
+              </Label>
+            </Header>
             <SelectBox
               items={categoryOptions}
               selectedValue={selectedCategoryIndex}
-              onChange={(i) => selectInstrument(i * 8)} // Choose the first instrument of the category
+              onChange={selectCategory}
             />
           </Left>
           <Right>
-            <Label style={{ marginBottom: "0.5rem" }}>
-              <Localized name="instruments" />
-            </Label>
+            <Header>
+              <Label>
+                <Localized name="instruments" />
+              </Label>
+              {!showBank && (
+                <TextButton type="button" onClick={() => setShowBank(true)}>
+                  <Localized name="show-bank-msb" />
+                </TextButton>
+              )}
+            </Header>
             <SelectBox
               items={instrumentOptions}
-              selectedValue={programNumber}
+              selectedValue={patch.programNumber}
               onChange={selectInstrument}
             />
           </Right>
+          {showBank && (
+            <Bank>
+              <Header>
+                <Label>
+                  <Localized name="bank-msb" />
+                </Label>
+                <TextButton type="button" onClick={() => setShowBank(false)}>
+                  <Localized name="hide" />
+                </TextButton>
+              </Header>
+              <SelectBox
+                items={bankMSBOptions}
+                selectedValue={patch.bankMSB}
+                onChange={selectBankMSB}
+              />
+            </Bank>
+          )}
+          {showBank && bankLSBOptions.length > 0 && (
+            <Bank>
+              <Header>
+                <Label>
+                  <Localized name="bank-lsb" />
+                </Label>
+              </Header>
+              <SelectBox
+                items={bankLSBOptions}
+                selectedValue={patch.bankLSB}
+                onChange={selectBankLSB}
+              />
+            </Bank>
+          )}
         </Finder>
         <Footer>
           <Checkbox

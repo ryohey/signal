@@ -1,16 +1,16 @@
-import { useCallback, useState } from "react"
+import { useState } from "react"
 
 export function useRuler() {
   const [selectedTimeSignatureEventIds, setSelectedTimeSignatureEventIds] =
     useState<Set<number>>(new Set())
 
-  const selectTimeSignature = useCallback((id: number) => {
+  const selectTimeSignature = (id: number) => {
     setSelectedTimeSignatureEventIds(new Set([id]))
-  }, [])
+  }
 
-  const clearSelectedTimeSignature = useCallback(() => {
+  const clearSelectedTimeSignature = () => {
     setSelectedTimeSignatureEventIds(new Set())
-  }, [])
+  }
 
   return {
     selectedTimeSignatureEventIds,

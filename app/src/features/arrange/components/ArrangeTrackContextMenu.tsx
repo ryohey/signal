@@ -3,12 +3,16 @@ import type { FC } from "react"
 import { useRemoveTrack } from "../../../actions"
 import { Localized } from "../../../localize/useLocalization"
 import { useArrangeTrackCount } from "../hooks/useArrangeTrackCount"
-import { useArrangeView } from "../hooks/useArrangeView"
+import {
+  useArrangeSelectedTrackId,
+  useArrangeView,
+} from "../hooks/useArrangeView"
 import { useDuplicateTrack } from "../hooks/useDuplicateTrack"
 import { useInsertTrack } from "../hooks/useInsertTrack"
 
 export const ArrangeTrackContextMenu: FC<ContextMenuProps> = (props) => {
-  const { selectedTrackIndex, selectedTrackId } = useArrangeView()
+  const { selectedTrackIndex } = useArrangeView()
+  const selectedTrackId = useArrangeSelectedTrackId()
   const trackCount = useArrangeTrackCount()
   const insertTrack = useInsertTrack()
   const removeTrack = useRemoveTrack()

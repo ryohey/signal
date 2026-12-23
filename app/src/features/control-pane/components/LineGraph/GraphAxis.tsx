@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import React, { type FC } from "react"
+import type { FC } from "react"
 
 const Parent = styled.div`
   text-align: right;
@@ -33,30 +33,30 @@ export interface GraphAxisProps {
   onClick: (value: number) => void
 }
 
-export const GraphAxis: FC<GraphAxisProps> = React.memo(
-  ({
-    width,
-    values,
-    valueFormatter = (v: number) => v.toString(),
-    onClick,
-  }) => {
-    return (
-      <Parent style={{ width }}>
-        <Values>
-          {values
-            .slice()
-            .reverse()
-            .map((value) => (
-              <Value
-                key={value}
-                className="AxisValue"
-                onClick={() => onClick(value)}
-              >
-                {valueFormatter(value)}
-              </Value>
-            ))}
-        </Values>
-      </Parent>
-    )
-  },
-)
+const defaultValueFormatter = (v: number) => v.toString()
+
+export const GraphAxis: FC<GraphAxisProps> = ({
+  width,
+  values,
+  valueFormatter = defaultValueFormatter,
+  onClick,
+}) => {
+  return (
+    <Parent style={{ width }}>
+      <Values>
+        {values
+          .slice()
+          .reverse()
+          .map((value) => (
+            <Value
+              key={value}
+              className="AxisValue"
+              onClick={() => onClick(value)}
+            >
+              {valueFormatter(value)}
+            </Value>
+          ))}
+      </Values>
+    </Parent>
+  )
+}

@@ -5,19 +5,19 @@ import Headset from "mdi-react/HeadphonesIcon"
 import Layers from "mdi-react/LayersIcon"
 import VolumeUp from "mdi-react/VolumeHighIcon"
 import VolumeOff from "mdi-react/VolumeOffIcon"
-import React, {
-  type FC,
-  type MouseEventHandler,
-  useCallback,
-  useRef,
-  useState,
-} from "react"
+import React, { type FC, type MouseEventHandler, useRef, useState } from "react"
 import { useSelectTrack } from "../../../actions"
 import { useContextMenu } from "../../../hooks/useContextMenu"
 import { useRouter } from "../../../hooks/useRouter"
 import { useToggleGhostTrack } from "../../../hooks/useToggleGhostTrack"
-import { useTrack } from "../../../hooks/useTrack"
-import { useTrackMute } from "../../../hooks/useTrackMute"
+import {
+  useToggleTrackMute,
+  useToggleTrackSolo,
+  useTrackMute,
+} from "../../../hooks/useTrackMute"
+import { useTrackPatch } from "../../../hooks/useTrackPatch"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
+import { TrackMute } from "../../../trackMute/TrackMute"
 import { InstrumentBrowser } from "../../instrument-browser"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { useMIDIActivity } from "../hooks/useMIDIActivity"
@@ -178,19 +178,21 @@ const ControlButton = styled.div`
 `
 
 const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
+  "use memo"
   const { selectedTrackId, notGhostTrackIds } = usePianoRoll()
-  const {
-    channel,
-    isConductorTrack,
-    programNumber,
-    isRhythmTrack,
-    color: trackColor,
-    isMuted,
-    isSolo,
-  } = useTrack(trackId)
+  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const isConductorTrack =
+    useTrackSelector(trackId, (track) => track.isConductorTrack) ?? false
+  const isRhythmTrack =
+    useTrackSelector(trackId, (track) => track.isRhythmTrack) ?? false
+  const trackColor = useTrackSelector(trackId, (track) => track.color)
+  const { programNumber, bankMSB, bankLSB } = useTrackPatch(trackId)
+  const { trackMute } = useTrackMute()
+  const isMuted = TrackMute.isMuted(trackId)(trackMute)
+  const isSolo = TrackMute.isSolo(trackId)(trackMute)
   const { setPath } = useRouter()
-  const { toggleMute: toggleMuteTrack, toggleSolo: toggleSoloTrack } =
-    useTrackMute()
+  const toggleMuteTrack = useToggleTrackMute()
+  const toggleSoloTrack = useToggleTrackSolo()
   const toggleGhostTrack = useToggleGhostTrack()
   const toggleAllGhostTracks = useToggleAllGhostTracks()
   const selectTrack = useSelectTrack()
@@ -201,63 +203,56 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
   const [isDialogOpened, setDialogOpened] = useState(false)
   const [isInstrumentBrowserOpen, setInstrumentBrowserOpen] = useState(false)
 
-  const onDoubleClickIcon = useCallback(() => {
+  const onDoubleClickIcon = () => {
     if (isConductorTrack) {
       return
     }
     setInstrumentBrowserOpen(true)
-  }, [isConductorTrack])
+  }
 
-  const onClickMute: MouseEventHandler = useCallback(
-    (e) => {
-      e.stopPropagation()
-      toggleMuteTrack(trackId)
-    },
-    [trackId, toggleMuteTrack],
-  )
+  const onClickMute: MouseEventHandler = (e) => {
+    e.stopPropagation()
+    toggleMuteTrack(trackId)
+  }
 
-  const onClickSolo: MouseEventHandler = useCallback(
-    (e) => {
-      e.stopPropagation()
-      toggleSoloTrack(trackId)
-    },
-    [trackId, toggleSoloTrack],
-  )
+  const onClickSolo: MouseEventHandler = (e) => {
+    e.stopPropagation()
+    toggleSoloTrack(trackId)
+  }
 
-  const onClickGhostTrack: MouseEventHandler = useCallback(
-    (e) => {
-      e.stopPropagation()
-      if (e.nativeEvent.altKey) {
-        toggleAllGhostTracks()
-      } else {
-        toggleGhostTrack(trackId)
-      }
-    },
-    [trackId, toggleAllGhostTracks, toggleGhostTrack],
-  )
+  const onClickGhostTrack: MouseEventHandler = (e) => {
+    e.stopPropagation()
+    if (e.nativeEvent.altKey) {
+      toggleAllGhostTracks()
+    } else {
+      toggleGhostTrack(trackId)
+    }
+  }
 
-  const onSelectTrack = useCallback(() => {
+  const onSelectTrack = () => {
     setPath("/track")
     selectTrack(trackId)
-  }, [trackId, selectTrack, setPath])
+  }
 
-  const onClickChannel = useCallback(() => {
+  const onClickChannel = () => {
     setDialogOpened(true)
-  }, [])
+  }
 
   const midiIndicatorRef = useRef<HTMLDivElement>(null)
 
-  const onActivity = useCallback(() => {
+  const onActivity = () => {
     const el = midiIndicatorRef.current
     if (!el) {
       return
     }
     // Restart the CSS animation by removing the data-active attribute,
     // forcing a reflow, then re-adding it.
+    // Use a method call for the reflow: React Compiler drops unused property
+    // reads such as `void el.offsetWidth`.
     el.removeAttribute("data-active")
-    void el.offsetWidth
+    el.getBoundingClientRect()
     el.setAttribute("data-active", "true")
-  }, [])
+  }
 
   useMIDIActivity(trackId, onActivity)
 
@@ -283,7 +278,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
           <IconInner data-selected={selected}>
             <InstrumentEmoji
               isRhythmTrack={isRhythmTrack}
-              programNumber={programNumber ?? 0}
+              programNumber={programNumber}
             />
           </IconInner>
         </Icon>
@@ -295,6 +290,8 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
             <Instrument>
               <InstrumentName
                 programNumber={programNumber}
+                bankMSB={bankMSB}
+                bankLSB={bankLSB}
                 isRhythmTrack={isRhythmTrack}
               />
             </Instrument>

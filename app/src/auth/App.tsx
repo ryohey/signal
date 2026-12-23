@@ -8,10 +8,10 @@ import { SignInPage } from "./SignInPage"
 export const App: FC = () => {
   return (
     <ThemeProvider theme={themes.dark}>
-      <LocalizationContext.Provider value={{ language: null }}>
+      <LocalizationContext value={{ language: null }}>
         <GlobalCSS />
         <SignInPage />
-      </LocalizationContext.Provider>
+      </LocalizationContext>
     </ThemeProvider>
   )
 }

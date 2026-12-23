@@ -5,7 +5,7 @@ import {
   MenuDivider,
   MenuItem,
 } from "@signal-app/ui"
-import { type FC, useCallback, useMemo } from "react"
+import type { FC } from "react"
 import { envString } from "../../../localize/envString"
 import { Localized } from "../../../localize/useLocalization"
 import {
@@ -29,14 +29,12 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
   const arrangeDuplicateSelection = useArrangeDuplicateSelection()
   const arrangeTransposeSelection = useArrangeTransposeSelection()
 
-  const isNoteSelected = useMemo(
-    () => selection !== null && arrangeEditor.hasEventsInSelection(selection),
-    [selection, arrangeEditor],
-  )
+  const isNoteSelected =
+    selection !== null && arrangeEditor.hasEventsInSelection(selection)
 
-  const onClickVelocity = useCallback(() => {
+  const onClickVelocity = () => {
     setOpenVelocityDialog(true)
-  }, [setOpenVelocityDialog])
+  }
 
   return (
     <ContextMenu {...props}>

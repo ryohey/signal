@@ -3,7 +3,7 @@
     "target": "esnext",
     "module": "esnext",
     "moduleResolution": "Bundler",
-    "lib": ["es2019", "dom", "ESNext.Collection"],
+    "lib": ["ES2023", "dom", "ESNext.Collection"],
     "strict": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,

@@ -1,12 +1,12 @@
 import { MenuHotKey as HotKey, MenuDivider, MenuItem } from "@signal-app/ui"
 import type { FC } from "react"
-import { useSong } from "../../hooks/useSong"
 import { useSongFile } from "../../hooks/useSongFile"
+import { useSongSelector } from "../../hooks/useSongSelector"
 import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
 
 export const FileMenu: FC = () => {
-  const { fileHandle } = useSong()
+  const hasFileHandle = useSongSelector((song) => song.fileHandle !== null)
   const { createNewSong, openSong, saveSong, saveAsSong, downloadSong } =
     useSongFile()
 
@@ -24,7 +24,7 @@ export const FileMenu: FC = () => {
         <HotKey>{envString.cmdOrCtrl}+O</HotKey>
       </MenuItem>
 
-      <MenuItem onClick={saveSong} disabled={fileHandle === null}>
+      <MenuItem onClick={saveSong} disabled={!hasFileHandle}>
         <Localized name="save-song" />
         <HotKey>{envString.cmdOrCtrl}+S</HotKey>
       </MenuItem>

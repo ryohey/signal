@@ -1,4 +1,4 @@
-import { isEqual, omit } from "lodash"
+import { isEqual, omit } from "lodash-es"
 import { isDevelopment } from "../../../helpers/isDevelopment"
 import type { TrackEvent } from "../../event/TrackEvent"
 import { validateMidiEvent } from "../../event/validate"

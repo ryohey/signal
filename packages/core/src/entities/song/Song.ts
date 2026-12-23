@@ -28,7 +28,7 @@ export class Song {
   private readonly _conductorTrack = new ObservableValue<Track | undefined>(
     undefined,
   )
-  private _tracksSnapshot: Track[] = []
+  private readonly _trackIds = new ObservableValue<readonly TrackId[]>([])
   private readonly _filepath = new ObservableValue<string>("")
   private readonly _timebase = new ObservableValue<number>(DEFAULT_TIME_BASE)
   private readonly _name = new ObservableValue<string>("")
@@ -40,6 +40,22 @@ export class Song {
   private lastTrackId = 0
   private readonly _measures = new ObservableValue<Measure[]>([])
   private readonly _onEndOfSongChanged = new Emitter()
+  private readonly _onTrackRemoved = new Emitter<TrackRemovedEvent>()
+  private readonly _onTrackInserted = new Emitter<TrackInsertedEvent>()
+  private readonly _onTrackMoved = new Emitter<TrackMovedEvent>()
+
+  // Notifies when any song-level attribute changes. Track events are not included.
+  readonly subscribe = combineSubscription([
+    this._tracks.onChanged.subscribe,
+    this._conductorTrack.onChanged.subscribe,
+    this._filepath.onChanged.subscribe,
+    this._timebase.onChanged.subscribe,
+    this._name.onChanged.subscribe,
+    this._cloudSongId.onChanged.subscribe,
+    this._isSaved.onChanged.subscribe,
+    this._measures.onChanged.subscribe,
+    this._onEndOfSongChanged.subscribe,
+  ])
 
   private allEventsCache: readonly PlayerEvent[] = []
   private isAllEventsCacheDirty = true
@@ -61,7 +77,9 @@ export class Song {
         this.onTimebaseChanged.subscribe,
         switchSubscription(this.onTracksChanged.subscribe, () =>
           combineSubscription(
-            this.tracks.map((track) => track.onChanged.subscribe),
+            this.tracks.map(
+              (track) => track.onAnyChangeIncludingEvents.subscribe,
+            ),
           ),
         ),
       ])(() => {
@@ -69,7 +87,7 @@ export class Song {
       }),
       // when tracks change, update the snapshot
       this.onTracksChanged.subscribe(() => {
-        this._tracksSnapshot = [...this.tracks]
+        this._trackIds.set(this.tracks.map((t) => t.id))
         this.refreshConductorTrack()
       }),
       // when timebase or conductor track changes, update measures
@@ -101,7 +119,9 @@ export class Song {
       }),
       switchSubscription(this.onTracksChanged.subscribe, () =>
         combineSubscription(
-          this.tracks.map((track) => track.onChanged.subscribe),
+          this.tracks.map(
+            (track) => track.onAnyChangeIncludingEvents.subscribe,
+          ),
         ),
       )(() => {
         this.isAllEventsCacheDirty = true
@@ -112,7 +132,7 @@ export class Song {
       subscriptions.forEach((unsubscribe) => unsubscribe())
     }
 
-    this._tracksSnapshot = [...this.tracks]
+    this._trackIds.set(this.tracks.map((t) => t.id))
     this.refreshConductorTrack()
   }
 
@@ -128,7 +148,6 @@ export class Song {
   }
 
   private afterDeserialize() {
-    this._tracksSnapshot = [...this.tracks]
     this.setupSubscriptions()
   }
 
@@ -145,14 +164,30 @@ export class Song {
     const tracks = [...this.tracks]
     tracks.splice(index, 0, t)
     this.tracks = tracks
+    this._onTrackInserted.emit({ trackId: t.id, index })
   }
 
   addTrack(t: Track) {
     this.insertTrack(t, this.tracks.length)
   }
 
-  removeTrack(id: TrackId) {
+  // The last non-conductor track cannot be removed because the song needs at least one.
+  canRemoveTrack(id: TrackId): boolean {
+    return (
+      this.tracks.some((t) => t.id === id) &&
+      this.tracks.filter((t) => !t.isConductorTrack).length > 1
+    )
+  }
+
+  // Returns null if the track cannot be removed.
+  removeTrack(id: TrackId): { lastTrackIndex: number } | null {
+    if (!this.canRemoveTrack(id)) {
+      return null
+    }
+    const index = this.tracks.findIndex((t) => t.id === id)
     this.tracks = this.tracks.filter((t) => t.id !== id)
+    this._onTrackRemoved.emit({ trackId: id, index })
+    return { lastTrackIndex: this.tracks.length - 1 }
   }
 
   // Moves the track to the position of `overId`.
@@ -166,6 +201,7 @@ export class Song {
     const [track] = tracks.splice(from, 1)
     tracks.splice(to, 0, track)
     this.tracks = tracks
+    this._onTrackMoved.emit({ trackId: id, from, to })
   }
 
   addNewTrack() {
@@ -275,12 +311,13 @@ export class Song {
     return this._measures.onChanged
   }
 
-  getTrack(id: TrackId): Track | undefined {
-    return this.tracks.find((t) => t.id === id)
+  // Updated only when the track list changes, so it can be returned from a selector.
+  get trackIds(): readonly TrackId[] {
+    return this._trackIds.value
   }
 
-  getTracksSnapshot = (): readonly Track[] => {
-    return this._tracksSnapshot
+  getTrack(id: TrackId): Track | undefined {
+    return this.tracks.find((t) => t.id === id)
   }
 
   get measures(): Measure[] {
@@ -294,6 +331,21 @@ export class Song {
 
   get onEndOfSongChanged(): Observable {
     return this._onEndOfSongChanged
+  }
+
+  // Notifies after removeTrack removes a track, with the index it had.
+  get onTrackRemoved(): Observable<TrackRemovedEvent> {
+    return this._onTrackRemoved
+  }
+
+  // Notifies after insertTrack (and addTrack, insertNewTrack, duplicateTrack) inserts a track.
+  get onTrackInserted(): Observable<TrackInsertedEvent> {
+    return this._onTrackInserted
+  }
+
+  // Notifies after moveTrack moves a track.
+  get onTrackMoved(): Observable<TrackMovedEvent> {
+    return this._onTrackMoved
   }
 
   updateEndOfSong() {
@@ -334,4 +386,23 @@ export class Song {
     song.afterDeserialize()
     return song
   }
+}
+
+export interface TrackRemovedEvent {
+  trackId: TrackId
+  // Index of the removed track in the track list before the removal
+  index: number
+}
+
+export interface TrackInsertedEvent {
+  trackId: TrackId
+  // Index of the inserted track in the track list after the insertion
+  index: number
+}
+
+export interface TrackMovedEvent {
+  trackId: TrackId
+  // Index of the moved track before and after the move
+  from: number
+  to: number
 }

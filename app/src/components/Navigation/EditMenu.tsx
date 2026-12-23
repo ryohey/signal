@@ -1,6 +1,6 @@
 import { MenuHotKey as HotKey, Menu, MenuItem } from "@signal-app/ui"
-import React, { type FC, useCallback, useState } from "react"
-import { useHistory } from "../../hooks/useHistory"
+import React, { type FC, useState } from "react"
+import { useHasRedo, useHasUndo, useHistory } from "../../hooks/useHistory"
 import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
 import { useEditMenuChildren } from "./EditMenuPortal"
@@ -9,21 +9,23 @@ export interface EditMenuProps {
   trigger: React.ReactNode
 }
 
-const _EditMenu: FC<EditMenuProps> = ({ trigger }) => {
-  const { hasUndo, undo, hasRedo, redo } = useHistory()
+export const EditMenu: FC<EditMenuProps> = ({ trigger }) => {
+  const { undo, redo } = useHistory()
+  const hasUndo = useHasUndo()
+  const hasRedo = useHasRedo()
   const editMenuChildren = useEditMenuChildren()
   const [isOpen, setOpen] = useState(false)
-  const close = useCallback(() => setOpen(false), [])
+  const close = () => setOpen(false)
 
-  const onClickUndo = useCallback(() => {
+  const onClickUndo = () => {
     close()
     undo()
-  }, [close, undo])
+  }
 
-  const onClickRedo = useCallback(() => {
+  const onClickRedo = () => {
     close()
     redo()
-  }, [close, redo])
+  }
 
   return (
     <Menu open={isOpen} onOpenChange={setOpen} trigger={trigger}>
@@ -43,5 +45,3 @@ const _EditMenu: FC<EditMenuProps> = ({ trigger }) => {
     </Menu>
   )
 }
-
-export const EditMenu = React.memo(_EditMenu)

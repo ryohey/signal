@@ -15,6 +15,7 @@ export function useDerivedValue<T>(
   subscribeSource: (onSourceChange: () => void) => Unsubscribe,
   deriveValue: () => T,
 ): T {
+  "use no memo"
   const deriveValueRef = useRef(deriveValue)
 
   const valueRef = useRef<{ initialized: boolean; value: T | undefined }>({

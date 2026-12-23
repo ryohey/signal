@@ -1,4 +1,3 @@
-import { useMemo } from "react"
 import { useDerivedValue } from "../../../hooks/useDerivedValue"
 import { useArrangeEditor } from "./useArrangeEditor"
 import { useArrangeNoteTransform } from "./useArrangeNoteTransform"
@@ -16,16 +15,12 @@ export function useArrangeNotes() {
     arrangeEditor.listNotes,
   )
 
-  return useMemo(
-    () =>
-      notes.map((e) => {
-        const rect = transform.getRect(e.event)
-        return {
-          ...rect,
-          height: NOTE_RECT_HEIGHT,
-          y: trackTransform.getY(e.trackIndex) + rect.y,
-        }
-      }),
-    [notes, transform, trackTransform],
-  )
+  return notes.map((e) => {
+    const rect = transform.getRect(e.event)
+    return {
+      ...rect,
+      height: NOTE_RECT_HEIGHT,
+      y: trackTransform.getY(e.trackIndex) + rect.y,
+    }
+  })
 }

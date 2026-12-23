@@ -1,16 +1,27 @@
 import { UNASSIGNED_TRACK_ID } from "@signal-app/core"
 import { createPianoRollEditor } from "@signal-app/pianoroll-editor"
-import { useAtom, useStore } from "jotai"
-import { useEffect, useMemo } from "react"
+import { useStore } from "jotai"
+import { use, useEffect, useMemo } from "react"
 import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
-import { useSong } from "../../../hooks/useSong"
-import { useStores } from "../../../hooks/useStores"
-import { createTickScrollScope } from "../../../hooks/useTickScroll"
+import {
+  createTickScrollScope,
+  useTickScroll,
+} from "../../../hooks/useTickScroll"
+import { useTrackEditor } from "../../../hooks/useTrackEditor"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
+import {
+  midiMonitor,
+  midiRecorder,
+  player,
+  songStore,
+} from "../../../services/services"
 import {
   PianoRollStoreContext,
-  resetSelectionEffectAtom,
   usePianoRoll,
+  useResetSelectionOnControlPaneActive,
+  useResetSelectionOnToolChange,
+  useResetSelectionOnTrackChange,
 } from "../hooks/usePianoRoll"
 import { PianoRollEditorProvider } from "../hooks/usePianoRollEditor"
 
@@ -30,52 +41,65 @@ export function PianoRollProvider({ children }: { children: React.ReactNode }) {
   }, [store])
 
   return (
-    <PianoRollStoreContext.Provider value={pianoRollStore}>
+    <PianoRollStoreContext value={pianoRollStore}>
       <PianoRollProviderInner>{children}</PianoRollProviderInner>
-    </PianoRollStoreContext.Provider>
+    </PianoRollStoreContext>
   )
 }
 
 function PianoRollProviderInner({ children }: { children: React.ReactNode }) {
-  const { songStore, midiMonitor, midiRecorder } = useStores()
-  const store = useStore()
-  const { selectedTrackId, setSelectedTrackId } = usePianoRoll()
-  const { tracks } = useSong()
+  const { tickScrollScope } = use(PianoRollStoreContext)
+  // read through the tick scroll scope so that resetForLoadedSong also resets the scroll position
+  const {
+    selectedTrackId,
+    resetForLoadedSong,
+    selectNeighborOfRemovedTrack,
+    removeNotGhostTrackId,
+  } = usePianoRoll(tickScrollScope)
+  const { scrollToShowTick } = useTickScroll(tickScrollScope)
+  const channel = useTrackSelector(selectedTrackId, (track) => track.channel)
+  const pianoRollEditor = useTrackEditor(selectedTrackId, createPianoRollEditor)
 
-  const selectedTrack = useMemo(
-    () => tracks.find((t) => t.id === selectedTrackId),
-    [selectedTrackId, tracks],
-  )
+  useResetSelectionOnTrackChange()
+  useResetSelectionOnToolChange()
+  useResetSelectionOnControlPaneActive()
 
-  const pianoRollEditor = useMemo(
-    () =>
-      selectedTrack && createPianoRollEditor(songStore.song, selectedTrack.id),
-    [songStore, selectedTrack],
-  )
-
-  useAtom(resetSelectionEffectAtom, { store })
-
-  // Initially select the first track that is not a conductor track
+  // select the first track initially and reset the view state when a new song is loaded
   useEffect(() => {
-    setSelectedTrackId(
-      songStore.song.tracks.find((t) => !t.isConductorTrack)?.id ??
-        UNASSIGNED_TRACK_ID,
-    )
-  }, [setSelectedTrackId, songStore])
+    resetForLoadedSong(songStore.song)
+    return songStore.subscribeSongLoaded(resetForLoadedSong)
+  }, [resetForLoadedSong])
 
-  // sync MIDIMonitor channel with selected track
+  // select the neighboring track when the selected track is removed
+  useEffect(
+    () => songStore.subscribeTrackRemoved(selectNeighborOfRemovedTrack),
+    [selectNeighborOfRemovedTrack],
+  )
+
+  // forget the ghost track setting of a removed track
   useEffect(
     () =>
-      selectedTrack?.onChannelChanged.subscribe(() => {
-        midiMonitor.channel = selectedTrack?.channel ?? 0
-      }),
-    [midiMonitor, selectedTrack],
+      songStore.subscribeTrackRemoved(({ trackId }) =>
+        removeNotGhostTrackId(trackId),
+      ),
+    [removeNotGhostTrackId],
   )
+
+  // keep the playhead in sight when the player seeks
+  useEffect(
+    () => player.onSeek.subscribe(({ tick }) => scrollToShowTick(tick)),
+    [scrollToShowTick],
+  )
+
+  // sync MIDIMonitor channel with selected track
+  useEffect(() => {
+    midiMonitor.channel = channel ?? 0
+  }, [channel])
 
   // sync MIDIRecorder trackId with selected track
   useEffect(() => {
     midiRecorder.trackId = selectedTrackId ?? UNASSIGNED_TRACK_ID
-  }, [midiRecorder, selectedTrackId])
+  }, [selectedTrackId])
 
   if (pianoRollEditor === undefined) {
     return null

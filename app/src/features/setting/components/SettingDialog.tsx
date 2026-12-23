@@ -6,11 +6,12 @@ import {
   DialogContent,
   DialogTitle,
 } from "@signal-app/ui"
-import { type FC, useCallback, useState } from "react"
+import { type FC, useState } from "react"
 import { useRootView } from "../../../hooks/useRootView"
 import { Localized } from "../../../localize/useLocalization"
 import { MIDIDeviceView } from "../../midi-device/components/MIDIDeviceView"
 import { SoundFontSettingsView } from "../../soundfont/components/SoundFontSettingView"
+import { EffectsSettingsView } from "../../synthesizer/components/EffectsSettingsView"
 import { GeneralSettingsView } from "./GeneralSettingsView"
 import { SettingNavigation, type SettingRoute } from "./SettingNavigation"
 
@@ -22,10 +23,13 @@ const RouteContent: FC<{ route: SettingRoute }> = ({ route }) => {
       return <MIDIDeviceView />
     case "soundfont":
       return <SoundFontSettingsView />
+    case "effects":
+      return <EffectsSettingsView />
   }
 }
 const Content = styled.div`
   flex-grow: 1;
+  min-width: 0;
   min-height: 24rem;
 `
 
@@ -33,10 +37,7 @@ export const SettingDialog: FC = () => {
   const { openSettingDialog: open, setOpenSettingDialog } = useRootView()
   const [route, setRoute] = useState<SettingRoute>("general")
 
-  const onClose = useCallback(
-    () => setOpenSettingDialog(false),
-    [setOpenSettingDialog],
-  )
+  const onClose = () => setOpenSettingDialog(false)
 
   return (
     <Dialog

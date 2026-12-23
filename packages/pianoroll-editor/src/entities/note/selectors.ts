@@ -1,5 +1,5 @@
 import { MaxNoteNumber, Range } from "@signal-app/core"
-import { max, maxBy, min, minBy } from "lodash"
+import { max, maxBy, min, minBy } from "lodash-es"
 import type { PianoNotesClipboardData } from "../clipboardTypes"
 import type { NotePoint } from "../NotePoint"
 import type { NoteSelection } from "../NoteSelection"

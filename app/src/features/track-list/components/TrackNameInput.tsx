@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import { type FC, useState } from "react"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { useSetTrackName } from "../hooks/useSetTrackName"
 import { TrackName } from "./TrackName"
@@ -32,7 +32,7 @@ const Input = styled.input`
 
 export const TrackNameInput: FC = () => {
   const { selectedTrackId } = usePianoRoll()
-  const { name } = useTrack(selectedTrackId)
+  const name = useTrackSelector(selectedTrackId, (track) => track.name)
   const setName = useSetTrackName(selectedTrackId)
   const [isEditing, setEditing] = useState(false)
 

@@ -1,6 +1,5 @@
 import type { IEventSource, PlayerEvent } from "@signal-app/player"
-import maxBy from "lodash/maxBy.js"
-import uniq from "lodash/uniq.js"
+import { maxBy } from "lodash-es"
 import { isNotUndefined } from "../helpers/array.js"
 import {
   isControllerEvent,
@@ -62,7 +61,9 @@ const getStatusEvents = (events: readonly TrackEvent[], tick: number) => {
     .filter(isControllerEvent)
     .filter(isTickBefore(tick))
   // remove duplicated control types
-  const recentControlEvents = uniq(controlEvents.map((e) => e.controllerType))
+  const recentControlEvents = [
+    ...new Set(controlEvents.map((e) => e.controllerType)),
+  ]
     .map((type) =>
       getLast(controlEvents.filter(isControllerEventWithType(type))),
     )

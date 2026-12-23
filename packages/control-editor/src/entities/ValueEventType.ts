@@ -4,7 +4,7 @@ import {
   isPitchBendEvent,
   pitchBendMidiEvent,
 } from "@signal-app/core"
-import { clamp } from "lodash"
+import { clamp } from "lodash-es"
 import { MIDIControlEvents } from "midifile-ts"
 
 export type ValueEventType =

@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import { type ComponentProps, forwardRef } from "react"
+import type { ComponentProps } from "react"
 
 const _ToolbarButton = styled.button`
   -webkit-appearance: none;
@@ -29,12 +29,14 @@ const _ToolbarButton = styled.button`
   }
 `
 
-export const ToolbarButton = forwardRef<
-  HTMLButtonElement,
-  React.PropsWithChildren<
-    Omit<ComponentProps<typeof _ToolbarButton>, "tabIndex">
-  > & { selected?: boolean }
->(({ children, onMouseDown, selected = false, ...props }, ref) => (
+export const ToolbarButton = ({
+  children,
+  onMouseDown,
+  selected = false,
+  ...props
+}: React.PropsWithChildren<
+  Omit<ComponentProps<typeof _ToolbarButton>, "tabIndex">
+> & { selected?: boolean }) => (
   <_ToolbarButton
     {...props}
     data-selected={selected}
@@ -43,8 +45,7 @@ export const ToolbarButton = forwardRef<
       onMouseDown?.(e)
     }}
     tabIndex={-1}
-    ref={ref}
   >
     {children}
   </_ToolbarButton>
-))
+)
