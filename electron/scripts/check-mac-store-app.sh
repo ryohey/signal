@@ -5,11 +5,19 @@ set -euo pipefail
 app="$1"
 here="$(cd "$(dirname "$0")/.." && pwd)"
 
+# Signing for the store adds the team in these two places. In the sandbox, the
+# processes of the app only find each other through a group of the team.
+group="SIGNALCI.jp.codingcafe.signal"
+plutil -replace ElectronTeamID -string SIGNALCI "$app/Contents/Info.plist"
+entitlements="$(mktemp)"
+cp "$here/entitlements.plist" "$entitlements"
+plutil -insert "com\.apple\.security\.application-groups" -json "[\"$group\"]" "$entitlements"
+
 find "$app/Contents" -depth \( -name "*.app" -o -name "*.framework" -o -name "*.dylib" \) -print0 |
   while IFS= read -r -d "" code; do
     codesign --force --sign - --entitlements "$here/entitlements.child.plist" "$code"
   done
-codesign --force --sign - --entitlements "$here/entitlements.plist" "$app"
+codesign --force --sign - --entitlements "$entitlements" "$app"
 
 title() {
   osascript -e 'tell application "System Events" to get name of windows of (every process whose name is "signal")'
@@ -20,6 +28,9 @@ wait_for_title() {
     sleep 1
   done
   echo "expected the title \"$1\", found \"$(title)\"" >&2
+  pgrep -fl "$app" >&2 || echo "the app is not running" >&2
+  log show --last 1m --style compact --predicate 'process == "signal" OR eventMessage CONTAINS "signal("' |
+    grep -i "error\|deny\|fatal\|crash" | head -20 >&2
   exit 1
 }
 

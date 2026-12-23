@@ -47,7 +47,19 @@ jobs:
       - run: npx electron-forge package
         working-directory: electron
       - run: pnpm replay desktop
+        if: runner.os != 'Windows'
         timeout-minutes: 15
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          $p = Start-Process node -ArgumentList "packages/feature-replay/src/cli.ts","desktop" -RedirectStandardOutput out.txt -RedirectStandardError err.txt -PassThru
+          foreach ($i in 1..54) { Start-Sleep 10; if ($p.HasExited) { break } }
+          Get-Content out.txt, err.txt
+          Get-CimInstance Win32_Process | Where-Object { $_.Name -in "node.exe","signal.exe","powershell.exe","cmd.exe" } | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId) $($_.Name) $($_.CommandLine)".Substring(0, [Math]::Min(250, "$($_.ProcessId) $($_.ParentProcessId) $($_.Name) $($_.CommandLine)".Length)) }
+          if (-not $p.HasExited) { "still running"; taskkill /F /T /PID $p.Id }
+          taskkill /F /IM signal.exe
+          exit $p.ExitCode
 
   windows:
     runs-on: windows-latest

@@ -150,7 +150,9 @@ export const startDesktopApp = async ({
     // closing asks the page first, which the app answers by itself
     if (dialog.type() !== "beforeunload") {
       warnings.push(dialog.message())
-      dialog.accept().catch(() => {})
+      dialog.accept().catch((e: Error) => {
+        warnings.push(`could not be answered: ${e.message}`)
+      })
     }
   })
   if (waitUntilLoaded) {
@@ -184,6 +186,12 @@ export const startDesktopApp = async ({
         throw new Error(`${(e as Error).message}. There is ${now}`)
       }
     },
+    windows,
+    waitForNoWindow: () =>
+      waitUntil(
+        "the window to close",
+        async () => (await windows()).length === 0,
+      ),
     standIns: () => electron.evaluate(() => globalThis.__standIns),
     openNext: (file: string) =>
       electron.evaluate((_, file) => {
