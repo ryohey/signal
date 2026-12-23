@@ -14,6 +14,7 @@ Changes which tracks the song has without leaving the arrange view.
 
 - [observed] Add Track puts an empty, unnamed track right below the clicked one, on a channel no other track uses. `add-track`
 - [observed] Duplicate Track puts a copy right below the clicked one, with the same name, notes and other changes, but on a channel no other track uses. `duplicate-track`
+- [observed] When the clicked track is in the selected range, the copy does not join the range. Delete then only clears the original. `duplicate-below-selection`
 - [observed] Delete Track removes the track at once, without asking. `delete-track`
 - [observed] One undo takes back adding, duplicating or deleting. A deleted track comes back with its contents. `add-track` `duplicate-track` `delete-track`
 - [observed] The conductor track offers only Add Track, which puts the new track directly below it. `conductor-track`

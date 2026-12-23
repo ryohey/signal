@@ -19,6 +19,7 @@ The notes of the chosen track are blue, or a mix of the track's own color once i
 - [observed] A note with a low velocity is faint, close to the color of the background. Other notes stay as they are. `velocity`
 - [observed] When the track has a color of its own, its notes take on that color. Taking the color away makes them blue again. Notes of a track without a color stay blue. `track-color`
 - [observed] Selected notes turn very pale, and the box drawn around them is tinted. Escape brings back the usual colors. `selection`
+- [observed] The box of a selection without notes is tinted too, and Escape takes it away. `empty-selection`
 - [observed] The playback position is a red line drawn over the notes. `position-line`
 - [observed] Drum notes are round dots instead of bars. They are blue, and pale while selected, as a just drawn one is. `drum-notes`
 - [observed] A note looks the same on a black key row as on a white one, when its track is muted, and while the song is playing and the note is sounding. `same-color`

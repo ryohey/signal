@@ -19,6 +19,7 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - Stand in for files, the clipboard, dialogs of the browser, and MIDI devices (`page/environment.ts`).
 - Send what a build asks Firebase to the emulators, and stand in for the sign-in window (`page/cloud.ts`).
 - Read the song back by saving it, and compare it with the log and with the baseline version (`song.ts`, `see.ts`).
+- Do random operations in two versions side by side, and cut what differs down to the needed steps (`fuzz.ts`).
 - Build and serve versions of the app (`targets.ts`).
 - Check the rules of the feature map (`featureMap.ts`).
 

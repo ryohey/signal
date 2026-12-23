@@ -140,6 +140,19 @@ Logs with an `account` or a `visit` step need the Firebase emulators for authent
 
 See [vocabulary.md](vocabulary.md) for how to write logs, and [packages/feature-replay](../packages/feature-replay/README.md) for how they are replayed.
 
+### Random operations
+
+```sh
+pnpm replay fuzz --minutes 10 --target remove-root-store --seed 1
+pnpm replay fuzz control-pane --minutes 5   # start only from these logs
+```
+
+Goes on from the end of the logs with random operations, in the baseline and the target side by side, until they show something different. It leaves out the steps that are not needed and writes what remains to `.replay/fuzz/<target>/`, as a log and, when only the pictures differ, with both pictures. Another seed gives other operations. What was found before is not reported again, so delete the findings of a bug once it is fixed.
+
+A finding is not always a bug: `KNOWN_DIFFERENCES` and `isPlaybackScroll` in `packages/feature-replay/src/fuzz.ts` list what changed on purpose. When you change the fuzzer, let it compare the baseline with a copy of itself first (`cp -r .replay/targets/main .replay/targets/main-again`). It should find nothing.
+
+Turn what turns out to be a bug into a log of the feature, so that `check` finds it from then on.
+
 ## Conventions
 
 - Everything in this folder is written in English.

@@ -11,6 +11,20 @@ import {
   parseCaseId,
 } from "./featureMap.ts"
 import {
+  createRandom,
+  explore,
+  type Finding,
+  isPlaybackScroll,
+  isRepeated,
+  type Outcome,
+  operationsOf,
+  type Pair,
+  poolOf,
+  repeat,
+  shrink,
+  startsFrom,
+} from "./fuzz.ts"
+import {
   compareTraces,
   findUncheckedSteps,
   launchBrowser,
@@ -63,6 +77,9 @@ Checking
   check [<id>...] [--target <target>]... [--times <n>]
                                  replay logs and compare with ${BASELINE}
   status                         check everything and write status.md
+  fuzz [<id>...] [--target <target>] [--minutes <n>] [--seed <n>]
+                                 go on from the logs with random operations
+                                 until ${BASELINE} and the target differ
 
 do, see, look and save use ${BASELINE} unless --target is given.`
 
@@ -81,6 +98,8 @@ const { values: options, positionals } = parseArgs({
     track: { type: "string" },
     text: { type: "string" },
     velocity: { type: "boolean", default: false },
+    minutes: { type: "string", default: "10" },
+    seed: { type: "string", default: "1" },
     times: { type: "string", default: "1" },
     help: { type: "boolean", short: "h" },
   },
@@ -431,6 +450,198 @@ const writeStatus = async () => {
   console.log("wrote feature-map/status.md")
 }
 
+// Logs that give the same result on the target, according to status.md.
+const listUnbrokenCases = (target: Target, ids: string[]): string[] => {
+  const file = path.join(mapDir, "status.md")
+  const [header, ...rows] = fs
+    .readFileSync(file, "utf8")
+    .split("\n")
+    .filter((line) => line.startsWith("|"))
+    .map((line) => line.split("|").map((cell) => cell.trim()))
+  const column = header.indexOf(target.name)
+  const isBroken = (id: string) =>
+    rows.some((row) => row[1] === `\`${id}\`` && row[column] === "broken")
+  return ids.filter((id) => !isBroken(id))
+}
+
+const RANDOM_STEPS = 15
+const SHRINKING_TIME = 90_000
+const FUZZ_CONCURRENCY = 4
+
+const listFindings = (dir: string): string[] =>
+  fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".jsonl"))
+    .sort()
+
+// What earlier runs have found is not reported again. Delete the folder to
+// start over.
+const loadFindings = (dir: string): Finding[] =>
+  listFindings(dir).map((file) => {
+    const report = fs.readFileSync(
+      path.join(dir, file.replace(/jsonl$/, "txt")),
+      "utf8",
+    )
+    return {
+      kind: report.match(/^DIFFERENT ([^,]+),/)?.[1] ?? "",
+      lines: [],
+      steps: operationsOf(loadLog(path.join(dir, file))),
+    }
+  })
+
+const fuzz = async () => {
+  const baseline = requireTarget(BASELINE)
+  const target = requireTarget(options.target?.[0] ?? "remove-root-store")
+  const deadline = Date.now() + Number(options.minutes) * 60_000
+  const seed = Number(options.seed)
+  const canUseCloud = await isCloudRunning()
+  const logs = listUnbrokenCases(target, listCases(mapDir, args))
+    .map((id) => ({ id, steps: loadLog(casePath(mapDir, id)) }))
+    .filter(({ steps }) => canUseCloud || !needsCloud(steps))
+    .map(({ id, steps }) => ({ id, start: operationsOf(steps) }))
+    .filter(({ start }) => startsFrom(start))
+  if (logs.length === 0) {
+    throw new Error("no logs to start from")
+  }
+  const pool = poolOf(
+    listCases(mapDir)
+      .map((id) => loadLog(casePath(mapDir, id)))
+      .filter((steps) => !needsCloud(steps)),
+  )
+  const findingsDir = path.join(workDir, "fuzz", target.name)
+  fs.mkdirSync(findingsDir, { recursive: true })
+
+  const servers = await Promise.all([baseline, target].map(serveTarget))
+  const [forBaseline, forTarget] = servers.map(({ url }) => ({
+    url,
+    loadSong: (name: string) => loadSong(mapDir, name),
+  }))
+  const pair: Pair = { baseline: forBaseline, other: forTarget }
+  const findings = loadFindings(findingsDir)
+  const known = findings.length
+  // numbers are not used again, even when a finding was deleted
+  let lastNumber = Math.max(
+    0,
+    ...listFindings(findingsDir).map((file) => Number.parseInt(file, 10)),
+  )
+  const count = { sessions: 0, operations: 0, repeated: 0, unstable: 0 }
+
+  // a browser that has been used for long gets slow
+  const SESSIONS_PER_BROWSER = 60
+  const work = async () => {
+    while (Date.now() < deadline) {
+      const browser = await launchBrowser()
+      try {
+        for (
+          let i = 0;
+          i < SESSIONS_PER_BROWSER && Date.now() < deadline;
+          i++
+        ) {
+          await runSession(browser, count.sessions++)
+        }
+      } catch (e) {
+        console.log(
+          `the browser had to be started again: ${(e as Error).message.split("\n")[0]}`,
+        )
+      } finally {
+        await browser.close()
+      }
+    }
+  }
+
+  const runSession = async (browser: Browser, session: number) => {
+    const random = createRandom(seed * 1_000_003 + session)
+    const { id, start } =
+      session < logs.length * 2
+        ? logs[(session * 211 + seed) % logs.length]
+        : random.pick(logs)
+    // the pictures of cloud features show ids and times
+    const draws = random.chance(0.3) && !needsCloud(start)
+    const { steps, difference } = await explore(
+      browser,
+      pair,
+      {
+        start,
+        pool,
+        length: RANDOM_STEPS,
+        draws,
+        keepUnsaved: random.chance(0.25),
+      },
+      random,
+    )
+    count.operations += steps.length
+    if (difference === null || isPlaybackScroll(difference, steps)) {
+      return
+    }
+    if (findings.some((f) => isRepeated(f, steps, difference))) {
+      count.repeated++
+      return
+    }
+    let last = difference
+    let pictures: Outcome["pictures"]
+    const stillDiffers = async (shorter: typeof steps) => {
+      const outcome = await repeat(browser, pair, shorter, draws)
+      if (outcome.difference?.kind !== difference.kind) {
+        return null
+      }
+      last = outcome.difference
+      pictures = outcome.pictures
+      return outcome.steps
+    }
+    if ((await stillDiffers(steps)) === null) {
+      count.unstable++
+      return
+    }
+    const shortest = await shrink(
+      steps,
+      (shorter) => stillDiffers([...shorter]),
+      Date.now() + SHRINKING_TIME,
+    )
+    // the picture may only have been late
+    if ((await stillDiffers(shortest)) === null) {
+      count.unstable++
+      return
+    }
+    // somebody else may have found it in the meantime
+    if (findings.some((f) => isRepeated(f, shortest, last))) {
+      count.repeated++
+      return
+    }
+    findings.push({ ...last, steps: shortest })
+    lastNumber++
+    const name = String(lastNumber).padStart(3, "0")
+    fs.writeFileSync(
+      path.join(findingsDir, `${name}.jsonl`),
+      formatLog(shortest),
+    )
+    pictures?.forEach((picture, i) => {
+      const version = [baseline, target][i].name
+      fs.writeFileSync(
+        path.join(findingsDir, `${name}.${version}.png`),
+        picture,
+      )
+    })
+    const report = [
+      `DIFFERENT ${last.kind}, from ${id} (${name}, seed ${seed}, session ${session}${draws ? ", drawn" : ""})`,
+      ...shortest.map((step) => `  ${JSON.stringify(step)}`),
+      ...last.lines.slice(0, 12).map((line) => `    ${line.slice(0, 400)}`),
+    ].join("\n")
+    fs.writeFileSync(path.join(findingsDir, `${name}.txt`), `${report}\n`)
+    console.log(report)
+  }
+
+  try {
+    await Promise.all(Array.from({ length: FUZZ_CONCURRENCY }, work))
+  } finally {
+    for (const server of servers) {
+      server.close()
+    }
+  }
+  console.log(
+    `${count.sessions} sessions, ${count.operations} operations, ${findings.length - known} new differences (${count.repeated} seen again, ${count.unstable} not repeatable)`,
+  )
+}
+
 const commands: Record<string, () => void | Promise<void>> = {
   build: () => {
     const [name] = args
@@ -473,6 +684,7 @@ const commands: Record<string, () => void | Promise<void>> = {
   },
   check,
   status: writeStatus,
+  fuzz,
 }
 
 const main = async () => {

@@ -9,9 +9,10 @@ import {
   type Point,
   type Rect,
   type ScreenName,
+  type View,
   webDriver,
 } from "./driver.ts"
-import type { SentMessage } from "./page/environment.ts"
+import type { SentMessage, WrittenFile } from "./page/environment.ts"
 import type { Gesture, KeyPress, Modifiers } from "./page/input.ts"
 import { pageScripts } from "./page/runtime.ts"
 import type { ElementQuery } from "./page/screen.ts"
@@ -239,7 +240,30 @@ const readMessage = (e: unknown) =>
 
 type Song = { bytes: Uint8Array; fileName: string }
 
-class Replayer {
+export type Snapshot = {
+  screen: ScreenName | null
+  dialog: string | null
+  menu: string[]
+  // the texts on the screen, from top to bottom
+  texts: string[]
+  // what is selected, switched on, or disabled
+  marks: string[]
+  fields: (string | number | boolean)[]
+  // texts of the buttons in the dialog
+  buttons: string[]
+  view: View | null
+  loop: { begin: number | null; end: number | null } | null
+  controlTab: string
+  messages: string[]
+  files: WrittenFile[]
+  playedNotes: SentNote[]
+  playedControls: { kind: string; value: number; channel: number }[]
+  errors: string[]
+  song: SongState
+  trackNames: string[]
+}
+
+export class Replayer {
   private readonly page: Page
   private readonly options: ReplayOptions
   private readonly driver: Driver
@@ -386,7 +410,7 @@ class Replayer {
     return midiToSongState(new Uint8Array(bytes))
   }
 
-  private async refreshSong() {
+  async refreshSong() {
     if (this.isStale) {
       this.song = await this.readSong()
       this.isStale = false
@@ -808,6 +832,83 @@ class Replayer {
     return this.page.evaluate(() => window.__environment.errors.splice(0))
   }
 
+  prepare({ extras, usesCloud }: PageNeeds) {
+    this.extras = extras
+    this.usesCloud = usesCloud
+  }
+
+  // Performs a step and waits until the app has nothing left to do.
+  async act(step: DoStep): Promise<SongState> {
+    await this.perform(step)
+    // lets the app do what it has put off
+    if (this.usesCloud) {
+      await this.waitForCloud()
+    }
+    await this.advance(SETTLING_TIME)
+    await this.waitForLayout()
+    this.isStale = true
+    if (!this.keepUnsaved) {
+      await this.refreshSong()
+    }
+    return this.song
+  }
+
+  // Everything a user could tell two versions apart by, except the picture.
+  async takeSnapshot(): Promise<Snapshot> {
+    const layout = await this.measure()
+    const shown = await this.page.evaluate(() => ({
+      dialog: window.__screen.readDialog(),
+      menu: window.__screen.readMenu(),
+      ...window.__screen.readEverything(),
+      messages: window.__environment.takeMessages(),
+      files: window.__environment.takeWrittenFiles(),
+      sent: window.__environment.takeSentMessages("played.notes"),
+      errors: window.__environment.errors.splice(0),
+    }))
+    const { sent, errors, ...rest } = shown
+    const screen = this.driver.detectScreen(layout)
+    return {
+      ...rest,
+      screen,
+      view: this.readOrNull(() => this.driver.readView(layout, this.song)),
+      loop: this.readOrNull(() => this.driver.readLoop(layout, this.song)),
+      controlTab: screen === "pianoRoll" ? layout.controlTab : "",
+      playedNotes: toPlayedNotes(sent),
+      playedControls: toPlayedControls(sent),
+      errors: errors.filter((message) => !EXPECTED_ERRORS.test(message)),
+      song: this.song,
+      trackNames: this.trackNames,
+    }
+  }
+
+  // The scroll bars are left out, their thumbs changed on purpose.
+  takePicture() {
+    return this.page.screenshot({ mask: [this.page.locator(".ScrollBar")] })
+  }
+
+  // Shortcuts only work while something in the page has the focus.
+  hasFocus() {
+    return this.page.evaluate(
+      () =>
+        document.activeElement !== null &&
+        document.activeElement !== document.body,
+    )
+  }
+
+  // Time has to pass in the page too, or a frame that is due is never drawn.
+  waitForPicture() {
+    return this.page.waitForTimeout(FRAMES).then(() => this.advance(FRAMES))
+  }
+
+  // the ruler cannot be read when it is zoomed in too far
+  private readOrNull<T>(read: () => T): T | null {
+    try {
+      return read()
+    } catch {
+      return null
+    }
+  }
+
   async run(
     steps: readonly Step[],
     observed?: Omit<SeeStep, "is">,
@@ -815,8 +916,6 @@ class Replayer {
     const failures: ReplayFailure[] = []
     const trace: SongState[] = []
     let observation: unknown
-    this.usesCloud = needsCloud(steps)
-    this.extras = extrasOf(steps)
 
     for (const [index, step] of steps.entries()) {
       try {
@@ -826,17 +925,7 @@ class Replayer {
             failures.push({ step: index, message })
           }
         } else {
-          await this.perform(step)
-          // lets the app do what it has put off
-          if (this.usesCloud) {
-            await this.waitForCloud()
-          }
-          await this.advance(SETTLING_TIME)
-          await this.waitForLayout()
-          this.isStale = true
-          if (!this.keepUnsaved) {
-            await this.refreshSong()
-          }
+          await this.act(step)
         }
         trace.push(this.song)
       } catch (e) {
@@ -857,18 +946,31 @@ class Replayer {
   }
 }
 
+export type PageNeeds = {
+  extras: readonly Extra[]
+  usesCloud: boolean
+  draws: boolean
+}
+
+export type ReplayPage = {
+  replayer: Replayer
+  page: Page
+  close: () => Promise<void>
+}
+
 // Every replay gets a page of its own, so logs cannot affect each other.
-export const replay = async (
+export const openReplayPage = async (
   browser: Browser,
-  steps: readonly Step[],
   options: ReplayOptions,
-): Promise<ReplayResult> => {
+  needs: PageNeeds,
+): Promise<ReplayPage> => {
+  const { extras, usesCloud, draws } = needs
   const context = await browser.newContext({
     viewport: { width: 1280, height: 800 },
     locale: "en-US",
     serviceWorkers: "block",
     // everybody would see the songs that other replays publish
-    ...(needsCloud(steps)
+    ...(usesCloud
       ? { extraHTTPHeaders: { [PROJECT_HEADER]: `replay-${randomUUID()}` } }
       : {}),
   })
@@ -877,10 +979,9 @@ export const replay = async (
     await page.route(
       (url) =>
         url.origin !== new URL(options.url).origin &&
-        !(needsCloud(steps) && EMULATOR_PORTS.includes(url.port)),
+        !(usesCloud && EMULATOR_PORTS.includes(url.port)),
       (route) => route.abort(),
     )
-    const extras = extrasOf(steps)
     if (extras.includes("soundFont")) {
       await page.route(SOUND_FONT, (route) =>
         route.fulfill({
@@ -889,22 +990,41 @@ export const replay = async (
         }),
       )
     }
-    const draws =
-      options.screenshotPath !== undefined ||
-      needsDrawing(steps) ||
-      options.observe?.see === "color"
     for (const script of pageScripts({ draws, extras })) {
       await page.addInitScript(script)
     }
     await page.goto(options.url)
-    const result = await new Replayer(page, options).run(steps, options.observe)
+    const replayer = new Replayer(page, options)
+    replayer.prepare(needs)
+    return { replayer, page, close: () => context.close() }
+  } catch (e) {
+    await context.close()
+    throw e
+  }
+}
+
+export const replay = async (
+  browser: Browser,
+  steps: readonly Step[],
+  options: ReplayOptions,
+): Promise<ReplayResult> => {
+  const { replayer, page, close } = await openReplayPage(browser, options, {
+    extras: extrasOf(steps),
+    usesCloud: needsCloud(steps),
+    draws:
+      options.screenshotPath !== undefined ||
+      needsDrawing(steps) ||
+      options.observe?.see === "color",
+  })
+  try {
+    const result = await replayer.run(steps, options.observe)
     if (options.screenshotPath !== undefined) {
       await page.waitForTimeout(200)
       await page.screenshot({ path: options.screenshotPath })
     }
     return result
   } finally {
-    await context.close()
+    await close()
   }
 }
 

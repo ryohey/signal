@@ -26,6 +26,13 @@ export type PageScreen = {
   readMenu: () => string[]
   readEventList: () => string[][]
   readCloudFiles: () => string[]
+  // everything at once, for comparing two versions
+  readEverything: () => {
+    texts: string[]
+    marks: string[]
+    fields: (string | number | boolean)[]
+    buttons: string[]
+  }
 }
 
 // Finds things on the screen by what the user can see of them: their text, or
@@ -660,5 +667,27 @@ export const installScreen = () => {
             ?.textContent ?? "",
         ),
       ),
+    readEverything: () => {
+      const visible = [...document.body.querySelectorAll("*")].filter(
+        (e) => !e.matches("script, style, option, svg, svg *") && isShown(e),
+      )
+      const describe = (e: Element) =>
+        normalize(e.textContent ?? "").slice(0, 40)
+      return {
+        texts: visible.map(ownText).filter((text) => text !== ""),
+        marks: visible.flatMap((e) =>
+          ["data-selected", "data-active", "data-disabled"]
+            .filter((name) => e.getAttribute(name) === "true")
+            .map((name) => `${name} ${describe(e)}`),
+        ),
+        fields: visible.filter((e) => e.matches(FIELDS)).map(readValue),
+        buttons: [
+          ...(topDialog()?.querySelectorAll("button, label, [role=tab]") ?? []),
+        ]
+          .filter(isShown)
+          .map(describe)
+          .filter((text) => text !== ""),
+      }
+    },
   }
 }
