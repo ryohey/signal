@@ -1,0 +1,30 @@
+name: Desktop debug
+on:
+  push:
+    branches: [claude/project-thread-dtnk0t]
+permissions:
+  contents: read
+jobs:
+  debug:
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [cloud/sign-in-window, edit-menu/menu-bar, edit-menu/keys, edit-menu/typing-in-fields, files/real-files, files/save-key, open-from-computer, soundfont-folders, window]
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      FIREBASE_API_KEY: replay
+      FIREBASE_AUTH_DOMAIN: replay.invalid
+      FIREBASE_PROJECT_ID: replay
+      FIREBASE_STORAGE_BUCKET: replay
+      FIREBASE_MESSAGING_SENDER_ID: "0"
+      FIREBASE_APP_ID: replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: npx electron-forge package
+        working-directory: electron
+      - run: node packages/feature-replay/src/cli.ts desktop desktop/${{ matrix.id }}
+        timeout-minutes: 5
