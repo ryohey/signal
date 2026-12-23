@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest"
 import { openSong } from "../../openSong"
 
 const open = () => {
-  const { song, tracks, readState } = openSong("one-track")
-  const editor = createPianoRollEditor(song, tracks[0].id)
+  const { tracks, readState } = openSong("one-track")
+  const editor = createPianoRollEditor(tracks[0])
   const [first, second] = editor.getAllNoteIds()
   return { editor, first, second, readNotes: () => readState().tracks[1].notes }
 }
