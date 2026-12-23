@@ -1,0 +1,11 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"see":"dialog","is":"Sign InBeta"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"dialog","is":null}
+{"see":"visible","text":"Sign In","is":true}
+{"see":"visible","text":"Successfully signed in","is":false}
+{"see":"messages","is":[]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save","Save As","Download MIDI File","Sign up to use cloud save","Export"]}

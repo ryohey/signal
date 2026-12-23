@@ -1,0 +1,25 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"trackList.mute","at":{"track":"bass"}}
+{"do":"click","on":"trackList.solo","at":{"track":"bass"}}
+{"do":"click","on":"trackList.solo","at":{"track":"strings"}}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":0.3}
+{"do":"click","on":"transport.stop"}
+{"see":"played.notes","is":[{"at":0,"pitch":55,"seconds":0.6,"channel":2},{"at":0,"pitch":36,"seconds":0.6,"channel":3}],"within":{"at":0.02,"seconds":0.02}}
+{"see":"value","on":"trackList.mute","at":{"track":"piano"},"is":true}
+{"see":"value","on":"trackList.mute","at":{"track":"bass"},"is":false}
+{"do":"click","on":"trackList.mute","at":{"track":"piano"}}
+{"do":"click","on":"trackList.mute","at":{"track":"strings"}}
+{"see":"value","on":"trackList.mute","at":{"track":"piano"},"is":true}
+{"see":"value","on":"trackList.mute","at":{"track":"strings"},"is":false}
+{"do":"click","on":"trackList.solo","at":{"track":"bass"}}
+{"do":"click","on":"trackList.solo","at":{"track":"strings"}}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":0.3}
+{"do":"click","on":"transport.stop"}
+{"see":"played.notes","is":[{"at":0,"pitch":60,"seconds":0.5,"channel":1},{"at":0,"pitch":64,"seconds":0.5,"channel":1},{"at":0,"pitch":55,"seconds":0.6,"channel":2},{"at":0,"pitch":36,"seconds":0.13,"channel":10},{"at":0.5,"pitch":38,"seconds":0.1,"channel":10}],"within":{"at":0.02,"seconds":0.02}}
+{"see":"value","on":"trackList.mute","at":{"track":"bass"},"is":true}

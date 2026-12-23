@@ -1,0 +1,9 @@
+{"do":"open","song":"four-tracks","with":["soundFont"]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Export"}}
+{"do":"click","on":"text","at":{"name":"WAV"}}
+{"see":"dialog","is":"Exporting audio..."}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"do":"wait","seconds":5}
+{"see":"dialog","is":null}
+{"see":"files","is":[]}

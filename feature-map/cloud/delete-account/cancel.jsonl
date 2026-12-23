@@ -1,0 +1,14 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"text","at":{"name":"Alice"}}
+{"do":"click","on":"text","at":{"name":"User Settings"}}
+{"do":"click","on":"text","at":{"name":"Delete Account"}}
+{"see":"dialog","is":"Delete Account"}
+{"see":"visible","text":"All songs and accounts stored in the cloud will be deleted. Once deleted, the data cannot be restored. If you really want to execute the deletion, press the Delete button.","is":true}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"dialog","is":null}
+{"see":"visible","text":"Alice","is":true}
+{"do":"reload"}
+{"see":"visible","text":"Alice","is":true}

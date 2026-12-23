@@ -1,0 +1,16 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":67}}
+{"do":"wait","seconds":11}
+{"do":"reload"}
+{"see":"dialog","is":"Restore Auto Saved Song"}
+{"do":"click","on":"text","at":{"name":"Restore"}}
+{"do":"wait","seconds":11}
+{"do":"reload"}
+{"see":"dialog","is":"Restore Auto Saved Song"}
+{"do":"click","on":"text","at":{"name":"Restore"}}
+{"do":"click","on":"ruler","at":{"tick":960}}
+{"do":"key","keys":"Mod+S"}
+{"see":"files","is":[{"how":"saveAs","name":"untitled"}]}
+{"do":"wait","seconds":11}
+{"do":"reload"}
+{"see":"dialog","is":null}

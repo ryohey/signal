@@ -1,0 +1,11 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"drag","on":"trackList","from":{"track":"bass"},"to":{"track":"piano"}}
+{"see":"song.trackNames","is":["","bass","piano"]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Undo"}}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"see":"song.notes","track":"#1","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Redo"}}
+{"see":"song.trackNames","is":["","bass","piano"]}

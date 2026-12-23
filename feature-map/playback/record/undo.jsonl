@@ -1,0 +1,20 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Keyboard"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"transport.record"}
+{"do":"midiKey","pitch":72,"velocity":100,"channel":1,"seconds":0.5}
+{"do":"click","on":"transport.record"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":144,"pitch":72,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"see":"menu","is":["Paste","Select All"]}
+{"do":"key","keys":"Escape"}
+{"do":"click","on":"pianoRoll","at":{"tick":3840,"pitch":60}}
+{"do":"click","on":"transport.record"}
+{"do":"midiKey","pitch":74,"velocity":100,"channel":1,"seconds":0.5}
+{"do":"click","on":"transport.record"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":144,"pitch":72,"duration":480},{"tick":864,"pitch":74,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":3840,"pitch":60,"duration":240}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Undo"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":144,"pitch":72,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

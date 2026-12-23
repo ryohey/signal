@@ -1,0 +1,5 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"click","on":"eventList","at":{"row":1,"column":"Event"}}
+{"do":"key","keys":"Delete"}
+{"see":"song.trackNames","is":["",""]}

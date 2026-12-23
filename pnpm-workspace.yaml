@@ -1,6 +1,7 @@
 packages:
   - app
   - packages/*
+  - feature-map
 
 catalog:
   "@biomejs/biome": 2.4.4
@@ -61,6 +62,7 @@ catalog:
   midifile-ts: 1.5.2
   mobx-react-lite: 4.1.1
   mobx: 6.15.3
+  playwright: 1.63.0
   react-dom: 19.2.4
   react-number-format: 5.4.4
   react-share: 5.2.2

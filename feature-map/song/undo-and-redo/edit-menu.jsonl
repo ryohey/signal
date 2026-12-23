@@ -1,0 +1,10 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Undo"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Redo"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"see":"menu","is":["Undo","Cut","Copy","Paste","Delete","Duplicate","Select All","Select Next","Select Previous","+1 Oct","-1 Oct","Transpose","Quantize","Velocity"]}

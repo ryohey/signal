@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"see":"song.trackNames","is":["","piano",""]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.trackNames","is":["","piano"]}
+{"do":"key","keys":"Mod+Shift+Z"}
+{"see":"song.trackNames","is":["","piano",""]}

@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"desktopMenu","name":"Select All"}
+{"do":"desktopMenu","name":"Velocity"}
+{"see":"dialog","is":"Velocity"}
+{"do":"input","value":50,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480,"velocity":50},{"tick":1920,"pitch":64,"duration":480,"velocity":50}]}

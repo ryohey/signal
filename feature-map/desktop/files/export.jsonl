@@ -1,0 +1,13 @@
+{"do":"open","song":"one-track","keepUnsaved":true,"with":["desktop","soundFont"]}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"desktopMenu","name":"Export WAV"}
+{"see":"dialog","is":"Exporting audio..."}
+{"see":"exportedSound","is":{"name":"song.wav","seconds":5.25,"sampleRate":44100,"channels":2,"level":-38.3},"within":{"seconds":0.1,"level":1}}
+{"see":"files","is":[{"how":"download","name":"song.wav"}]}
+{"do":"desktopMenu","name":"Export MP3"}
+{"see":"exportedSound","is":{"name":"song.mp3","seconds":5.28,"sampleRate":44100,"channels":2,"level":-18.6},"within":{"seconds":0.1,"level":1}}
+{"see":"files","is":[{"how":"download","name":"song.mp3"}]}
+{"do":"answer","with":"cancel"}
+{"do":"closeWindow"}
+{"see":"messages","is":["Your edits have not been saved. Be sure to download it before exiting. Do you really want to close it?"]}
+{"see":"window","is":"open"}

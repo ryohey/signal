@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"ruler","at":{"tick":960},"hold":["Mod"]}
+{"do":"click","on":"transport.loop"}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":3}
+{"see":"value","on":"transport.loop","is":true}
+{"see":"value","on":"transport.position","is":"0002:03:240"}
+{"see":"loop","is":{"begin":960,"end":960},"within":{"begin":5,"end":5}}

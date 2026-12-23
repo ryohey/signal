@@ -1,0 +1,39 @@
+{
+  "tempo": [{ "tick": 0, "bpm": 120 }],
+  "tracks": [
+    {
+      "name": "piano",
+      "channel": 0,
+      "notes": [
+        { "tick": 0, "pitch": 60, "duration": 480 },
+        { "tick": 0, "pitch": 64, "duration": 480 },
+        { "tick": 1920, "pitch": 62, "duration": 480 }
+      ]
+    },
+    {
+      "name": "strings",
+      "channel": 1,
+      "program": 48,
+      "notes": [{ "tick": 0, "pitch": 55, "duration": 1920 }]
+    },
+    {
+      "name": "bass",
+      "channel": 2,
+      "program": 33,
+      "notes": [
+        { "tick": 0, "pitch": 36, "duration": 960 },
+        { "tick": 1920, "pitch": 41, "duration": 960 }
+      ]
+    },
+    {
+      "name": "drums",
+      "channel": 9,
+      "notes": [
+        { "tick": 0, "pitch": 36, "duration": 120 },
+        { "tick": 480, "pitch": 38, "duration": 120 },
+        { "tick": 960, "pitch": 36, "duration": 120 },
+        { "tick": 1440, "pitch": 38, "duration": 120 }
+      ]
+    }
+  ]
+}

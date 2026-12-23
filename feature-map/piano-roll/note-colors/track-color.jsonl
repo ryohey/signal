@@ -1,0 +1,14 @@
+{"do":"open","song":"four-tracks"}
+{"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#374cb7"}
+{"do":"click","on":"trackList","at":{"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Change Track Color"}}
+{"do":"click","on":"colorPicker","at":{"index":1}}
+{"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#bb5963"}
+{"do":"click","on":"trackList","at":{"track":"strings"}}
+{"see":"color","on":"pianoRoll.note","at":{"tick":0,"pitch":55,"part":"center"},"is":"#374cb7"}
+{"do":"click","on":"trackList","at":{"track":"piano"}}
+{"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#bb5963"}
+{"do":"click","on":"trackList","at":{"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Change Track Color"}}
+{"do":"click","on":"text","at":{"name":"Reset"}}
+{"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#374cb7"}

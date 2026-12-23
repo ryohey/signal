@@ -1,0 +1,16 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Test Keyboard"}}
+{"do":"click","on":"text","at":{"name":"Multi Track"}}
+{"do":"click","on":"text","at":{"name":"Signal Factory Sound"}}
+{"do":"reload"}
+{"see":"dialog","is":null}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"see":"value","on":"text","at":{"name":"Test Synthesizer"},"is":true}
+{"see":"value","on":"text","at":{"name":"Test Keyboard"},"is":true}
+{"see":"value","on":"text","at":{"name":"Signal Factory Sound"},"is":false}
+{"see":"value","on":"text","at":{"name":"Multi Track"},"is":true}
+{"see":"value","on":"text","at":{"name":"Active Track"},"is":false}

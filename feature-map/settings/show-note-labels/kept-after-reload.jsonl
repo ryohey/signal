@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"Show Note Labels"}}
+{"do":"reload"}
+{"see":"dialog","is":null}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"see":"value","on":"text","at":{"name":"Show Note Labels"},"is":false}

@@ -1,0 +1,12 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"ruler","at":{"tick":0}}
+{"do":"key","keys":"Mod+O"}
+{"see":"dialog","is":"Files"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"dialog","is":null}
+{"do":"click","on":"ruler","at":{"tick":0}}
+{"do":"key","keys":"Alt+O"}
+{"see":"dialog","is":"Files"}

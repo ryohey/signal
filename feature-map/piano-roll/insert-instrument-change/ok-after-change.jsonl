@@ -1,0 +1,11 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"ruler","at":{"tick":1920}}
+{"do":"click","on":"toolbar.instrument"}
+{"do":"click","on":"text","at":{"name":"🎻 Strings"}}
+{"do":"click","on":"dialog.dropdown"}
+{"do":"click","on":"text","at":{"name":"Insert"}}
+{"do":"click","on":"ruler","at":{"tick":2880}}
+{"do":"click","on":"toolbar.instrument"}
+{"do":"click","on":"text","at":{"name":"🎺 Brass"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":1920,"kind":"programChange","value":56}]}

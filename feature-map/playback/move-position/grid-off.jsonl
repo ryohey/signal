@@ -1,0 +1,4 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.quantize"}
+{"do":"click","on":"ruler","at":{"tick":1100}}
+{"see":"value","on":"transport.position","is":"0001:03:140"}

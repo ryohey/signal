@@ -1,0 +1,9 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"arrange.track","at":{"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Delete Track"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"bass","channel":2,"color":null}]}
+{"see":"messages","is":[]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

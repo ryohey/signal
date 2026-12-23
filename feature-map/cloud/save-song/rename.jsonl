@@ -1,0 +1,21 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"do":"click","on":"pianoRoll","at":{"tick":3360,"pitch":65}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Rename"}}
+{"see":"dialog","is":"Rename"}
+{"see":"value","on":"field","at":{"index":1},"is":""}
+{"do":"input","value":"renamed","on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save As","Rename","Import MIDI","Export MIDI","Publish","Export"]}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"visible","text":"renamed","is":true}
+{"see":"visible","text":"one-track","is":false}
+{"do":"click","on":"text","at":{"name":"renamed"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240},{"tick":3360,"pitch":65,"duration":240}]}

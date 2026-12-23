@@ -1,0 +1,4 @@
+{"do":"open","song":"two-tracks"}
+{"do":"drag","on":"pianoRoll","from":{"tick":0,"pitch":68},"to":{"tick":1440,"pitch":58},"hold":["Shift"]}
+{"do":"key","keys":"ArrowUp"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":61,"duration":480},{"tick":960,"pitch":65,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

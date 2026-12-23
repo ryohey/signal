@@ -1,0 +1,9 @@
+{"do":"open","song":"two-tracks"}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"pianoRoll","from":{"tick":960,"pitch":66},"to":{"tick":1440,"pitch":62}}
+{"do":"click","on":"pianoRoll","at":{"tick":1200,"pitch":63},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Copy"}}
+{"do":"click","on":"ruler","at":{"tick":2880}}
+{"do":"click","on":"pianoRoll","at":{"tick":3360,"pitch":62},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Paste"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":2880,"pitch":64,"duration":480}]}

@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"pianoRoll","from":{"tick":720,"pitch":66},"to":{"tick":2640,"pitch":58}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Velocity","index":2}}
+{"do":"click","on":"text","at":{"name":"Add"}}
+{"do":"input","value":-30,"on":"field","at":{}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480,"velocity":70},{"tick":1920,"pitch":64,"duration":480,"velocity":70}]}

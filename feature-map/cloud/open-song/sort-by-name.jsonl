@@ -1,0 +1,22 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"pianoRoll","at":{"tick":7680,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save As"}}
+{"do":"input","value":"zebra","on":"field","at":{}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save As"}}
+{"do":"input","value":"apple","on":"field","at":{}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"cloudFiles","is":["apple","zebra","one-track"]}
+{"do":"click","on":"text","at":{"name":"Name"}}
+{"see":"cloudFiles","is":["zebra","one-track","apple"]}
+{"do":"click","on":"text","at":{"name":"Name"}}
+{"see":"cloudFiles","is":["apple","one-track","zebra"]}

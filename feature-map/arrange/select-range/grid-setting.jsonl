@@ -1,0 +1,9 @@
+{"do":"open","song":"off-grid"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"toolbar.quantizeValue"}
+{"do":"click","on":"quantize.up"}
+{"do":"key","keys":"Escape"}
+{"see":"value","on":"toolbar.quantizeValue","is":"2"}
+{"do":"drag","on":"arrange","from":{"tick":1100,"track":"piano"},"to":{"tick":1300,"track":"piano"}}
+{"do":"key","keys":"Delete"}
+{"see":"song.notes","track":"piano","is":[{"tick":50,"pitch":60,"duration":500}]}

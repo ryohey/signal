@@ -1,0 +1,16 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Show Scale"}}
+{"do":"input","value":"D","on":"field","at":{"name":"Key"}}
+{"see":"value","on":"field","at":{"name":"Key"},"is":"D"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"trackList","at":{"track":"bass"}}
+{"see":"value","on":"toolbar.trackName","is":"bass"}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"see":"menu","is":["Show Scale","Hide Scale"]}
+{"do":"click","on":"text","at":{"name":"Show Scale"}}
+{"see":"value","on":"field","at":{"name":"Key"},"is":"D"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"reload"}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"see":"menu","is":["Show Scale"]}

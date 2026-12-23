@@ -1,0 +1,22 @@
+{"do":"open","song":"controllers","with":["desktop"]}
+{"do":"click","on":"text","at":{"name":"Volume"}}
+{"do":"click","on":"toolbar.selection"}
+{"do":"drag","on":"control","from":{"tick":960,"value":10},"to":{"tick":2160,"value":20}}
+{"do":"desktopMenu","name":"Copy"}
+{"do":"click","on":"control","at":{"tick":3840,"value":50}}
+{"do":"desktopMenu","name":"Paste"}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90},{"tick":3840,"kind":"controller 7","value":60},{"tick":4800,"kind":"controller 7","value":90}]}
+{"do":"drag","on":"control","from":{"tick":960,"value":10},"to":{"tick":2160,"value":20}}
+{"do":"desktopMenu","name":"Cut"}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":3840,"kind":"controller 7","value":60},{"tick":4800,"kind":"controller 7","value":90}]}
+{"do":"desktopMenu","name":"Undo"}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90},{"tick":3840,"kind":"controller 7","value":60},{"tick":4800,"kind":"controller 7","value":90}]}
+{"do":"drag","on":"control","from":{"tick":960,"value":10},"to":{"tick":2160,"value":20}}
+{"do":"desktopMenu","name":"Delete"}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90},{"tick":3840,"kind":"controller 7","value":60},{"tick":4800,"kind":"controller 7","value":90}]}
+{"do":"desktopMenu","name":"Duplicate"}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90},{"tick":3840,"kind":"controller 7","value":60},{"tick":4800,"kind":"controller 7","value":90}]}
+{"do":"desktopMenu","name":"Select All"}
+{"do":"desktopMenu","name":"Delete"}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90},{"tick":3840,"kind":"controller 7","value":60},{"tick":4800,"kind":"controller 7","value":90}]}
+{"see":"song.notes","track":"strings","is":[]}

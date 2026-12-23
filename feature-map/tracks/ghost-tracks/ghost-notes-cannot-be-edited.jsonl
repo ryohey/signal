@@ -1,0 +1,10 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"trackList","at":{"track":"bass"}}
+{"do":"click","on":"pianoRoll","at":{"tick":960,"pitch":64}}
+{"see":"song.notes","track":"bass","is":[{"tick":480,"pitch":36,"duration":960},{"tick":960,"pitch":64,"duration":240}]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"tool","name":"selection"}
+{"do":"key","keys":"Mod+A"}
+{"do":"key","keys":"Delete"}
+{"see":"song.notes","track":"bass","is":[]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

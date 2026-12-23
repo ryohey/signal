@@ -1,0 +1,10 @@
+{"do":"open","song":"tempo-changes"}
+{"do":"screen","name":"tempo"}
+{"do":"click","on":"tempo","at":{"tick":960,"bpm":90}}
+{"do":"click","on":"tempo","at":{"tick":2880,"bpm":200}}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"tempo.point","from":{"tick":960},"to":{"tick":1230,"bpm":110},"holdWhileMoving":["Shift"]}
+{"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":1440,"bpm":110.18},{"tick":1920,"bpm":160},{"tick":2880,"bpm":199.8}],"within":{"bpm":0.6}}
+{"do":"click","on":"toolbar.quantize"}
+{"do":"drag","on":"tempo.point","from":{"tick":1440},"to":{"tick":1230,"bpm":110}}
+{"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":1230,"bpm":110.18},{"tick":1920,"bpm":160},{"tick":2880,"bpm":199.8}],"within":{"bpm":0.6}}

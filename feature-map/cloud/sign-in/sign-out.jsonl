@@ -1,0 +1,17 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"reload"}
+{"see":"visible","text":"Alice","is":true}
+{"see":"visible","text":"Sign In","is":false}
+{"do":"click","on":"text","at":{"name":"Alice"}}
+{"see":"menu","is":["Profile","User Settings","Sign Out"]}
+{"do":"click","on":"text","at":{"name":"Sign Out"}}
+{"see":"visible","text":"Sign In","is":true}
+{"see":"visible","text":"Alice","is":false}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save As","Download MIDI File","Sign up to use cloud save","Export"]}
+{"do":"key","keys":"Escape"}
+{"do":"reload"}
+{"see":"visible","text":"Sign In","is":true}

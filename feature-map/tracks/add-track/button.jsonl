@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"","channel":2,"color":null}]}
+{"see":"song.controls","track":"#2","is":[{"tick":0,"kind":"controller 1","value":0},{"tick":0,"kind":"controller 10","value":64},{"tick":0,"kind":"controller 100","value":0},{"tick":0,"kind":"controller 100","value":1},{"tick":0,"kind":"controller 100","value":2},{"tick":0,"kind":"controller 101","value":0},{"tick":0,"kind":"controller 101","value":0},{"tick":0,"kind":"controller 101","value":0},{"tick":0,"kind":"controller 11","value":127},{"tick":0,"kind":"controller 121","value":0},{"tick":0,"kind":"controller 38","value":0},{"tick":0,"kind":"controller 6","value":12},{"tick":0,"kind":"controller 6","value":64},{"tick":0,"kind":"controller 6","value":64},{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"pitchBend","value":8192},{"tick":0,"kind":"programChange","value":0}]}
+{"see":"value","on":"toolbar.trackName","is":"piano"}
+{"see":"visible","text":"Track 2","is":true}

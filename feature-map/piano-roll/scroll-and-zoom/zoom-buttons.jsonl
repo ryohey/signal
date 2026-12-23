@@ -1,0 +1,15 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"scrollbar.horizontal.zoomIn"}
+{"see":"view","is":{"fromTick":0,"toTick":8321,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"scrollbar.horizontal.zoomOut"}
+{"do":"click","on":"scrollbar.horizontal.zoomOut"}
+{"see":"view","is":{"fromTick":0,"toTick":13004,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"scrollbar.horizontal.resetZoom"}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"scrollbar.vertical.zoomIn"}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":70.5,"lowestPitch":51.6},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"scrollbar.vertical.zoomOut"}
+{"do":"click","on":"scrollbar.vertical.zoomOut"}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":70.5,"lowestPitch":41.1},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"scrollbar.vertical.resetZoom"}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

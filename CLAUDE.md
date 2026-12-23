@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `pnpm lint` - Run lint tasks via Turbo
 - `pnpm format` - Run format tasks via Turbo
 - `pnpm check` - Run check tasks via Turbo
+- `pnpm replay` - Replay the operation logs of `feature-map/` against builds of the app (see `feature-map/README.md`)
 - `pnpm typecheck` - Run TypeScript type-check across all packages and app via Turbo
 
 ### App-specific Commands
@@ -91,9 +92,15 @@ Representative core modules:
 - `@signal-app/event-list-editor` - Editor facade for the event list panel
 - `@signal-app/observable` - Framework-independent observable primitives
 - `@signal-app/geometry` - Point/size/rect geometry primitives
+- `@signal-app/feature-replay` - Replays operation logs against versions of the app and compares the results
 - `dialog-hooks` - React hooks for modal dialogs
 - `@signal-app/firebaseui-web-react` - Firebase authentication UI wrapper
 - `@signal-app/ui` - Shared design-system-like UI components
+
+**Feature Map (`/feature-map`)**
+
+- What the app can do: an index, one description per feature, operation logs, and fast tests
+- Consult the feature's `feature.md` before changing its behavior. Only people mark behavior as `[confirmed]`
 
 **Electron Application (`/electron`)**
 
@@ -162,4 +169,5 @@ The application emphasizes real-time performance for audio and UI, using WebGL a
 - `ARCHITECTURE.md` - Current architecture overview and global policies
 - `app/README.md` - App workspace structure and state boundary policy
 - `app/src/features/*/README.md` - Feature-level architecture details
+- `feature-map/README.md` - Feature map and how to check versions against it
 - `packages/*/README.md` - Package-specific design and API notes

@@ -1,0 +1,5 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList","at":{"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"strings","channel":2,"color":null},{"name":"bass","channel":3,"color":null},{"name":"drums","channel":10,"color":null},{"name":"","channel":5,"color":null}]}
+{"see":"value","on":"toolbar.trackName","is":"piano"}

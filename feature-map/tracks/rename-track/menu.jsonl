@@ -1,0 +1,8 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"trackList","at":{"track":"bass"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Property"}}
+{"do":"input","value":"low","on":"field","at":{"name":"Track Name"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"low","channel":2,"color":null}]}
+{"see":"song.notes","track":"#2","is":[{"tick":480,"pitch":36,"duration":960}]}
+{"see":"value","on":"toolbar.trackName","is":"low"}

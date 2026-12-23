@@ -49,3 +49,6 @@ dist
 
 # JetBrains data
 .idea
+
+# Builds and drafts of `pnpm replay`
+.replay

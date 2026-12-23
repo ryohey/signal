@@ -1,0 +1,18 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"Effects"}}
+{"do":"input","value":150,"on":"field","at":{"name":"Reverb"}}
+{"do":"click","on":"text","at":{"name":"Advanced Synthesizer Settings"}}
+{"do":"input","value":50,"on":"field","at":{"name":"Master Volume"}}
+{"do":"input","value":100,"on":"field","at":{"name":"Max Voices"}}
+{"do":"click","on":"text","at":{"name":"Custom vibrato (NRPN)"}}
+{"see":"value","on":"field","at":{"name":"Master Volume"},"is":50}
+{"see":"value","on":"field","at":{"name":"Max Voices"},"is":"100"}
+{"see":"value","on":"text","at":{"name":"Custom vibrato (NRPN)"},"is":true}
+{"do":"click","on":"text","at":{"name":"Reset"}}
+{"see":"value","on":"field","at":{"name":"Master Volume"},"is":100}
+{"see":"value","on":"field","at":{"name":"Max Voices"},"is":"350"}
+{"see":"value","on":"text","at":{"name":"Custom vibrato (NRPN)"},"is":false}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"value","on":"field","at":{"name":"Reverb"},"is":150}
+{"see":"dialog","is":"Settings"}

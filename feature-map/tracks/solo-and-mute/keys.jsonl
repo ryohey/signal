@@ -1,0 +1,12 @@
+{"do":"open","song":"two-tracks"}
+{"do":"key","keys":"M"}
+{"see":"value","on":"trackList.mute","at":{"track":"piano"},"is":true}
+{"see":"value","on":"trackList.mute","at":{"track":"bass"},"is":false}
+{"do":"key","keys":"M"}
+{"see":"value","on":"trackList.mute","at":{"track":"piano"},"is":false}
+{"do":"key","keys":"S"}
+{"do":"key","keys":"N"}
+{"see":"value","on":"trackList.solo","at":{"track":"bass"},"is":true}
+{"see":"value","on":"trackList.mute","at":{"track":"piano"},"is":true}
+{"do":"key","keys":"N"}
+{"see":"value","on":"trackList.solo","at":{"track":"bass"},"is":false}

@@ -1,0 +1,6 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"ruler.timeSignature","at":{"tick":3840}}
+{"see":"value","on":"transport.position","is":"0003:01:000"}
+{"do":"click","on":"ruler","at":{"tick":1920},"button":"right"}
+{"see":"value","on":"transport.position","is":"0003:01:000"}
+{"see":"menu","is":["Set Loop Start","Set Loop End","Add Time Signature","Remove Time Signature"]}

@@ -1,0 +1,12 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"transport.metronome"}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":2}
+{"see":"played.notes","is":[{"at":0,"pitch":60,"seconds":0.5,"channel":1},{"at":1,"pitch":64,"seconds":null,"channel":1}],"within":{"at":0.02,"seconds":0.02}}
+{"see":"value","on":"transport.metronome","is":true}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}
+{"see":"song.trackNames","is":["","piano"]}

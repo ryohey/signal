@@ -1,0 +1,5 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"pianoRoll.note","at":{"tick":960,"pitch":60,"part":"center"}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Delete"}}
+{"see":"song.notes","track":"piano","is":[{"tick":1920,"pitch":64,"duration":480}]}

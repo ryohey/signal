@@ -1,0 +1,7 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"ruler.timeSignature","at":{"tick":0},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Remove Time Signature"}}
+{"see":"song.timeSignatures","is":[{"tick":3840,"beats":"3/4"}]}
+{"do":"click","on":"transport.fastForward"}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0001:01:000"}

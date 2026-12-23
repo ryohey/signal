@@ -1,0 +1,6 @@
+{"do":"open","song":"two-tracks","keepUnsaved":true}
+{"do":"cancelFileDialog"}
+{"do":"key","keys":"Mod+Shift+S"}
+{"see":"files","is":[]}
+{"do":"key","keys":"Mod+S"}
+{"see":"files","is":[{"how":"overwrite","name":"two-tracks.mid"}]}

@@ -1,0 +1,9 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"arrange.track","at":{"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"","channel":3,"color":null},{"name":"bass","channel":2,"color":null}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"do":"key","keys":"Mod+Shift+Z"}
+{"see":"song.trackNames","is":["","piano","","bass"]}
