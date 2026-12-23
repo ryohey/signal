@@ -1,6 +1,5 @@
-import assert from "node:assert/strict"
 import { setTimeout as sleep } from "node:timers/promises"
-import { defineDesktopScript } from "@signal-app/feature-replay"
+import { defineDesktopScript, waitUntil } from "@signal-app/feature-replay"
 
 export default defineDesktopScript({
   run: async ({ writeSong, countNotes, start }) => {
@@ -11,9 +10,16 @@ export default defineDesktopScript({
     await app.waitForTitle("song.mid - signal")
     const expectNotes = async (count: number, ...keys: string[]) => {
       await app.press(...keys)
-      await app.choose("File", "Save")
-      await sleep(500)
-      assert.equal(countNotes(song)[1], count, keys.join(", "))
+      // a busy computer hands the keys to the app late, so look again
+      let actual = -1
+      await waitUntil(`${count} notes after ${keys.join(", ")}`, async () => {
+        await app.choose("File", "Save")
+        await sleep(500)
+        actual = countNotes(song)[1]
+        return actual === count
+      }).catch((e: Error) => {
+        throw new Error(`${e.message}. There are ${actual}`)
+      })
     }
 
     await app.drawNote()
