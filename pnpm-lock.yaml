@@ -70,8 +70,8 @@ catalogs:
       specifier: 0.3.2
       version: 0.3.2
     '@ryohey/webgl-react':
-      specifier: 0.7.1
-      version: 0.7.1
+      specifier: 0.7.2
+      version: 0.7.2
     '@sentry/browser':
       specifier: 10.39.0
       version: 10.39.0
@@ -241,11 +241,6 @@ catalogs:
       specifier: 4.3.6
       version: 4.3.6
 
-patchedDependencies:
-  '@ryohey/webgl-react@0.7.1':
-    hash: cfa6e5d49f56529106a3fcb9ea5ea2b1fd8817e800d427bd7c27178dd364cfcc
-    path: patches/@ryohey__webgl-react@0.7.1.patch
-
 importers:
 
   .:
@@ -333,7 +328,7 @@ importers:
         version: 0.3.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@ryohey/webgl-react':
         specifier: 'catalog:'
-        version: 0.7.1(patch_hash=cfa6e5d49f56529106a3fcb9ea5ea2b1fd8817e800d427bd7c27178dd364cfcc)(react@19.2.4)
+        version: 0.7.2(react@19.2.4)
       '@sentry/browser':
         specifier: 'catalog:'
         version: 10.39.0
@@ -3120,8 +3115,8 @@ packages:
       react: ^18.2.0
       react-dom: ^18.2.0
 
-  '@ryohey/webgl-react@0.7.1':
-    resolution: {integrity: sha512-F3Q4W4KlnQ79Wenu5akHYcneOKmaJptKPggR9BvtT2bplsOaxWmSFc1l8PCBLVN/2NmOxKHnAC4hQ51WtZOEcA==}
+  '@ryohey/webgl-react@0.7.2':
+    resolution: {integrity: sha512-ZsgmHLAMIqcfj0Vig7zjTIJEIM/OVIpf3YFXfHh2YFGn+aHQ4vtBR+gvgDzOwAqgDsVoGrTXHL3SFkSKFyzzdA==}
     peerDependencies:
       react: '>=18.1.0'
 
@@ -8167,7 +8162,7 @@ snapshots:
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
 
-  '@ryohey/webgl-react@0.7.1(patch_hash=cfa6e5d49f56529106a3fcb9ea5ea2b1fd8817e800d427bd7c27178dd364cfcc)(react@19.2.4)':
+  '@ryohey/webgl-react@0.7.2(react@19.2.4)':
     dependencies:
       '@rehooks/component-size': 1.0.3(react@19.2.4)
       gl-matrix: 3.4.4
