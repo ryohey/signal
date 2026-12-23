@@ -29,10 +29,76 @@ jobs:
         working-directory: electron
       - run: |
           app=$(ls -d "$PWD"/electron/out/signal-mas-*/signal.app)
-          ./electron/scripts/check-mac-store-app.sh "$app" || true
-          osascript -e 'tell application "System Events" to get {name, name of every window} of every process whose visible is true' || true
-          osascript -e 'tell application "System Events" to get entire contents of process "UserNotificationCenter"' || true
-          echo "== logs"; find ~/Library/Containers/jp.codingcafe.signal/Data/Library/Logs -name "*.log" -exec tail -20 {} + || true
-          screencapture -x /tmp/s.png; sips -Z 900 -s format jpeg -s formatOptions 40 /tmp/s.png --out /tmp/s.jpg > /dev/null
-          echo "IMG $(base64 < /tmp/s.jpg | tr -d '\n')"
+          sed '/^fail()/,$d' electron/scripts/check-mac-store-app.sh > electron/scripts/sign-only.sh
+          plutil -insert "com\.apple\.security\.network\.server" -bool true electron/entitlements.plist
+          bash electron/scripts/sign-only.sh "$app"
+          cat > /tmp/probe.mjs <<'EOF'
+          const list = await fetch("http://127.0.0.1:9222/json").then(r=>r.json()).catch(e=>String(e))
+          if (!Array.isArray(list)) { console.log("CDP", list); process.exit() }
+          for (const t of list.filter(t=>t.type==="page")) {
+            const ws = new WebSocket(t.webSocketDebuggerUrl)
+            await new Promise(r=>ws.onopen=r)
+            const ask=(id,method,params)=>new Promise(r=>{const h=m=>{const d=JSON.parse(m.data);if(d.id===id){ws.removeEventListener("message",h);r(d.result??d.error)}};ws.addEventListener("message",h);ws.send(JSON.stringify({id,method,params}))})
+            const r = await Promise.race([ask(1,"Runtime.evaluate",{expression:"JSON.stringify({title:document.title,vis:document.visibilityState,text:document.body.innerText.slice(0,300),canvases:document.querySelectorAll('canvas').length,titles:[...document.querySelectorAll('title')].map(t=>t.textContent)})"}),new Promise(r=>setTimeout(()=>r("page does not answer"),5000))])
+            console.log("PAGE", t.title, JSON.stringify(r))
+            ws.close()
+          }
+          process.exit()
+          EOF
+          mkdir -p ~/Documents/dbg
+          printf 'MThd\0\0\0\006\0\001\0\001\001\340MTrk\0\0\0\004\0\377/\0' > ~/Documents/dbg/song.mid
+          shot() { screencapture -x /tmp/s.png; sips -Z 900 -s format jpeg -s formatOptions 40 /tmp/s.png --out /tmp/s.jpg > /dev/null; echo "IMG $1 $(base64 < /tmp/s.jpg | tr -d '\n')"; }
+          for n in 1 2; do
+            echo "##### start $n"
+            : > /tmp/err.txt; : > /tmp/out.txt
+            open --stderr /tmp/err.txt --stdout /tmp/out.txt -a "$app" ~/Documents/dbg/song.mid --args --enable-logging --remote-debugging-port=9222
+            for i in 1 2 3 4 5 6; do
+              sleep 8
+              date
+              osascript -e 'tell application "System Events" to click button "Allow" of window 1 of process "UserNotificationCenter"' 2>&1 | cut -c1-200 || true
+              osascript -e 'tell application "System Events" to get name of every window of process "signal"' || true
+              node /tmp/probe.mjs || true
+            done
+            shot $n
+            echo "== stderr"; tail -c 5000 /tmp/err.txt
+            echo "== stdout"; tail -c 2000 /tmp/out.txt
+            pkill -f "$app/Contents/MacOS" || true
+            sleep 5
+          done
+          echo "##### without the sandbox"
+          codesign --force --deep --sign - "$app"
+          open --stderr /tmp/err3.txt -a "$app" ~/Documents/dbg/song.mid --args --enable-logging --remote-debugging-port=9222 || true
+          sleep 25
+          osascript -e 'tell application "System Events" to get name of every window of process "signal"' || true
+          node /tmp/probe.mjs || true
+          shot 3
+          tail -c 3000 /tmp/err3.txt || true
         timeout-minutes: 10
+  windows-again:
+    strategy:
+      fail-fast: false
+      matrix:
+        hide: [true, false]
+        n: [1, 2, 3, 4]
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      SKIP_SIGNING: "true"
+      FIREBASE_API_KEY: replay
+      FIREBASE_AUTH_DOMAIN: replay.invalid
+      FIREBASE_PROJECT_ID: replay
+      FIREBASE_STORAGE_BUCKET: replay
+      FIREBASE_MESSAGING_SENDER_ID: "0"
+      FIREBASE_APP_ID: replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: npx electron-forge package
+        working-directory: electron
+      - if: matrix.hide
+        run: ./electron/scripts/hide-consoles.ps1
+        shell: pwsh
+      - run: pnpm replay desktop
+        timeout-minutes: 12

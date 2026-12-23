@@ -123,7 +123,7 @@ const waitUntilReady = async (page: Page) => {
 }
 
 // Reads something from the app. While windows open and close, the answer
-// sometimes gets lost on the way, so asks again.
+// sometimes gets lost on the way or a window is already gone, so asks again.
 const read = async <T>(ask: () => Promise<T>): Promise<T> => {
   for (let attempts = 1; ; attempts++) {
     try {
@@ -131,7 +131,7 @@ const read = async <T>(ask: () => Promise<T>): Promise<T> => {
     } catch (e) {
       if (
         attempts === 5 ||
-        !(e as Error).message.includes("garbage collected")
+        !/garbage collected|has been destroyed/.test((e as Error).message)
       ) {
         throw e
       }
