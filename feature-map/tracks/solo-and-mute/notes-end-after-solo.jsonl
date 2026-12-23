@@ -9,4 +9,4 @@
 {"do":"click","on":"trackList.solo","at":{"track":"piano"}}
 {"do":"wait","seconds":1}
 {"do":"click","on":"transport.stop"}
-{"see":"played.notes","is":[],"within":{"at":0.02,"seconds":0.02}}
+{"see":"played.notes","is":[{"at":0,"pitch":60,"seconds":0.55,"channel":1},{"at":0,"pitch":64,"seconds":0.55,"channel":1},{"at":0,"pitch":55,"seconds":0.48,"channel":2},{"at":0,"pitch":36,"seconds":0.48,"channel":3},{"at":0,"pitch":36,"seconds":0.14,"channel":10},{"at":0.55,"pitch":38,"seconds":0,"channel":10}],"within":{"at":0.02,"seconds":0.02}}
