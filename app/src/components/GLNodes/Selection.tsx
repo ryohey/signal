@@ -11,8 +11,6 @@ export interface SelectionProps {
   isActive: boolean
 }
 
-const NO_RECTS: Rect[] = []
-
 export const Selection: FC<SelectionProps> = ({ rect, zIndex, isActive }) => {
   const theme = useTheme()
   const fillColor = isActive
@@ -22,11 +20,13 @@ export const Selection: FC<SelectionProps> = ({ rect, zIndex, isActive }) => {
     ? colorToVec4(Color(theme.themeColor))
     : colorToVec4(Color(theme.themeColor).fade(0.7))
 
-  // The canvas is only drawn again when a node changes, not when one goes away,
-  // so an empty selection has to stay for the last one to disappear.
+  if (rect === null) {
+    return <></>
+  }
+
   return (
     <BorderedRectangles
-      rects={rect === null ? NO_RECTS : [rect]}
+      rects={[rect]}
       fillColor={fillColor}
       strokeColor={strokeColor}
       zIndex={zIndex}

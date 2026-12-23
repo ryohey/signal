@@ -47,16 +47,18 @@ export const ArrangeViewSelection = ({ zIndex }: { zIndex: number }) => {
     moveSelectionGesture(e, startClientPos, selectionRect)
   }
 
+  if (selectionRect === null) {
+    return <></>
+  }
+
   return (
     <>
       <Selection rect={selectionRect} zIndex={zIndex} isActive={true} />
-      {selectionRect !== null && (
-        <HitArea
-          bounds={selectionRect}
-          zIndex={zIndex}
-          onMouseDown={onMouseDown}
-        />
-      )}
+      <HitArea
+        bounds={selectionRect}
+        zIndex={zIndex}
+        onMouseDown={onMouseDown}
+      />
     </>
   )
 }

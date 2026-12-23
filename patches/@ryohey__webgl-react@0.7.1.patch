@@ -1,0 +1,24 @@
+diff --git a/dist/index.js b/dist/index.js
+index f0bf6cbb55107f8fecd66cd63480fdda57d5c9fb..907d9dd16bba32c1d47464b1f493a4eec279012b 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -610,6 +610,7 @@ class GLNodeInternal extends Component {
+     }
+     componentWillUnmount() {
+         this.context.removeObject(this);
++        this.context.setNeedsDisplay();
+     }
+     shouldComponentUpdate(nextProps) {
+         return (this.props.buffer !== nextProps.buffer ||
+diff --git a/src/GLNode/GLNodeInternal.tsx b/src/GLNode/GLNodeInternal.tsx
+index 1f821d2240b14ae5d46ff17b667abe90a8d31a06..95ecf4af8254e0ef84ef58599e68cab6ac1a6edb 100644
+--- a/src/GLNode/GLNodeInternal.tsx
++++ b/src/GLNode/GLNodeInternal.tsx
+@@ -43,6 +43,7 @@ export class GLNodeInternal<Uniforms, BufferProps>
+ 
+   override componentWillUnmount() {
+     this.context.removeObject(this)
++    this.context.setNeedsDisplay()
+   }
+ 
+   override shouldComponentUpdate(

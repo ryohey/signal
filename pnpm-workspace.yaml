@@ -90,3 +90,7 @@ ignoredBuiltDependencies:
   - core-js
   - fsevents
   - protobufjs
+
+# Draws again when a node is removed. Can go once webgl-react does so itself.
+patchedDependencies:
+  "@ryohey/webgl-react@0.7.1": patches/@ryohey__webgl-react@0.7.1.patch
