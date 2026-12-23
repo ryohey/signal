@@ -27,7 +27,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        # The arm64 runners of macOS are often not available for hours
+        os: [macos-15-intel, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
@@ -69,7 +70,8 @@ jobs:
         shell: pwsh
 
   mac:
-    runs-on: macos-latest
+    # The arm64 runners of macOS are often not available for hours
+    runs-on: macos-15-intel
     timeout-minutes: 45
     env:
       SKIP_SIGNING: "true"
