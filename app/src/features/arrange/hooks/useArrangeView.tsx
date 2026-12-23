@@ -20,6 +20,8 @@ import { player, songStore } from "../../../services/services"
 import {
   trackIndexAfterInsert,
   trackIndexAfterMove,
+  trackRangeAfterInsert,
+  trackRangeAfterMove,
 } from "../entities/trackIndex"
 import { TrackScrollProvider } from "./useTrackScroll"
 
@@ -142,40 +144,18 @@ const arrangeViewSlice = atomSlice({
           trackIndexAfterInsert(prev, index),
         )
         set(state.selection, (prev) =>
-          prev === null
-            ? null
-            : {
-                ...prev,
-                fromTrackIndex: trackIndexAfterInsert(
-                  prev.fromTrackIndex,
-                  index,
-                ),
-                toTrackIndex: trackIndexAfterInsert(prev.toTrackIndex, index),
-              },
+          prev === null ? null : trackRangeAfterInsert(prev, index),
         )
       },
     ),
-    // keep pointing at the same tracks after a track is moved.
-    // The selection is cleared when the moved track enters or leaves it, since it can no longer be a contiguous range.
+    // keep pointing at the same tracks after a track is moved
     followMovedTrack: atom(null, (_get, set, { from, to }: TrackMovedEvent) => {
       set(state.selectedTrackIndex, (prev) =>
         trackIndexAfterMove(prev, from, to),
       )
-      set(state.selection, (prev) => {
-        if (prev === null) {
-          return null
-        }
-        const isInSelection = (index: number) =>
-          prev.fromTrackIndex <= index && index <= prev.toTrackIndex
-        if (isInSelection(from) || isInSelection(to)) {
-          return null
-        }
-        return {
-          ...prev,
-          fromTrackIndex: trackIndexAfterMove(prev.fromTrackIndex, from, to),
-          toTrackIndex: trackIndexAfterMove(prev.toTrackIndex, from, to),
-        }
-      })
+      set(state.selection, (prev) =>
+        prev === null ? null : trackRangeAfterMove(prev, from, to),
+      )
     }),
   },
 })
