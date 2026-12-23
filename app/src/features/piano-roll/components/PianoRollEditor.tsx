@@ -45,8 +45,8 @@ const PaneLayout: FC<SplitPaneProps & { isShow: boolean; pane: ReactNode }> = ({
 )
 
 const PianoRollPanes: FC = () => {
-  const { isOpen: showTrackList } = useTrackList()
-  const { isOpen: showEventList } = useEventList()
+  const { open: showTrackList } = useTrackList()
+  const { open: showEventList } = useEventList()
 
   return (
     <div style={{ display: "flex", flexGrow: 1, position: "relative" }}>

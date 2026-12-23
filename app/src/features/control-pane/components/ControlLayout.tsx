@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
-import React, { type FC, type HTMLAttributes, useCallback, useRef } from "react"
+import React, { type FC, type HTMLAttributes, useRef } from "react"
 import { useRootView } from "../../../hooks/useRootView"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import {
@@ -66,7 +66,7 @@ const Toolbar = styled.div`
   }
 `
 
-const TabBar: FC<TabBarProps> = React.memo(({ onSelect, selectedMode }) => {
+const TabBar: FC<TabBarProps> = ({ onSelect, selectedMode }) => {
   const { setOpenControlSettingDialog } = useRootView()
   const { controlModes } = useControlPane()
 
@@ -88,7 +88,7 @@ const TabBar: FC<TabBarProps> = React.memo(({ onSelect, selectedMode }) => {
       </TabButtonBase>
     </Toolbar>
   )
-})
+}
 
 const Parent = styled.div`
   width: 100%;
@@ -102,6 +102,7 @@ const Parent = styled.div`
 const Content = styled.div`
   flex-grow: 1;
   position: relative;
+  outline: none;
 
   > canvas,
   > .LineGraph {
@@ -138,12 +139,15 @@ export type ControlLayoutProps = Omit<
   axisWidth: number
   content: (props: ControlContentProps) => React.ReactNode
   toolbarTrailing?: React.ReactNode
+  // the velocity lane edits the selected notes, so it activates the notes pane
+  pane: "notes" | "control"
 }
 
 export const ControlLayout: FC<ControlLayoutProps> = ({
   content,
   axisWidth,
   toolbarTrailing,
+  pane,
   ...props
 }) => {
   const ref = useRef(null)
@@ -151,8 +155,8 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   const { setActivePane } = usePianoRoll()
   const { controlMode: mode, setControlMode } = useControlPane()
 
-  const onFocus = useCallback(() => setActivePane("control"), [setActivePane])
-  const onBlur = useCallback(() => setActivePane(null), [setActivePane])
+  const onFocus = () => setActivePane(pane)
+  const onBlur = () => setActivePane(null)
 
   const controlSize = {
     width: containerSize.width - axisWidth - BORDER_WIDTH,
@@ -161,14 +165,17 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   }
 
   return (
-    <Parent ref={ref} {...props} tabIndex={0} onFocus={onFocus} onBlur={onBlur}>
+    <Parent ref={ref} {...props}>
       <TabBarWrapper style={{ paddingLeft: axisWidth }}>
         <TabBarScrollArea>
           <TabBar onSelect={setControlMode} selectedMode={mode} />
         </TabBarScrollArea>
         {toolbarTrailing}
       </TabBarWrapper>
-      <Content>{content(controlSize)}</Content>
+      {/* only the graph takes focus, so clicking the tabs does not activate the pane */}
+      <Content tabIndex={0} onFocus={onFocus} onBlur={onBlur}>
+        {content(controlSize)}
+      </Content>
     </Parent>
   )
 }

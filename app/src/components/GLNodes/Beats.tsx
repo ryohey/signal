@@ -1,8 +1,8 @@
 import { useTheme } from "@emotion/react"
 import { GLFallback } from "@ryohey/webgl-react"
 import Color from "color"
-import { partition } from "lodash"
-import { type FC, useMemo } from "react"
+import { partition } from "lodash-es"
+import type { FC } from "react"
 import { colorToVec4 } from "../../gl/color"
 import { LegacyBeats } from "./legacy/LegacyBeats"
 import { VerticalLines } from "./VerticalLines"
@@ -18,6 +18,7 @@ export const Beats = (props: BeatsProps) => {
 }
 
 const _Beats: FC<BeatsProps> = ({ height, beats, zIndex }) => {
+  "use memo"
   const theme = useTheme()
 
   const [highlightedBeats, nonHighlightedBeats] = partition(
@@ -28,14 +29,8 @@ const _Beats: FC<BeatsProps> = ({ height, beats, zIndex }) => {
   const lines = nonHighlightedBeats.map((b) => b.x)
   const highlightedLines = highlightedBeats.map((b) => b.x)
 
-  const color = useMemo(
-    () => colorToVec4(Color(theme.editorSecondaryGridColor)),
-    [theme],
-  )
-  const highlightedColor = useMemo(
-    () => colorToVec4(Color(theme.editorGridColor)),
-    [theme],
-  )
+  const color = colorToVec4(Color(theme.editorSecondaryGridColor))
+  const highlightedColor = colorToVec4(Color(theme.editorGridColor))
 
   return (
     <>

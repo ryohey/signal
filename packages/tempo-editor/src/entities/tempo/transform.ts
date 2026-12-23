@@ -3,7 +3,7 @@ import {
   type TrackEventOf,
   uSecPerBeatToBPM,
 } from "@signal-app/core"
-import { clamp } from "lodash"
+import { clamp } from "lodash-es"
 import type { SetTempoEvent } from "midifile-ts"
 import type { TempoItem } from "./TempoItem"
 

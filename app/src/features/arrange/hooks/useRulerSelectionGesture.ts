@@ -1,6 +1,6 @@
 import { ArrangeSelection } from "@signal-app/arrange-editor"
 import type { Range } from "@signal-app/core"
-import { type MouseEvent, useCallback } from "react"
+import type { MouseEvent } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useQuantizer } from "../../../hooks/useQuantizer"
@@ -17,56 +17,43 @@ export const useRulerSelectionGesture = (): MouseDownHandler<
   const arrangeEditor = useArrangeEditor()
   const { transform, scrollLeft } = useTickScroll()
 
-  const selectionFromTickRange = useCallback(
-    (range: Range) => {
-      const trackCount = arrangeEditor.getTrackCount()
-      return ArrangeSelection.fromPoints(
-        {
-          tick: range[0],
-          trackIndex: 0,
-        },
-        {
-          tick: range[1],
-          trackIndex: trackCount,
-        },
-        { quantizeFloor, quantizeCeil },
-        trackCount,
-      )
-    },
-    [quantizeFloor, quantizeCeil, arrangeEditor],
-  )
+  const selectionFromTickRange = (range: Range) => {
+    const trackCount = arrangeEditor.getTrackCount()
+    return ArrangeSelection.fromPoints(
+      {
+        tick: range[0],
+        trackIndex: 0,
+      },
+      {
+        tick: range[1],
+        trackIndex: trackCount,
+      },
+      { quantizeFloor, quantizeCeil },
+      trackCount,
+    )
+  }
 
   let selection: ArrangeSelection | null = null
 
-  return useCallback(
-    (e: MouseEvent) => {
-      if (e.button !== 0 || e.ctrlKey || e.altKey) {
-        return
-      }
+  return (e: MouseEvent) => {
+    if (e.button !== 0 || e.ctrlKey || e.altKey) {
+      return
+    }
 
-      const startPosX = e.nativeEvent.offsetX + scrollLeft
-      const startClientX = e.nativeEvent.clientX
-      const startTick = transform.getTick(startPosX)
+    const startPosX = e.nativeEvent.offsetX + scrollLeft
+    const startClientX = e.nativeEvent.clientX
+    const startTick = transform.getTick(startPosX)
 
-      resetSelection()
+    resetSelection()
 
-      observeDrag({
-        onMouseMove: (e) => {
-          const deltaPx = e.clientX - startClientX
-          const selectionToPx = startPosX + deltaPx
-          const endTick = transform.getTick(selectionToPx)
-          selection = selectionFromTickRange([startTick, endTick])
-          setSelection(selection)
-        },
-      })
-    },
-    [
-      scrollLeft,
-      transform,
-      selection,
-      setSelection,
-      selectionFromTickRange,
-      resetSelection,
-    ],
-  )
+    observeDrag({
+      onMouseMove: (e) => {
+        const deltaPx = e.clientX - startClientX
+        const selectionToPx = startPosX + deltaPx
+        const endTick = transform.getTick(selectionToPx)
+        selection = selectionFromTickRange([startTick, endTick])
+        setSelection(selection)
+      },
+    })
+  }
 }

@@ -1,5 +1,5 @@
 import { flatMap, type Range } from "@signal-app/core"
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import {
   type NoteEvent,
   type NoteTransform,

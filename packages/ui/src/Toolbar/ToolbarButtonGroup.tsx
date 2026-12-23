@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import { type ComponentProps, forwardRef } from "react"
+import type { ComponentProps } from "react"
 
 export const ToolbarButtonGroup = styled.div`
   min-width: auto;
@@ -48,12 +48,14 @@ const _ToolbarButtonGroupItem = styled.button`
   }
 `
 
-export const ToolbarButtonGroupItem = forwardRef<
-  HTMLButtonElement,
-  React.PropsWithChildren<
-    Omit<ComponentProps<typeof _ToolbarButtonGroupItem>, "tabIndex">
-  > & { selected?: boolean }
->(({ children, onMouseDown, selected = false, ...props }, ref) => (
+export const ToolbarButtonGroupItem = ({
+  children,
+  onMouseDown,
+  selected = false,
+  ...props
+}: React.PropsWithChildren<
+  Omit<ComponentProps<typeof _ToolbarButtonGroupItem>, "tabIndex">
+> & { selected?: boolean }) => (
   <_ToolbarButtonGroupItem
     {...props}
     onMouseDown={(e) => {
@@ -62,8 +64,7 @@ export const ToolbarButtonGroupItem = forwardRef<
     }}
     data-selected={selected}
     tabIndex={-1}
-    ref={ref}
   >
     {children}
   </_ToolbarButtonGroupItem>
-))
+)

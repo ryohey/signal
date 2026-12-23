@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react"
-import { useStores } from "../../../hooks/useStores"
+import { midiInput } from "../../../services/services"
 
 export function useMidiInputNoteNumbers() {
   const [noteNumbers, setNoteNumbers] = useState<Set<number>>(new Set())
-  const { midiInput } = useStores()
 
   // highlight notes when receiving MIDI input
   useEffect(

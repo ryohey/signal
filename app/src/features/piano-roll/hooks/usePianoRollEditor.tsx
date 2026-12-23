@@ -1,11 +1,11 @@
 import type { PianoRollEditor } from "@signal-app/pianoroll-editor"
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 
 // biome-ignore lint/style/noNonNullAssertion: we assume the provider is always used
 const PianoRollEditorContext = createContext<PianoRollEditor>(null!)
 
-export const PianoRollEditorProvider = PianoRollEditorContext.Provider
+export const PianoRollEditorProvider = PianoRollEditorContext
 
 export function usePianoRollEditor() {
-  return useContext(PianoRollEditorContext)
+  return use(PianoRollEditorContext)
 }

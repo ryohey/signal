@@ -1,5 +1,5 @@
 import { filter, isNotUndefined, map } from "@signal-app/core"
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import {
   filterNotesInSelection,
   findNeighborNote,

@@ -1,4 +1,3 @@
-import { useCallback, useMemo } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { useChangeToolGesture } from "./useChangeToolGesture"
@@ -13,41 +12,29 @@ export const useNoteMouseGesture = (): MouseDownHandler<
   const { mouseMode } = usePianoRoll()
   const pencilGesture = usePencilGesture()
   const selectionGesture = useSelectionGesture()
-  const currentGesture = useMemo(() => {
-    switch (mouseMode) {
-      case "pencil":
-        return pencilGesture
-      case "selection":
-        return selectionGesture
-    }
-  }, [mouseMode, pencilGesture, selectionGesture])
+  const currentGesture =
+    mouseMode === "pencil" ? pencilGesture : selectionGesture
   const dragScrollAction = useDragScrollGesture()
   const changeToolAction = useChangeToolGesture()
 
-  const getGestureForMouseDown = useCallback(
-    (e: MouseEvent) => {
-      // Common Action
+  const getGestureForMouseDown = (e: MouseEvent) => {
+    // Common Action
 
-      // wheel drag to start scrolling
-      if (e.button === 1) {
-        return dragScrollAction
-      }
+    // wheel drag to start scrolling
+    if (e.button === 1) {
+      return dragScrollAction
+    }
 
-      // Right Double-click
-      if (e.button === 2 && e.detail % 2 === 0) {
-        return changeToolAction
-      }
+    // Right Double-click
+    if (e.button === 2 && e.detail % 2 === 0) {
+      return changeToolAction
+    }
 
-      return currentGesture
-    },
-    [changeToolAction, currentGesture, dragScrollAction],
-  )
+    return currentGesture
+  }
 
-  return useCallback(
-    (ev) => {
-      const e = ev.nativeEvent
-      getGestureForMouseDown(e)(e)
-    },
-    [getGestureForMouseDown],
-  )
+  return (ev) => {
+    const e = ev.nativeEvent
+    getGestureForMouseDown(e)(e)
+  }
 }

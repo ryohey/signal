@@ -1,11 +1,10 @@
-import { isNotUndefined, map } from "@signal-app/core"
-import { flow } from "lodash"
+import { isNotUndefined, map, transposeNote } from "@signal-app/core"
+import { flow } from "lodash-es"
 import {
   duplicatedNotes,
   type NoteEvent,
   quantizeNote,
   toId,
-  transposeNote,
 } from "../entities"
 import { getNotesByIds } from "../queries"
 import type { PianoRollEditorMutator, PianoRollMutationContext } from "./type"

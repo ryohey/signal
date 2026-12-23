@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag } from "../../../helpers/observeDrag"
 import type { VelocityTransform } from "../entities/VelocityTransform"
@@ -9,21 +8,18 @@ export const useDragVelocityGesture = (
 ): MouseDownHandler<[number]> => {
   const changeNotesVelocity = useChangeNotesVelocity()
 
-  return useCallback(
-    (e: MouseEvent, noteId: number) => {
-      const startY = e.clientY - e.offsetY
-      const calcValue = (e: MouseEvent) => {
-        const offsetY = e.clientY - startY
-        return velocityTransform.getVelocity(offsetY)
-      }
+  return (e: MouseEvent, noteId: number) => {
+    const startY = e.clientY - e.offsetY
+    const calcValue = (e: MouseEvent) => {
+      const offsetY = e.clientY - startY
+      return velocityTransform.getVelocity(offsetY)
+    }
 
-      e.stopPropagation()
-      changeNotesVelocity([noteId], calcValue(e))
+    e.stopPropagation()
+    changeNotesVelocity([noteId], calcValue(e))
 
-      observeDrag({
-        onMouseMove: (e) => changeNotesVelocity([noteId], calcValue(e)),
-      })
-    },
-    [changeNotesVelocity, velocityTransform],
-  )
+    observeDrag({
+      onMouseMove: (e) => changeNotesVelocity([noteId], calcValue(e)),
+    })
+  }
 }

@@ -12,13 +12,7 @@ import {
   Root,
   Title,
 } from "@radix-ui/react-dialog"
-import {
-  type ComponentPropsWithoutRef,
-  type ElementRef,
-  type FC,
-  forwardRef,
-  useRef,
-} from "react"
+import { type ComponentProps, type FC, useRef } from "react"
 
 const overlayShow = keyframes`
   from {
@@ -48,10 +42,11 @@ const StyledOverlay = styled(Overlay)`
 `
 
 // https://github.com/radix-ui/primitives/discussions/3319#discussioncomment-11844283
-const FocusFixedDialogContent = forwardRef<
-  ElementRef<typeof Content>,
-  ComponentPropsWithoutRef<typeof Content>
->(({ ...props }, ref) => {
+const FocusFixedDialogContent = ({
+  ref,
+  ...props
+}: ComponentProps<typeof Content>) => {
+  "use no memo"
   const previousActiveElement = useRef<HTMLElement | null>(null)
 
   return (
@@ -71,7 +66,7 @@ const FocusFixedDialogContent = forwardRef<
       />
     </DialogPortal>
   )
-})
+}
 
 const StyledContent = styled(FocusFixedDialogContent)`
   background-color: var(--color-background);

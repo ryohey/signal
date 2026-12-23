@@ -2,6 +2,7 @@ import { css, Global, useTheme } from "@emotion/react"
 import { Layout } from "../../Constants"
 
 export const GlobalCSS = () => {
+  "use no memo"
   const theme = useTheme()
   return (
     <Global

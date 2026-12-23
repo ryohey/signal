@@ -3,7 +3,7 @@ import { GLFallback, GLNode, HitArea, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import type { VelocityItem } from "@signal-app/velocity-editor"
 import Color from "color"
-import { type FC, useCallback, useMemo } from "react"
+import type { FC } from "react"
 import { colorToVec4, enhanceContrast } from "../../../../gl/color"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
@@ -29,25 +29,19 @@ export const VelocityItems: FC<VelocityItemsProps> = ({
   const { transform } = useTickScroll()
   const { selectedNoteIds } = usePianoRoll()
 
-  const transformEvent = useCallback(
-    (item: VelocityItem) => {
-      const x = transform.getX(item.tick)
-      return {
-        id: item.id,
-        x,
-        y: velocityTransform.getY(item.velocity),
-        width: itemWidth,
-        height: velocityTransform.getHeight(item.velocity),
-        isSelected: selectedNoteIds.includes(item.id),
-      }
-    },
-    [selectedNoteIds, transform, velocityTransform],
-  )
+  const transformEvent = (item: VelocityItem) => {
+    const x = transform.getX(item.tick)
+    return {
+      id: item.id,
+      x,
+      y: velocityTransform.getY(item.velocity),
+      width: itemWidth,
+      height: velocityTransform.getHeight(item.velocity),
+      isSelected: selectedNoteIds.includes(item.id),
+    }
+  }
 
-  const items = useMemo(
-    () => velocityItems.map(transformEvent),
-    [velocityItems, transformEvent],
-  )
+  const items = velocityItems.map(transformEvent)
 
   return (
     <>
@@ -74,17 +68,15 @@ const _VelocityItems: FC<{
   rects: (Rect & IVelocityData)[]
   zIndex?: number
 }> = ({ rects, zIndex = 0 }) => {
+  "use memo"
   const projectionMatrix = useTransform()
   const theme = useTheme()
   const baseColor = Color(theme.themeColor)
   const strokeColor = colorToVec4(
     enhanceContrast(baseColor, theme.isLightContent, 0.3),
   )
-  const activeColor = useMemo(() => colorToVec4(baseColor), [baseColor])
-  const selectedColor = useMemo(
-    () => colorToVec4(baseColor.lighten(0.7)),
-    [baseColor],
-  )
+  const activeColor = colorToVec4(baseColor)
+  const selectedColor = colorToVec4(baseColor.lighten(0.7))
 
   return (
     <GLNode
@@ -112,22 +104,16 @@ const VelocityHitArea = ({
   zIndex: number
   onMouseDown: (e: MouseEvent, noteId: number) => void
 }) => {
-  const handleMouseDown = useCallback(
-    (e: MouseEvent) => {
-      e.stopPropagation()
-      onMouseDown(e, rect.id)
-    },
-    [onMouseDown, rect.id],
-  )
-  const bounds = useMemo(
-    () => ({
-      x: rect.x,
-      y: 0,
-      width: rect.width,
-      height: height,
-    }),
-    [rect.x, rect.width, height],
-  )
+  const handleMouseDown = (e: MouseEvent) => {
+    e.stopPropagation()
+    onMouseDown(e, rect.id)
+  }
+  const bounds = {
+    x: rect.x,
+    y: 0,
+    width: rect.width,
+    height: height,
+  }
   return (
     <HitArea bounds={bounds} zIndex={zIndex} onMouseDown={handleMouseDown} />
   )

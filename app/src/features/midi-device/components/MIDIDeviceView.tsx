@@ -9,7 +9,7 @@ import {
   RadioButton,
 } from "@signal-app/ui"
 import BluetoothIcon from "mdi-react/BluetoothIcon"
-import { type FC, useCallback, useMemo } from "react"
+import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useBLEMIDIDevice } from "../hooks/useBLEMIDIDevice"
 import { type Device, useMIDIDevice } from "../hooks/useMIDIDevice"
@@ -111,21 +111,15 @@ export const MIDIDeviceView: FC = () => {
   const isLoading = midiIsLoading || btIsLoading
   const requestError = midiRequestError || btRequestError
 
-  const inputDevices: Device[] = useMemo(
-    () => [...midiInputDevices, ...btInputDevices],
-    [midiInputDevices, btInputDevices],
-  )
+  const inputDevices: Device[] = [...midiInputDevices, ...btInputDevices]
 
-  const setInputEnable = useCallback(
-    (deviceId: string, isEnabled: boolean) => {
-      if (btInputDevices.some((d) => d.id === deviceId)) {
-        setBTInputEnable(deviceId, isEnabled)
-      } else {
-        setMidiInputEnable(deviceId, isEnabled)
-      }
-    },
-    [setBTInputEnable, setMidiInputEnable, btInputDevices],
-  )
+  const setInputEnable = (deviceId: string, isEnabled: boolean) => {
+    if (btInputDevices.some((d) => d.id === deviceId)) {
+      setBTInputEnable(deviceId, isEnabled)
+    } else {
+      setMidiInputEnable(deviceId, isEnabled)
+    }
+  }
 
   return (
     <>

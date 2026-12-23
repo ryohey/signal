@@ -6,7 +6,7 @@ Editor facade for piano roll note editing. Scoped to one track.
 
 ## Entry Point
 
-`createPianoRollEditor(song, trackId)` returns a `PianoRollEditor`. Its methods work on a simple note shape (`id`, `tick`, `duration`, `noteNumber`, `velocity`), for example `addNote`, `transposeNotes`, `dragNote`, and `getNoteIdsInSelection`. `transaction` groups several calls into one change.
+`createPianoRollEditor(track)` returns a `PianoRollEditor`. Its methods work on a simple note shape (`id`, `tick`, `duration`, `noteNumber`, `velocity`), for example `addNote`, `transposeNotes`, `dragNote`, and `getNoteIdsInSelection`. `transaction` groups several calls into one change.
 
 ## Responsibilities
 

@@ -1,9 +1,10 @@
 import { defineConfig } from "vitest/config"
 import react from "@vitejs/plugin-react"
 import path from "path"
+import { reactCompilerBabelConfig } from "./reactCompiler.mts"
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react({ babel: reactCompilerBabelConfig })],
   test: {
     globals: true,
     environment: "jsdom",

@@ -1,28 +1,20 @@
 import { createArrangeEditor } from "@signal-app/arrange-editor"
-import {
-  type FC,
-  type ReactNode,
-  useCallback,
-  useMemo,
-  useSyncExternalStore,
-} from "react"
-import { useStores } from "../../../hooks/useStores"
+import type { FC, ReactNode } from "react"
+import { useSongEditor } from "../../../hooks/useSongEditor"
 import { ArrangeEditorContext } from "../hooks/useArrangeEditor"
 
 export const ArrangeEditorProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  const { songStore } = useStores()
-  const song = useSyncExternalStore(
-    songStore.onSongChanged.subscribe,
-    useCallback(() => songStore.song, [songStore]),
-  )
+  const arrangeEditor = useSongEditor(createArrangeEditor)
 
-  const arrangeEditor = useMemo(() => createArrangeEditor(song), [song])
+  if (arrangeEditor === undefined) {
+    return null
+  }
 
   return (
-    <ArrangeEditorContext.Provider value={arrangeEditor}>
+    <ArrangeEditorContext value={arrangeEditor}>
       {children}
-    </ArrangeEditorContext.Provider>
+    </ArrangeEditorContext>
   )
 }

@@ -3,7 +3,7 @@ import {
   type TrackEvent,
   uSecPerBeatToBPM,
 } from "@signal-app/core"
-import { clamp, flow } from "lodash"
+import { clamp, flow } from "lodash-es"
 import { MIDIControlEventNames } from "midifile-ts"
 
 export interface EventInputProp {

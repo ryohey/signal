@@ -1,10 +1,8 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: ignore in test */
-import { SongStore } from "@signal-app/core"
+import { emptySong } from "@signal-app/core"
 import { act, renderHook } from "@testing-library/react"
-import type { ReactNode } from "react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { StoreContext } from "../../../hooks/useStores"
-import type RootStore from "../../../stores/RootStore"
+import { songStore } from "../../../services/services"
 import { usePanSlider } from "./usePanSlider"
 
 // Mock dependencies that don't need real implementation
@@ -17,65 +15,37 @@ vi.mock("../../../hooks/useHistory", () => ({
 const sendEventMock = vi.fn()
 vi.mock("../../../hooks/usePlayer", () => ({
   usePlayer: () => ({
-    position: 0,
     sendEvent: sendEventMock,
+    getPosition: () => 0,
   }),
+  usePlayerPosition: () => 0,
 }))
-
-// Create mock rootStore with real songStore for testing value updates
-const createMockRootStore = () => {
-  const songStore = new SongStore()
-
-  return {
-    songStore,
-    player: {
-      position: 0,
-    },
-  }
-}
-
-// Create a shared mock store instance
-let mockStore: ReturnType<typeof createMockRootStore> | null = null
 
 // Mock usePianoRoll to return the track from the shared mock store
 vi.mock("./usePianoRoll", () => ({
   usePianoRoll: () => ({
     get selectedTrack() {
-      return mockStore?.songStore?.song?.tracks?.find(
-        (track: any) => track.id === 1,
-      )
+      return songStore.song.tracks?.find((track: any) => track.id === 1)
     },
     selectedTrackId: 1,
   }),
 }))
 
-const StoreProvider = ({ children }: { children: ReactNode }) => {
-  mockStore = createMockRootStore()
-  return (
-    <StoreContext.Provider value={mockStore as RootStore}>
-      {children}
-    </StoreContext.Provider>
-  )
-}
-
 describe("usePanSlider", () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    songStore.song = emptySong()
   })
 
   it("returns correct default value", () => {
-    const { result } = renderHook(() => usePanSlider(), {
-      wrapper: StoreProvider,
-    })
+    const { result } = renderHook(() => usePanSlider())
 
     expect(result.current.value).toBe(64) // PAN_CENTER
     expect(result.current.defaultValue).toBe(64)
   })
 
   it("setValue updates the actual value returned by the hook", () => {
-    const { result } = renderHook(() => usePanSlider(), {
-      wrapper: StoreProvider,
-    })
+    const { result } = renderHook(() => usePanSlider())
 
     // Initially should be default value
     expect(result.current.value).toBe(64)
@@ -90,9 +60,7 @@ describe("usePanSlider", () => {
   })
 
   it("setValue calls sendEvent when channel is set", () => {
-    const { result } = renderHook(() => usePanSlider(), {
-      wrapper: StoreProvider,
-    })
+    const { result } = renderHook(() => usePanSlider())
 
     act(() => {
       result.current.setValue(80)
@@ -109,9 +77,7 @@ describe("usePanSlider", () => {
   })
 
   it("provides onPointerDown and onPointerUp callbacks", () => {
-    const { result } = renderHook(() => usePanSlider(), {
-      wrapper: StoreProvider,
-    })
+    const { result } = renderHook(() => usePanSlider())
 
     expect(typeof result.current.onPointerDown).toBe("function")
     expect(typeof result.current.onPointerUp).toBe("function")

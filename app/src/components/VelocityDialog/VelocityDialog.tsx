@@ -8,7 +8,7 @@ import {
   DialogTitle,
   RadioButton,
 } from "@signal-app/ui"
-import { type FC, useCallback, useEffect, useState } from "react"
+import { type FC, useEffect, useEffectEvent, useState } from "react"
 import { Localized } from "../../localize/useLocalization"
 import { StyledNumberInput } from "../ui/StyledNumberInput"
 
@@ -43,17 +43,18 @@ export const VelocityDialog: FC<VelocityDialogProps> = ({
     useState<BatchUpdateOperation["type"]>("set")
   const [value, setValue] = useState(initialValue)
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
+  const onOpen = useEffectEvent(() => setValue(initialValue))
+
   useEffect(() => {
     if (open) {
-      setValue(initialValue)
+      onOpen()
     }
   }, [open])
 
-  const _onClickOK = useCallback(() => {
+  const _onClickOK = () => {
     onClickOK(value, operationType)
     onClose()
-  }, [value, operationType, onClickOK, onClose])
+  }
 
   return (
     <Dialog

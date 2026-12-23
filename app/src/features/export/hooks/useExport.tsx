@@ -1,57 +1,50 @@
 import type { Song } from "@signal-app/core"
 import { renderAudio } from "@signal-app/player"
 import { useDialog } from "dialog-hooks"
-import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
+import { atom, useStore } from "jotai"
+import { atomSlice, useAtomSlice } from "jotai-slice"
 import { downloadBlob } from "../../../helpers/Downloader"
-import { useSong } from "../../../hooks/useSong"
-import { useStores } from "../../../hooks/useStores"
+import { useSongCallback } from "../../../hooks/useSongCallback"
+import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useLocalization } from "../../../localize/useLocalization"
+import { chosenSampleRate, synth } from "../../../services/services"
 import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
 
-export function useExport() {
-  return {
-    get openExportProgressDialog() {
-      return useAtomValue(openExportProgressDialogAtom)
-    },
-    get progress() {
-      return useAtomValue(progressAtom)
-    },
-    get exportSong() {
-      return useExportSong()
-    },
-    setOpenExportProgressDialog: useSetAtom(openExportProgressDialogAtom),
-    cancelExport: useSetAtom(cancelExportAtom),
-  }
-}
+// private: read by the running export to stop rendering
+const isCanceledAtom = atom(false)
 
-// atoms
-const openExportProgressDialogAtom = atom<boolean>(false)
-const progressAtom = atom<number>(0)
-const isCanceledAtom = atom<boolean>(false)
-
-// actions
-const cancelExportAtom = atom(null, (_get, set) => {
-  set(isCanceledAtom, true)
+const exportSlice = atomSlice({
+  state: {
+    openExportProgressDialog: atom(false),
+    progress: atom(0),
+  },
+  actions: {
+    cancelExport: atom(null, (_get, set) => {
+      set(isCanceledAtom, true)
+    }),
+  },
 })
+
+export const useExport = () => useAtomSlice(exportSlice)
 
 const waitForAnimationFrame = () =>
   new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
 
-const useExportSong = () => {
-  const rootStore = useStores()
-  const { synth } = rootStore
-  const { updateEndOfSong, getSong, timebase } = useSong()
+export const useExportSong = () => {
+  const updateEndOfSong = useSongCallback((song) => song.updateEndOfSong())
+  const canExportSong = useSongCallback((song) => canExport(song))
+  const getAllEvents = useSongCallback((song) => song.allEvents)
+  const timebase = useSongSelector((song) => song.timebase)
   const localized = useLocalization()
   const dialog = useDialog()
-  const setOpenDialog = useSetAtom(openExportProgressDialogAtom)
-  const setProgress = useSetAtom(progressAtom)
-  const setCanceled = useSetAtom(isCanceledAtom)
+  const { setOpenExportProgressDialog: setOpenDialog, setProgress } =
+    useExport()
   const store = useStore()
 
   return async (format: "WAV" | "MP3") => {
     updateEndOfSong()
 
-    if (!canExport(getSong())) {
+    if (!canExportSong()) {
       await dialog.show({
         title: localized["export"],
         message: localized["export-error-too-short"],
@@ -65,16 +58,16 @@ const useExportSong = () => {
       return
     }
 
-    const sampleRate = rootStore.sampleRate === null ? 44100 : synth.sampleRate
+    const sampleRate = chosenSampleRate === null ? 44100 : synth.sampleRate
 
-    setCanceled(false)
+    store.set(isCanceledAtom, false)
     setOpenDialog(true)
     setProgress(0)
 
     try {
       const audioBuffer = await renderAudio(
         soundFontData,
-        getSong().allEvents,
+        getAllEvents(),
         timebase,
         sampleRate,
         {

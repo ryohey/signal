@@ -47,9 +47,8 @@ export const SoundFontList: FC = () => {
               await load(file.id)
             } catch (e) {
               toast.error((e as Error).message)
-            } finally {
-              setIsLoading(false)
             }
+            setIsLoading(false)
           }}
           onClickDelete={async () => {
             await removeSoundFont(file.id)

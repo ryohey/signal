@@ -6,16 +6,15 @@ import {
 } from "@signal-app/core"
 import { atom, useAtomValue, useSetAtom } from "jotai"
 import { useEffect } from "react"
-import { useSong } from "../../../hooks/useSong"
-import { tickRangeAtom } from "../../../hooks/useTickScroll"
+import { useTrackInstance } from "../../../hooks/internal/useTrackInstance"
+import { tickScrollSlice } from "../../../hooks/useTickScroll"
 import { usePianoRoll } from "./usePianoRoll"
 
 // create shared cache for events in the piano roll
 export function EventViewProvider({ children }: { children: React.ReactNode }) {
   const { selectedTrackId } = usePianoRoll()
   const setEvents = useSetAtom(eventsAtom)
-  const song = useSong()
-  const track = song.getTrack(selectedTrackId)
+  const track = useTrackInstance(selectedTrackId)
 
   useEffect(() => {
     const update = () => setEvents([...(track?.events ?? [])])
@@ -38,7 +37,7 @@ export function useNoteEvents() {
 const eventsAtom = atom<readonly TrackEvent[]>([])
 const windowedEventsAtom = atom((get) => {
   const events = get(eventsAtom)
-  const range = get(tickRangeAtom)
+  const range = get(tickScrollSlice.state.tickRange)
   return events.filter(isEventOverlapRange(range))
 })
 const programChangeEventsAtom = atom((get) =>

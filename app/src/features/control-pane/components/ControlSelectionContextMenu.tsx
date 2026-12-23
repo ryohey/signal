@@ -1,3 +1,4 @@
+import { ValueEventType } from "@signal-app/control-editor"
 import {
   ContextMenu,
   type ContextMenuProps,
@@ -5,7 +6,7 @@ import {
   MenuDivider,
   MenuItem,
 } from "@signal-app/ui"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { envString } from "../../../localize/envString"
 import { Localized } from "../../../localize/useLocalization"
 import {
@@ -14,42 +15,53 @@ import {
   useDuplicateControlSelection,
   usePasteControlSelection,
 } from "../hooks/control"
+import { useControlEditor } from "../hooks/useControlEditor"
 import { useControlPane } from "../hooks/useControlPane"
+import { useControlSelection } from "../hooks/useControlSelection"
 
 export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
   const { handleClose } = props
-  const { selectedEventIds, setValueDialogOpen } = useControlPane()
+  const { setValueDialog } = useControlPane()
+  const { selectedEventIds } = useControlSelection()
+  const controlEditor = useControlEditor()
   const isEventSelected = selectedEventIds.length > 0
   const copyControlSelection = useCopyControlSelection()
   const deleteControlSelection = useDeleteControlSelection()
   const duplicateControlSelection = useDuplicateControlSelection()
   const pasteControlSelection = usePasteControlSelection()
 
-  const onClickCut = useCallback(() => {
+  const onClickCut = () => {
     copyControlSelection()
     deleteControlSelection()
-  }, [copyControlSelection, deleteControlSelection])
+  }
 
-  const onClickCopy = useCallback(() => {
+  const onClickCopy = () => {
     copyControlSelection()
-  }, [copyControlSelection])
+  }
 
-  const onClickPaste = useCallback(() => {
+  const onClickPaste = () => {
     pasteControlSelection()
-  }, [pasteControlSelection])
+  }
 
-  const onClickDuplicate = useCallback(() => {
+  const onClickDuplicate = () => {
     duplicateControlSelection()
-  }, [duplicateControlSelection])
+  }
 
-  const onClickDelete = useCallback(() => {
+  const onClickDelete = () => {
     deleteControlSelection()
-  }, [deleteControlSelection])
+  }
 
-  const onClickSetValue = useCallback(() => {
-    setValueDialogOpen(true)
+  const onClickSetValue = () => {
+    // start from the value of the first selected point
+    const [item] = controlEditor.getItemsByIds(selectedEventIds)
+    setValueDialog({
+      initialValue:
+        item !== undefined
+          ? ValueEventType.toDisplayValue(controlEditor.type, item.value)
+          : 0,
+    })
     handleClose()
-  }, [setValueDialogOpen, handleClose])
+  }
 
   return (
     <ContextMenu {...props}>

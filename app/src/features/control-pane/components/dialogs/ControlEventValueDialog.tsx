@@ -1,43 +1,29 @@
 import { ValueEventType } from "@signal-app/control-editor"
-import { useCallback } from "react"
 import { useUpdateControlEventsValue } from "../../hooks/control"
-import { useControlEditor } from "../../hooks/useControlEditor"
 import { useControlPane } from "../../hooks/useControlPane"
+import { useControlSelection } from "../../hooks/useControlSelection"
 import { ControlName } from "../ControlName"
 import { ControlValueDialog } from "./ControlValueDialog"
 
-export const ControlEventValueDialog = () => {
-  const { selectedEventIds, isValueDialogOpen, setValueDialogOpen } =
-    useControlPane()
-  const controlEditor = useControlEditor()
+export const ControlEventValueDialog = ({ type }: { type: ValueEventType }) => {
+  const { valueDialog, setValueDialog } = useControlPane()
+  const { selectedEventIds } = useControlSelection()
   const updateControlEventsValue = useUpdateControlEventsValue()
-  const { type } = controlEditor
 
-  const onClose = useCallback(
-    () => setValueDialogOpen(false),
-    [setValueDialogOpen],
-  )
+  const onClose = () => setValueDialog(null)
 
-  const onClickOK = useCallback(
-    (value: number) => {
-      updateControlEventsValue(selectedEventIds, value)
-      setValueDialogOpen(false)
-    },
-    [selectedEventIds, setValueDialogOpen, updateControlEventsValue],
-  )
+  const onClickOK = (value: number) => {
+    updateControlEventsValue(selectedEventIds, value)
+    setValueDialog(null)
+  }
 
   const { min, max } = ValueEventType.getDisplayValueRange(type)
 
-  // start from the value of the first selected point
-  const [item] = controlEditor.getItemsByIds(selectedEventIds)
-  const initialValue =
-    item !== undefined ? ValueEventType.toDisplayValue(type, item.value) : 0
-
   return (
     <ControlValueDialog
-      open={isValueDialogOpen}
+      open={valueDialog !== null}
       title={<ControlName mode={type} />}
-      value={initialValue}
+      value={valueDialog?.initialValue ?? 0}
       minValue={min}
       maxValue={max}
       onClickOK={onClickOK}

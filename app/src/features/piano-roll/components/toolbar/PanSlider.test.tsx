@@ -31,9 +31,9 @@ describe("PanSlider", () => {
 
   it("renders the slider with the correct initial value", () => {
     render(
-      <LocalizationContext.Provider value={{ language: "en" }}>
+      <LocalizationContext value={{ language: "en" }}>
         <PanSlider />
-      </LocalizationContext.Provider>,
+      </LocalizationContext>,
     )
     const slider = screen.getByRole("slider")
     expect(slider).toHaveAttribute("aria-valuenow", "42") // equals currentPan
@@ -53,9 +53,9 @@ describe("PanSlider", () => {
   it("calls setTrackPan with PAN_CENTER on double click", async () => {
     const user = userEvent.setup()
     render(
-      <LocalizationContext.Provider value={{ language: "en" }}>
+      <LocalizationContext value={{ language: "en" }}>
         <PanSlider />
-      </LocalizationContext.Provider>,
+      </LocalizationContext>,
     )
     const slider = screen.getByRole("slider")
     await user.dblClick(slider)
