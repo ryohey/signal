@@ -3,7 +3,6 @@ import axios from "axios"
 import * as admin from "firebase-admin"
 import { FieldValue } from "firebase-admin/firestore"
 import * as functions from "firebase-functions/v1"
-import { google } from "googleapis"
 
 admin.initializeApp()
 
@@ -66,6 +65,9 @@ export const disableApp = functions.pubsub
       return null
     }
 
+    // Most of the loading time of this file, which every function would pay for,
+    // and a deployment fails when it takes longer than 10 seconds
+    const { google } = await import("googleapis")
     const auth = new google.auth.GoogleAuth({
       scopes: ["https://www.googleapis.com/auth/cloud-platform"],
     })
