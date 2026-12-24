@@ -21,6 +21,7 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - Read the song back by saving it, and compare it with the log and with the baseline version (`song.ts`, `see.ts`).
 - Do random operations in two versions side by side, and cut what differs down to the needed steps (`fuzz.ts`).
 - Build and serve versions of the app (`targets.ts`).
+- Start the packaged desktop app and run the scripts for it (`desktop/`).
 - Check the rules of the feature map (`featureMap.ts`).
 
 ## Design Notes
@@ -41,12 +42,13 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - One driver covers all versions so far. The store version does not mark what is selected in its markup, so `page/markers.ts` adds the marks newer versions have.
 - Every replay that uses the cloud has a Firebase project of its own, so replays do not see each other's songs. `targets.ts` puts its name into the served scripts.
 - While somebody is signed in, the song is read through Export MIDI, because Save would write to the cloud. The file is refused afterwards, so that the app does not take the song for saved.
+- Scripts for the desktop app press keys through the operating system (`desktop/keyboard.ts`), because keys from Playwright skip the menu bar.
 - The CLI runs TypeScript directly with Node.js, so the sources use only erasable syntax and import with the `.ts` extension.
 - `pnpm test` does not replay logs, because CI has no builds to replay against.
 
 ## Limitations
 
-- Only the page of the desktop app is replayed. Its main process, in `electron/`, is not covered.
+- Logs replay only the page of the desktop app. Its main process, in `electron/`, is covered by the scripts for the desktop app, except for the dialogs of the operating system, which are stood in for.
 - The app has no labels for assistive technology, so icons are recognized by their shape. A new icon needs a new entry in `page/screen.ts`.
 - What is heard during playback, the picture as a whole, and everything that needs the network are not covered.
 - Operating systems and other browsers are not covered.

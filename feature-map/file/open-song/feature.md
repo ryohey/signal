@@ -21,6 +21,7 @@ Replaces the current song with the contents of a MIDI file.
 - [observed] The screen stays the same. The playback position returns to the start and the first track is selected. `resets`
 - [observed] Undo does not bring the previous song back. `clears-undo`
 - [observed] Closing the file dialog without picking a file keeps the song. `cancel-dialog`
+- [observed] A file that has no track besides the one for the tempo opens with an empty track to write in. `no-tracks`
 
 ## Pitfalls
 

@@ -1,4 +1,3 @@
-import { songToMidi } from "@signal-app/core"
 import { useToast } from "dialog-hooks"
 import {
   GithubAuthProvider,
@@ -8,57 +7,25 @@ import {
 } from "firebase/auth"
 import type { FC } from "react"
 import type { FirebaseCredential } from "../../../../electron/src/FirebaseCredential"
-import { useSetSong } from "../../actions"
-import { songFromArrayBuffer } from "../../actions/file"
 import { useCloudFile } from "../../features/cloud-file/hooks/useCloudFile"
 import { useExportSong } from "../../features/export/hooks/useExport"
 import { auth } from "../.././firebase/firebase"
 import { useAuth } from "../../hooks/useAuth"
+import { useElectronSongFile } from "../../hooks/useElectronSongFile"
 import { useHistory } from "../../hooks/useHistory"
 import { useRootView } from "../../hooks/useRootView"
-import { useSongCallback } from "../../hooks/useSongCallback"
 import { useSongFile } from "../../hooks/useSongFile"
-import { useLocalization } from "../../localize/useLocalization"
 import { ElectronCallback } from "./ElectronCallback"
 
 export const ElectronCallbackHandler: FC = () => {
-  const isSaved = useSongCallback((song) => song.isSaved)
-  const getFilepath = useSongCallback((song) => song.filepath)
-  const setFilepath = useSongCallback((song, filepath: string) => {
-    song.filepath = filepath
-  })
-  const markSongAsSaved = useSongCallback((song) => {
-    song.isSaved = true
-  })
-  const getMidiData = useSongCallback(
-    (song) => songToMidi(song).buffer as ArrayBuffer,
-  )
   const { isLoggedIn } = useAuth()
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
-  const localized = useLocalization()
   const localSongFile = useSongFile()
+  const electronSongFile = useElectronSongFile()
   const cloudSongFile = useCloudFile()
   const toast = useToast()
   const { undo, redo } = useHistory()
-  const setSong = useSetSong()
   const exportSong = useExportSong()
-
-  const saveFileAs = async () => {
-    try {
-      const res = await window.electronAPI.showSaveDialog()
-      if (res === null) {
-        return // canceled
-      }
-      const { path } = res
-      const data = getMidiData()
-      setFilepath(path)
-      markSongAsSaved()
-      await window.electronAPI.saveFile(path, data)
-      window.electronAPI.addRecentDocument(path)
-    } catch (e) {
-      alert((e as Error).message)
-    }
-  }
 
   return (
     <ElectronCallback
@@ -72,60 +39,25 @@ export const ElectronCallbackHandler: FC = () => {
       onClickOpenFile={async () => {
         if (isLoggedIn) {
           await cloudSongFile.openSong()
-          return
-        }
-        if (!isSaved() && !window.confirm(localized["confirm-open"])) {
-          return
-        }
-        try {
-          const res = await window.electronAPI.showOpenDialog()
-          if (res === null) {
-            return // canceled
-          }
-          const { path, content } = res
-          const song = songFromArrayBuffer(content, path)
-          setSong(song)
-          window.electronAPI.addRecentDocument(path)
-        } catch (e) {
-          alert((e as Error).message)
+        } else {
+          await electronSongFile.openSong()
         }
       }}
       onOpenFile={async ({ filePath }) => {
-        if (!isSaved() && !window.confirm(localized["confirm-open"])) {
-          return
-        }
-        try {
-          const data = await window.electronAPI.readFile(filePath)
-          const song = songFromArrayBuffer(data, filePath)
-          setSong(song)
-          window.electronAPI.addRecentDocument(filePath)
-        } catch (e) {
-          alert((e as Error).message)
-        }
+        await electronSongFile.openFile(filePath)
       }}
       onSaveFile={async () => {
         if (isLoggedIn) {
           await cloudSongFile.saveSong()
         } else {
-          try {
-            const filepath = getFilepath()
-            if (filepath) {
-              const data = getMidiData()
-              await window.electronAPI.saveFile(filepath, data)
-              markSongAsSaved()
-            } else {
-              await saveFileAs()
-            }
-          } catch (e) {
-            alert((e as Error).message)
-          }
+          await electronSongFile.saveSong()
         }
       }}
       onSaveFileAs={async () => {
         if (isLoggedIn) {
           await cloudSongFile.saveAsSong()
         } else {
-          await saveFileAs()
+          await electronSongFile.saveAsSong()
         }
       }}
       onRename={async () => {

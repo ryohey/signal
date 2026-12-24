@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { parseArgs } from "node:util"
 import type { Browser } from "playwright"
+import { runDesktopScripts } from "./desktop/run.ts"
 import {
   casePath,
   lintFeatureMap,
@@ -77,6 +78,7 @@ Checking
   check [<id>...] [--target <target>]... [--times <n>]
                                  replay logs and compare with ${BASELINE}
   status                         check everything and write status.md
+  desktop [<id>...]              run the scripts for the packaged desktop app
   fuzz [<id>...] [--target <target>] [--minutes <n>] [--seed <n>]
                                  go on from the logs with random operations
                                  until ${BASELINE} and the target differ
@@ -684,6 +686,12 @@ const commands: Record<string, () => void | Promise<void>> = {
   },
   check,
   status: writeStatus,
+  desktop: async () => {
+    const electronDir = path.join(root, "electron")
+    const failures = await runDesktopScripts(mapDir, electronDir, args)
+    // on Windows, what is left of the apps would keep this process alive
+    setTimeout(() => process.exit(failures > 0 ? 1 : 0), 500)
+  },
   fuzz,
 }
 

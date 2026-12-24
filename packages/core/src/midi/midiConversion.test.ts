@@ -2,7 +2,13 @@ import * as fs from "fs"
 import type { AnyEvent } from "midifile-ts"
 import * as path from "path"
 import { describe, expect, it } from "vitest"
-import { emptySong, type NoteEvent, type Track } from "../entities"
+import {
+  conductorTrack,
+  emptySong,
+  type NoteEvent,
+  Song,
+  type Track,
+} from "../entities"
 import {
   noteOffMidiEvent,
   noteOnMidiEvent,
@@ -40,6 +46,15 @@ describe("SongFile", () => {
     const song2 = songFromMidi(bytes)
     song2.filepath = song.filepath // filepath will not be serialized
     expect(song2.serialize()).toStrictEqual(song.serialize())
+  })
+  it("adds a track to a file that only has a conductor track", () => {
+    const song = new Song()
+    song.addTrack(conductorTrack())
+    const song2 = songFromMidi(songToMidi(song))
+    expect(song2.tracks.map((t) => t.isConductorTrack)).toStrictEqual([
+      true,
+      false,
+    ])
   })
   describe("songToMidiEvents", () => {
     const expectEveryTrackHaveEndOfTrackEvent = (tracks: AnyEvent[][]) => {

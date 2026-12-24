@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track"}
+{"do":"dropFile","song":"tempo-only"}
+{"see":"song.trackNames","is":["",""]}
+{"see":"song.tempo","is":[{"tick":0,"bpm":90}]}
+{"do":"click","on":"pianoRoll","at":{"tick":1920,"pitch":62}}
+{"see":"visible","text":"Track 1","is":true}

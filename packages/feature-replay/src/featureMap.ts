@@ -9,6 +9,7 @@ import { isSeeStep, parseLog, type Step } from "./steps.ts"
 //   feature-map/songs/<song>.json                  songs that logs open
 //   feature-map/<area>/<feature>/feature.md        the feature in words
 //   feature-map/<area>/<feature>/<case>.jsonl      operation logs
+//   feature-map/<area>/<feature>/<case>.desktop.ts scripts for the desktop app
 
 const HEADINGS = ["## What it does", "## Ways in", "## Rules", "## Pitfalls"]
 const SEGMENT = "[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -30,19 +31,27 @@ export const casePath = (mapDir: string, id: string) => {
   return path.join(mapDir, feature, `${name}.jsonl`)
 }
 
-export const listCases = (mapDir: string, filters: string[] = []): string[] =>
+const listFiles = (mapDir: string, extension: string, filters: string[]) =>
   fs
-    .globSync("*/*/*.jsonl", {
+    .globSync(`*/*/*${extension}`, {
       cwd: mapDir,
       exclude: (name) => name === "node_modules",
     })
-    .map((file) => file.split(path.sep).join("/").slice(0, -".jsonl".length))
+    .map((file) => file.split(path.sep).join("/").slice(0, -extension.length))
     .filter(
       (id) =>
         filters.length === 0 ||
         filters.some((f) => id === f || id.startsWith(`${f}/`)),
     )
     .sort()
+
+export const listCases = (mapDir: string, filters: string[] = []): string[] =>
+  listFiles(mapDir, ".jsonl", filters)
+
+export const listDesktopScripts = (
+  mapDir: string,
+  filters: string[] = [],
+): string[] => listFiles(mapDir, ".desktop.ts", filters)
 
 export const loadLog = (file: string): Step[] =>
   parseLog(fs.readFileSync(file, "utf8"))
@@ -152,7 +161,9 @@ export const lintFeatureMap = (mapDir: string): string[] => {
   )
   const cases = listCases(mapDir)
   const withLogs = new Map<string, string[]>()
-  for (const { feature, name } of cases.map(parseCaseId)) {
+  for (const { feature, name } of [...cases, ...listDesktopScripts(mapDir)].map(
+    parseCaseId,
+  )) {
     withLogs.set(feature, [...(withLogs.get(feature) ?? []), name])
   }
 

@@ -21,6 +21,7 @@ In the desktop app a person can add folders of the computer to the settings. The
 - [observed] After Scan, and after a reload that follows, the SoundFont chosen before is still chosen and used. `scan-again`
 - [observed] Removing a folder takes its SoundFonts off the list. `remove-folder`
 - [observed] When the chosen SoundFont was in the removed folder, the built-in one is chosen and used. A reload keeps it, without a warning. `remove-folder`
+- [observed] Needs a decision: only files whose name ends in .sf2 are listed. UPPER.SF2 is left out. `real-folder`
 
 ## Pitfalls
 

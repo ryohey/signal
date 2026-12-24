@@ -1,5 +1,17 @@
 import { isRunningInElectron } from "@signal-app/core"
 import { useEffect } from "react"
+import { isTextField } from "../helpers/isTextField"
+
+// In a field, these work on its text
+const listen = (name: "cut" | "copy" | "paste", callback: () => void) => {
+  const listener = (e: ClipboardEvent) => {
+    if (!isTextField(e.target)) {
+      callback()
+    }
+  }
+  document.addEventListener(name, listener)
+  return () => document.removeEventListener(name, listener)
+}
 
 export function useGlobalClipboardEvents({
   onCopy,
@@ -10,26 +22,11 @@ export function useGlobalClipboardEvents({
   onCut: () => void
   onPaste: () => void
 }) {
-  useEffect(() => {
-    document.addEventListener("cut", onCut)
-    return () => {
-      document.removeEventListener("cut", onCut)
-    }
-  }, [onCut])
+  useEffect(() => listen("cut", onCut), [onCut])
 
-  useEffect(() => {
-    document.addEventListener("copy", onCopy)
-    return () => {
-      document.removeEventListener("copy", onCopy)
-    }
-  }, [onCopy])
+  useEffect(() => listen("copy", onCopy), [onCopy])
 
-  useEffect(() => {
-    document.addEventListener("paste", onPaste)
-    return () => {
-      document.removeEventListener("paste", onPaste)
-    }
-  }, [onPaste])
+  useEffect(() => listen("paste", onPaste), [onPaste])
 
   useEffect(() => {
     if (isRunningInElectron()) {

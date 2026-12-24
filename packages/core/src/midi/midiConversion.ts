@@ -7,7 +7,7 @@ import {
   type StreamSource,
   write as writeMidiFile,
 } from "midifile-ts"
-import { type AnyEventFeature, Song, Track } from "../entities"
+import { type AnyEventFeature, emptyTrack, Song, Track } from "../entities"
 import { isNotNull } from "../helpers/array"
 import { addDeltaTime, toRawEvents } from "./toRawEvents"
 import {
@@ -115,6 +115,11 @@ export function songFromMidi(data: StreamSource) {
   const midi = read(data)
 
   getTracks(midi).forEach((t) => song.addTrack(t))
+
+  if (song.tracks.length === 1) {
+    // Only the conductor track. Like an empty song, it needs a track to edit.
+    song.addTrack(emptyTrack(0))
+  }
 
   if (midi.header.formatType === 1 && song.tracks.length > 0) {
     // Use the first track name as the song title

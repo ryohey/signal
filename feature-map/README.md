@@ -6,7 +6,7 @@ What signal can do, written down in four layers, from the most stable to the lea
 | --- | --- | --- | --- |
 | 1 | Index of features | this README | a feature is added or removed |
 | 2 | Description of a feature | `<ID>/feature.md` | someone decides to change the behavior |
-| 3 | Operation logs | `<ID>/<name>.jsonl` | the steps to do something change |
+| 3 | Operation logs, and scripts for the desktop app | `<ID>/<name>.jsonl`, `<ID>/<name>.desktop.ts` | the steps to do something change |
 | 4 | Fast tests | `<ID>/*.test.ts` | the internals change |
 
 ## Index
@@ -106,6 +106,8 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`desktop/edit-menu`](desktop/edit-menu/feature.md) | Edit from the menu bar | Menu bar of the desktop app |
 | [`desktop/cloud`](desktop/cloud/feature.md) | Sign in and use cloud files in the desktop app | Menu bar of the desktop app |
 | [`desktop/soundfont-folders`](desktop/soundfont-folders/feature.md) | Use the SoundFonts of a folder | Settings dialog of the desktop app |
+| [`desktop/open-from-computer`](desktop/open-from-computer/feature.md) | Open the desktop app with a MIDI file | Finder, Explorer |
+| [`desktop/window`](desktop/window/feature.md) | Close and quit the desktop app | Window of the desktop app |
 | [`app/switch-screen`](app/switch-screen/feature.md) | Switch between the screens | Every screen |
 | [`app/open-help`](app/open-help/feature.md) | Look up the keyboard shortcuts | Every screen |
 
@@ -116,7 +118,8 @@ These features cannot be replayed yet, so they have no ID.
 | Feature | Why |
 | --- | --- |
 | Opening a song from an address (`/edit?open=…`) | Needs the cloud functions and the network |
-| Updates, the menu bar itself, and file types of the desktop app | Replays only run the page inside of it |
+| The dialogs of the operating system for opening and saving files | The scripts for the desktop app stand in for them |
+| Updates of the desktop app | The stores install them |
 | What is heard during playback | Replays only read what is sent to MIDI outputs, and exported files |
 
 ## Usage
@@ -133,6 +136,18 @@ pnpm replay status                    # write the result to status.md
 ```
 
 Add other versions with `pnpm replay build <name> --ref <branch or tag>`. The fast tests run without a browser: `pnpm --dir feature-map test`.
+
+### Desktop app
+
+Logs only replay the page inside of the desktop app. Scripts named `<name>.desktop.ts` start the real app and choose the items of its menu bar, press keys through the operating system, and read the files it writes.
+
+```sh
+pnpm build:electron
+SKIP_SIGNING=true npm run package --prefix electron
+pnpm replay desktop                   # or some features: pnpm replay desktop desktop/window
+```
+
+They use the keyboard, so leave the computer alone for the minutes they take. On macOS the terminal needs the permission for Accessibility. The songs and settings of an installed signal are not touched. The workflow "Desktop app" runs them on macOS and Windows every night, and by hand, but not for pull requests.
 
 ### Cloud
 
@@ -157,7 +172,7 @@ Turn what turns out to be a bug into a log of the feature, so that `check` finds
 
 - Everything in this folder is written in English.
 - Every rule in a description is marked `[observed]` or `[confirmed]`. `[observed]` is what an AI saw the baseline do. `[confirmed]` is what a person has accepted as correct. Only people may write `[confirmed]`.
-- Every entry under "Ways in" has at least one log. If there is none yet, write `[unrecorded: reason]`.
+- Every entry under "Ways in" has at least one log or script. If there is none yet, write `[unrecorded: reason]`.
 - Logs contain no screen coordinates and no CSS selectors.
 - Differences between versions that are fine go into `differences.md` in the folder of the feature, with the reason.
 

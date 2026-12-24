@@ -9,12 +9,11 @@ In the desktop app the File menu of the menu bar starts a new song, opens and sa
 - Choose New in the menu bar: `new`
 - Choose Open, then pick a file: `open`
 - Open a MIDI file with the app from outside, as with a double click on it: `open-from-outside`
-- Choose Save: `save`
+- Choose Save: `save`, `real-files`
 - Choose Save As: `save-as`
 - Close the window: `close-window`
 - Choose Export, then WAV or MP3: `export`
-- The keys that the desktop app shows next to these items [unrecorded: replays only choose the item of the menu]
-- Start the app by opening a MIDI file while it is not running [unrecorded: no step for it]
+- Press the keys that the desktop app shows next to these items: `save-key`
 - Recent documents of the computer [unrecorded: outside of the page]
 
 ## Rules
@@ -31,9 +30,14 @@ In the desktop app the File menu of the menu bar starts a new song, opens and sa
 - [observed] Needs a decision: the question on closing tells the user to download the song, although the desktop app has Save and no download. `close-window`
 - [observed] Export writes song.wav or song.mp3 of the whole song, and shows "Exporting audio..." meanwhile. `export`
 - [observed] Exporting does not save the song: closing the window still asks. `export`
+- [observed] Open, Save, and Save As read and write the files of the computer, also with spaces and Japanese characters in the name. The title of the window shows the file, and a star while there are unsaved changes. `real-files`
+- [observed] The keys of Open, Save, and Save As do the same as the items, also after a click in the app. `save-key`
+- [observed] Needs a decision: when a file cannot be opened, the warning shows an internal message in English, "Error invoking remote method 'showOpenDialog'". `missing-file`
+- [observed] After saving, the next start does not offer to restore the song. `restore-after-saving`
 
 ## Pitfalls
 
 - In replays a file written for the first time is always called untitled.mid.
 - A check of the song saves it in the desktop app, so changes made before it no longer count as unsaved.
 - Cancel in the warnings is chosen with an answer step before the operation.
+- Before anything in the app is clicked, these keys reach the menu bar. After a click the page takes them first, so try both.

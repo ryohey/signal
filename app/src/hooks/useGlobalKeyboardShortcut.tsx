@@ -1,3 +1,4 @@
+import { isRunningInElectron } from "@signal-app/core"
 import { fastForwardOneBar, rewindOneBar, stop } from "../actions"
 import { hasFSAccess } from "../actions/file"
 import { toggleRecording } from "../actions/toggleRecording"
@@ -6,6 +7,7 @@ import { useCloudFile } from "../features/cloud-file/hooks/useCloudFile"
 import { useLocalization } from "../localize/useLocalization"
 import { midiRecorder, player, songStore } from "../services/services"
 import { useAuth } from "./useAuth"
+import { useElectronSongFile } from "./useElectronSongFile"
 import { useHistory } from "./useHistory"
 import { useKeyboardShortcut } from "./useKeyboardShortcut"
 import { usePlayer } from "./usePlayer"
@@ -28,6 +30,7 @@ export const useGlobalKeyboardShortcut = () => {
     saveSong: saveCloudSong,
     saveAsSong: saveCloudAsSong,
   } = useCloudFile()
+  const electronSongFile = useElectronSongFile()
   const localized = useLocalization()
 
   const openLegacy = async () => {
@@ -39,6 +42,8 @@ export const useGlobalKeyboardShortcut = () => {
   const handleOpen = async () => {
     if (authUser) {
       await openCloudSong()
+    } else if (isRunningInElectron()) {
+      await electronSongFile.openSong()
     } else if (hasFSAccess) {
       await openSong()
     } else {
@@ -49,6 +54,8 @@ export const useGlobalKeyboardShortcut = () => {
   const handleSave = async () => {
     if (authUser) {
       await saveCloudSong()
+    } else if (isRunningInElectron()) {
+      await electronSongFile.saveSong()
     } else if (hasFSAccess) {
       await saveSong()
     } else {
@@ -59,6 +66,8 @@ export const useGlobalKeyboardShortcut = () => {
   const handleSaveAs = async () => {
     if (authUser) {
       await saveCloudAsSong()
+    } else if (isRunningInElectron()) {
+      await electronSongFile.saveAsSong()
     } else if (hasFSAccess) {
       await saveAsSong()
     } else {

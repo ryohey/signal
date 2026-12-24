@@ -1,5 +1,5 @@
-# Checks that the store packages can still be built. Uses no secrets and
-# uploads nothing.
+# Checks that the store packages can still be built, and start. Uses no secrets
+# and uploads nothing.
 name: Electron build
 
 on:
@@ -20,6 +20,15 @@ concurrency:
   group: electron-build-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # The app does not start without values. The checks never reach Firebase.
+  FIREBASE_API_KEY: replay
+  FIREBASE_AUTH_DOMAIN: replay.invalid
+  FIREBASE_PROJECT_ID: replay
+  FIREBASE_STORAGE_BUCKET: replay
+  FIREBASE_MESSAGING_SENDER_ID: "0"
+  FIREBASE_APP_ID: replay
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -37,9 +46,11 @@ jobs:
       - uses: ./.github/actions/build-electron
       - run: ./electron/scripts/make-windows-store.ps1
         shell: pwsh
+      - run: ./electron/scripts/check-windows-store-app.ps1
+        shell: pwsh
 
   mac:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     env:
       SKIP_SIGNING: "true"
@@ -48,6 +59,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/build-electron
+      - run: node electron/scripts/download-mac-electron.mjs
       - run: npx electron-forge package --arch=universal --platform=mas
         working-directory: electron
       - name: Check the app bundle
@@ -56,6 +68,8 @@ jobs:
           app=out/signal-mas-universal/signal.app
           lipo -archs "$app/Contents/MacOS/signal"
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist")" = jp.codingcafe.signal
+      - run: ./electron/scripts/check-mac-store-app.sh "$PWD/electron/out/signal-mas-universal/signal.app"
+        timeout-minutes: 5
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
