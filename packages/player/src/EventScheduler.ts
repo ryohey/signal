@@ -1,3 +1,8 @@
+import {
+  appendSegment,
+  type PlaybackTimeline,
+  timelineAt,
+} from "./PlaybackTimeline.js"
 import { tickToMillisec } from "./tick.js"
 
 export type SchedulableEvent = {
@@ -57,6 +62,10 @@ export class EventScheduler<E extends SchedulableEvent> {
   private _scheduledSeekTick: number | null = null
   private _enqueuedEvents: readonly Omit<E, "tick">[] = []
 
+  // A record of what has been scheduled, for showing the position.
+  // The scheduler only writes it and never reads it to decide anything.
+  private _timeline: PlaybackTimeline
+
   constructor(
     private readonly eventSource: EventSchedulerSource<E>,
     private readonly createLoopEndEvents: () => readonly Omit<E, "tick">[],
@@ -69,6 +78,7 @@ export class EventScheduler<E extends SchedulableEvent> {
   ) {
     this._currentTick = tick
     this._scheduledTick = tick
+    this._timeline = timelineAt(tick)
     this.timebase = this.eventSource.timebase
     this.lookAheadTime = lookAheadTime
   }
@@ -77,12 +87,18 @@ export class EventScheduler<E extends SchedulableEvent> {
     return this._scheduledTick
   }
 
+  get timeline() {
+    return this._timeline
+  }
+
   millisecToTick(ms: number, bpm: number) {
     return (((ms / 1000) * bpm) / 60) * this.timebase
   }
 
   scheduleSeek(tick: number) {
     this._scheduledSeekTick = tick
+    // show the destination until it is heard
+    this._timeline = timelineAt(tick)
   }
 
   scheduleStop() {
@@ -112,6 +128,29 @@ export class EventScheduler<E extends SchedulableEvent> {
       this.eventSource
         .getEvents(startTick, endTick)
         .map(withTimestamp(currentTick))
+
+    // currentTick is the tick at timestamp, as in withTimestamp
+    const recordSegment = (
+      startTick: number,
+      endTick: number,
+      currentTick: number,
+    ) => {
+      if (endTick <= startTick) {
+        return
+      }
+      const timeOf = (tick: number) =>
+        timestamp + tickToMillisec(tick - currentTick, bpm, this.timebase)
+      this._timeline = appendSegment(
+        this._timeline,
+        {
+          startTime: timeOf(startTick),
+          endTime: timeOf(endTick),
+          startTick,
+          endTick,
+        },
+        timestamp - this.lookAheadTime,
+      )
+    }
 
     if (this._prevTime === undefined) {
       this._prevTime = timestamp
@@ -144,12 +183,14 @@ export class EventScheduler<E extends SchedulableEvent> {
     // If a seek has been scheduled, jump to that tick instead of continuing
     // from the current position. If a loop is set, jump to the loop start.
     let jump: Jump | null = null
+    let isSeek = false
 
     if (this._scheduledSeekTick !== null) {
       jump = {
         from: endTick,
         to: this._scheduledSeekTick,
       }
+      isSeek = true
       this._scheduledSeekTick = null
     }
     if (
@@ -161,6 +202,7 @@ export class EventScheduler<E extends SchedulableEvent> {
         from: this.loop.end,
         to: this.loop.begin,
       }
+      isSeek = false
     }
 
     const prependedEvents: WithTimestamp<E>[] = []
@@ -181,6 +223,12 @@ export class EventScheduler<E extends SchedulableEvent> {
       this._currentTick = currentTick
       this._scheduledTick = endTick2
 
+      // After a seek, the rest of the old position is still heard but not shown
+      if (!isSeek) {
+        recordSegment(startTick, jump.from, nowTick)
+      }
+      recordSegment(jump.to, endTick2, currentTick)
+
       const events = [
         ...prependedEvents,
         ...getEventsInRange(startTick, jump.from, nowTick),
@@ -199,6 +247,7 @@ export class EventScheduler<E extends SchedulableEvent> {
     } else {
       this._currentTick = nowTick
       this._scheduledTick = endTick
+      recordSegment(startTick, endTick, nowTick)
 
       return {
         events: [

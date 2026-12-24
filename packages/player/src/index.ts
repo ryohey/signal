@@ -1,3 +1,8 @@
+export {
+  getTickAtTime,
+  type PlaybackSegment,
+  type PlaybackTimeline,
+} from "./PlaybackTimeline.js"
 export * from "./Player.js"
 export * from "./PlayerEvent.js"
 export * from "./renderAudio.js"

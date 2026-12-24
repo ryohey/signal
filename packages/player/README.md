@@ -18,6 +18,10 @@ Provides MIDI event scheduling and playback components for Signal.
 - `EventScheduler<E>`
   - Look-ahead scheduler converting tick windows to timestamped events.
   - Supports loop boundary stitching and loop-end cleanup event injection.
+- `PlaybackTimeline` / `getTickAtTime(timeline, time)`
+  - `Player.timeline` records which part of the song is heard when. Loops, seeks and tempo changes are already resolved into segments.
+  - `getTickAtTime` is a pure function that returns the audible tick at a time of `performance.now()`. `Player.position` is the end of the look-ahead window instead.
+  - It is only for display. `EventScheduler` and `Player` write it and never read it to control playback.
 - `SoundFontSynth`
   - `SynthOutput` implementation backed by `WorkletSynthesizer`.
   - Handles channel events plus SysEx buffering and dispatch.
