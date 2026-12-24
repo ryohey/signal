@@ -5,5 +5,6 @@
 {"do":"click","on":"text","at":{"name":"Restore"}}
 {"see":"dialog","is":null}
 {"do":"reload"}
-{"see":"dialog","is":null}
-{"see":"song.notes","track":"#1","is":[]}
+{"see":"dialog","is":"Restore Auto Saved Song"}
+{"do":"click","on":"text","at":{"name":"Restore"}}
+{"see":"song.notes","track":"#1","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":67,"duration":240}]}

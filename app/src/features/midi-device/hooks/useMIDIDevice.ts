@@ -3,6 +3,7 @@ import { useEffect, useSyncExternalStore } from "react"
 import { usePlayer } from "../../../hooks/usePlayer"
 import MIDIDeviceOutput from "../../../services/MIDIDeviceOutput"
 import {
+  bluetoothMIDIDeviceStore,
   midiDeviceStore,
   midiInput,
   synth,
@@ -115,9 +116,19 @@ const factorySound = {
   isConnected: true,
 }
 
+export function useBTEnabledInputs() {
+  return useSyncExternalStore(
+    bluetoothMIDIDeviceStore.onEnabledInputsChanged.subscribe,
+    () => bluetoothMIDIDeviceStore.enabledInputs,
+  )
+}
+
 export const useCanRecord = () => {
   const enabledInputs = useEnabledInputs()
-  return Object.values(enabledInputs).filter((e) => e).length > 0
+  const enabledBTInputs = useBTEnabledInputs()
+  return [enabledInputs, enabledBTInputs].some((inputs) =>
+    Object.values(inputs).includes(true),
+  )
 }
 
 // atoms

@@ -2,6 +2,6 @@
 {"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
 {"do":"click","on":"text","at":{"name":"File"}}
 {"do":"click","on":"text","at":{"name":"Download MIDI File"}}
-{"see":"files","is":[{"how":"download","name":"no name.mid"}]}
+{"see":"files","is":[{"how":"download","name":"one-track.mid"}]}
 {"do":"key","keys":"Mod+N"}
 {"see":"messages","is":[]}

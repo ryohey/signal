@@ -14,7 +14,7 @@ Connects a MIDI keyboard over Bluetooth, so that its keys can be heard and recor
 - [observed] While its check box is off, its keys are not played. `uncheck`
 - [observed] Needs a decision: after the check box is turned off and on again, one press of a key is played twice. `uncheck`
 - [observed] With only a Bluetooth keyboard enabled, keys can be recorded with the R key. `record`
-- [observed] Needs a decision: with only a Bluetooth keyboard enabled, the transport bar has no record button. `record`
+- [observed] With only a Bluetooth keyboard enabled, the transport bar has the record button too. `record`
 - [observed] After the page is reloaded, the keyboard is connected and enabled again without pressing anything, and its keys are played. `after-reload`
 
 ## Pitfalls

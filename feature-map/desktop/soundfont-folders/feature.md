@@ -18,10 +18,9 @@ In the desktop app a person can add folders of the computer to the settings. The
 - [observed] The chosen SoundFont of a folder is the one an export is played with. `add-and-choose`
 - [observed] The folder, its SoundFonts, and the choice are kept after the page is reloaded. `kept-after-reload`
 - [observed] Adding a folder that is already there changes nothing. `add-again`
-- [observed] Needs a decision: after Scan, no SoundFont is shown as chosen, but the one chosen before goes on being used for exports. After a reload a warning says that it was not found. `scan-again`
+- [observed] After Scan, and after a reload that follows, the SoundFont chosen before is still chosen and used. `scan-again`
 - [observed] Removing a folder takes its SoundFonts off the list. `remove-folder`
-- [observed] Needs a decision: when the chosen SoundFont was in the removed folder, no SoundFont is shown as chosen, but it goes on being used for exports. `remove-folder`
-- [observed] Needs a decision: after a reload that follows, a warning says that the SoundFont was not found, and Export does nothing, without saying why. `remove-folder`
+- [observed] When the chosen SoundFont was in the removed folder, the built-in one is chosen and used. A reload keeps it, without a warning. `remove-folder`
 
 ## Pitfalls
 

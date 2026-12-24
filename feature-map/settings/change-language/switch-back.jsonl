@@ -2,7 +2,7 @@
 {"do":"click","on":"text","at":{"name":"Settings"}}
 {"do":"input","value":"French","on":"field","at":{"name":"Language"}}
 {"see":"visible","text":"Paramètres","is":true}
-{"see":"visible","text":"Show Note Labels","is":true}
+{"see":"visible","text":"Afficher le nom des notes","is":true}
 {"do":"input","value":"Chinese (Simplified)","on":"field","at":{"name":"Langue"}}
 {"see":"visible","text":"Paramètres","is":false}
 {"see":"dialog","is":"设置"}

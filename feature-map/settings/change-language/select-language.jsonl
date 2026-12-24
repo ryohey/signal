@@ -4,7 +4,7 @@
 {"do":"input","value":"Japanese","on":"field","at":{"name":"Language"}}
 {"see":"dialog","is":"設定"}
 {"see":"visible","text":"言語","is":true}
-{"see":"visible","text":"Effects","is":true}
+{"see":"visible","text":"エフェクト","is":true}
 {"do":"click","on":"text","at":{"name":"閉じる"}}
 {"see":"visible","text":"ファイル","is":true}
 {"see":"visible","text":"アレンジ","is":true}
