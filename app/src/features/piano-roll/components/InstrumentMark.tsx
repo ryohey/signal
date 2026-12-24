@@ -79,6 +79,7 @@ export const InstrumentMark: FC<{
 
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault()
+    pushHistory()
     removeProgramChange(event.id)
   }
 
@@ -102,9 +103,6 @@ export const InstrumentMark: FC<{
         if (newTick === currentTick) {
           return
         }
-        // When every tick the drag reaches has another program change,
-        // nothing moves but the undo step stays. We keep that because it
-        // is harmless and only happens when dragging onto taken ticks.
         if (!isChanged) {
           isChanged = true
           pushHistory()

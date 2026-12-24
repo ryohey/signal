@@ -17,10 +17,9 @@ Chooses which instrument a track plays, in a dialog that lists categories and th
 - [observed] Cancel leaves the instrument as it was. `cancel`
 - [observed] One undo takes back the change and one redo repeats it. `undo-and-redo`
 - [observed] With a MIDI output enabled, choosing an instrument in the list sends its bank and program to the output and plays a short E4 before OK is pressed. The song does not change yet, and Cancel switches the output back. `preview`
-- [observed] Checking Rhythm Track moves the track to channel 10 and sets the first drum kit at once, without OK. `rhythm-track`
-- [observed] Needs a decision: Cancel does not take back the Rhythm Track check box. `rhythm-track`
-- [observed] Needs a decision: undo after checking Rhythm Track brings back the old instrument but leaves the track on channel 10. `rhythm-track`
-- [observed] Unchecking Rhythm Track moves the track to the lowest channel no other track uses and sets the first instrument, Acoustic Grand Piano. `rhythm-track-off`
+- [observed] Checking Rhythm Track lists the drum kits. OK moves the track to channel 10 with the chosen kit, and one undo takes both back. `rhythm-track`
+- [observed] Cancel leaves the track on its channel. Unchecking Rhythm Track again brings back the channel and the instrument the dialog opened with. `cancel-rhythm-track`
+- [observed] Unchecking Rhythm Track and pressing OK moves the track to the lowest channel no other track uses and sets the first instrument, Acoustic Grand Piano. `rhythm-track-off`
 
 ## Pitfalls
 

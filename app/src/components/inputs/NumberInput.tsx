@@ -30,8 +30,9 @@ export const NumberInput: FC<NumberInputProps> = ({
     <NumericFormat
       // @ts-expect-error - React 19 type compatibility issue with react-number-format
       value={value}
-      onValueChange={({ floatValue }) => {
-        if (floatValue !== undefined) {
+      onValueChange={({ floatValue }, { source }) => {
+        // It also notifies when the value prop changes, which is no input
+        if (source === "event" && floatValue !== undefined) {
           onChange(floatValue)
         }
       }}

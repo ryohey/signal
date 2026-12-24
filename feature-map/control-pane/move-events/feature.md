@@ -18,7 +18,7 @@ Selects points in the graph of the control pane and moves them to another time o
 - [observed] One undo takes back one whole drag, and one redo repeats it. `undo-and-redo`
 - [observed] Needs a decision: Shift held during the drag does not turn snapping off, although it does when moving notes. `shift-keeps-snapping`
 - [observed] Needs a decision: when points moved together are dragged past the start of the song, they pile up at the start and only one of them is left. A point that was already there is lost too. `merge-at-song-start`
-- [observed] Needs a decision: clicking a point without moving it adds an undo step that changes nothing, so the next undo seems to do nothing. `click-leaves-empty-undo`
+- [observed] Clicking a point without moving it adds no step for undo. `click-adds-no-undo`
 
 ## Pitfalls
 

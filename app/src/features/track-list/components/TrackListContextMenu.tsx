@@ -4,6 +4,7 @@ import Color from "color"
 import { type FC, useState } from "react"
 import { useRemoveTrack } from "../../../actions"
 import { ColorPicker } from "../../../components/ColorPicker/ColorPicker"
+import { useHistory } from "../../../hooks/useHistory"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { Localized } from "../../../localize/useLocalization"
 import { useAddTrack } from "../hooks/useAddTrack"
@@ -21,6 +22,7 @@ export const TrackListContextMenu: FC<TrackListContextMenuProps> = ({
     trackId,
     (track, color: TrackColor | null) => track.setColor(color),
   )
+  const { pushHistory } = useHistory()
   const addTrack = useAddTrack()
   const removeTrack = useRemoveTrack()
 
@@ -33,6 +35,7 @@ export const TrackListContextMenu: FC<TrackListContextMenuProps> = ({
   const onClickChangeTrackColor = () => setColorPickerOpened(true)
 
   const onPickColor = (color: string | null) => {
+    pushHistory()
     if (color === null) {
       setColor(null)
       return

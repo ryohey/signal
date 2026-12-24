@@ -10,6 +10,7 @@ import { useTrackSelector } from "./useTrackSelector"
 const playingNoteRef = {
   current: null as {
     noteNumber: number
+    channel: number
     timeout?: NodeJS.Timeout
   } | null,
 }
@@ -43,17 +44,19 @@ const stopNote = (
   player.sendEvent(noteOffMidiEvent(0, channel, noteNumber, 0), delayTime)
 }
 
-export function usePreviewNote(trackId: TrackId) {
+// Plays on the channel of the track unless another channel is given
+export function usePreviewNote(trackId: TrackId, channelOverride?: number) {
   const { addPreviewingNoteNumbers, removePreviewingNoteNumbers } =
     usePianoRoll()
-  const channel = useTrackSelector(trackId, (track) => track.channel)
+  const trackChannel = useTrackSelector(trackId, (track) => track.channel)
+  const channel = channelOverride ?? trackChannel
 
   const previewNoteOff = () => {
-    if (channel === undefined || playingNoteRef.current === null) {
+    if (playingNoteRef.current === null) {
       return
     }
 
-    const { noteNumber, timeout } = playingNoteRef.current
+    const { noteNumber, channel, timeout } = playingNoteRef.current
 
     // stop any scheduled timeout
     if (timeout !== undefined) {
@@ -84,10 +87,11 @@ export function usePreviewNote(trackId: TrackId) {
       }, duration)
       playingNoteRef.current = {
         noteNumber,
+        channel,
         timeout,
       }
     } else {
-      playingNoteRef.current = { noteNumber }
+      playingNoteRef.current = { noteNumber, channel }
     }
   }
 

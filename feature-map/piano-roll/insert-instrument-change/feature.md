@@ -20,8 +20,8 @@ Puts an instrument change at the playback position, so that a track switches to 
 - [observed] Pressing OK instead of Insert, with the position after a change, replaces the instrument of that change and adds none. `ok-after-change`
 - [observed] Choosing another instrument from a label changes that change only, and one undo takes it back. `double-click-label`
 - [observed] A dragged label snaps to the grid, and one undo puts it back. `drag-label`
-- [observed] Needs a decision: deleting by right-click is not an undo step of its own. The next undo takes back the step before it, so after a drag and a delete, one undo brings the change back at its time before the drag. `right-click-label`
-- [observed] Needs a decision: deleting with the dialog's Delete button cannot be undone either; after inserting and deleting, undo changes nothing visible. `dialog-delete`
+- [observed] Deleting by right-click is a step for undo. `right-click-label`
+- [observed] Deleting with the dialog's Delete button is a step for undo. `dialog-delete`
 - [observed] Inserting twice at the same time keeps only the last instrument. `same-time-twice`
 
 ## Pitfalls

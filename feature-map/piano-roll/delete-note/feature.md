@@ -21,7 +21,7 @@ Removes notes from the song in the piano roll, one at a time or several at once.
 - [observed] With the pencil tool, the right button removes a note without selecting it first, and one sweep can remove several. `right-click`
 - [observed] With nothing selected, for example after pressing Escape, the Delete key removes nothing. `nothing-selected`
 - [observed] One undo brings back everything removed by one press of Delete, and one redo removes it again. `undo-and-redo`, `delete-selected-notes`
-- [observed] Needs a decision: pressing Delete after drawing a selection box around no notes removes nothing but still counts as a step to undo. The first undo then seems to do nothing, and a second one is needed to bring back the note removed before. `empty-box-adds-undo`
+- [observed] Pressing Delete after drawing a selection box around no notes adds no step for undo. `empty-box-adds-no-undo`
 
 ## Pitfalls
 

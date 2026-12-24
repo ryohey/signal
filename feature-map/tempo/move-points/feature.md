@@ -18,7 +18,7 @@ Moves points of the tempo graph to another time or another tempo, one point or s
 - [observed] A point moved onto the time of a point that is not moving replaces it. `drop-on-another-point`
 - [observed] Needs a decision: points moved together past the start of the song do not stop together. Each one stops at the start by itself, so their distances change, and points that meet there are merged into one. `drag-past-start`
 - [observed] One undo takes back one drag of several points, and one redo repeats it. `undo-and-redo`
-- [observed] Needs a decision: the point at the start can be moved away. If its tempo stays at 120, the start is left without a point. If its tempo was changed on the way, a new point of 120 appears at the start. `drag-first-point`
+- [observed] Needs a decision: the point at the start can be moved away, which leaves the start without a point. `drag-first-point`
 
 ## Pitfalls
 

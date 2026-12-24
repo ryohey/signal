@@ -1,5 +1,4 @@
 import {
-  isNotUndefined,
   type Patch,
   patchMidiEvents,
   type TrackEventOf,
@@ -9,6 +8,7 @@ import type { PatchTree } from "@signal-app/player"
 import { difference, range, sortBy, uniq } from "lodash-es"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { useEffect, useEffectEvent, useRef, useState } from "react"
+import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useSongCallback } from "../../../hooks/useSongCallback"
@@ -20,6 +20,9 @@ import { useInsertTrackInstrument } from "./useInsertTrackInstrument"
 import { useSetTrackInstrument } from "./useSetTrackInstrument"
 
 const defaultPatch: Patch = { programNumber: 0, bankMSB: 0, bankLSB: 0 }
+
+// Channel 10 of General MIDI
+const rhythmChannel = 9
 
 const gmProgramNumbers = range(0, 128)
 
@@ -59,15 +62,8 @@ export function useInstrumentBrowser(
   trackId: TrackId,
   targetEvent?: TrackEventOf<ProgramChangeEvent>,
 ) {
-  const isRhythmTrack =
-    useTrackSelector(trackId, (track) => track.isRhythmTrack) ?? false
-  const channel = useTrackSelector(trackId, (track) => track.channel)
-  const setChannel = useTrackCallback(
-    trackId,
-    (track, channel: number | undefined) => {
-      track.channel = channel
-    },
-  )
+  const trackChannel = useTrackSelector(trackId, (track) => track.channel)
+  const { pushHistory } = useHistory()
   const removeProgramChange = useTrackCallback(
     trackId,
     (track, eventId: number) => track.removeProgramChange(eventId),
@@ -84,11 +80,17 @@ export function useInstrumentBrowser(
   const getOtherTrackChannels = useSongCallback((song, trackId: TrackId) =>
     song.tracks.filter((t) => t.id !== trackId).map((t) => t.channel),
   )
-  const { previewNoteOn } = usePreviewNote(trackId)
+  // What plays on the channel at `tick`, from this track if it is there
+  const getChannelPatch = useSongCallback(
+    (song, trackId: TrackId, channel: number, tick: number) => {
+      const tracks = song.tracks.filter((t) => t.channel === channel)
+      const track = tracks.find((t) => t.id === trackId) ?? tracks[0]
+      return track?.getPatch(tick) ?? defaultPatch
+    },
+  )
   const soundFont = useLoadedSoundFont()
 
-  // Only the patch is a draft until OK.
-  // Rhythm track changes are applied to the track immediately.
+  // The patch and the channel are a draft until OK.
   // Another program change can share the target's tick, so the program comes
   // from the target itself.
   const [initialPatch] = useState(() => {
@@ -98,8 +100,11 @@ export function useInstrumentBrowser(
       programNumber: targetEvent?.value ?? patch.programNumber,
     }
   })
-  const [initialIsRhythmTrack] = useState(isRhythmTrack)
   const [patch, setPatch] = useState(initialPatch)
+  const [channel, setChannel] = useState(trackChannel)
+  const isRhythmTrack = channel === rhythmChannel
+  const initialIsRhythmTrack = trackChannel === rhythmChannel
+  const { previewNoteOn } = usePreviewNote(trackId, channel)
 
   const patches = isRhythmTrack
     ? withBank0(soundFont?.drumPatches, drumKitProgramNumbers)
@@ -201,56 +206,55 @@ export function useInstrumentBrowser(
   }
 
   // A previewed bank would stay latched on the channel, since songs without
-  // bank select never send one, so on close the track's own patch at the
-  // playhead goes back to the synth. Before the track's first program change
-  // that is the default patch, which is what the channel plays after a reset.
-  const restoreTrackPatch = () => {
-    const trackPatch = getPatch(getPosition())
-    if (
-      hasPreviewed.current &&
-      channel !== undefined &&
-      trackPatch !== undefined
-    ) {
-      patchMidiEvents(0, channel, trackPatch).forEach((e) => sendEvent(e))
+  // bank select never send one, so on close the patch that belongs to the
+  // channel at the playhead goes back to the synth. Before the first program
+  // change that is the default patch, which is what the channel plays after a
+  // reset.
+  const restoreChannelPatch = () => {
+    if (hasPreviewed.current && channel !== undefined) {
+      const channelPatch = getChannelPatch(trackId, channel, getPosition())
+      patchMidiEvents(0, channel, channelPatch).forEach((e) => sendEvent(e))
     }
   }
-  const onClose = useEffectEvent(restoreTrackPatch)
+  const onClose = useEffectEvent(restoreChannelPatch)
   useEffect(() => () => onClose(), [])
 
   const changeRhythmTrack = (newRhythmTrack: boolean) => {
     if (newRhythmTrack === isRhythmTrack) {
       return
     }
-    // The previews went to the channel the track leaves, so it gets the
-    // track's patch back now
-    restoreTrackPatch()
+    // The previews went to the channel the draft leaves, so it gets its own
+    // patch back now
+    restoreChannelPatch()
     hasPreviewed.current = false
+    if (newRhythmTrack === initialIsRhythmTrack) {
+      setChannel(trackChannel)
+      setPatch(initialPatch)
+      return
+    }
     if (newRhythmTrack) {
-      setChannel(9)
+      setChannel(rhythmChannel)
     } else {
-      // 適当なチャンネルに変える
-      const channels = range(16)
+      // The lowest channel no other track uses
       const usedChannels = getOtherTrackChannels(trackId)
-      const availableChannel =
-        Math.min(
-          ...difference(channels, usedChannels).filter(isNotUndefined),
-        ) || 0
-      setChannel(availableChannel)
+      setChannel(
+        difference(range(16), [...usedChannels, rhythmChannel])[0] ?? 0,
+      )
     }
     setPatch(defaultPatch)
-    setTrackInstrumentAction(defaultPatch)
   }
 
   const applyInstrument = () => {
-    setTrackInstrumentAction(patch)
+    setTrackInstrumentAction(patch, channel)
   }
 
   const insertInstrumentAtCurrentPosition = () => {
-    insertTrackInstrumentAction(patch, getPosition())
+    insertTrackInstrumentAction(patch, getPosition(), channel)
   }
 
   const deleteTargetEvent = () => {
     if (targetEvent !== undefined) {
+      pushHistory()
       removeProgramChange(targetEvent.id)
     }
   }
