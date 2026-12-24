@@ -6,7 +6,7 @@ Editor facade for the control pane's velocity lane. Scoped to one track.
 
 ## Entry Point
 
-`createVelocityEditor(track)` returns a `VelocityEditor`. `getNotesInRange` returns `VelocityItem`s (`id`, `tick`, `velocity`), `setVelocity` sets notes to one value, and `updateVelocityInRange` draws a linear ramp. `observeItems` subscribes to note changes.
+`createVelocityEditor(track)` returns a `VelocityEditor`. `getNotesInRange` returns `VelocityItem`s (`id`, `tick`, `velocity`), `setVelocity` sets notes to one value, `getVelocities`/`setVelocities` read and write per-note velocities in batch, and `updateVelocityInRange` draws a linear ramp. `observeItems` subscribes to note changes.
 
 ## Responsibilities
 
