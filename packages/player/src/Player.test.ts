@@ -544,6 +544,26 @@ describe("Player", () => {
       ])
     })
 
+    it("stays at the tick given to stopAt() and resumes from it", () => {
+      const player = createPlayer(notesEvery100Ticks(20))
+      const onSeek = vi.fn()
+      player.onSeek.subscribe(onSeek)
+      player.play()
+      timer.advance(500)
+
+      player.stopAt(420.5)
+      expect(player.position).toBe(420)
+      timer.advance(1000)
+      expect(player.isPlaying).toBe(false)
+      expect(player.position).toBe(420)
+      expect(onSeek).not.toHaveBeenCalled()
+
+      output.take()
+      player.play()
+      timer.advance(100)
+      expect(output.take()[0].event).toMatchObject({ tick: 500 })
+    })
+
     it("does nothing when not playing", () => {
       const player = createPlayer(notesEvery100Ticks(30))
       player.stop()

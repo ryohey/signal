@@ -1,8 +1,9 @@
+import { timelineAt } from "@signal-app/player"
 import { describe, expect, it, vi } from "vitest"
 import { toggleRecording } from "./toggleRecording"
 
 const setup = (isRecording: boolean) => ({
-  player: { play: vi.fn(), stop: vi.fn() },
+  player: { play: vi.fn(), stopAt: vi.fn(), timeline: timelineAt(480) },
   midiRecorder: { isRecording, start: vi.fn(), stop: vi.fn() },
   pushHistory: vi.fn(),
 })
@@ -21,7 +22,7 @@ describe("toggleRecording", () => {
     const { player, midiRecorder, pushHistory } = setup(true)
     toggleRecording({ player, midiRecorder, pushHistory })
     expect(midiRecorder.stop).toHaveBeenCalled()
-    expect(player.stop).toHaveBeenCalled()
+    expect(player.stopAt).toHaveBeenCalledWith(480)
     expect(pushHistory).not.toHaveBeenCalled()
     expect(midiRecorder.start).not.toHaveBeenCalled()
   })

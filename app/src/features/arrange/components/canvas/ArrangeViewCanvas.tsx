@@ -2,11 +2,11 @@ import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
 import type { FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
-import { Cursor } from "../../../../components/GLNodes/Cursor"
+import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import type { AbstractMouseEvent } from "../../../../hooks/useContextMenu"
-import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
+import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useDragScrollGesture } from "../../hooks/useDragScrollGesture"
 import { useSelectionGesture } from "../../hooks/useSelectionGesture"
 import { useTrackScroll } from "../../hooks/useTrackScroll"
@@ -26,7 +26,6 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
   const beats = useBeats()
   const { scrollTop, contentHeight: height } = useTrackScroll()
   const { scrollLeft } = useTickScroll()
-  const cursorX = useCursorX()
   const theme = useTheme()
 
   const selectionGesture = useSelectionGesture()
@@ -53,24 +52,26 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
   }
 
   return (
-    <GLCanvas
-      width={width}
-      height={height}
-      onMouseDown={onMouseDown}
-      onContextMenu={(e: React.MouseEvent) => e.preventDefault()}
-      style={{ backgroundColor: theme.editorBackgroundColor }}
-    >
-      <Transform matrix={scrollYMatrix}>
-        <Lines width={width} zIndex={0} />
-      </Transform>
-      <Transform matrix={scrollXMatrix}>
-        <Beats height={height} beats={beats} zIndex={1} />
-        <Cursor x={cursorX} height={height} zIndex={4} />
-      </Transform>
-      <Transform matrix={scrollXYMatrix}>
-        <Notes zIndex={2} />
-        <ArrangeViewSelection zIndex={3} />
-      </Transform>
-    </GLCanvas>
+    <div style={{ position: "relative", width, height }}>
+      <GLCanvas
+        width={width}
+        height={height}
+        onMouseDown={onMouseDown}
+        onContextMenu={(e: React.MouseEvent) => e.preventDefault()}
+        style={{ backgroundColor: theme.editorBackgroundColor }}
+      >
+        <Transform matrix={scrollYMatrix}>
+          <Lines width={width} zIndex={0} />
+        </Transform>
+        <Transform matrix={scrollXMatrix}>
+          <Beats height={height} beats={beats} zIndex={1} />
+        </Transform>
+        <Transform matrix={scrollXYMatrix}>
+          <Notes zIndex={2} />
+          <ArrangeViewSelection zIndex={3} />
+        </Transform>
+      </GLCanvas>
+      <PlaybackCursor width={width} height={height} />
+    </div>
   )
 }
