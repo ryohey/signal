@@ -15,7 +15,7 @@ service cloud.firestore {
 
       // increment playCount
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(["playCount"])
-        && resource.data.keys().hasAny(["playCount"]) ? request.resource.data.playCount == resource.data.playCount + 1 : request.resource.data.playCount == 1;
+        && request.resource.data.playCount == resource.data.get("playCount", 0) + 1;
     }
     match /songData/{songDataId} {
       allow read: if (request.auth != null && request.auth.uid == resource.data.userId) || resource.data.isPublic;
