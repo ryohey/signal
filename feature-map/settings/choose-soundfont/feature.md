@@ -19,8 +19,8 @@ Adds SoundFont files to the browser and picks the one that the built-in synthesi
 - [observed] Added SoundFonts and the choice are kept after the page is reloaded. `kept-after-reload`
 - [observed] A file that is not a SoundFont is added to the list without complaint. Choosing it shows a warning that the SoundFont failed to load, and the one chosen before stays. `not-a-soundfont`
 - [observed] The built-in SoundFont has no × button; added ones do, and × removes them without asking. `remove`
-- [observed] Needs a decision: when the chosen SoundFont is removed, no SoundFont is shown as chosen, but the removed one goes on being used for exports. `remove`
-- [observed] Needs a decision: after a reload that follows, a warning says that the SoundFont was not found, no SoundFont is chosen, and Export does nothing, without saying why. `remove`
+- [observed] When the chosen SoundFont is removed, the built-in one is chosen and used. `remove`
+- [observed] A reload keeps the built-in one, without a warning. `remove`
 
 ## Pitfalls
 

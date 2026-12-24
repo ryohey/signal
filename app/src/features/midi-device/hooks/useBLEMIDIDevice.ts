@@ -2,7 +2,7 @@ import { atom, useAtomValue, useSetAtom } from "jotai"
 import { useSyncExternalStore } from "react"
 import { BLEMIDI } from "web-ble-midi"
 import { bluetoothMIDIDeviceStore } from "../../../services/services"
-import type { Device } from "./useMIDIDevice"
+import { type Device, useBTEnabledInputs } from "./useMIDIDevice"
 
 export function useBLEMIDIDevice() {
   const btInputs = useBTInputs()
@@ -31,13 +31,6 @@ function useBTInputs() {
   return useSyncExternalStore(
     bluetoothMIDIDeviceStore.onInputsChanged.subscribe,
     () => bluetoothMIDIDeviceStore.inputs,
-  )
-}
-
-function useBTEnabledInputs() {
-  return useSyncExternalStore(
-    bluetoothMIDIDeviceStore.onEnabledInputsChanged.subscribe,
-    () => bluetoothMIDIDeviceStore.enabledInputs,
   )
 }
 
