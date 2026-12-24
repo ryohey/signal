@@ -4,7 +4,7 @@
 {"do":"click","on":"text","at":{"name":"Add"}}
 {"do":"click","on":"text","at":{"name":"A320U_drums.sf2"}}
 {"do":"click","on":"settings.remove","at":{"name":"/sounds"}}
-{"do":"wait","seconds":10}
+{"do":"wait","seconds":3}
 {"see":"visible","text":"/sounds","is":false}
 {"see":"visible","text":"A320U_drums.sf2","is":false}
 {"see":"visible","text":"No scan paths","is":true}
