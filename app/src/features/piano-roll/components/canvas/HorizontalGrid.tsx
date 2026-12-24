@@ -2,6 +2,7 @@ import { GLNode, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import type { vec4 } from "gl-matrix"
 import type { FC } from "react"
+import { HorizontalGridShader as LegacyHorizontalGridShader } from "./legacy/HorizontalGridShader"
 import { HorizontalGridShader } from "./shaders/HorizontalGridShader"
 
 export interface HorizontalGridProps {
@@ -26,6 +27,7 @@ export const HorizontalGrid: FC<HorizontalGridProps> = ({
   return (
     <GLNode
       shader={HorizontalGridShader}
+      shaderFallback={LegacyHorizontalGridShader}
       uniforms={{
         projectionMatrix,
         color,

@@ -1,15 +1,23 @@
-import { useTheme } from "@emotion/react"
-import { Rectangles } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
-import Color from "color"
 import type { FC } from "react"
-import { colorToVec4 } from "../../../../gl/color"
+import { NoteRectangles } from "../../../piano-roll/components/canvas/legacy/NoteRectangles"
+import { useVelocityColor } from "../../hooks/useVelocityColor"
 import type { IVelocityData } from "./VelocityShader"
 
-export const LegacyVelocityItems: FC<{ rects: (Rect & IVelocityData)[] }> = ({
-  rects,
-}) => {
-  const theme = useTheme()
-  const color = colorToVec4(Color(theme.themeColor))
-  return <Rectangles rects={rects} color={color} />
+export const LegacyVelocityItems: FC<{
+  rects: (Rect & IVelocityData)[]
+  zIndex?: number
+}> = ({ rects, zIndex = 0 }) => {
+  const { strokeColor, activeColor, selectedColor } = useVelocityColor()
+
+  return (
+    <NoteRectangles
+      strokeColor={strokeColor}
+      rects={rects.map((rect) => ({
+        ...rect,
+        color: rect.isSelected ? selectedColor : activeColor,
+      }))}
+      zIndex={zIndex}
+    />
+  )
 }

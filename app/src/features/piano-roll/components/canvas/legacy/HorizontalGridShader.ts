@@ -7,6 +7,7 @@ import {
   uniformVec4,
 } from "@ryohey/webgl-react/legacy"
 import type { Rect } from "@signal-app/geometry"
+import { uniform } from "./uniform"
 
 class HorizontalGridBuffer {
   readonly buffers: {
@@ -49,35 +50,64 @@ export const HorizontalGridShader = (gl: WebGLRenderingContext) =>
       precision lowp float;
       uniform vec4 uColor;
       uniform vec4 uHighlightedColor;
-      uniform vec4 uBlackLaneColor;
+      uniform vec4 uLaneColors[12];
       uniform float uHeight;
       varying vec4 vPosition;
 
-      float step2(float x) {
-        return step(0.0, x) * step(x, 1.0);
-      }
-      
       void main() {
-        const float eps = 0.1;
-        float y = vPosition.y;
-        float border = 1.0;
-        float index = 128.0 - y / uHeight;
-        float key = mod(index, 12.0);
+        float screenHeight = uHeight * 128.0;
+        float modY = mod(screenHeight - vPosition.y, uHeight * 12.0);
+        float lineWidth = 1.0;
 
-        // draw border
-        if (abs(key) < eps || abs(key - 5.0) < eps) {
-          vec4 color = mix(uHighlightedColor, uColor, step(0.1, key));
-          gl_FragColor = step(fract(index) * uHeight, border) * color;
+        if (modY < uHeight - lineWidth) {
+          gl_FragColor = uLaneColors[0];
+        } else if (modY < uHeight) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 2.0 - lineWidth) {
+          gl_FragColor = uLaneColors[1];
+        } else if (modY < uHeight * 2.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 3.0 - lineWidth) {
+          gl_FragColor = uLaneColors[2];
+        } else if (modY < uHeight * 3.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 4.0 - lineWidth) {
+          gl_FragColor = uLaneColors[3];
+        } else if (modY < uHeight * 4.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 5.0 - lineWidth) {
+          gl_FragColor = uLaneColors[4];
+        } else if (modY < uHeight * 5.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 6.0 - lineWidth) {
+          gl_FragColor = uLaneColors[5];
+        } else if (modY < uHeight * 6.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 7.0 - lineWidth) {
+          gl_FragColor = uLaneColors[6];
+        } else if (modY < uHeight * 7.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 8.0 - lineWidth) {
+          gl_FragColor = uLaneColors[7];
+        } else if (modY < uHeight * 8.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 9.0 - lineWidth) {
+          gl_FragColor = uLaneColors[8];
+        } else if (modY < uHeight * 9.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 10.0 - lineWidth) {
+          gl_FragColor = uLaneColors[9];
+        } else if (modY < uHeight * 10.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 11.0 - lineWidth) {
+          gl_FragColor = uLaneColors[10];
+        } else if (modY < uHeight * 11.0) {
+          gl_FragColor = uColor;
+        } else if (modY < uHeight * 12.0 - lineWidth) {
+          gl_FragColor = uLaneColors[11];
+        } else if (modY < uHeight * 12.0) {
+          gl_FragColor = uHighlightedColor;
         }
-
-        // draw black lane
-        gl_FragColor += (
-          step2(key - 1.0) + 
-          step2(key - 3.0) + 
-          step2(key - 6.0) + 
-          step2(key - 8.0) + 
-          step2(key - 10.0)
-        ) * uBlackLaneColor;
       }
     `,
     (program) => ({
@@ -87,7 +117,13 @@ export const HorizontalGridShader = (gl: WebGLRenderingContext) =>
       projectionMatrix: uniformMat4(gl, program, "uProjectionMatrix"),
       color: uniformVec4(gl, program, "uColor"),
       highlightedColor: uniformVec4(gl, program, "uHighlightedColor"),
-      blackLaneColor: uniformVec4(gl, program, "uBlackLaneColor"),
+      laneColors: uniform(
+        gl,
+        program,
+        "uLaneColors",
+        new Float32Array(4 * 12),
+        (gl, location, value) => gl.uniform4fv(location, value),
+      ),
       height: uniformFloat(gl, program, "uHeight"),
     }),
     (gl) => new HorizontalGridBuffer(gl),

@@ -1,13 +1,11 @@
-import { useTheme } from "@emotion/react"
 import { GLFallback, GLNode, HitArea, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import type { VelocityItem } from "@signal-app/velocity-editor"
-import Color from "color"
 import type { FC } from "react"
-import { colorToVec4, enhanceContrast } from "../../../../gl/color"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import type { VelocityTransform } from "../../entities/VelocityTransform"
+import { useVelocityColor } from "../../hooks/useVelocityColor"
 import { useVelocityItems } from "../../hooks/useVelocityItems"
 import { LegacyVelocityItems } from "./LegacyVelocityItems"
 import { type IVelocityData, VelocityShader } from "./VelocityShader"
@@ -70,13 +68,7 @@ const _VelocityItems: FC<{
 }> = ({ rects, zIndex = 0 }) => {
   "use memo"
   const projectionMatrix = useTransform()
-  const theme = useTheme()
-  const baseColor = Color(theme.themeColor)
-  const strokeColor = colorToVec4(
-    enhanceContrast(baseColor, theme.isLightContent, 0.3),
-  )
-  const activeColor = colorToVec4(baseColor)
-  const selectedColor = colorToVec4(baseColor.lighten(0.7))
+  const { strokeColor, activeColor, selectedColor } = useVelocityColor()
 
   return (
     <GLNode

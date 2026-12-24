@@ -6,6 +6,7 @@ import type { FC } from "react"
 import fontAtlas from "../../../../assets/font-atlas.png"
 import { colorToVec4 } from "../../../../gl/color"
 import { useTexture } from "../../hooks/useTexture"
+import { NoteLabelShader as LegacyNoteLabelShader } from "./legacy/NoteLabelShader"
 import { type INoteLabelData, NoteLabelShader } from "./shaders/NoteLabelShader"
 
 export interface NoteLabelProps {
@@ -30,6 +31,7 @@ export const NoteLabels: FC<NoteLabelProps> = ({ rects, zIndex = 0 }) => {
   return (
     <GLNode
       shader={NoteLabelShader}
+      shaderFallback={LegacyNoteLabelShader}
       buffer={rects}
       zIndex={zIndex}
       uniforms={{

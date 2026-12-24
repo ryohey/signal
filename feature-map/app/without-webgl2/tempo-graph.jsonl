@@ -1,0 +1,7 @@
+{"do":"open","song":"tempo-changes","with":["webgl1"]}
+{"do":"screen","name":"tempo"}
+{"see":"color","on":"tempo.point","at":{"tick":1920},"is":"#3c57dd"}
+{"see":"color","on":"tempo","at":{"tick":3000,"bpm":160},"is":"#3c57dd"}
+{"see":"color","on":"tempo","at":{"tick":3000,"bpm":200},"is":"#1e1f24"}
+{"do":"click","on":"tempo","at":{"tick":2880,"bpm":200}}
+{"see":"color","on":"tempo.point","at":{"tick":2880},"is":"#3c57dd"}

@@ -1,0 +1,7 @@
+{"do":"open","song":"middle-row","with":["webgl1"]}
+{"do":"screen","name":"arrange"}
+{"see":"color","on":"arrange","at":{"tick":960,"track":"bass"},"is":"#3c57dd"}
+{"see":"color","on":"arrange","at":{"tick":2400,"track":"piano"},"is":"#282a31"}
+{"do":"drag","on":"arrange","from":{"tick":480,"track":"piano"},"to":{"tick":2400,"track":"bass"}}
+{"see":"color","on":"arrange","at":{"tick":960,"track":"bass"},"is":"#3f5ae0"}
+{"see":"color","on":"arrange","at":{"tick":2400,"track":"piano"},"is":"#2d3145"}

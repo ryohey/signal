@@ -12,10 +12,6 @@ export function useTexture(src: string): WebGLTexture | null {
   useEffect(() => {
     const gl = renderer.gl
 
-    if (!(gl instanceof WebGL2RenderingContext)) {
-      return
-    }
-
     // The texture loads asynchronously, so keep it in the effect scope for
     // cleanup and delete it on arrival if the effect is already disposed.
     let loadedTexture: WebGLTexture | null = null
@@ -42,10 +38,24 @@ export function useTexture(src: string): WebGLTexture | null {
   return texture
 }
 
-async function createTexture(gl: WebGL2RenderingContext, src: string) {
+// WebGL 1 has mipmaps only for textures whose sides are powers of two
+function resizeToPowerOfTwo(image: HTMLImageElement) {
+  const canvas = document.createElement("canvas")
+  canvas.width = 2 ** Math.floor(Math.log2(image.naturalWidth))
+  canvas.height = 2 ** Math.floor(Math.log2(image.naturalHeight))
+  canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height)
+  return canvas
+}
+
+async function createTexture(
+  gl: WebGLRenderingContext | WebGL2RenderingContext,
+  src: string,
+) {
   const image = new Image()
   image.src = src
   await image.decode()
+  const source =
+    gl instanceof WebGL2RenderingContext ? image : resizeToPowerOfTwo(image)
 
   const texture = gl.createTexture()
   if (!texture) {
@@ -53,7 +63,7 @@ async function createTexture(gl: WebGL2RenderingContext, src: string) {
   }
 
   gl.bindTexture(gl.TEXTURE_2D, texture)
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
   gl.generateMipmap(gl.TEXTURE_2D)
   gl.texParameteri(
     gl.TEXTURE_2D,

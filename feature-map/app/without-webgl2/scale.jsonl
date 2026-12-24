@@ -1,0 +1,12 @@
+{"do":"open","song":"four-tracks","with":["webgl1"]}
+{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":62},"is":"#25262d"}
+{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":61},"is":"#1e1f24"}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Show Scale"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":62},"is":"#272b3f"}
+{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":61},"is":"#25262d"}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Hide Scale"}}
+{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":62},"is":"#25262d"}
+{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":61},"is":"#1e1f24"}

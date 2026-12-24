@@ -35,7 +35,7 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - Playing is observed through a MIDI output, which is an official interface of the browser, so it does not depend on the synthesizer of a version.
 - The ruler tells the driver how far the song is scrolled and zoomed. It is drawn on a canvas, so the page listens to what is written there.
 - Events made by a script do not move the focus or trigger the clipboard. `page/input.ts` adds what a browser would do.
-- `page/desktop.ts` stands in for the main process of the desktop app, and `page/bluetooth.ts` for a Bluetooth keyboard. Logs ask for them, because they change what the app shows.
+- `page/desktop.ts` stands in for the main process of the desktop app, and `page/bluetooth.ts` for a Bluetooth keyboard. `removeWebGL2` in `page/runtime.ts` makes the page believe that there is only WebGL 1. Logs ask for them, because they change what the app shows.
 - Exports run in real time and are checked by their length and level, not sample by sample.
 - A log that checks a color is the only one that draws. The color of a single pixel is read, with a small tolerance, so that a different layout does not matter.
 - Builds, worktrees, and drafts live in `.replay` in the repository root, which git ignores. Replays have no network access except to the Firebase emulators on this machine.
