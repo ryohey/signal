@@ -87,6 +87,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`cloud/sign-in`](cloud/sign-in/feature.md) | Sign in and out | Tab at the top right |
 | [`cloud/save-song`](cloud/save-song/feature.md) | Save, rename and copy a song in the cloud | File menu while signed in |
 | [`cloud/open-song`](cloud/open-song/feature.md) | Open a song from the cloud | File menu while signed in |
+| [`cloud/open-from-address`](cloud/open-from-address/feature.md) | Open a cloud song from its address | Address bar, Edit on the pages of the community |
 | [`cloud/delete-song`](cloud/delete-song/feature.md) | Delete a song from the cloud | Dialog of cloud files |
 | [`cloud/import-and-export`](cloud/import-and-export/feature.md) | Import and export MIDI files while signed in | File menu while signed in |
 | [`cloud/publish-song`](cloud/publish-song/feature.md) | Publish a song | File menu while signed in |
@@ -117,7 +118,7 @@ These features cannot be replayed yet, so they have no ID.
 
 | Feature | Why |
 | --- | --- |
-| Opening a song from an address (`/edit?open=…`) | Needs the cloud functions and the network |
+| Opening a MIDI file of another site from an address (`/edit?open=…`) | Needs the cloud functions and the network |
 | The dialogs of the operating system for opening and saving files | The scripts for the desktop app stand in for them |
 | Updates of the desktop app | The stores install them |
 | What is heard during playback | Replays only read what is sent to MIDI outputs, and exported files |

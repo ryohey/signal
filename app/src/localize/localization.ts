@@ -176,6 +176,8 @@ export default {
     "initialize-error": "Error occured in launch process",
     "soundfont-save-notice": "SoundFont will be saved in the browser.",
     "loading-external-midi": "Loading external MIDI file...",
+    "cloud-song-not-found": "Song not found, or it belongs to another account",
+    "sign-in-to-open-song": "Sign in to open this song",
     initializing: "Initializing...",
     profile: "Profile",
     "publish-notice":
@@ -588,6 +590,9 @@ export default {
     "soundfont-save-notice":
       "Les banques de sons seront enregistrées dans le navigateur.",
     "loading-external-midi": "Chargement du fichier MIDI externe...",
+    "cloud-song-not-found":
+      "Musique introuvable, ou elle appartient à un autre compte",
+    "sign-in-to-open-song": "Connectez-vous pour ouvrir cette musique",
     initializing: "Initialisation...",
     profile: "Profil",
     "publish-notice":
@@ -995,6 +1000,8 @@ export default {
     "initialize-error": "起動時の処理でエラーが発生しました",
     "soundfont-save-notice": "サウンドフォントはブラウザー内に保存されます",
     "loading-external-midi": "外部のMIDIファイルを読み込み中...",
+    "cloud-song-not-found": "曲が見つからないか、別のアカウントの曲です",
+    "sign-in-to-open-song": "この曲を開くにはサインインしてください",
     initializing: "起動中...",
     profile: "プロフィール",
     "publish-notice":
@@ -1397,6 +1404,8 @@ export default {
     "initialize-error": "启动过程中发生错误",
     "soundfont-save-notice": "SoundFont将保存在浏览器中。",
     "loading-external-midi": "正在加载外部MIDI文件...",
+    "cloud-song-not-found": "找不到该歌曲，或该歌曲属于其他账户",
+    "sign-in-to-open-song": "请登录以打开此歌曲",
     initializing: "正在启动...",
     profile: "个人资料",
     "publish-notice": "发布曲目后，其他用户就可以收听。",
@@ -1798,6 +1807,8 @@ export default {
     "initialize-error": "啟動時初始化發生錯誤",
     "soundfont-save-notice": "SoundFont會儲存在瀏覽器中",
     "loading-external-midi": "正在讀取MIDI檔...",
+    "cloud-song-not-found": "找不到該歌曲，或該歌曲屬於其他帳戶",
+    "sign-in-to-open-song": "請登入以開啟此歌曲",
     initializing: "啟動中...",
     profile: "個人資訊",
     "publish-notice": "一旦公開樂曲，其他的使用者也將可以聆聽您的曲目。",
@@ -2204,6 +2215,8 @@ export default {
     "initialize-error": "Chyba pri spúšťacom procese",
     "soundfont-save-notice": "SoundFont bude uložený v prehliadači.",
     "loading-external-midi": "Načítavanie externého MIDI súboru...",
+    "cloud-song-not-found": "Skladba sa nenašla alebo patrí inému účtu",
+    "sign-in-to-open-song": "Prihláste sa, ak chcete otvoriť túto skladbu",
     initializing: "Inicializácia...",
     profile: "Profil",
     "publish-notice":

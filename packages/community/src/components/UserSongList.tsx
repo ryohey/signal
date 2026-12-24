@@ -47,5 +47,5 @@ export const UserSongList: FC<UserSongListProps> = observer(({ userId }) => {
     )
   }
 
-  return <SongList songs={songs} />
+  return <SongList songs={songs} canEdit={userId === authUser?.uid} />
 })
