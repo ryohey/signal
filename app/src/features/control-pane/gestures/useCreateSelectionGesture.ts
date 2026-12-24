@@ -1,13 +1,13 @@
 import { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
-import { observeDrag2 } from "../../../helpers/observeDrag"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
+import { observeDrag } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import type { ControlSelection } from "../entities/ControlSelection"
 import { useControlSelection } from "../hooks/useControlSelection"
 
-export const useCreateSelectionGesture = (): MouseDownHandler<
+export const useCreateSelectionGesture = (): PointerDownHandler<
   [Point, ControlCoordTransform, (selection: ControlSelection) => number[]]
 > => {
   const { setPosition, getIsPlaying } = usePlayer()
@@ -34,7 +34,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
     }
     setSelection(selection)
 
-    observeDrag2(e, {
+    observeDrag(e, {
       onMouseMove: (_e, delta) => {
         const local = Point.add(startPoint, delta)
         const endTick = quantizeRound(controlTransform.getTick(local.x))

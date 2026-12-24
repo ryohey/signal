@@ -15,7 +15,7 @@ import { RulerContextMenu } from "./RulerContextMenu"
 import { TimeSignatureDialog } from "./TimeSignatureDialog"
 
 export interface PianoRulerProps {
-  onMouseDown?: React.MouseEventHandler<HTMLCanvasElement>
+  onPointerDown?: React.PointerEventHandler<HTMLCanvasElement>
   style?: React.CSSProperties
   className?: string
 }
@@ -27,7 +27,7 @@ interface TimeSignatureDialogState {
 }
 
 const RulerContent: FC<PianoRulerProps> = ({
-  onMouseDown,
+  onPointerDown,
   style,
   className,
 }) => {
@@ -104,7 +104,7 @@ const RulerContent: FC<PianoRulerProps> = ({
         loop={loop}
         rulerBeats={rulerBeats}
         timeSignatures={timeSignatures}
-        onMouseDown={onMouseDown}
+        onPointerDown={onPointerDown}
         onClickTimeSignature={onClickTimeSignature}
         onClickRuler={onClickRuler}
         onRightClick={onRightClick}

@@ -35,7 +35,7 @@ export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
     original: p,
   }))
 
-  const handleMouseDownItem = (e: MouseEvent, itemId: number) => {
+  const handlePointerDownItem = (e: PointerEvent, itemId: number) => {
     if (mouseMode !== "selection") {
       return
     }
@@ -63,7 +63,7 @@ export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
         scrollLeft={scrollLeft}
         lineWidth={2}
         zIndex={zIndex}
-        onMouseDownItem={handleMouseDownItem}
+        onPointerDownItem={handlePointerDownItem}
       />
       {/* Wheel hit area */}
       {items.map((item) => (

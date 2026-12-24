@@ -1,15 +1,15 @@
 import type { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
-import { observeDrag2 } from "../../../helpers/observeDrag"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
+import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import { useControlEditor } from "../hooks/useControlEditor"
 import { useControlSelection } from "../hooks/useControlSelection"
 
-export const useDragSelectionGesture = (): MouseDownHandler<
+export const useDragSelectionGesture = (): PointerDownHandler<
   [number, Point, ControlCoordTransform],
-  MouseEvent
+  PointerEvent
 > => {
   const { pushHistory } = useHistory()
   const { selectedEventIds: _selectedEventIds, setSelectedEventIds } =
@@ -18,7 +18,7 @@ export const useDragSelectionGesture = (): MouseDownHandler<
   const controlEditor = useControlEditor()
 
   return (
-    e: MouseEvent,
+    e: PointerEvent,
     hitEventId: number,
     startPoint: Point,
     transform: ControlCoordTransform,
@@ -43,7 +43,7 @@ export const useDragSelectionGesture = (): MouseDownHandler<
     let lastDeltaTick = 0
     let lastDeltaValue = 0
 
-    observeDrag2(e, {
+    observeDrag(e, {
       onMouseMove: (e, delta) => {
         const deltaTick = transform.getTick(delta.x)
         // Shift turns the snapping off, as when moving notes

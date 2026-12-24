@@ -1,5 +1,5 @@
 import { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -17,7 +17,7 @@ const useUpdateTempoEventsInRange = () => {
   ) => tempoEditor.updateItemsInRange(from, to, quantizeFloor, quantizeUnit)
 }
 
-export const usePencilGesture = (): MouseDownHandler<
+export const usePencilGesture = (): PointerDownHandler<
   [Point, TempoCoordTransform]
 > => {
   const { pushHistory } = useHistory()
@@ -35,7 +35,7 @@ export const usePencilGesture = (): MouseDownHandler<
     let lastTick = pos.tick
     let lastValue = pos.bpm
 
-    observeDrag({
+    observeDrag(e, {
       onMouseMove: (e) => {
         const posPx = getClientPos(e)
         const deltaPx = Point.sub(posPx, startClientPos)

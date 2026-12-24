@@ -35,7 +35,7 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
   const scrollYMatrix = matrixFromTranslation(0, -scrollTop)
   const scrollXYMatrix = matrixFromTranslation(-scrollLeft, -scrollTop)
 
-  const onMouseDown = (e: React.MouseEvent) => {
+  const onPointerDown = (e: React.PointerEvent) => {
     switch (e.button) {
       case 0:
         selectionGesture(e)
@@ -43,11 +43,16 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
       case 1:
         dragScrollGesture(e)
         break
-      case 2:
-        onContextMenu(e)
-        break
       default:
         break
+    }
+  }
+
+  // The menu has to open after `pointerdown`. Otherwise it covers the canvas
+  // before `mousedown`, which closes it again.
+  const onMouseDown = (e: React.MouseEvent) => {
+    if (e.button === 2) {
+      onContextMenu(e)
     }
   }
 
@@ -56,6 +61,7 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
       <GLCanvas
         width={width}
         height={height}
+        onPointerDown={onPointerDown}
         onMouseDown={onMouseDown}
         onContextMenu={(e: React.MouseEvent) => e.preventDefault()}
         style={{ backgroundColor: theme.editorBackgroundColor }}

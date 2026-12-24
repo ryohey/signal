@@ -7,6 +7,7 @@ import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useContextMenu } from "../../../../hooks/useContextMenu"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useChangeToolGesture } from "../../gestures/useChangeToolGesture"
 import { useNoteMouseGesture } from "../../gestures/useNoteMouseGesture"
 import { useKeyScroll } from "../../hooks/useKeyScroll"
 import {
@@ -34,7 +35,8 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
   const { setCanvasWidth, scrollLeft } = useTickScroll()
   const { scrollTop, setCanvasHeight } = useKeyScroll()
 
-  const mouseHandler = useNoteMouseGesture()
+  const pointerDownHandler = useNoteMouseGesture()
+  const changeToolGesture = useChangeToolGesture()
 
   const { onContextMenu, menuProps } = useContextMenu()
 
@@ -77,7 +79,8 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
           backgroundColor: theme.editorBackgroundColor,
         }}
         onContextMenu={handleContextMenu}
-        onMouseDown={mouseHandler}
+        onPointerDown={pointerDownHandler}
+        onMouseDown={changeToolGesture}
       >
         <Transform matrix={scrollYMatrix}>
           <Lines zIndex={0} />

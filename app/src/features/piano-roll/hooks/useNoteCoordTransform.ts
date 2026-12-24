@@ -1,7 +1,8 @@
-import type { Point } from "@signal-app/geometry"
+import { Point } from "@signal-app/geometry"
 import { atom } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { use } from "react"
+import { getOffsetPos } from "../../../helpers/mouseEvent"
 import { tickScrollSlice } from "../../../hooks/useTickScroll"
 import { NoteCoordTransform } from "../entities/NoteCoordTransform"
 import { keyScrollSlice } from "./useKeyScroll"
@@ -25,10 +26,11 @@ const noteCoordTransformSlice = atomSlice({
     // convert mouse position to the local coordinate on the canvas
     getLocal: atom(
       null,
-      (get, _set, e: { offsetX: number; offsetY: number }): Point => ({
-        x: e.offsetX + get(tickScrollSlice.state.scrollLeft),
-        y: e.offsetY + get(keyScrollSlice.state.scrollTop),
-      }),
+      (get, _set, e: { offsetX: number; offsetY: number }): Point =>
+        Point.add(getOffsetPos(e), {
+          x: get(tickScrollSlice.state.scrollLeft),
+          y: get(keyScrollSlice.state.scrollTop),
+        }),
     ),
   },
 })

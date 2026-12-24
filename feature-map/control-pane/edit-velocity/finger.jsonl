@@ -1,0 +1,3 @@
+{"do":"open","song":"one-track"}
+{"do":"drag","on":"velocity","from":{"tick":480,"value":20},"to":{"tick":2400,"value":100},"fingers":1}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480,"velocity":40},{"tick":1920,"pitch":64,"duration":480,"velocity":80}]}

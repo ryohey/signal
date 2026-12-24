@@ -10,6 +10,7 @@ Fills a part of the graph of pitch bend or a controller with events that rise or
 - Choose the curve button and drag: `curves`
 - Pick Acceleration Curve or Deceleration Curve from the arrow next to the curve button: `curves`
 - Turn the mouse wheel on the curve button to change the kind of curve: `curve-wheel`
+- On a touch screen, drag with one finger: `finger`
 
 ## Rules
 

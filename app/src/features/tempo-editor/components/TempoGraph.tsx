@@ -7,6 +7,7 @@ import {
   HorizontalScrollBar,
 } from "../../../components/inputs/ScrollBar"
 import { useTickScroll } from "../../../hooks/useTickScroll"
+import { useTouch } from "../../../hooks/useTouch"
 import { Ruler } from "../../ruler"
 import { useTempoTransform } from "../hooks/useTempoTransform"
 import { TempoGraphCanvas } from "./canvas/TempoGraphCanvas"
@@ -47,7 +48,7 @@ export const TempoGraph: FC = () => {
     setAutoScroll,
   } = useTickScroll()
 
-  const ref = useRef(null)
+  const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
 
   const setScrollLeft = (x: number) => {
@@ -64,6 +65,13 @@ export const TempoGraph: FC = () => {
       setScrollLeftInPixels((prev) => prev + e.deltaX)
     }
   }
+
+  useTouch(ref, {
+    onScroll: ({ x }) => {
+      setScrollLeftInPixels((prev) => prev - x)
+      setAutoScroll(false)
+    },
+  })
 
   const scrollLeft = Math.floor(_scrollLeft)
 

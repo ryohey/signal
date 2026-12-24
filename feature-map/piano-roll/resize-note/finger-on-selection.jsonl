@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.selection","fingers":1}
+{"do":"drag","on":"pianoRoll","from":{"tick":960,"pitch":66},"to":{"tick":2400,"pitch":58},"fingers":1}
+{"do":"drag","on":"pianoRoll.note","from":{"tick":1920,"pitch":64,"part":"right"},"to":{"tick":2880},"fingers":1}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":960},{"tick":1920,"pitch":64,"duration":960}]}
+{"do":"drag","on":"pianoRoll.note","from":{"tick":960,"pitch":60,"part":"left"},"to":{"tick":480},"fingers":1}
+{"see":"song.notes","track":"piano","is":[{"tick":480,"pitch":60,"duration":1440},{"tick":1440,"pitch":64,"duration":1440}]}

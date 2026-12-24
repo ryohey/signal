@@ -11,6 +11,7 @@ Changes the tempo from any point in the song. The tempo screen shows it as a gra
 - On the tempo screen, drag a point with the selection tool: `drag-a-point`
 - On the tempo screen, turn the mouse wheel over the graph: `mouse-wheel`
 - Type a number into the BPM field of the transport bar: `type-in-transport-bar`
+- On a touch screen, drag across the graph with one finger and the pencil tool: `finger`
 
 ## Rules
 

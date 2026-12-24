@@ -9,6 +9,7 @@ Adds a new note in the piano roll with the pencil tool, at the time and pitch wh
 - With the pencil tool, click an empty place: `click-empty`
 - With the pencil tool, press on an empty place and drag before letting go: `drag-while-drawing`
 - Coming from the selection tool, switch to the pencil with its button or the 1 key first: `pencil-tool`
+- On a touch screen, do the same with one finger: `finger`
 
 ## Rules
 

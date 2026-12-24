@@ -10,6 +10,7 @@ Moves notes in the piano roll to another time or pitch. Length and velocity stay
 - Draw a box around notes with the selection tool, then drag one of them: `drag-selected-notes`
 - Select a note and press the up or down arrow key (pitch only): `arrow-keys-change-pitch`
 - Type a new Tick for the note in the event list (time only): `event-list`
+- On a touch screen, drag a note with one finger: `finger`
 
 ## Rules
 

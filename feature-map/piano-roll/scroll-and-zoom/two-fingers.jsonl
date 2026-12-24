@@ -1,0 +1,4 @@
+{"do":"open","song":"one-track"}
+{"do":"drag","on":"pianoRoll","from":{"tick":3840,"pitch":64},"to":{"tick":1920,"pitch":60},"fingers":2}
+{"see":"view","is":{"fromTick":1920,"toTick":11910,"highestPitch":74.5,"lowestPitch":51.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}

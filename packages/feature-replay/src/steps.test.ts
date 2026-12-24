@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { findUncheckedSteps } from "./replay"
-import { formatLog, needsCloud, parseLog, parseStep } from "./steps"
+import { formatLog, needsCloud, parseLog, parseStep, usesTouch } from "./steps"
 
 describe("steps", () => {
   it("has no place for pixels and selectors", () => {
@@ -26,6 +26,16 @@ describe("steps", () => {
       parseStep('{"do":"click","on":"trackList","at":{"pitch":60}}'),
     ).toThrow()
     expect(() => parseStep('{"do":"click","on":"pianoKeys"}')).toThrow()
+  })
+
+  it("does not mix fingers with the mouse and the keyboard", () => {
+    const tap = '{"do":"click","on":"ruler","at":{"tick":0},"fingers":1}'
+
+    expect(usesTouch(parseStep(tap))).toBe(true)
+    expect(usesTouch(parseStep(tap.replace(',"fingers":1', "")))).toBe(false)
+    for (const extra of ['"button":"right"', '"hold":["Shift"]']) {
+      expect(() => parseStep(tap.replace(/}$/, `,${extra}}`))).toThrow()
+    }
   })
 
   it("knows which logs need the emulators", () => {

@@ -1,6 +1,6 @@
 import { ArrangePoint, ArrangeSelection } from "@signal-app/arrange-editor"
 import { Point, type Rect } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -9,9 +9,9 @@ import { useArrangeEditor } from "./useArrangeEditor"
 import { useArrangeTransform } from "./useArrangeTransform"
 import { useArrangeView } from "./useArrangeView"
 
-export const useMoveSelectionGesture = (): MouseDownHandler<
+export const useMoveSelectionGesture = (): PointerDownHandler<
   [Point, Rect],
-  MouseEvent
+  PointerEvent
 > => {
   const { pushHistory } = useHistory()
   const { selection: _selection, setSelection } = useArrangeView()
@@ -19,7 +19,7 @@ export const useMoveSelectionGesture = (): MouseDownHandler<
   const { quantizeRound } = useQuantizer()
   const arrangeEditor = useArrangeEditor()
 
-  return (_e, startClientPos, selectionRect) => {
+  return (e, startClientPos, selectionRect) => {
     if (_selection === null) {
       return
     }
@@ -27,7 +27,7 @@ export const useMoveSelectionGesture = (): MouseDownHandler<
     let selection = _selection
     let selectedEventIds = arrangeEditor.getEventIdsInSelection(selection)
 
-    observeDrag({
+    observeDrag(e, {
       onMouseMove: (e) => {
         if (selection === null) {
           return

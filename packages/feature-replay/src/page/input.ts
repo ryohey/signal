@@ -25,6 +25,8 @@ export type PageInput = {
   // asks the app to save, whatever has the focus
   pressSave: () => Promise<void>
   pointer: (gesture: Gesture) => Promise<void>
+  // throws if the path leaves the surface or is covered by something else
+  checkPath: (path: Point[], surface: Rect | null) => void
   wheel: (
     at: Point,
     delta: Point,
@@ -159,6 +161,22 @@ export const installInput = () => {
     return element
   }
 
+  const checkPath = (path: Point[], surface: Rect | null) => {
+    for (const point of path) {
+      const { x, y } = point
+      if (
+        surface !== null &&
+        (x < surface.x ||
+          y < surface.y ||
+          x >= surface.x + surface.width ||
+          y >= surface.y + surface.height)
+      ) {
+        throw new Error("this place is scrolled out of the screen")
+      }
+      hit(point, surface !== null)
+    }
+  }
+
   const fire = (
     target: Element,
     type: string,
@@ -198,19 +216,7 @@ export const installInput = () => {
     const { button, buttons } = BUTTONS[buttonName]
     const [start] = path
     const isOnCanvas = surface !== null
-    for (const point of path) {
-      const { x, y } = point
-      if (
-        surface !== null &&
-        (x < surface.x ||
-          y < surface.y ||
-          x >= surface.x + surface.width ||
-          y >= surface.y + surface.height)
-      ) {
-        throw new Error("this place is scrolled out of the screen")
-      }
-      hit(point, isOnCanvas)
-    }
+    checkPath(path, surface)
 
     const first = hit(start, isOnCanvas)
     // Only the element that was pressed knows about the drag on a canvas.
@@ -376,6 +382,7 @@ export const installInput = () => {
       await settle()
     },
     pointer,
+    checkPath,
     wheel,
     fill,
     focusAt: async (at) => {

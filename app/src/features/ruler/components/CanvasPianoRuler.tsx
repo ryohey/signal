@@ -137,7 +137,7 @@ export interface PianoRulerProps {
   rulerBeats: RulerBeat[]
   timeSignatures: RulerTimeSignature[]
   loop: LoopSetting | null
-  onMouseDown?: React.MouseEventHandler<HTMLCanvasElement> | undefined
+  onPointerDown?: React.PointerEventHandler<HTMLCanvasElement> | undefined
   onClickTimeSignature: (
     e: React.MouseEvent<HTMLCanvasElement>,
     timeSignature: RulerTimeSignature,
@@ -153,7 +153,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   rulerBeats,
   timeSignatures,
   loop,
-  onMouseDown: _onMouseDown,
+  onPointerDown,
   onClickTimeSignature,
   onClickRuler,
   onRightClick,
@@ -189,8 +189,6 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
         onClickRuler(e, tick)
       }
     }
-
-    _onMouseDown?.(e)
   }
 
   const draw = (ctx: CanvasRenderingContext2D) => {
@@ -210,6 +208,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
       draw={draw}
       width={width}
       height={height}
+      onPointerDown={onPointerDown}
       onMouseDown={onMouseDown}
       onContextMenu={(e) => e.preventDefault()}
       style={style}

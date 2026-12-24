@@ -1,6 +1,6 @@
 import { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
-import { observeDrag2 } from "../../../helpers/observeDrag"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
+import { observeDrag } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { Selection } from "../entities/Selection"
@@ -8,7 +8,7 @@ import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
 
-export const useSelectNoteGesture = (): MouseDownHandler => {
+export const useSelectNoteGesture = (): PointerDownHandler => {
   const { setSelection, setSelectedNoteIds } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound } = useQuantizer()
@@ -27,7 +27,7 @@ export const useSelectNoteGesture = (): MouseDownHandler => {
     let selection: Selection | null = Selection.fromPoints(start, start)
     setSelection(selection)
 
-    observeDrag2(e, {
+    observeDrag(e, {
       onMouseMove: (_e, delta) => {
         const offsetPos = Point.add(startPos, delta)
         const end = transform.getNotePoint(offsetPos)

@@ -8,6 +8,7 @@ Selects points in the graph of the control pane and moves them to another time o
 
 - With the selection tool of the toolbar, drag a point: `drag-point`
 - With the selection tool, drag across the graph to select the points in that time range, then drag one of them: `drag-selected-points`
+- On a touch screen, do the same with one finger: `finger`
 
 ## Rules
 

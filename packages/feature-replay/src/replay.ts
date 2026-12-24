@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { type Browser, chromium, type Page } from "playwright"
+import { type Browser, type CDPSession, chromium, type Page } from "playwright"
 import {
   type Driver,
   type Location,
@@ -37,10 +37,12 @@ import {
   isSeeStep,
   needsCloud,
   needsDrawing,
+  type PinchStep,
   type PointerStep,
   type SeeColorStep,
   type SeeStep,
   type Step,
+  usesTouch,
   type WheelStep,
 } from "./steps.ts"
 import { PROJECT_HEADER } from "./targets.ts"
@@ -94,6 +96,15 @@ const soundFontPath = (name: string) =>
   )
 // a small one, for songs that only have drums
 const OTHER_SOUND_FONT = "A320U_drums.sf2"
+
+// how two fingers are held, in pixels
+const FINGER_DISTANCE = 80
+const PIXELS_PER_TOUCH_MOVE = 10
+const MILLISECONDS_PER_TOUCH_MOVE = 16
+// real milliseconds in which the browser turns a tap into a click
+const TAP_TIME = 50
+// milliseconds a finger rests on an item of a list to pick it up
+const PICK_UP_TIME = 300
 
 const MODIFIERS = ["Mod", "Shift", "Alt"]
 
@@ -273,6 +284,7 @@ export class Replayer {
   private trackNames: string[] = []
   // the song may have changed since it was last read
   private isStale = false
+  private devTools: CDPSession | null = null
   private keepUnsaved = false
   private usesCloud = false
   private extras: readonly Extra[] = []
@@ -537,6 +549,97 @@ export class Replayer {
     } satisfies Gesture)
   }
 
+  // Real touches, because the browser decides what they turn into: a click
+  // after a tap, or scrolling, which takes the finger away from the page.
+  // `paths` has one path per finger.
+  private async touch(
+    paths: readonly (readonly [Point, Point])[],
+    restFor = 0,
+  ) {
+    const devTools =
+      this.devTools ?? (await this.page.context().newCDPSession(this.page))
+    this.devTools = devTools
+    const distance = Math.max(
+      ...paths.map(([from, to]) => Math.hypot(to.x - from.x, to.y - from.y)),
+    )
+    const moves =
+      distance === 0
+        ? 0
+        : Math.max(4, Math.ceil(distance / PIXELS_PER_TOUCH_MOVE))
+    const send = async (
+      type: "touchStart" | "touchMove" | "touchEnd",
+      touchPoints: { x: number; y: number; id: number }[],
+    ) => {
+      await devTools.send("Input.dispatchTouchEvent", { type, touchPoints })
+      await this.advance(MILLISECONDS_PER_TOUCH_MOVE)
+    }
+    const pointsAt = (ratio: number) =>
+      paths.map(([from, to], id) => ({
+        id,
+        x: Math.round(from.x + (to.x - from.x) * ratio),
+        y: Math.round(from.y + (to.y - from.y) * ratio),
+      }))
+
+    // one finger after the other, as nobody puts them down at the same time
+    for (let count = 1; count <= paths.length; count++) {
+      await send("touchStart", pointsAt(0).slice(0, count))
+    }
+    await this.advance(restFor)
+    for (let i = 1; i <= moves; i++) {
+      await send("touchMove", pointsAt(i / moves))
+    }
+    await send("touchEnd", [])
+    await this.page.waitForTimeout(TAP_TIME)
+    await this.advance(0)
+  }
+
+  private async touchPath(
+    { path, surface }: Location,
+    fingers: 1 | 2,
+    restFor = 0,
+  ) {
+    await this.checkPath(path, surface)
+    const from = path[0]
+    const to = path[path.length - 1]
+    if (fingers === 1) {
+      return this.touch([[from, to]], restFor)
+    }
+    const beside = ({ x, y }: Point, side: number) => ({
+      x: x + (side * FINGER_DISTANCE) / 2,
+      y,
+    })
+    return this.touch(
+      [-1, 1].map((side) => [beside(from, side), beside(to, side)] as const),
+    )
+  }
+
+  private async pinch(step: PinchStep) {
+    const { path, surface } = await this.locate(step)
+    await this.checkPath(path, surface)
+    const [center] = path
+    // the smaller distance is the usual one
+    const before = FINGER_DISTANCE / Math.min(1, step.scale)
+    const finger = (side: number, distance: number) => {
+      const offset = (side * distance) / 2
+      return step.direction === "horizontal"
+        ? { x: center.x + offset, y: center.y }
+        : { x: center.x, y: center.y + offset }
+    }
+    return this.touch(
+      [-1, 1].map(
+        (side) =>
+          [finger(side, before), finger(side, before * step.scale)] as const,
+      ),
+    )
+  }
+
+  private checkPath(path: Point[], surface: Rect | null) {
+    return this.page.evaluate(([p, s]) => window.__input.checkPath(p, s), [
+      path,
+      surface,
+    ] as const)
+  }
+
   private async input(step: InputStep) {
     const target = (
       "at" in step ? { on: step.on, at: step.at } : { on: step.on }
@@ -693,7 +796,16 @@ export class Replayer {
           ] as const,
         )
       }
+      case "pinch":
+        return this.pinch(step)
       case "click":
+        if (step.fingers !== undefined) {
+          const location = await this.locateStep(step)
+          for (let i = 0; i < (step.times ?? 1); i++) {
+            await this.touchPath(location, step.fingers)
+          }
+          return
+        }
         return this.point({
           ...(await this.locateStep(step)),
           button: step.button ?? "left",
@@ -701,6 +813,14 @@ export class Replayer {
           modifiers: toModifiers(step.hold),
         })
       case "drag":
+        if (step.fingers !== undefined) {
+          return this.touchPath(
+            await this.locateStep(step),
+            step.fingers,
+            // moving right away scrolls the list
+            isElementTarget(step) ? PICK_UP_TIME : 0,
+          )
+        }
         return this.point({
           ...(await this.locateStep(step)),
           button: step.button ?? "left",
@@ -970,6 +1090,7 @@ export type PageNeeds = {
   extras: readonly Extra[]
   usesCloud: boolean
   draws: boolean
+  hasTouch?: boolean
 }
 
 export type ReplayPage = {
@@ -984,10 +1105,11 @@ export const openReplayPage = async (
   options: ReplayOptions,
   needs: PageNeeds,
 ): Promise<ReplayPage> => {
-  const { extras, usesCloud, draws } = needs
+  const { extras, usesCloud, draws, hasTouch = false } = needs
   const context = await browser.newContext({
     viewport: { width: 1280, height: 800 },
     locale: "en-US",
+    hasTouch,
     serviceWorkers: "block",
     // everybody would see the songs that other replays publish
     ...(usesCloud
@@ -1031,6 +1153,7 @@ export const replay = async (
   const { replayer, page, close } = await openReplayPage(browser, options, {
     extras: extrasOf(steps),
     usesCloud: needsCloud(steps),
+    hasTouch: steps.some(usesTouch),
     draws:
       options.screenshotPath !== undefined ||
       needsDrawing(steps) ||

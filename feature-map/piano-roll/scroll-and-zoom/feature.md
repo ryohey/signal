@@ -14,6 +14,8 @@ Changes which part of the song is on the screen: scrolls through time and pitch,
 - Press Ctrl or ⌘ with an arrow key: `arrow-keys`
 - Drag with the middle mouse button: `middle-drag`
 - Drag a scroll bar [unrecorded: no step for dragging a scroll bar]
+- On a touch screen, drag with two fingers: `two-fingers`
+- On a touch screen, move two fingers apart or together: `pinch`
 
 ## Rules
 
@@ -25,6 +27,8 @@ Changes which part of the song is on the screen: scrolls through time and pitch,
 - [observed] The scroll bar arrows move a small step. `scrollbar-buttons`
 - [observed] The plus and minus buttons zoom one direction only, keeping the start of the view in place. Reset returns to the normal size. `zoom-buttons`
 - [observed] Ctrl or ⌘ with the left or right arrow moves the view earlier or later, and with up or down towards higher or lower keys. `arrow-keys`
+- [observed] Two fingers pull the view along with them and draw nothing. `two-fingers`
+- [observed] Moving two fingers apart sideways zooms in time, and moving them apart up and down zooms in pitch. The place between the fingers stays roughly where it is. `pinch`
 
 ## Pitfalls
 

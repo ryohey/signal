@@ -1,7 +1,7 @@
 import type { InterpolationPoint } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
 import { useState } from "react"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -45,7 +45,7 @@ export const useCurveGesture = (curveType: CurveType) => {
     null,
   )
 
-  const gesture: MouseDownHandler<[Point, ControlCoordTransform]> = (
+  const gesture: PointerDownHandler<[Point, ControlCoordTransform]> = (
     e,
     startPoint,
     transform,
@@ -58,7 +58,7 @@ export const useCurveGesture = (curveType: CurveType) => {
     const startClientPos = getClientPos(e)
     setCurveDragState({ start: startPoint, end: startPoint })
 
-    observeDrag({
+    observeDrag(e, {
       onMouseMove(e) {
         const posPx = getClientPos(e)
         const deltaPx = Point.sub(posPx, startClientPos)

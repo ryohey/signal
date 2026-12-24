@@ -7,8 +7,9 @@ import type { FC } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import { KeySignature } from "../../../entities/scale/KeySignature"
+import { getOffsetPos } from "../../../helpers/mouseEvent"
 import { noteNameWithOctString } from "../../../helpers/noteNumberString"
-import { observeDrag2 } from "../../../helpers/observeDrag"
+import { observeDrag } from "../../../helpers/observeDrag"
 import { useContextMenu } from "../../../hooks/useContextMenu"
 import type { Theme } from "../../../theme/Theme"
 import { useKeyScroll } from "../hooks/useKeyScroll"
@@ -313,7 +314,7 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
     onMouseUpKey,
   } = usePianoKeys()
 
-  const onMouseDown = (e: React.MouseEvent) => {
+  const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) {
       return
     }
@@ -337,15 +338,12 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
       return noteNumber
     }
 
-    const startPosition = {
-      x: e.nativeEvent.offsetX,
-      y: e.nativeEvent.offsetY,
-    }
+    const startPosition = getOffsetPos(e.nativeEvent)
 
     let prevNoteNumber = posToNoteNumber(startPosition.x, startPosition.y)
     onMouseDownKey(prevNoteNumber)
 
-    observeDrag2(e.nativeEvent, {
+    observeDrag(e.nativeEvent, {
       onMouseMove(_e, delta) {
         const pos = Point.add(startPosition, delta)
         const noteNumber = posToNoteNumber(pos.x, pos.y)
@@ -363,7 +361,7 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
   return (
     <>
       <Wrapper
-        onMouseDown={onMouseDown}
+        onPointerDown={onPointerDown}
         onContextMenu={onContextMenu}
         style={{ width, height: keyHeight * numberOfKeys }}
       >

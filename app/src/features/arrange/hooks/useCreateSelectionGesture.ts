@@ -1,7 +1,7 @@
 import { type ArrangePoint, ArrangeSelection } from "@signal-app/arrange-editor"
 import { Point } from "@signal-app/geometry"
-import type { MouseEvent } from "react"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerEvent } from "react"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
@@ -10,9 +10,9 @@ import { useArrangeEditor } from "./useArrangeEditor"
 import { useArrangeTransform } from "./useArrangeTransform"
 import { useArrangeView } from "./useArrangeView"
 
-export const useCreateSelectionGesture = (): MouseDownHandler<
+export const useCreateSelectionGesture = (): PointerDownHandler<
   [Point, Point],
-  MouseEvent
+  PointerEvent
 > => {
   const { setPosition, getIsPlaying } = usePlayer()
   const { setSelectedTrackIndex, resetSelection, setSelection } =
@@ -29,7 +29,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
       arrangeEditor.getTrackCount(),
     )
 
-  return (_e, startClientPos, startPosPx) => {
+  return (e, startClientPos, startPosPx) => {
     const startPos = trackTransform.getArrangePoint(startPosPx)
     resetSelection()
 
@@ -41,7 +41,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
 
     let selection: ArrangeSelection | null = null
 
-    observeDrag({
+    observeDrag(e.nativeEvent, {
       onMouseMove: (e) => {
         const deltaPx = Point.sub(getClientPos(e), startClientPos)
         const selectionToPx = Point.add(startPosPx, deltaPx)

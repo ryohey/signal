@@ -1,7 +1,7 @@
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { useCreateSelectionGesture } from "./useCreateSelectionGesture"
 
-export const useSelectionGesture = (): MouseDownHandler => {
+export const useSelectionGesture = (): PointerDownHandler => {
   const createSelectionAction = useCreateSelectionGesture()
 
   return (e) => {

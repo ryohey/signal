@@ -3,7 +3,7 @@ import useComponentSize from "@rehooks/component-size"
 import type { Point } from "@signal-app/geometry"
 import ArrowDropUp from "mdi-react/ArrowDropUpIcon"
 import React, { type FC, useRef } from "react"
-import { observeDrag, observeDrag2 } from "../../helpers/observeDrag"
+import { observeDrag } from "../../helpers/observeDrag"
 
 export const BAR_WIDTH = 17
 const BUTTON_SIZE = 15
@@ -129,8 +129,8 @@ export const ScrollBar = ({
   const onScroll2 = (scroll: number) =>
     onScroll?.(Math.min(maxOffset, Math.max(0, scroll)))
 
-  const handleMouseDown =
-    (delta: number) => (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerDown =
+    (delta: number) => (e: React.PointerEvent<HTMLDivElement>) => {
       e.stopPropagation()
 
       if (disabled) {
@@ -181,7 +181,7 @@ export const ScrollBar = ({
 
       startLongPressTimer(delta)
 
-      observeDrag({
+      observeDrag(e.nativeEvent, {
         onMouseMove: (e) => {
           if (currentTarget !== e.target) {
             stopLongPressTimer()
@@ -193,7 +193,7 @@ export const ScrollBar = ({
       })
     }
 
-  const onMouseDownThumb = (e: React.MouseEvent<HTMLDivElement>) => {
+  const onPointerDownThumb = (e: React.PointerEvent<HTMLDivElement>) => {
     e.stopPropagation()
 
     if (disabled) {
@@ -205,7 +205,7 @@ export const ScrollBar = ({
     if (elm.classList.contains("thumb")) {
       const startValue = scrollOffset
 
-      observeDrag2(e.nativeEvent, {
+      observeDrag(e.nativeEvent, {
         onMouseMove: (_e, delta) => {
           const p = isVertical ? "y" : "x"
           const scale = maxOffset / (maxLength - thumbLength) // 移動量とスクロール量の補正値 -> Correction value of movement amount and scroll amount
@@ -223,31 +223,31 @@ export const ScrollBar = ({
       <div
         className="button-backward"
         style={{ [lengthProp]: buttonLength }}
-        onMouseDown={handleMouseDown(-SCROLL_BASE_AMOUNT)}
+        onPointerDown={handlePointerDown(-SCROLL_BASE_AMOUNT)}
       >
         {triangle}
       </div>
       <div
         className="page-backward"
         style={{ [lengthProp]: pageForwardLength }}
-        onMouseDown={handleMouseDown(-4 * SCROLL_BASE_AMOUNT)}
+        onPointerDown={handlePointerDown(-4 * SCROLL_BASE_AMOUNT)}
       />
       {!disabled && (
         <Thumb
           className="thumb"
           style={{ [lengthProp]: thumbLength }}
-          onMouseDown={onMouseDownThumb}
+          onPointerDown={onPointerDownThumb}
         />
       )}
       <div
         className="page-forward"
         style={{ [lengthProp]: pageBackwardLength }}
-        onMouseDown={handleMouseDown(4 * SCROLL_BASE_AMOUNT)}
+        onPointerDown={handlePointerDown(4 * SCROLL_BASE_AMOUNT)}
       />
       <div
         className="button-forward"
         style={{ [lengthProp]: buttonLength }}
-        onMouseDown={handleMouseDown(SCROLL_BASE_AMOUNT)}
+        onPointerDown={handlePointerDown(SCROLL_BASE_AMOUNT)}
       >
         {triangle}
       </div>

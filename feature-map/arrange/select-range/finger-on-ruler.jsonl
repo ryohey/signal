@@ -1,0 +1,5 @@
+{"do":"open","song":"four-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"ruler","from":{"tick":2040},"to":{"tick":5000},"fingers":1}
+{"do":"key","keys":"Delete"}
+{"see":"song.notes","track":"bass","is":[{"tick":0,"pitch":36,"duration":960}]}

@@ -1,11 +1,12 @@
 import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
 import { isEventInRange, Range } from "@signal-app/core"
-import type { Point } from "@signal-app/geometry"
-import type { MouseEventHandler } from "react"
+import { Point } from "@signal-app/geometry"
+import type { PointerEventHandler } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
+import { getOffsetPos } from "../../../../helpers/mouseEvent"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useContextMenu } from "../../../../hooks/useContextMenu"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
@@ -44,7 +45,7 @@ export const LineGraphCanvas = ({
   const { transform: tickTransform, scrollLeft } = useTickScroll()
   const effectiveCurveType =
     controlPencilMode === "line" ? "linear" : controlCurveType
-  const handlePencilMouseDown = usePencilGesture()
+  const handlePencilPointerDown = usePencilGesture()
   const { gesture: curveGesture, curveDragState } =
     useCurveGesture(effectiveCurveType)
   const createSelectionGesture = useCreateSelectionGesture()
@@ -74,20 +75,18 @@ export const LineGraphCanvas = ({
 
   const scrollXMatrix = matrixFromTranslation(-Math.floor(scrollLeft), 0)
 
-  const getLocal = (e: MouseEvent): Point => ({
-    x: e.offsetX + scrollLeft,
-    y: e.offsetY,
-  })
+  const getLocal = (e: PointerEvent): Point =>
+    Point.add(getOffsetPos(e), { x: scrollLeft, y: 0 })
 
-  const pencilMouseDown: MouseEventHandler = (ev) => {
+  const pencilPointerDown: PointerEventHandler = (ev) => {
     if (ev.button !== 0) {
       return
     }
     const local = getLocal(ev.nativeEvent)
-    handlePencilMouseDown(ev.nativeEvent, local, controlTransform)
+    handlePencilPointerDown(ev.nativeEvent, local, controlTransform)
   }
 
-  const curveMouseDown: MouseEventHandler = (ev) => {
+  const curvePointerDown: PointerEventHandler = (ev) => {
     if (ev.button !== 0) {
       return
     }
@@ -95,7 +94,7 @@ export const LineGraphCanvas = ({
     curveGesture(ev.nativeEvent, local, controlTransform)
   }
 
-  const selectionMouseDown: MouseEventHandler = (ev) => {
+  const selectionPointerDown: PointerEventHandler = (ev) => {
     const local = getLocal(ev.nativeEvent)
 
     createSelectionGesture(ev.nativeEvent, local, controlTransform, (s) =>
@@ -105,12 +104,12 @@ export const LineGraphCanvas = ({
     )
   }
 
-  const onMouseDown =
+  const onPointerDown =
     mouseMode !== "pencil"
-      ? selectionMouseDown
+      ? selectionPointerDown
       : isLineMode
-        ? curveMouseDown
-        : pencilMouseDown
+        ? curvePointerDown
+        : pencilPointerDown
 
   return (
     <>
@@ -118,7 +117,7 @@ export const LineGraphCanvas = ({
         <GLCanvas
           width={width}
           height={height}
-          onMouseDown={onMouseDown}
+          onPointerDown={onPointerDown}
           onContextMenu={onContextMenu}
           style={{ backgroundColor: theme.editorBackgroundColor }}
           cursor={cursor}

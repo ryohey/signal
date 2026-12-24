@@ -12,7 +12,7 @@ import { type IVelocityData, VelocityShader } from "./VelocityShader"
 
 export interface VelocityItemsProps {
   velocityTransform: VelocityTransform
-  onMouseDown: (e: MouseEvent, noteId: number) => void
+  onPointerDown: (e: PointerEvent, noteId: number) => void
   zIndex?: number
 }
 
@@ -20,7 +20,7 @@ const itemWidth = 5
 
 export const VelocityItems: FC<VelocityItemsProps> = ({
   velocityTransform,
-  onMouseDown,
+  onPointerDown,
   ...props
 }) => {
   const velocityItems = useVelocityItems()
@@ -55,7 +55,7 @@ export const VelocityItems: FC<VelocityItemsProps> = ({
           rect={rect}
           height={velocityTransform.maxHeight}
           zIndex={props.zIndex || 0}
-          onMouseDown={onMouseDown}
+          onPointerDown={onPointerDown}
         />
       ))}
     </>
@@ -89,16 +89,16 @@ const VelocityHitArea = ({
   rect,
   height,
   zIndex,
-  onMouseDown,
+  onPointerDown,
 }: {
   rect: Rect & { id: number }
   height: number
   zIndex: number
-  onMouseDown: (e: MouseEvent, noteId: number) => void
+  onPointerDown: (e: PointerEvent, noteId: number) => void
 }) => {
-  const handleMouseDown = (e: MouseEvent) => {
+  const handlePointerDown = (e: PointerEvent) => {
     e.stopPropagation()
-    onMouseDown(e, rect.id)
+    onPointerDown(e, rect.id)
   }
   const bounds = {
     x: rect.x,
@@ -107,6 +107,10 @@ const VelocityHitArea = ({
     height: height,
   }
   return (
-    <HitArea bounds={bounds} zIndex={zIndex} onMouseDown={handleMouseDown} />
+    <HitArea
+      bounds={bounds}
+      zIndex={zIndex}
+      onPointerDown={handlePointerDown}
+    />
   )
 }

@@ -1,8 +1,8 @@
 import { isNotNullOrUndefined, Range } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
 import { type NoteEvent, NotePoint } from "@signal-app/pianoroll-editor"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
-import { observeDrag2 } from "../../../helpers/observeDrag"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
+import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
@@ -16,15 +16,15 @@ const MIN_LENGTH = 10
 
 export interface MoveDraggableCallback {
   onChange?: (
-    e: MouseEvent,
+    e: PointerEvent,
     changes: {
       oldPosition: NotePoint
       newPosition: NotePoint
       updatedNotes: NoteEvent[]
     },
   ) => void
-  onMouseUp?: (e: MouseEvent) => void
-  onClick?: (e: MouseEvent) => void
+  onMouseUp?: (e: PointerEvent) => void
+  onClick?: (e: PointerEvent) => void
 }
 
 const constraintToDraggableArea = (
@@ -43,7 +43,7 @@ const constraintToDraggableArea = (
   }
 }
 
-export const useMoveDraggableGesture = (): MouseDownHandler<
+export const useMoveDraggableGesture = (): PointerDownHandler<
   [PianoRollDraggable, PianoRollDraggable[]?, MoveDraggableCallback?]
 > => {
   const { transform, getLocal } = useNoteCoordTransform()
@@ -70,7 +70,7 @@ export const useMoveDraggableGesture = (): MouseDownHandler<
       getDraggablePosition(subDraggable),
     )
 
-    observeDrag2(e, {
+    observeDrag(e, {
       onMouseMove: (e2, d) => {
         const quantize = !e2.shiftKey && isQuantizeEnabled
         const minLength = quantize ? quantizeUnit : MIN_LENGTH

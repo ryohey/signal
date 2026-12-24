@@ -9,6 +9,7 @@ import {
 } from "../../../components/inputs/ScaleScrollBar"
 import { isTouchPadEvent } from "../../../helpers/touchpad"
 import { useTickScroll } from "../../../hooks/useTickScroll"
+import { useTouch } from "../../../hooks/useTouch"
 import ControlPane from "../../control-pane/components/ControlPane"
 import { useIsRhythmTrack } from "../hooks/useIsRhythmTrack"
 import { useKeyScroll } from "../hooks/useKeyScroll"
@@ -60,7 +61,7 @@ const PianoRollWrapper: FC = () => {
   const ref = useRef(null)
   const size = useComponentSize(ref)
 
-  const alphaRef = useRef(null)
+  const alphaRef = useRef<HTMLDivElement>(null)
   const { height: alphaHeight = 0 } = useComponentSize(alphaRef)
   const keyWidth = isRhythmTrack
     ? Layout.keyWidth + Layout.drumKeysWidth
@@ -100,6 +101,20 @@ const PianoRollWrapper: FC = () => {
       scrollBy(-e.deltaX, -deltaY)
     }
   }
+
+  useTouch(alphaRef, {
+    onScroll: ({ x, y }) => {
+      scrollBy(x, y)
+      setAutoScroll(false)
+    },
+    onPinch: (axis, ratio, center) => {
+      if (axis === "x") {
+        scaleAroundPointX(ratio - 1, center.x)
+      } else {
+        scaleAroundPointY(ratio - 1, center.y)
+      }
+    },
+  })
 
   const onChangeSplitPane = () => {
     setScrollTopInPixels(scrollTop)

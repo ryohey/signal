@@ -38,7 +38,7 @@ export const ArrangeViewSelection = ({ zIndex }: { zIndex: number }) => {
       ? null
       : getSelectionRect(selection, tickTransform, trackTransform)
 
-  const onMouseDown = (e: MouseEvent) => {
+  const onPointerDown = (e: PointerEvent) => {
     if (selectionRect === null || e.button !== 0) {
       return
     }
@@ -57,7 +57,7 @@ export const ArrangeViewSelection = ({ zIndex }: { zIndex: number }) => {
       <HitArea
         bounds={selectionRect}
         zIndex={zIndex}
-        onMouseDown={onMouseDown}
+        onPointerDown={onPointerDown}
       />
     </>
   )

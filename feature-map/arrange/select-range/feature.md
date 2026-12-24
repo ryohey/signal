@@ -9,6 +9,7 @@ Marks a block of the arrange view, covering a stretch of time on one or more tra
 - Drag across the track rows from one corner of the block to the other: `drag-across-tracks`
 - Press Mod+A: `select-all`
 - Drag on the ruler: `drag-ruler`
+- On a touch screen, drag across the track rows or on the ruler with one finger: `finger`, `finger-on-ruler`
 
 ## Rules
 

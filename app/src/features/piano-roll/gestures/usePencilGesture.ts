@@ -1,8 +1,8 @@
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { useCreateNoteGesture } from "./useCreateNoteGesture"
 import { useSelectNoteGesture } from "./useSelectNoteGesture"
 
-export const usePencilGesture = (): MouseDownHandler => {
+export const usePencilGesture = (): PointerDownHandler => {
   const createNoteGesture = useCreateNoteGesture()
   const selectNoteGesture = useSelectNoteGesture()
 

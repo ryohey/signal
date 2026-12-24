@@ -1,16 +1,16 @@
 import { ArrangeSelection } from "@signal-app/arrange-editor"
 import type { Range } from "@signal-app/core"
-import type { MouseEvent } from "react"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerEvent } from "react"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useArrangeEditor } from "./useArrangeEditor"
 import { useArrangeView } from "./useArrangeView"
 
-export const useRulerSelectionGesture = (): MouseDownHandler<
+export const useRulerSelectionGesture = (): PointerDownHandler<
   [],
-  MouseEvent
+  PointerEvent
 > => {
   const { setSelection } = useArrangeView()
   const { quantizeFloor, quantizeCeil } = useQuantizer()
@@ -33,7 +33,7 @@ export const useRulerSelectionGesture = (): MouseDownHandler<
     )
   }
 
-  return (e: MouseEvent) => {
+  return (e: PointerEvent) => {
     if (e.button !== 0 || e.ctrlKey || e.altKey) {
       return
     }
@@ -42,7 +42,7 @@ export const useRulerSelectionGesture = (): MouseDownHandler<
     const startClientX = e.nativeEvent.clientX
     const startTick = transform.getTick(startPosX)
 
-    observeDrag({
+    observeDrag(e.nativeEvent, {
       onMouseMove: (e) => {
         const deltaPx = e.clientX - startClientX
         const selectionToPx = startPosX + deltaPx

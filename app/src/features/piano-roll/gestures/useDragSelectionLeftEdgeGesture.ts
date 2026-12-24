@@ -1,7 +1,7 @@
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { useMoveDraggableGesture } from "./useMoveDraggableGesture"
 
-export const useDragSelectionLeftEdgeGesture = (): MouseDownHandler<
+export const useDragSelectionLeftEdgeGesture = (): PointerDownHandler<
   [readonly number[]]
 > => {
   const moveDraggableAction = useMoveDraggableGesture()

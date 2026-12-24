@@ -1,9 +1,9 @@
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { useCloneSelection } from "../hooks/selection"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { useMoveDraggableGesture } from "./useMoveDraggableGesture"
 
-export const useMoveSelectionGesture = (): MouseDownHandler => {
+export const useMoveSelectionGesture = (): PointerDownHandler => {
   const moveDraggableAction = useMoveDraggableGesture()
   const cloneSelection = useCloneSelection()
   const { getSelectedNoteIds } = usePianoRoll()

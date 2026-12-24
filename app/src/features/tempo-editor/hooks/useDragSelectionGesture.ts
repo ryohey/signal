@@ -1,5 +1,5 @@
 import { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -7,7 +7,7 @@ import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useTempoEditor, useTempoEditorService } from "./useTempoEditor"
 import { useTempoTransform } from "./useTempoTransform"
 
-export const useDragSelectionGesture = (): MouseDownHandler<[number]> => {
+export const useDragSelectionGesture = (): PointerDownHandler<[number]> => {
   const { pushHistory } = useHistory()
   const { setSelectedEventIds, selectedEventIds: _selectedEventIds } =
     useTempoEditor()
@@ -15,7 +15,7 @@ export const useDragSelectionGesture = (): MouseDownHandler<[number]> => {
   const { transform, getLocal } = useTempoTransform()
   const { quantizeRound } = useQuantizer()
 
-  return (e: MouseEvent, hitEventId: number) => {
+  return (e: PointerEvent, hitEventId: number) => {
     pushHistory()
     const startPoint = getLocal(e)
     let selectedEventIds = _selectedEventIds
@@ -37,7 +37,7 @@ export const useDragSelectionGesture = (): MouseDownHandler<[number]> => {
     let lastDeltaTick = 0
     let lastDeltaValue = 0
 
-    observeDrag({
+    observeDrag(e, {
       onMouseMove: (e) => {
         const posPx = getClientPos(e)
         const deltaPx = Point.sub(posPx, startClientPos)

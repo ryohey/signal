@@ -1,12 +1,12 @@
 import { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useTrackScroll } from "./useTrackScroll"
 
-export const useDragScrollGesture = (): MouseDownHandler<
+export const useDragScrollGesture = (): PointerDownHandler<
   [],
-  React.MouseEvent
+  React.PointerEvent
 > => {
   const { scrollTop, setScrollTop } = useTrackScroll()
   const { scrollLeft, setScrollLeftInPixels, setAutoScroll } = useTickScroll()
@@ -17,12 +17,12 @@ export const useDragScrollGesture = (): MouseDownHandler<
   }
 
   return (e) => {
-    function createPoint(e: MouseEvent) {
+    function createPoint(e: PointerEvent) {
       return { x: e.clientX, y: e.clientY }
     }
     const startPos = createPoint(e.nativeEvent)
 
-    observeDrag({
+    observeDrag(e.nativeEvent, {
       onMouseMove(e) {
         const pos = createPoint(e)
         const delta = Point.sub(pos, startPos)

@@ -3,7 +3,7 @@ import type { TrackEventOf } from "@signal-app/core"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { type FC, useState } from "react"
 import type { TickTransform } from "../../../entities/transform/TickTransform"
-import { observeDrag2 } from "../../../helpers/observeDrag"
+import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
@@ -83,7 +83,7 @@ export const InstrumentMark: FC<{
     removeProgramChange(event.id)
   }
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handlePointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) {
       return
     }
@@ -96,7 +96,7 @@ export const InstrumentMark: FC<{
     let currentTick = startTick
     let isChanged = false
 
-    observeDrag2(e.nativeEvent, {
+    observeDrag(e.nativeEvent, {
       onMouseMove: (_e, delta) => {
         const deltaTick = transform.getTick(delta.x)
         const newTick = Math.max(0, quantizeRound(startTick + deltaTick))
@@ -126,7 +126,7 @@ export const InstrumentMark: FC<{
         style={{
           left: transform.getX(event.tick),
         }}
-        onMouseDown={handleMouseDown}
+        onPointerDown={handlePointerDown}
         onDoubleClick={handleDoubleClick}
         onContextMenu={handleContextMenu}
       >

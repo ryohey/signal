@@ -13,6 +13,7 @@ import {
   isSeeStep,
   needsCloud,
   type Step,
+  usesTouch,
 } from "./steps.ts"
 
 // Does the same random operations in two versions of the app, side by side,
@@ -177,6 +178,7 @@ const NOT_FOR_RANDOM: ((step: DoStep) => boolean)[] = [
   (s) => ["open", "visit", "account", "closeWindow", "reload"].includes(s.do),
   (s) => s.do === "wait" && s.seconds > 10,
   (s) => s.do === "desktopMenu" && s.name.startsWith("Export"),
+  usesTouch,
 ]
 
 // Known differences that would otherwise hide everything after them.
@@ -549,7 +551,9 @@ export const operationsOf = (steps: readonly Step[]): DoStep[] =>
   steps.filter((step): step is DoStep => !isSeeStep(step))
 
 export const startsFrom = (steps: readonly DoStep[]) =>
-  !steps.some((step) => KNOWN_DIFFERENCES.some((matches) => matches(step)))
+  !steps.some((step) =>
+    [usesTouch, ...KNOWN_DIFFERENCES].some((matches) => matches(step)),
+  )
 
 export const poolOf = (logs: readonly (readonly Step[])[]): DoStep[] =>
   logs.flatMap((log) => operationsOf(log).filter(isAllowed))

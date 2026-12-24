@@ -1,7 +1,8 @@
 import {
   closestCenter,
   DndContext,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
 } from "@dnd-kit/core"
@@ -56,9 +57,16 @@ export const DraggableList = <T extends object, ID extends string | number>({
   const items = _items.map((item) => ({ id: getItemId(item), item }))
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
+    useSensor(MouseSensor, {
       activationConstraint: {
         distance: 5, // Enable item click
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        // Moving a finger right away scrolls the list
+        delay: 250,
+        tolerance: 5,
       },
     }),
   )

@@ -1,4 +1,5 @@
-import { type Point, Rect } from "@signal-app/geometry"
+import { Point, Rect } from "@signal-app/geometry"
+import { getOffsetPos } from "../../../../helpers/mouseEvent"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../../entities/ControlCoordTransform"
@@ -35,12 +36,10 @@ export const ControlLineGraphItems = ({
     id: p.id,
   }))
 
-  const getLocal = (e: MouseEvent): Point => ({
-    x: e.offsetX + scrollLeft,
-    y: e.offsetY,
-  })
+  const getLocal = (e: PointerEvent): Point =>
+    Point.add(getOffsetPos(e), { x: scrollLeft, y: 0 })
 
-  const handleMouseDownItem = (e: MouseEvent, hitEventId: number) => {
+  const handlePointerDownItem = (e: PointerEvent, hitEventId: number) => {
     if (mouseMode !== "selection") {
       return
     }
@@ -58,7 +57,7 @@ export const ControlLineGraphItems = ({
       controlPoints={controlPoints}
       lineWidth={lineWidth}
       zIndex={zIndex}
-      onMouseDownItem={handleMouseDownItem}
+      onPointerDownItem={handlePointerDownItem}
     />
   )
 }

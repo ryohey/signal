@@ -8,6 +8,7 @@ Adds events to the graph of pitch bend or a controller by clicking or dragging w
 
 - Click in the graph: `click`
 - Drag in the graph: `drag`
+- On a touch screen, drag in the graph with one finger: `finger`
 
 ## Rules
 

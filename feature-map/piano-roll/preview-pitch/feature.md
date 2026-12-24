@@ -8,6 +8,7 @@ The piano keys on the left of the piano roll sound a pitch, so that you can hear
 
 - Press a piano key with the mouse: `press`
 - Drag along the piano keys: `drag`
+- On a touch screen, press the keys or drag along them with one finger: `finger`
 
 ## Rules
 

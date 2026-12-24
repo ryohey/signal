@@ -9,7 +9,6 @@ import { SettingDialog } from "../../features/setting/components/SettingDialog"
 import { TempoEditor } from "../../features/tempo-editor/components/TempoEditor"
 import { TransportPanel } from "../../features/transport-panel/components/TransportPanel"
 import { useKeyboardFocusFallback } from "../../hooks/useAutoFocus"
-import { useDisableBounceScroll } from "../../hooks/useDisableBounceScroll"
 import { useDisableBrowserContextMenu } from "../../hooks/useDisableBrowserContextMenu"
 import { useDisableZoom } from "../../hooks/useDisableZoom"
 import { useGlobalKeyboardShortcut } from "../../hooks/useGlobalKeyboardShortcut"
@@ -58,7 +57,6 @@ export const RootView: FC = () => {
   const keyboardShortcutProps = useGlobalKeyboardShortcut()
   useKeyboardFocusFallback()
   useDisableZoom()
-  useDisableBounceScroll()
   useDisableBrowserContextMenu()
 
   return (

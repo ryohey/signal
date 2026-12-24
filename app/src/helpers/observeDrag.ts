@@ -1,70 +1,68 @@
 import { Point } from "@signal-app/geometry"
 import { getClientPos } from "./mouseEvent"
 
+// A finger never stays completely still, so a tap may move this far.
+const TAP_SLOP = 5
+
 export interface DragHandler {
-  onMouseMove?: (e: MouseEvent) => void
-  onMouseUp?: (e: MouseEvent) => void
-  onClick?: (e: MouseEvent) => void
+  onMouseMove?: (e: PointerEvent, delta: Point) => void
+  onMouseUp?: (e: PointerEvent) => void
+  onClick?: (e: PointerEvent) => void
 }
 
-export const observeDrag = ({
-  onMouseMove,
-  onMouseUp,
-  onClick,
-}: DragHandler) => {
-  let isMoved = false
-
-  const onGlobalMouseMove = (e: MouseEvent) => {
-    isMoved = true
-    onMouseMove?.(e)
-  }
-
-  const onGlobalMouseUp = (e: MouseEvent) => {
-    onMouseUp?.(e)
-
-    if (!isMoved) {
-      onClick?.(e)
-    }
-
-    document.removeEventListener("mousemove", onGlobalMouseMove)
-    document.removeEventListener("mouseup", onGlobalMouseUp)
-  }
-
-  document.addEventListener("mousemove", onGlobalMouseMove)
-  document.addEventListener("mouseup", onGlobalMouseUp)
-}
-
-export interface DragHandler2 {
-  onMouseMove?: (e: MouseEvent, delta: Point) => void
-  onMouseUp?: (e: MouseEvent) => void
-  onClick?: (e: MouseEvent) => void
-}
-
-export const observeDrag2 = (
-  e: MouseEvent,
-  { onMouseMove, onMouseUp, onClick }: DragHandler2,
+/**
+ * Follows the mouse, finger, or pen that caused the `pointerdown` event until
+ * it is released.
+ */
+export const observeDrag = (
+  downEvent: PointerEvent,
+  { onMouseMove, onMouseUp, onClick }: DragHandler,
 ) => {
+  const { pointerId, pointerType } = downEvent
+  const startClientPos = getClientPos(downEvent)
+  const slop = pointerType === "touch" ? TAP_SLOP : 0
   let isMoved = false
-  const startClientPos = getClientPos(e)
+  let lastEvent = downEvent
 
-  const onGlobalMouseMove = (e: MouseEvent) => {
+  const onGlobalPointerMove = (e: PointerEvent) => {
+    if (e.pointerId !== pointerId) {
+      return
+    }
+    const delta = Point.sub(getClientPos(e), startClientPos)
+    if (!isMoved && Math.hypot(delta.x, delta.y) < slop) {
+      return
+    }
     isMoved = true
-    const clientPos = getClientPos(e)
-    const delta = Point.sub(clientPos, startClientPos)
+    lastEvent = e
     onMouseMove?.(e, delta)
   }
 
-  const onGlobalMouseUp = (e: MouseEvent) => {
+  const finish = (e: PointerEvent) => {
     onMouseUp?.(e)
 
     if (!isMoved) {
       onClick?.(e)
     }
 
-    document.removeEventListener("mousemove", onGlobalMouseMove)
-    document.removeEventListener("mouseup", onGlobalMouseUp)
+    document.removeEventListener("pointermove", onGlobalPointerMove)
+    document.removeEventListener("pointerup", onGlobalPointerUp)
+    document.removeEventListener("pointercancel", onGlobalPointerCancel)
   }
 
-  document.addEventListener("mousemove", onGlobalMouseMove)
-  document.addEventListener("mouseup", onGlobalMouseUp)
+  const onGlobalPointerUp = (e: PointerEvent) => {
+    if (e.pointerId === pointerId) {
+      finish(e)
+    }
+  }
+
+  // The browser took the pointer away. This event has no position.
+  const onGlobalPointerCancel = (e: PointerEvent) => {
+    if (e.pointerId === pointerId) {
+      finish(lastEvent)
+    }
+  }
+
+  document.addEventListener("pointermove", onGlobalPointerMove)
+  document.addEventListener("pointerup", onGlobalPointerUp)
+  document.addEventListener("pointercancel", onGlobalPointerCancel)
 }
