@@ -6,17 +6,17 @@ import { atomSlice, useAtomSlice } from "jotai-slice"
 import { orderBy } from "lodash-es"
 import type { ChangeEvent } from "react"
 import { useOpenSong, useSetSong } from "../../../actions"
-import { hasFSAccess, saveFileAs, useOpenFile } from "../../../actions/file"
-import { saveSong } from "../../../actions/saveSong"
+import { exportFile, hasFSAccess, useOpenFile } from "../../../actions/file"
 import { useAutoSave } from "../../../hooks/useAutoSave"
 import { useRootView } from "../../../hooks/useRootView"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useLocalization } from "../../../localize/useLocalization"
+import { downloadSongAsMidi } from "../../../midi/downloadSongAsMidi"
 import {
   cloudSongDataRepository,
   cloudSongRepository,
 } from "../../../services/repositories"
-import { autoSaveService, songStore } from "../../../services/services"
+import { songStore } from "../../../services/services"
 import { useCreateSong, useUpdateSong } from "./cloudSong"
 
 export const useCloudFile = () => {
@@ -27,7 +27,8 @@ export const useCloudFile = () => {
   })
   const isSaved = useSongCallback((song) => song.isSaved)
   const isCloudSaved = useSongCallback((song) => song.cloudSongId !== null)
-  const saveSongFileAs = useSongCallback((song) => saveFileAs(song))
+  const exportSongFile = useSongCallback((song) => exportFile(song))
+  const downloadSong = useSongCallback((song) => downloadSongAsMidi(song))
   const toast = useToast()
   const prompt = usePrompt()
   const dialog = useDialog()
@@ -113,6 +114,7 @@ export const useCloudFile = () => {
   }
 
   return {
+    saveIfNeeded,
     createNewSong: () =>
       withErrorToast(async () => {
         if (!(await saveIfNeeded())) {
@@ -161,13 +163,13 @@ export const useCloudFile = () => {
         await openSong(e.currentTarget)
         await saveOrCreateSong()
       }),
+    // Only makes a copy: the changes are still not in the cloud
     exportSong: () =>
       withErrorToast(async () => {
         if (hasFSAccess) {
-          await saveSongFileAs()
-          onUserExplicitAction()
+          await exportSongFile()
         } else {
-          saveSong({ songStore, autoSaveService })
+          downloadSong()
         }
       }),
     async publishSong() {

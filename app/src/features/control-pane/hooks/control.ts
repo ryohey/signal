@@ -45,6 +45,16 @@ export const useUpdateControlEventsValue = () => {
   }
 }
 
+export const useSelectAllControlEvents = () => {
+  const controlEditor = useControlEditor()
+  const { setSelection, setSelectedEventIds } = useControlSelection()
+
+  return () => {
+    setSelection(null)
+    setSelectedEventIds(controlEditor.listItems().map((item) => item.id))
+  }
+}
+
 export const useDeleteControlSelection = () => {
   const { pushHistory } = useHistory()
   const { selectedEventIds, setSelection } = useControlSelection()

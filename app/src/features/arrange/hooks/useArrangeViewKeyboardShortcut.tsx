@@ -5,6 +5,7 @@ import {
   useArrangeDeleteSelection,
   useArrangeDuplicateSelection,
   useArrangePasteSelection,
+  useArrangeSelectAll,
 } from "./arrangeView"
 import { useArrangeTransform } from "./useArrangeTransform"
 import { useArrangeView } from "./useArrangeView"
@@ -18,12 +19,18 @@ export const useArrangeViewKeyboardShortcut = () => {
   const arrangeCopySelection = useArrangeCopySelection()
   const arrangePasteSelection = useArrangePasteSelection()
   const arrangeDuplicateSelection = useArrangeDuplicateSelection()
+  const arrangeSelectAll = useArrangeSelectAll()
   const arrangeCutSelection = useArrangeCutSelection()
 
   const actions = [
     { code: "Escape", run: () => resetSelection() },
     { code: "Delete", run: () => arrangeDeleteSelection() },
     { code: "Backspace", run: () => arrangeDeleteSelection() },
+    {
+      code: "KeyA",
+      metaKey: true,
+      run: arrangeSelectAll,
+    },
     {
       code: "ArrowUp",
       metaKey: true,

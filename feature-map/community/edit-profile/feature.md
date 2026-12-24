@@ -17,7 +17,7 @@ Changes the display name and the bio that others see. Both are on the Edit Profi
 - [observed] The saved name and bio are still there after reloading. `saved-after-reload`
 - [observed] Leaving the page without Save keeps the old name and bio. `leave-without-saving`
 - [observed] Without signing in, the page asks to sign in. After signing in to an account that was used before, the fields appear. `signed-out`
-- [observed] Needs a decision: when a new account signs in on this page itself, the page says that it failed to load the profile and keeps loading. The fields appear after reloading. `first-sign-in-on-profile`
+- [observed] When a new account signs in on this page itself, the fields appear with the name of the account and can be saved. `first-sign-in-on-profile`
 - [observed] Needs a decision: after the name is changed, songs published before keep showing the old name in the list of recent tracks. `published-songs-keep-old-name`
 - [observed] Needs a decision: an empty name can be saved, and then no name shows in the menu. `empty-name`
 

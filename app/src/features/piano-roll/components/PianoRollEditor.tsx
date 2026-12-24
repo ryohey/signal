@@ -1,12 +1,13 @@
 import styled from "@emotion/styled"
 import type { SplitPaneProps } from "@ryohey/react-split-pane"
-import type { FC, ReactNode } from "react"
+import { type FC, type ReactNode, useEffect } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
+import { useControlSelection } from "../../control-pane/hooks/useControlSelection"
 import EventList from "../../event-list/components/EventList"
 import { useEventList } from "../../event-list/hooks/useEventList"
 import { TrackList } from "../../track-list/components/TrackList"
 import { useTrackList } from "../../track-list/hooks/useTrackList"
-import { PianoRollScope } from "../hooks/usePianoRoll"
+import { PianoRollScope, usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollGlobalKeyboardShortcuts } from "../hooks/usePianoRollGlobalKeyboardShortcuts"
 import { usePianoRollKeyboardShortcut } from "../hooks/usePianoRollKeyboardShortcut"
 import { PianoRollTransposeDialog } from "./dialogs/PianoRollTransposeDialog"
@@ -73,11 +74,26 @@ const PianoRollPanes: FC = () => {
   )
 }
 
+// A selection that is out of sight must not be there when coming back
+const useResetSelectionOnLeave = () => {
+  const { resetSelection } = usePianoRoll()
+  const { resetAllSelections } = useControlSelection()
+
+  useEffect(
+    () => () => {
+      resetSelection()
+      resetAllSelections()
+    },
+    [resetSelection, resetAllSelections],
+  )
+}
+
 export const PianoRollEditor: FC = () => {
   const keyboardShortcutProps = usePianoRollKeyboardShortcut()
   const ref = useAutoFocus<HTMLDivElement>()
 
   usePianoRollGlobalKeyboardShortcuts()
+  useResetSelectionOnLeave()
 
   return (
     <PianoRollScope>

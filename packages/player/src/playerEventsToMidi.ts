@@ -21,7 +21,13 @@ function addEvent(midi: MIDIBuilder, track: number, e: PlayerEvent) {
           break
 
         case "controller":
-          midi.controllerChange(ticks, track, ch, e.controllerType as MIDIController, e.value)
+          midi.controllerChange(
+            ticks,
+            track,
+            ch,
+            e.controllerType as MIDIController,
+            e.value,
+          )
           break
 
         case "programChange":

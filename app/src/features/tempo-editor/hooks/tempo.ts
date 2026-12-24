@@ -8,6 +8,16 @@ import {
 } from "../../../services/Clipboard"
 import { useTempoEditor, useTempoEditorService } from "./useTempoEditor"
 
+export const useSelectAllTempoEvents = () => {
+  const tempoEditor = useTempoEditorService()
+  const { setSelection, setSelectedEventIds } = useTempoEditor()
+
+  return () => {
+    setSelection(null)
+    setSelectedEventIds(tempoEditor.listItems().map((item) => item.id))
+  }
+}
+
 export const useDeleteTempoSelection = () => {
   const tempoEditor = useTempoEditorService()
   const { pushHistory } = useHistory()

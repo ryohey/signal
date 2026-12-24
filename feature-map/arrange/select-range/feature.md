@@ -7,6 +7,7 @@ Marks a block of the arrange view, covering a stretch of time on one or more tra
 ## Ways in
 
 - Drag across the track rows from one corner of the block to the other: `drag-across-tracks`
+- Press Mod+A: `select-all`
 - Drag on the ruler: `drag-ruler`
 
 ## Rules
@@ -16,6 +17,7 @@ Marks a block of the arrange view, covering a stretch of time on one or more tra
 - [observed] The grid setting in the toolbar changes how finely the range snaps. `grid-setting`
 - [observed] A note belongs to the range if it starts inside. A note that starts earlier and reaches into the range is not selected. `starts-inside`
 - [observed] Escape, or a click elsewhere in the track rows, clears the selection. `clear-selection`
+- [observed] Mod+A selects the whole song in every track. `select-all`
 - [observed] Dragging on the ruler selects that range in every track. `drag-ruler`
 
 ## Pitfalls

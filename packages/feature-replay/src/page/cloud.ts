@@ -93,6 +93,11 @@ export const installCloud = () => {
       // the emulator only knows of localhost
       return Response.json({ authorizedDomains: [window.location.hostname] })
     }
+    if (/:5001\/.*\/deleteAccount$/.test(url)) {
+      // the emulator runs functions for a single project, and every replay has
+      // one of its own, so the function would not find the account
+      return Response.json({ result: null })
+    }
     const isCounted = !isStream(url)
     noteActivity()
     waiting += isCounted ? 1 : 0

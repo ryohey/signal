@@ -5,6 +5,7 @@ import {
   duplicateSelection,
   moveEvents,
   pasteEventsAt,
+  quantizeSelection,
   removeSelection,
   transposeSelection,
 } from "./mutations"
@@ -54,6 +55,7 @@ export const createArrangeEditor = (song: Song) => {
     duplicateSelection: bindMutation(duplicateSelection),
     removeSelection: bindMutation(removeSelection),
     transposeSelection: bindMutation(transposeSelection),
+    quantizeSelection: bindMutation(quantizeSelection),
     batchUpdateSelectionVelocity: bindMutation(batchUpdateSelectionVelocity),
     pasteEventsAt: bindMutation(pasteEventsAt),
   }

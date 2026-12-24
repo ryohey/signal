@@ -9,5 +9,5 @@
 {"see":"files","is":[{"how":"download","name":"song.mp3"}]}
 {"do":"answer","with":"cancel"}
 {"do":"closeWindow"}
-{"see":"messages","is":["Your edits have not been saved. Be sure to download it before exiting. Do you really want to close it?"]}
+{"see":"messages","is":["Your edits have not been saved. Do you really want to close the window?"]}
 {"see":"window","is":"open"}

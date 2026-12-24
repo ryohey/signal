@@ -14,9 +14,10 @@ import { getEventsInSelection } from "../queries/items"
 import type { ArrangeEditorMutator } from "./type"
 
 // Every mutator below works on whatever events the selection covers, not
-// just notes. transposeSelection/batchUpdateSelectionVelocity are the
-// exception only because their transform is note-specific; they skip other
-// event types rather than excluding them from the selection.
+// just notes. transposeSelection/quantizeSelection/
+// batchUpdateSelectionVelocity are the exception only because their transform
+// is note-specific; they skip other event types rather than excluding them
+// from the selection.
 
 // returns moved event ids, keyed by their (possibly new) track index
 export const moveEvents =
@@ -114,6 +115,25 @@ export const transposeSelection =
         .forEach((note: NoteEvent) =>
           editor.updateEvent(trackIndex, note.id, {
             noteNumber: transposeNote(deltaPitch)(note).noteNumber,
+          }),
+        )
+    }
+  }
+
+export const quantizeSelection =
+  (
+    selection: ArrangeSelection,
+    quantizeRound: (tick: number) => number,
+  ): ArrangeEditorMutator<void> =>
+  (editor) => {
+    const eventsByTrackIndex = getEventsInSelection(selection)(editor)
+    for (const trackIndexStr in eventsByTrackIndex) {
+      const trackIndex = parseInt(trackIndexStr, 10)
+      eventsByTrackIndex[trackIndex]
+        .filter(isNoteEvent)
+        .forEach((note: NoteEvent) =>
+          editor.updateEvent(trackIndex, note.id, {
+            tick: quantizeRound(note.tick),
           }),
         )
     }

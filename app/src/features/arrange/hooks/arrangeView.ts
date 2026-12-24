@@ -2,6 +2,8 @@ import { ArrangeEventsClipboardDataSchema } from "@signal-app/arrange-editor"
 import type { BatchUpdateOperation } from "@signal-app/core"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
+import { useQuantizer } from "../../../hooks/useQuantizer"
+import { useSongCallback } from "../../../hooks/useSongCallback"
 import {
   readClipboardData,
   readJSONFromClipboard,
@@ -76,6 +78,38 @@ export const useArrangeTransposeSelection = () => {
     }
     pushHistory()
     arrangeEditor.transposeSelection(selection, deltaPitch)
+  }
+}
+
+export const useArrangeQuantizeSelection = () => {
+  const { pushHistory } = useHistory()
+  const { selection } = useArrangeView()
+  const { forceQuantizeRound } = useQuantizer()
+  const arrangeEditor = useArrangeEditor()
+
+  return () => {
+    if (selection === null) {
+      return
+    }
+    pushHistory()
+    arrangeEditor.quantizeSelection(selection, forceQuantizeRound)
+  }
+}
+
+export const useArrangeSelectAll = () => {
+  const { setSelection } = useArrangeView()
+  const { quantizeCeil } = useQuantizer()
+  const getEndOfSong = useSongCallback((song) => song.endOfSong)
+  const arrangeEditor = useArrangeEditor()
+
+  return () => {
+    setSelection({
+      fromTick: 0,
+      // a range does not include its end
+      toTick: quantizeCeil(getEndOfSong() + 1),
+      fromTrackIndex: 0,
+      toTrackIndex: arrangeEditor.getTrackCount(),
+    })
   }
 }
 
