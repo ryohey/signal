@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track","with":["webgl1"]}
+{"see":"color","on":"pianoRoll","at":{"tick":1955,"pitch":64},"is":"#fafafe"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"Show Note Labels"}}
+{"do":"key","keys":"Escape"}
+{"see":"color","on":"pianoRoll","at":{"tick":1955,"pitch":64},"is":"#374cb7"}

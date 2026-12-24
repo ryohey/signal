@@ -1,10 +1,10 @@
 {"do":"open","song":"four-tracks","with":["webgl1"]}
 {"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#374cb7"}
-{"see":"color","on":"pianoRoll","at":{"tick":1680,"pitch":62},"is":"#1e1f24"}
+{"see":"color","on":"pianoRoll","at":{"tick":1680,"pitch":62},"is":"#25262d"}
 {"do":"tool","name":"selection"}
 {"do":"drag","on":"pianoRoll","from":{"tick":1440,"pitch":66},"to":{"tick":2640,"pitch":58}}
 {"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#d5dcfa"}
-{"see":"color","on":"pianoRoll","at":{"tick":1680,"pitch":62},"is":"#24283a"}
+{"see":"color","on":"pianoRoll","at":{"tick":1680,"pitch":62},"is":"#2a2e42"}
 {"do":"key","keys":"Escape"}
 {"do":"click","on":"velocity.note","at":{"tick":1920,"value":10}}
 {"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#272a3b"}

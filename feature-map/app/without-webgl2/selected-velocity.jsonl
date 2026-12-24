@@ -4,4 +4,4 @@
 {"do":"tool","name":"selection"}
 {"do":"drag","on":"pianoRoll","from":{"tick":1440,"pitch":66},"to":{"tick":2640,"pitch":58}}
 {"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#d5dcfa"}
-{"see":"color","on":"velocity","at":{"tick":1925,"value":50},"is":"#3c57dd"}
+{"see":"color","on":"velocity","at":{"tick":1925,"value":50},"is":"#e3e7fa"}

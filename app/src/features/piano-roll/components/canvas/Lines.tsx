@@ -1,5 +1,4 @@
 import { type Theme, useTheme } from "@emotion/react"
-import { GLFallback } from "@ryohey/webgl-react"
 import Color from "color"
 import type { FC } from "react"
 import { Layout } from "../../../../Constants"
@@ -9,7 +8,6 @@ import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useKeyScroll } from "../../hooks/useKeyScroll"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
 import { HorizontalGrid } from "./HorizontalGrid"
-import { LegacyLines } from "./legacy/LegacyLines"
 
 function keySignatureToConditions(keySignature: KeySignature) {
   const intervals = KeySignature.getIntervals(keySignature)
@@ -54,11 +52,7 @@ export interface LinesProps {
   zIndex: number
 }
 
-export const Lines: FC<LinesProps> = (props) => {
-  return <GLFallback component={_Lines} fallback={LegacyLines} {...props} />
-}
-
-const _Lines: FC<{ zIndex: number }> = ({ zIndex }) => {
+export const Lines: FC<LinesProps> = ({ zIndex }) => {
   "use memo"
   const theme = useTheme()
   const { keySignature } = usePianoRoll()

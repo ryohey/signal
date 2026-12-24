@@ -1,5 +1,5 @@
 {"do":"open","song":"four-tracks","with":["webgl1"]}
-{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":62},"is":"#1e1f24"}
+{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":62},"is":"#25262d"}
 {"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":61},"is":"#1e1f24"}
 {"do":"click","on":"text","at":{"name":"Settings"}}
 {"do":"input","value":"Light","on":"field","at":{"name":"Theme"}}

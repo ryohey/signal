@@ -1,8 +1,10 @@
 import type { FC } from "react"
 import { colorToVec4 } from "../../../../../gl/color"
+import { useSettings } from "../../../../setting/hooks/useSettings"
 import { useIsRhythmTrack } from "../../../hooks/useIsRhythmTrack"
 import { useNoteColor } from "../../../hooks/useNoteColor"
 import type { PianoNoteItem } from "../../../hooks/useNotes"
+import { NoteLabels } from "../NoteLabels"
 import { NoteCircles } from "./NoteCircles"
 import { NoteRectangles } from "./NoteRectangles"
 
@@ -13,6 +15,7 @@ export const LegacyNotes: FC<{ zIndex: number; notes: PianoNoteItem[] }> = ({
   const isRhythmTrack = useIsRhythmTrack()
   const { borderColor, selectedColor, baseColor, backgroundColor } =
     useNoteColor()
+  const { showNoteLabels } = useSettings()
 
   const colorize = (item: PianoNoteItem) => ({
     ...item,
@@ -32,10 +35,13 @@ export const LegacyNotes: FC<{ zIndex: number; notes: PianoNoteItem[] }> = ({
   }
 
   return (
-    <NoteRectangles
-      strokeColor={borderColor}
-      rects={notes.map(colorize)}
-      zIndex={zIndex + 0.1}
-    />
+    <>
+      <NoteRectangles
+        strokeColor={borderColor}
+        rects={notes.map(colorize)}
+        zIndex={zIndex + 0.1}
+      />
+      {showNoteLabels && <NoteLabels rects={notes} zIndex={zIndex + 0.2} />}
+    </>
   )
 }

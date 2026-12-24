@@ -2,7 +2,7 @@
 
 ## What it does
 
-The piano roll, the control pane, the arrange view, and the tempo screen are drawn with WebGL 2. Where a browser or a graphics card only has WebGL 1, the app draws them in a simpler way. Everything can still be edited.
+The piano roll, the control pane, the arrange view, and the tempo screen are drawn with WebGL 2. Where a browser or a graphics card only has WebGL 1, the app draws them with WebGL 1. Everything looks the same and can be edited.
 
 ## Ways in
 
@@ -12,17 +12,17 @@ The piano roll, the control pane, the arrange view, and the tempo screen are dra
 ## Rules
 
 - [observed] Notes are drawn in the usual colors: blue, pale while selected, and faint with a low velocity. The box around the selected notes is tinted. `notes`
+- [observed] Notes have their names on them, unless Show Note Labels is turned off in the settings. `note-labels`
+- [observed] The rows of the white and the black keys have different colors, in the dark and in the light theme. `rows`
+- [observed] A scale chosen with Show Scale is marked in the background until Hide Scale is chosen. `scale`
 - [observed] Drum notes are drawn, and are pale while selected. `drum-notes`
 - [observed] Notes of other tracks are gray, and can be hidden. `ghost-notes`
 - [observed] The bars in the velocity tab are as high as the velocity and follow it. `velocity-bars`
+- [observed] The velocity bar of a selected note is pale. `selected-velocity`
 - [observed] The points and lines of controllers and of the tempo are drawn, also for new points. `controller-graph`, `tempo-graph`
 - [observed] The arrange view shows the notes and tints what is selected. `arrange`
 - [observed] Notes can be drawn, moved, and deleted. `edit`
-- [observed] Needs a decision: notes have no names on them, although Show Note Labels is checked in the settings. `no-note-labels`
-- [observed] Needs a decision: a scale chosen with Show Scale is not marked in the background. `scale`
-- [observed] Needs a decision: in the dark theme, the rows of the white and the black keys have the same color. In the light theme they differ. `rows`
-- [observed] Needs a decision: the velocity bar of a selected note stays blue instead of turning pale. `selected-velocity`
 
 ## Pitfalls
 
-- The empty background and the lines between beats have slightly other colors than with WebGL 2, so colors from logs of other features do not always apply here.
+- The edges of the letters in note names are drawn slightly differently than with WebGL 2.
