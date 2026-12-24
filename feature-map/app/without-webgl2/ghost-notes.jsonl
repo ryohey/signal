@@ -1,0 +1,4 @@
+{"do":"open","song":"four-tracks","with":["webgl1"]}
+{"see":"color","on":"pianoRoll","at":{"tick":960,"pitch":55},"is":"#444444"}
+{"do":"click","on":"trackList.ghost","at":{"track":"strings"}}
+{"see":"color","on":"pianoRoll","at":{"tick":960,"pitch":55},"is":"#282a31"}

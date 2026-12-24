@@ -243,8 +243,9 @@ export type ClickStep = (PointTarget | ElementTarget) & {
 }
 
 // These cost time or change what the app shows, so logs have to ask for them:
-// the sounds the app comes with, a Bluetooth keyboard, the desktop app
-export const EXTRAS = ["soundFont", "bluetooth", "desktop"] as const
+// the sounds the app comes with, a Bluetooth keyboard, the desktop app, a
+// browser that only has WebGL 1
+export const EXTRAS = ["soundFont", "bluetooth", "desktop", "webgl1"] as const
 export type Extra = (typeof EXTRAS)[number]
 
 export const DESKTOP_MENU = [

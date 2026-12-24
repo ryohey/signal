@@ -45,6 +45,21 @@ const skipDrawing = () => {
   }
 }
 
+// A browser or a graphics driver that only has WebGL 1 answers with null when
+// it is asked for WebGL 2.
+const removeWebGL2 = () => {
+  for (const { prototype } of [HTMLCanvasElement, OffscreenCanvas]) {
+    const getContext = prototype.getContext as (
+      ...args: unknown[]
+    ) => RenderingContext | null
+    Object.defineProperty(prototype, "getContext", {
+      value(this: unknown, type: string, ...rest: unknown[]) {
+        return type === "webgl2" ? null : getContext.call(this, type, ...rest)
+      },
+    })
+  }
+}
+
 // Animations run in real time, and some dialogs stay until theirs has ended.
 const skipAnimations = () => {
   window.addEventListener("DOMContentLoaded", () => {
@@ -67,6 +82,7 @@ export const pageScripts = ({
   installEnvironment,
   ...(extras.includes("bluetooth") ? [installBluetooth] : []),
   ...(extras.includes("desktop") ? [installDesktop] : []),
+  ...(extras.includes("webgl1") ? [removeWebGL2] : []),
   installInput,
   installScreen,
   installMarkers,

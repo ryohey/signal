@@ -110,6 +110,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`desktop/window`](desktop/window/feature.md) | Close and quit the desktop app | Window of the desktop app |
 | [`app/switch-screen`](app/switch-screen/feature.md) | Switch between the screens | Every screen |
 | [`app/open-help`](app/open-help/feature.md) | Look up the keyboard shortcuts | Every screen |
+| [`app/without-webgl2`](app/without-webgl2/feature.md) | Work without WebGL 2 | Every screen |
 
 ### Not covered
 

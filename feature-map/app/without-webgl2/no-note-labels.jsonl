@@ -1,0 +1,4 @@
+{"do":"open","song":"one-track","with":["webgl1"]}
+{"see":"color","on":"pianoRoll","at":{"tick":1955,"pitch":64},"is":"#374cb7"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"see":"value","on":"text","at":{"name":"Show Note Labels"},"is":true}

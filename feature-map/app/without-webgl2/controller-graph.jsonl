@@ -1,0 +1,7 @@
+{"do":"open","song":"controllers","with":["webgl1"]}
+{"do":"click","on":"text","at":{"name":"Expression"}}
+{"see":"color","on":"control.point","at":{"tick":1440},"is":"#3c57dd"}
+{"see":"color","on":"control","at":{"tick":2500,"value":110},"is":"#3c57dd"}
+{"see":"color","on":"control","at":{"tick":2500,"value":50},"is":"#1e1f24"}
+{"do":"click","on":"control","at":{"tick":2400,"value":50}}
+{"see":"color","on":"control","at":{"tick":2500,"value":50},"is":"#3c57dd"}
