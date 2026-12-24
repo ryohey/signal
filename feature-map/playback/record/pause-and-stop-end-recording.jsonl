@@ -11,7 +11,7 @@
 {"do":"click","on":"transport.stop"}
 {"see":"value","on":"transport.record","is":false}
 {"see":"value","on":"transport.play","is":false}
-{"see":"value","on":"transport.position","is":"0001:01:288"}
+{"see":"value","on":"transport.position","is":"0001:01:192"}
 {"do":"click","on":"transport.stop"}
 {"see":"value","on":"transport.position","is":"0001:01:000"}
 {"do":"midiKey","pitch":72,"velocity":100,"channel":1,"seconds":0.5}

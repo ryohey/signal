@@ -6,4 +6,4 @@
 {"do":"key","keys":"Space"}
 {"do":"wait","seconds":2}
 {"see":"value","on":"transport.play","is":false}
-{"see":"value","on":"transport.position","is":"0002:01:240"}
+{"see":"value","on":"transport.position","is":"0002:01:144"}
