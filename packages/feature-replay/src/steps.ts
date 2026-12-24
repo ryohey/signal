@@ -622,6 +622,12 @@ export const parseStep = (json: string): Step => {
     if (!result.success) {
       throw new Error(z.prettifyError(result.error))
     }
+    if (
+      "fingers" in value &&
+      ["button", "hold", "holdWhileMoving"].some((key) => key in value)
+    ) {
+      throw new Error("a finger has no buttons and no keys")
+    }
     return result.data as Step
   } catch (e) {
     throw new Error(`not in the vocabulary: ${json}\n${(e as Error).message}`)

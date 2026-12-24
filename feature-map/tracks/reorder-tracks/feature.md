@@ -7,6 +7,7 @@ Moves a track to another place in the track list. The order is part of the song.
 ## Ways in
 
 - Drag a track onto another one in the track list: `drag`
+- On a touch screen, rest a finger on a track, then drag it onto another one: `finger`
 
 ## Rules
 

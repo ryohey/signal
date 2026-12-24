@@ -9,6 +9,7 @@ The Velocity tab of the control pane shows a bar for each note. Dragging changes
 - Click or drag the bar of a note: `drag-bar`
 - Drag across the graph, starting beside the bars: `draw-across`
 - Set a number for selected notes in a dialog: see the feature piano-roll/set-note-velocity [unrecorded: belongs to that feature]
+- On a touch screen, drag across the graph with one finger: `finger`
 
 ## Rules
 

@@ -14,6 +14,7 @@ Selects notes in the piano roll, so that one operation (such as transposing or d
 - Edit menu, Select All: `menu-all`
 - Press the right or left arrow key: `arrow-next`, `arrow-prev`
 - Edit menu, Select Next or Select Previous: `menu-next`, `menu-prev`
+- On a touch screen, drag a box with one finger and the selection tool: `finger`
 
 ## Rules
 
@@ -26,6 +27,7 @@ Selects notes in the piano roll, so that one operation (such as transposing or d
 - [observed] The right and left arrow keys select the next or previous note alone. At the last or first note the selection stays there. `arrow-next`, `arrow-prev`
 - [observed] Escape clears the selection. `escape`
 - [observed] Needs a decision: with the selection tool, clicking a note without dragging does not select it, and clears the current selection. `selection-click`
+- [observed] After a box was dragged with a finger, the Edit menu works on the selected notes. `finger`
 
 ## Pitfalls
 

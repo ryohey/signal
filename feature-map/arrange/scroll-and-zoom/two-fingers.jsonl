@@ -1,0 +1,5 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":5000,"track":"piano"},"to":{"tick":2000,"track":"piano"},"fingers":2}
+{"do":"pinch","on":"arrange","at":{"tick":5000,"track":"piano"},"direction":"horizontal","scale":2}
+{"see":"view","is":{"fromTick":3750,"toTick":10944},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

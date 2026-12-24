@@ -1,0 +1,3 @@
+{"do":"open","song":"four-tracks"}
+{"do":"drag","on":"trackList","from":{"track":"drums"},"to":{"track":"piano"},"fingers":1}
+{"see":"song.trackNames","is":["","drums","piano","strings","bass"]}

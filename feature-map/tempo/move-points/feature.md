@@ -8,6 +8,7 @@ Moves points of the tempo graph to another time or another tempo, one point or s
 
 - On the tempo screen, drag a point with the selection tool: `drag-a-point`
 - Drag a box over the graph with the selection tool, then drag one of the selected points: `drag-selected-points`
+- On a touch screen, do the same with one finger: `finger`
 
 ## Rules
 

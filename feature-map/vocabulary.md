@@ -14,6 +14,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 | `{"do":"click","on":…,"at":…}` | Click a [place](#places) or a [button](#buttons-and-fields) |
 | `{"do":"drag","on":…,"from":…,"to":…}` | Drag |
 | `{"do":"wheel","on":…,"at":…,"direction":"up"}` | Turn the mouse wheel: `up`, `down`, `left`, `right`. `"notches":3` turns it further |
+| `{"do":"pinch","on":…,"at":…,"direction":"horizontal","scale":2}` | Move two fingers apart, or together with a `scale` below 1. `direction` is `horizontal` or `vertical` |
 | `{"do":"key","keys":"Mod+Shift+Z"}` | Press keys. Letters are capital (`R`). `Mod` is Ctrl or ⌘. Others are `ArrowUp`, `Delete`, `Backspace`, `Escape`, `Enter`, `Space`, `,`, `?` |
 | `{"do":"input","on":…,"value":95}` | Put a value into a field, a list of choices, or a slider |
 | `{"do":"wait","seconds":2}` | Let time pass, for example while playing. It takes no real time |
@@ -32,6 +33,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 
 - `click` and `drag` accept `"button":"right"` or `"middle"`. `click` accepts `"times":2` for a double click.
 - `click`, `drag`, and `wheel` accept `"hold":["Shift"]` with `Shift`, `Mod`, and `Alt`. To press the key only after the mouse button is down, give `drag` a `"holdWhileMoving":["Shift"]`.
+- `click` and `drag` accept `"fingers":1` to use a finger on a touch screen instead of the mouse, and `drag` also `"fingers":2`. Keys and buttons of the mouse cannot be combined with fingers. On a list, the finger rests for a moment before it moves, because moving at once scrolls the list.
 - `tool` presses the key 1 or 2, which only works after a click on the piano roll or the tempo graph. In the control pane, click `toolbar.pencil` or `toolbar.selection` instead.
 - A click on `toolbar.volume` or `toolbar.pan` hits the handle of the slider.
 - `input` leaves the field with a click next to it. To leave it with a key, add `"finish":"Enter"`, `"Escape"`, or `"Tab"`.
@@ -66,6 +68,7 @@ These are drawn on a canvas and are given as positions in the song.
 - Tracks go by the name they had when the song was opened, even if they are renamed on the way. When tracks are added, removed, or reordered, use `#1` for the first track after the conductor track, `#2` for the next, and so on.
 - The track list is open after opening a song.
 - Places covered by something else or scrolled out of the screen cannot be used. A label with the instrument name covers the top left of the piano roll. Scroll with `wheel` first.
+- `pinch` works on `pianoRoll`, `velocity`, `control`, `arrange`, and `tempo`. The view follows the fingers only after they have moved a little, so it changes less than `scale`.
 - `wheel` works on `pianoRoll`, `control`, `arrange`, `tempo`, `toolbar.quantizeValue`, and `control.curve`.
 - `drag` also works on `trackList`, from `{"track":"piano"}` to `{"track":"bass"}`, and on `text`, from one name to another.
 

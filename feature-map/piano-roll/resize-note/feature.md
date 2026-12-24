@@ -10,6 +10,7 @@ Makes notes in the piano roll longer or shorter, by moving either their end or t
 - With the pencil tool, drag the left edge of a note: `drag-left-edge`
 - With the selection tool, draw a box around notes, then drag the left or right edge of the box: `drag-selection-edge`
 - Open the event list and type a new number for the duration of a note: `event-list`
+- On a touch screen, drag an edge of a note or of the selection box with one finger: `finger`, `finger-on-selection`
 
 ## Rules
 

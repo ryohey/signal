@@ -103,6 +103,8 @@ const PIXELS_PER_TOUCH_MOVE = 10
 const MILLISECONDS_PER_TOUCH_MOVE = 16
 // real milliseconds in which the browser turns a tap into a click
 const TAP_TIME = 50
+// milliseconds a finger rests on an item of a list to pick it up
+const PICK_UP_TIME = 300
 
 const MODIFIERS = ["Mod", "Shift", "Alt"]
 
@@ -548,10 +550,13 @@ export class Replayer {
   // Real touches, because the browser decides what they turn into: a click
   // after a tap, or scrolling, which takes the finger away from the page.
   // `paths` has one path per finger.
-  private async touch(paths: readonly (readonly [Point, Point])[]) {
-    const devTools = (this.devTools ??= await this.page
-      .context()
-      .newCDPSession(this.page))
+  private async touch(
+    paths: readonly (readonly [Point, Point])[],
+    restFor = 0,
+  ) {
+    const devTools =
+      this.devTools ?? (await this.page.context().newCDPSession(this.page))
+    this.devTools = devTools
     const distance = Math.max(
       ...paths.map(([from, to]) => Math.hypot(to.x - from.x, to.y - from.y)),
     )
@@ -577,6 +582,7 @@ export class Replayer {
     for (let count = 1; count <= paths.length; count++) {
       await send("touchStart", pointsAt(0).slice(0, count))
     }
+    await this.advance(restFor)
     for (let i = 1; i <= moves; i++) {
       await send("touchMove", pointsAt(i / moves))
     }
@@ -585,12 +591,16 @@ export class Replayer {
     await this.advance(0)
   }
 
-  private async touchPath({ path, surface }: Location, fingers: 1 | 2) {
+  private async touchPath(
+    { path, surface }: Location,
+    fingers: 1 | 2,
+    restFor = 0,
+  ) {
     await this.checkPath(path, surface)
     const from = path[0]
     const to = path[path.length - 1]
     if (fingers === 1) {
-      return this.touch([[from, to]])
+      return this.touch([[from, to]], restFor)
     }
     const beside = ({ x, y }: Point, side: number) => ({
       x: x + (side * FINGER_DISTANCE) / 2,
@@ -802,7 +812,12 @@ export class Replayer {
         })
       case "drag":
         if (step.fingers !== undefined) {
-          return this.touchPath(await this.locateStep(step), step.fingers)
+          return this.touchPath(
+            await this.locateStep(step),
+            step.fingers,
+            // moving right away scrolls the list
+            isElementTarget(step) ? PICK_UP_TIME : 0,
+          )
         }
         return this.point({
           ...(await this.locateStep(step)),

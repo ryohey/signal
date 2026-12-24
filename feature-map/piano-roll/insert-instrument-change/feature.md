@@ -11,6 +11,7 @@ Puts an instrument change at the playback position, so that a track switches to 
 - Drag a label to another time: `drag-label`
 - Right-click a label to delete it: `right-click-label`
 - Double-click a label and press Delete in the dialog: `dialog-delete`
+- On a touch screen, drag a label with one finger: `finger`
 
 ## Rules
 
