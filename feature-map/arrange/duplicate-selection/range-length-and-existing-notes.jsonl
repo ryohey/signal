@@ -1,0 +1,12 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":120,"track":"piano"},"to":{"tick":1800,"track":"piano"}}
+{"do":"key","keys":"Mod+D"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":60,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":2880,"pitch":64,"duration":480}]}
+{"see":"song.notes","track":"bass","is":[{"tick":480,"pitch":36,"duration":960}]}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":960,"kind":"controller 11","value":90},{"tick":1920,"kind":"programChange","value":0},{"tick":2880,"kind":"controller 11","value":90}]}
+{"do":"drag","on":"arrange","from":{"tick":4000,"track":"bass"},"to":{"tick":100,"track":"bass"}}
+{"do":"key","keys":"Mod+D"}
+{"see":"song.notes","track":"bass","is":[{"tick":480,"pitch":36,"duration":960},{"tick":6240,"pitch":36,"duration":960}]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":60,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":2880,"pitch":64,"duration":480}]}
+{"see":"song.trackNames","is":["","piano","bass"]}

@@ -25,6 +25,11 @@ const packagerConfig = {
     "^/appx_assets",
     "^/appxmanifest.xml",
     "^/appxmanifest-template.xml",
+    "^/RELEASE.md",
+    "^/Gemfile",
+    "^/fastlane",
+    "^/vendor",
+    "^/.bundle",
   ],
   overwrite: true,
   prune: false,
@@ -85,6 +90,11 @@ switch (platform) {
     break
 }
 
+// CI checks the build without the certificates
+if (process.env.SKIP_SIGNING === "true") {
+  delete packagerConfig.osxSign
+}
+
 module.exports = {
   packagerConfig: {
     ...packagerConfig,
@@ -112,6 +122,9 @@ module.exports = {
         packageDescription: "MIDI Editor",
         manifest: "./appxmanifest.xml",
         assets: "./appx_assets",
+        ...(process.env.WINDOWS_KIT_PATH && {
+          windowsKit: process.env.WINDOWS_KIT_PATH,
+        }),
         makePri: true, // https://github.com/electron-userland/electron-windows-store/issues/93
       },
     },

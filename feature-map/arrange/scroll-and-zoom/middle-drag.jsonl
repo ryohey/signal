@@ -1,0 +1,17 @@
+{"do":"open","song":"time-signatures"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"scrollbar.horizontal.zoomIn"}
+{"do":"click","on":"scrollbar.horizontal.zoomIn"}
+{"do":"click","on":"scrollbar.horizontal.zoomIn"}
+{"do":"click","on":"scrollbar.horizontal.zoomIn"}
+{"do":"click","on":"scrollbar.horizontal.zoomIn"}
+{"do":"click","on":"scrollbar.horizontal.zoomIn"}
+{"do":"click","on":"scrollbar.horizontal.zoomIn"}
+{"do":"drag","on":"arrange","from":{"tick":2000,"track":"piano"},"to":{"tick":1000,"track":"piano"},"button":"middle"}
+{"see":"view","is":{"fromTick":1002,"toTick":4214},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"drag","on":"arrange","from":{"tick":1500,"track":"piano"},"to":{"tick":4000,"track":"piano"},"button":"middle"}
+{"see":"view","is":{"fromTick":0,"toTick":3212},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"drag","on":"arrange","from":{"tick":3000,"track":"piano"},"to":{"tick":100,"track":"piano"},"button":"middle"}
+{"see":"view","is":{"fromTick":2900,"toTick":6112},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"drag","on":"arrange","from":{"tick":5800,"track":"piano"},"to":{"tick":3000,"track":"piano"},"button":"middle"}
+{"see":"view","is":{"fromTick":5699,"toTick":8911},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

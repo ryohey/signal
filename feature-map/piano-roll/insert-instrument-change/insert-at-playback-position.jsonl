@@ -1,0 +1,10 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":1.15}
+{"do":"click","on":"transport.play"}
+{"see":"value","on":"transport.position","is":"0001:03:384"}
+{"do":"click","on":"toolbar.instrument"}
+{"do":"click","on":"text","at":{"name":"🎻 Strings"}}
+{"do":"click","on":"dialog.dropdown"}
+{"do":"click","on":"text","at":{"name":"Insert"}}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":1344,"kind":"programChange","value":40}]}

@@ -1,0 +1,8 @@
+{"do":"open","song":"two-tracks","with":["soundFont"]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save","Save As","Download MIDI File","Sign up to use cloud save","Export"]}
+{"do":"click","on":"text","at":{"name":"Export"}}
+{"see":"menu","is":["New","Open","Save","Save As","Download MIDI File","Sign up to use cloud save","Export","WAV","MP3"]}
+{"do":"click","on":"text","at":{"name":"WAV"}}
+{"see":"exportedSound","is":{"name":"song.wav","seconds":4.5,"sampleRate":44100,"channels":2,"level":-37.3},"within":{"seconds":0.1,"level":1}}
+{"see":"files","is":[{"how":"download","name":"song.wav"}]}

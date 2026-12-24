@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track"}
+{"see":"screen","is":"pianoRoll"}
+{"do":"click","on":"text","at":{"name":"Arrange"}}
+{"see":"screen","is":"arrange"}
+{"do":"click","on":"text","at":{"name":"Tempo"}}
+{"see":"screen","is":"tempo"}
+{"do":"click","on":"text","at":{"name":"Piano Roll"}}
+{"see":"screen","is":"pianoRoll"}

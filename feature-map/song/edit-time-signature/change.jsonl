@@ -1,0 +1,14 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"ruler.timeSignature","at":{"tick":3840},"times":2}
+{"do":"input","value":40,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":3840,"beats":"32/4"}]}
+{"do":"click","on":"ruler.timeSignature","at":{"tick":3840},"times":2}
+{"do":"input","value":0,"on":"field","at":{"index":1}}
+{"do":"input","value":"8","on":"field","at":{"index":2}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":3840,"beats":"1/8"}]}
+{"do":"click","on":"ruler.timeSignature","at":{"tick":3840},"times":2}
+{"do":"input","value":9,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":3840,"beats":"1/8"}]}

@@ -1,9 +1,9 @@
 import { Beat } from "@signal-app/core"
-import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
+import { atom, useAtomValue, useSetAtom } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import { createScope, ScopeProvider } from "jotai-scope"
 import { useEffect } from "react"
-import { useSong } from "./useSong"
+import { useSongSelector } from "./useSongSelector"
 import { useTickScroll } from "./useTickScroll"
 
 export type BeatWithX = Beat & {
@@ -24,7 +24,8 @@ export function BeatsProvider({
   children: React.ReactNode
 }) {
   const { transform, tickRange } = useTickScroll()
-  const { measures, timebase } = useSong()
+  const measures = useSongSelector((song) => song.measures)
+  const timebase = useSongSelector((song) => song.timebase)
   const setBeats = useSetAtom(beatsAtom, { store: scope })
 
   // update beats when scroll, measures changed
@@ -41,8 +42,8 @@ export function BeatsProvider({
   return <ScopeProvider scope={scope}>{children}</ScopeProvider>
 }
 
-export function useBeats(store: Store = useStore()) {
-  return useAtomValue(beatsAtom, { store })
+export function useBeats() {
+  return useAtomValue(beatsAtom)
 }
 
 // atoms

@@ -1,0 +1,5 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList","at":{"track":"strings"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Delete Track"}}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.trackNames","is":["","piano","strings","bass","drums"]}

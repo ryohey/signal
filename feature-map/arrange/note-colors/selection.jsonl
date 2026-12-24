@@ -1,0 +1,13 @@
+{"do":"open","song":"middle-row"}
+{"do":"screen","name":"arrange"}
+{"see":"color","on":"arrange","at":{"tick":2400,"track":"piano"},"is":"#2b2e36"}
+{"see":"color","on":"arrange","at":{"tick":2400,"track":"bass"},"is":"#2b2e36"}
+{"do":"drag","on":"arrange","from":{"tick":480,"track":"piano"},"to":{"tick":2400,"track":"bass"}}
+{"see":"color","on":"arrange","at":{"tick":2400,"track":"piano"},"is":"#30354a"}
+{"see":"color","on":"arrange","at":{"tick":2400,"track":"bass"},"is":"#30354a"}
+{"see":"color","on":"arrange","at":{"tick":2400,"track":"drums"},"is":"#2b2e36"}
+{"see":"color","on":"arrange","at":{"tick":960,"track":"bass"},"is":"#3f5ae0"}
+{"see":"color","on":"arrange.track","at":{"track":"piano"},"is":"#32353e"}
+{"do":"key","keys":"Escape"}
+{"see":"color","on":"arrange","at":{"tick":2400,"track":"bass"},"is":"#2b2e36"}
+{"see":"color","on":"arrange","at":{"tick":960,"track":"bass"},"is":"#3c57dd"}

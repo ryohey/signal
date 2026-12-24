@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.autoScroll"}
+{"see":"value","on":"toolbar.autoScroll","is":false}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":9}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"click","on":"toolbar.autoScroll"}
+{"see":"value","on":"toolbar.autoScroll","is":true}
+{"see":"view","is":{"fromTick":6810,"toTick":16800,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

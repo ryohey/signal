@@ -1,0 +1,5 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"transport.play"}
+{"do":"wheel","direction":"right","notches":30,"on":"pianoRoll","at":{"tick":1920,"pitch":62}}
+{"see":"view","is":{"fromTick":190,"toTick":10180,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"see":"value","on":"transport.position","is":"0001:01:240"}

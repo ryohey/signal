@@ -1,0 +1,10 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"toolbar.quantizeValue"}
+{"do":"click","on":"quantize.down"}
+{"do":"click","on":"quantize.down"}
+{"do":"click","on":"quantize.down"}
+{"do":"key","keys":"Escape"}
+{"do":"click","on":"pianoRoll","at":{"tick":5000,"pitch":62}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":3840,"pitch":62,"duration":1920},{"tick":3840,"pitch":64,"duration":480},{"tick":5280,"pitch":67,"duration":480}]}
+{"do":"click","on":"pianoRoll","at":{"tick":6000,"pitch":67}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":3840,"pitch":62,"duration":1920},{"tick":3840,"pitch":64,"duration":480},{"tick":5280,"pitch":67,"duration":480},{"tick":5280,"pitch":67,"duration":1920}]}

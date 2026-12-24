@@ -1,6 +1,7 @@
 import {
   isNoteEvent,
   type NoteEvent,
+  type TrackColor,
   type TrackEventStore,
   type TrackId,
 } from "@signal-app/core"
@@ -17,10 +18,11 @@ export type ArrangeNote = ArrangeNoteContent & {
   readonly event: NoteEvent
   readonly trackId: TrackId
   readonly trackIndex: number
+  readonly trackColor: TrackColor | undefined
 }
 
 export const getArrangeNotesInTrack =
-  (trackId: TrackId, trackIndex: number) =>
+  (trackId: TrackId, trackIndex: number, trackColor?: TrackColor) =>
   (track: TrackEventStore): readonly ArrangeNote[] =>
     track
       .getEvents()
@@ -34,4 +36,5 @@ export const getArrangeNotesInTrack =
         event,
         trackId,
         trackIndex,
+        trackColor,
       }))

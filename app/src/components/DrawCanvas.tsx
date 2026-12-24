@@ -1,4 +1,4 @@
-import { isNumber } from "lodash"
+import { isNumber } from "lodash-es"
 import { type CanvasHTMLAttributes, Component } from "react"
 
 export interface DrawCanvasProps

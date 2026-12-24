@@ -1,11 +1,11 @@
 import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
-import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
 import { VelocityTransform } from "../../entities/VelocityTransform"
 import { useDragVelocityGesture } from "../../gestures/useDragVelocityGesture"
 import { useVelocityPaintGesture } from "../../gestures/useVelocityPaintGesture"
@@ -16,30 +16,21 @@ export const VelocityControlCanvas: FC<{ width: number; height: number }> = ({
   height,
 }) => {
   const beats = useBeats()
-  const { cursorX, scrollLeft } = useTickScroll()
+  const { scrollLeft } = useTickScroll()
+  const cursorX = useCursorX()
   const theme = useTheme()
-  const velocityTransform = useMemo(
-    () => new VelocityTransform(height),
-    [height],
-  )
+  const velocityTransform = new VelocityTransform(height)
   const velocityPaintGesture = useVelocityPaintGesture(velocityTransform)
   const dragVelocityGesture = useDragVelocityGesture(velocityTransform)
-  const scrollXMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, 0),
-    [scrollLeft],
-  )
-  const style = useMemo(
-    () => ({
-      backgroundColor: theme.editorBackgroundColor,
-    }),
-    [theme],
-  )
+  const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
 
   return (
     <GLCanvas
       width={width}
       height={height}
-      style={style}
+      style={{
+        backgroundColor: theme.editorBackgroundColor,
+      }}
       onMouseDown={velocityPaintGesture}
     >
       <Transform matrix={scrollXMatrix}>

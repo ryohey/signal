@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"see":"dialog","is":null}
+{"see":"visible","text":"Alice","is":true}
+{"see":"visible","text":"Successfully signed in","is":true}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Import MIDI","Export MIDI","Export"]}

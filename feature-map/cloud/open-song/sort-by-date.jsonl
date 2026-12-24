@@ -1,0 +1,32 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"ruler","at":{"tick":0}}
+{"do":"key","keys":"Mod+S"}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save As"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"do":"click","on":"text","at":{"name":"one-track","index":1}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"do":"click","on":"text","at":{"name":"one-track","index":2}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}
+{"do":"click","on":"pianoRoll","at":{"tick":3360,"pitch":65}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"do":"click","on":"text","at":{"name":"one-track","index":1}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"do":"click","on":"text","at":{"name":"Created"}}
+{"do":"click","on":"text","at":{"name":"Modified"}}
+{"see":"dialog","is":"Files"}
+{"do":"click","on":"text","at":{"name":"one-track","index":1}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}

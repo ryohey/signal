@@ -1,4 +1,4 @@
-import { clamp } from "lodash"
+import { clamp } from "lodash-es"
 import type { ControlEvent } from "./ControlEvent"
 import type { ControlItem } from "./ControlItem"
 

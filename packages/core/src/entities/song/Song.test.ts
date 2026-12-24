@@ -9,7 +9,7 @@ import {
   getTempo,
   getVolume,
 } from "../event/selectors"
-import { emptyTrack } from "../track"
+import { emptyTrack, type TrackId } from "../track"
 import { Song } from "./Song"
 import { emptySong } from "./SongFactory"
 
@@ -37,6 +37,7 @@ describe("Song", () => {
     expect(getVolume(193)(tracks[2].events)?.value).toBe(100)
     expect(getPan(192)(tracks[2].events)?.value).toBe(1)
     expect(getProgramChangeEvent(189)(tracks[2].events)?.value).toBe(29)
+    expect(tracks[2].getPatch(189).programNumber).toBe(29)
   })
 
   it("should be serializable", () => {
@@ -95,6 +96,92 @@ describe("Song", () => {
     song.removeTrack(song.tracks[1].id)
     song.addTrack(emptyTrack(8))
     expect(song.tracks[2].id).toBe(3)
+  })
+
+  it("removeTrack removes the track and returns the last track index", () => {
+    const song = emptySong()
+    song.addNewTrack()
+    const count = song.tracks.length
+
+    expect(song.canRemoveTrack(song.tracks[1].id)).toBe(true)
+    expect(song.removeTrack(song.tracks[1].id)).toEqual({
+      lastTrackIndex: count - 2,
+    })
+    expect(song.tracks.length).toBe(count - 1)
+  })
+
+  it("removeTrack notifies the removed track and its index", () => {
+    const song = emptySong()
+    song.addNewTrack()
+    const removed = song.tracks[1]
+    const listener = vi.fn()
+    song.onTrackRemoved.subscribe(listener)
+
+    song.removeTrack(removed.id)
+
+    expect(listener).toHaveBeenCalledWith({ trackId: removed.id, index: 1 })
+  })
+
+  it("insertNewTrack notifies the inserted track and its index", () => {
+    const song = emptySong()
+    const listener = vi.fn()
+    song.onTrackInserted.subscribe(listener)
+
+    song.insertNewTrack(1)
+
+    expect(listener).toHaveBeenCalledExactlyOnceWith({
+      trackId: song.tracks[1].id,
+      index: 1,
+    })
+  })
+
+  it("moveTrack notifies the moved track with its indices", () => {
+    const song = emptySong()
+    song.addNewTrack()
+    song.addNewTrack()
+    const moved = song.tracks[1]
+    const listener = vi.fn()
+    song.onTrackMoved.subscribe(listener)
+
+    song.moveTrack(moved.id, song.tracks[3].id)
+
+    expect(listener).toHaveBeenCalledExactlyOnceWith({
+      trackId: moved.id,
+      from: 1,
+      to: 3,
+    })
+    expect(song.tracks[3]).toBe(moved)
+  })
+
+  it("removeTrack does not remove the last non-conductor track", () => {
+    const song = emptySong()
+    const normalTracks = song.tracks.filter((t) => !t.isConductorTrack)
+    expect(normalTracks.length).toBe(1)
+    const id = normalTracks[0].id
+
+    expect(song.canRemoveTrack(id)).toBe(false)
+    expect(song.removeTrack(id)).toBeNull()
+    expect(song.getTrack(id)).toBeDefined()
+  })
+
+  it("removeTrack returns null for an unknown track", () => {
+    const song = emptySong()
+    song.addNewTrack()
+    const count = song.tracks.length
+
+    expect(song.removeTrack(999 as TrackId)).toBeNull()
+    expect(song.tracks.length).toBe(count)
+  })
+
+  it("trackIds keeps its reference until the track list changes", () => {
+    const song = emptySong()
+    const trackIds = song.trackIds
+    expect(trackIds).toEqual(song.tracks.map((t) => t.id))
+    expect(song.trackIds).toBe(trackIds)
+
+    song.addNewTrack()
+    expect(song.trackIds).not.toBe(trackIds)
+    expect(song.trackIds).toEqual(song.tracks.map((t) => t.id))
   })
 
   it("addNewTrack and insertNewTrack add empty tracks", () => {

@@ -1,0 +1,27 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"pianoRoll","at":{"tick":7680,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Publish"}}
+{"do":"click","on":"text","at":{"name":"Publish"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"New"}}
+{"do":"click","on":"pianoRoll","at":{"tick":7680,"pitch":67}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"do":"input","value":"hidden","on":"field","at":{}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"visit","page":"/home"}
+{"do":"click","on":"text","at":{"name":"Alice","index":1}}
+{"do":"click","on":"text","at":{"name":"Sign Out"}}
+{"do":"click","on":"text","at":{"name":"one-track"}}
+{"do":"click","on":"text","at":{"name":"Alice","index":2}}
+{"see":"visible","text":"Tracks","is":true}
+{"see":"visible","text":"one-track","is":true}
+{"see":"visible","text":"hidden","is":false}
+{"see":"visible","text":"Private","is":false}

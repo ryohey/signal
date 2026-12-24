@@ -1,0 +1,9 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList.icon","at":{"track":"bass"},"times":2}
+{"do":"click","on":"text","at":{"name":"🎷 Reed"}}
+{"do":"click","on":"text","at":{"name":"Tenor Sax"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.controls","track":"bass","is":[{"tick":0,"kind":"programChange","value":66}]}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0}]}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"programChange","value":48}]}
+{"see":"value","on":"toolbar.instrument","is":"🎷Tenor Sax"}

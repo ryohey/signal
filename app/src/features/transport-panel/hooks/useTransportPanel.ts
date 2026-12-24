@@ -1,55 +1,35 @@
-import { Measure } from "@signal-app/core"
-import { useCallback, useMemo, useSyncExternalStore } from "react"
+import { fastForwardOneBar, rewindOneBar, stop } from "../../../actions"
+import { toggleRecording } from "../../../actions/toggleRecording"
+import { useHistory } from "../../../hooks/useHistory"
+import { useIsPlaying, usePlayerLoop } from "../../../hooks/usePlayer"
 import {
-  useFastForwardOneBar,
-  useRewindOneBar,
-  useStop,
-} from "../../../actions"
-import { usePlayer } from "../../../hooks/usePlayer"
-import { useSong } from "../../../hooks/useSong"
-import { useStores } from "../../../hooks/useStores"
-import { useToggleRecording } from "../../../hooks/useToggleRecording"
+  midiRecorder,
+  player,
+  songStore,
+  synthGroup,
+} from "../../../services/services"
 import { useCanRecord } from "../../midi-device/hooks/useMIDIDevice"
 
 export function useTransportPanel() {
-  const { synthGroup, midiRecorder } = useStores()
   const canRecording = useCanRecord()
-  const { isPlaying, loop, playOrPause, toggleEnableLoop } = usePlayer()
+  const isPlaying = useIsPlaying()
+  const { pushHistory } = useHistory()
+  const loop = usePlayerLoop()
 
   return {
-    play: playOrPause,
-    stop: useStop(),
-    rewindOneBar: useRewindOneBar(),
-    fastForwardOneBar: useFastForwardOneBar(),
-    toggleRecording: useToggleRecording(),
-    toggleEnableLoop,
-    toggleMetronome: useCallback(() => {
+    play: player.playOrPause,
+    stop: () => stop({ player }),
+    rewindOneBar: () => rewindOneBar({ player, songStore }),
+    fastForwardOneBar: () => fastForwardOneBar({ player, songStore }),
+    toggleRecording: () =>
+      toggleRecording({ player, midiRecorder, pushHistory }),
+    toggleEnableLoop: player.toggleEnableLoop,
+    toggleMetronome: () => {
       synthGroup.setIsMetronomeEnabled(!synthGroup.isMetronomeEnabled)
-    }, [synthGroup]),
+    },
     isPlaying,
     isLoopEnabled: loop !== null,
     isLoopActive: loop?.enabled ?? false,
     canRecording,
-    get isRecording() {
-      return useSyncExternalStore(
-        midiRecorder.onIsRecordingChanged.subscribe,
-        useCallback(() => midiRecorder.isRecording, [midiRecorder]),
-      )
-    },
-    get isMetronomeEnabled() {
-      return useSyncExternalStore(
-        synthGroup.onIsMetronomeEnabledChanged.subscribe,
-        useCallback(() => synthGroup.isMetronomeEnabled, [synthGroup]),
-      )
-    },
-    get currentMBTTime() {
-      const { measures, timebase } = useSong()
-      const { position } = usePlayer()
-
-      return useMemo(
-        () => Measure.getMBTString(measures, position, timebase),
-        [measures, timebase, position],
-      )
-    },
   }
 }

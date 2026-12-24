@@ -1,0 +1,10 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"bass"}}
+{"do":"click","on":"toolbar.selection"}
+{"see":"value","on":"toolbar.trackName","is":"bass"}
+{"do":"key","keys":"Mod+2"}
+{"see":"screen","is":"arrange"}
+{"do":"key","keys":"Mod+1"}
+{"see":"screen","is":"pianoRoll"}
+{"see":"value","on":"toolbar.trackName","is":"bass"}
+{"see":"value","on":"toolbar.selection","is":true}

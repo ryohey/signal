@@ -1,5 +1,5 @@
 import { map } from "@signal-app/core"
-import { flow } from "lodash"
+import { flow } from "lodash-es"
 import {
   moveEvent,
   type NoteEvent,

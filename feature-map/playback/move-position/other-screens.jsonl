@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"ruler","at":{"tick":3840}}
+{"see":"screen","is":"arrange"}
+{"see":"value","on":"transport.position","is":"0003:01:000"}
+{"do":"screen","name":"tempo"}
+{"do":"click","on":"ruler","at":{"tick":1920}}
+{"see":"screen","is":"tempo"}
+{"see":"value","on":"transport.position","is":"0002:01:000"}

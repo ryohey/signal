@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Help"}}
+{"see":"dialog","is":"Help"}
+{"see":"visible","text":"Keyboard Shortcut","is":true}
+{"see":"visible","text":"Switch Tab","is":true}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"dialog","is":null}

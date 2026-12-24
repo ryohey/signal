@@ -1,0 +1,4 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"input","value":"lead","on":"eventList","at":{"row":1,"column":"Value"}}
+{"see":"song.trackNames","is":["","lead"]}

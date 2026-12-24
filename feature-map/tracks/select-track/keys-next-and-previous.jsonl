@@ -1,0 +1,11 @@
+{"do":"open","song":"four-tracks"}
+{"do":"key","keys":"W"}
+{"see":"value","on":"toolbar.trackName","is":"piano"}
+{"do":"key","keys":"S"}
+{"see":"value","on":"toolbar.trackName","is":"strings"}
+{"do":"key","keys":"S"}
+{"do":"key","keys":"S"}
+{"do":"key","keys":"S"}
+{"see":"value","on":"toolbar.trackName","is":"drums"}
+{"do":"key","keys":"W"}
+{"see":"value","on":"toolbar.trackName","is":"bass"}

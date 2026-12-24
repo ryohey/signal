@@ -1,0 +1,8 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"input","value":"20000","on":"eventList","at":{"row":6,"column":"Value"}}
+{"do":"input","value":"200","on":"eventList","at":{"row":7,"column":"Value"}}
+{"do":"input","value":"0","on":"eventList","at":{"row":4,"column":"Value"}}
+{"do":"input","value":"abc","on":"eventList","at":{"row":3,"column":"Value"}}
+{"see":"eventList","is":[["0","Track Name","","strings"],["0","Program Change","","48"],["0","Volume","","100"],["0","Note","1920","1"],["480","Expression","","40"],["960","Pitch Bend","","16383"],["960","Volume","","127"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1920","Volume","","90"],["1920","Note","1920","100"]]}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":127},{"tick":960,"kind":"pitchBend","value":16383},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90}]}

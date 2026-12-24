@@ -1,0 +1,17 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"text","at":{"name":"Alice"}}
+{"do":"click","on":"text","at":{"name":"Profile"}}
+{"see":"opened","is":["https://signalmidi.app/users/<id>"]}
+{"see":"dialog","is":null}
+{"do":"click","on":"text","at":{"name":"Alice"}}
+{"do":"click","on":"text","at":{"name":"User Settings"}}
+{"see":"dialog","is":"User Settings"}
+{"see":"visible","text":"Delete Account","is":true}
+{"do":"click","on":"text","at":{"name":"Profile"}}
+{"see":"opened","is":["https://signalmidi.app/users/<id>"]}
+{"see":"dialog","is":"User Settings"}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"dialog","is":null}

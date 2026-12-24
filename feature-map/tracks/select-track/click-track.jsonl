@@ -1,0 +1,3 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"trackList","at":{"track":"bass"}}
+{"see":"value","on":"toolbar.trackName","is":"bass"}

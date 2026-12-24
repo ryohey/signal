@@ -1,0 +1,6 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"text","at":{"name":"Conductor Track"},"button":"right"}
+{"see":"menu","is":["Add Track"]}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"see":"song.trackNames","is":["","","piano","bass"]}

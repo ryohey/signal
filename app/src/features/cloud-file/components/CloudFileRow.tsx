@@ -6,7 +6,7 @@ import { useToast } from "dialog-hooks"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
 import type { FC } from "react"
 import { Localized, useLocalization } from "../../../localize/useLocalization"
-import { useCloudFile } from "../hooks/useCloudFile"
+import { useCloudFileList } from "../hooks/useCloudFile"
 
 const Container = styled.div`
   display: flex;
@@ -61,7 +61,7 @@ export const CloudFileRow: FC<CloudFileRowProps> = ({
   const theme = useTheme()
   const toast = useToast()
   const localized = useLocalization()
-  const { deleteSong } = useCloudFile()
+  const { deleteSong } = useCloudFileList()
   const date: Date = (() => {
     switch (dateType) {
       case "created":

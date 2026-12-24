@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import { PrimaryButton } from "@signal-app/ui"
 import { useToast } from "dialog-hooks"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { Localized, useLocalization } from "../../localize/useLocalization"
 
 const Form = styled.div`
@@ -25,10 +25,10 @@ export const CopyTextForm: FC<{ text: string }> = ({ text }) => {
   const toast = useToast()
   const localized = useLocalization()
 
-  const onClick = useCallback(() => {
+  const onClick = () => {
     navigator.clipboard.writeText(text)
     toast.success(localized["copied"])
-  }, [text, toast, localized])
+  }
 
   return (
     <Form>

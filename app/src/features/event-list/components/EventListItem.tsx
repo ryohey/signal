@@ -1,6 +1,7 @@
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
-import isEqual from "lodash/isEqual"
-import React, { type FC, useCallback } from "react"
+import { isEqual } from "lodash-es"
+import React, { type FC } from "react"
+import { useHistory } from "../../../hooks/useHistory"
 import { useEventListEditor } from "../hooks/useEventListEditor"
 import { Cell, Row } from "./EventList"
 import { EventListInput } from "./EventListInput"
@@ -22,70 +23,59 @@ const equalEventListItemProps = (
 export const EventListItem: FC<EventListItemProps> = React.memo(
   ({ item, style, onClick }) => {
     const editor = useEventListEditor()
+    const { pushHistory } = useHistory()
     const { controller } = item
 
-    const onDelete = useCallback(
-      (target: EventListItemData) => {
-        editor.removeEvent(target.id)
-      },
-      [editor],
-    )
+    const updateEvent = (update: Parameters<typeof editor.updateEvent>[1]) => {
+      pushHistory()
+      editor.updateEvent(item.id, update)
+    }
 
-    const onChangeTick = useCallback(
-      (input: string) => {
-        const value = parseInt(input, 10)
-        if (!Number.isNaN(value)) {
-          editor.updateEvent(item.id, { tick: Math.max(0, value) })
-        }
-      },
-      [editor, item],
-    )
+    const onDelete = (target: EventListItemData) => {
+      pushHistory()
+      editor.removeEvent(target.id)
+    }
 
-    const onChangeGate = useCallback(
-      (value: string) => {
-        if (controller.gate === undefined) {
-          return
-        }
-        const obj = controller.gate.update(value)
-        if (obj !== null) {
-          editor.updateEvent(item.id, obj)
-        }
-      },
-      [controller, editor, item],
-    )
+    const onChangeTick = (input: string) => {
+      const value = parseInt(input, 10)
+      if (!Number.isNaN(value)) {
+        updateEvent({ tick: Math.max(0, value) })
+      }
+    }
 
-    const onChangeValue = useCallback(
-      (value: string) => {
-        if (controller.value === undefined) {
-          return
-        }
-        const obj = controller.value.update(value)
-        if (obj !== null) {
-          editor.updateEvent(item.id, obj)
-        }
-      },
-      [controller, editor, item],
-    )
+    const onChangeGate = (value: string) => {
+      if (controller.gate === undefined) {
+        return
+      }
+      const obj = controller.gate.update(value)
+      if (obj !== null) {
+        updateEvent(obj)
+      }
+    }
+
+    const onChangeValue = (value: string) => {
+      if (controller.value === undefined) {
+        return
+      }
+      const obj = controller.value.update(value)
+      if (obj !== null) {
+        updateEvent(obj)
+      }
+    }
 
     return (
       <Row
         style={style}
-        onClick={useCallback(
-          (e: React.MouseEvent) => onClick?.(e, item),
-          [item, onClick],
-        )}
-        onKeyDown={useCallback(
-          (e: React.KeyboardEvent) => {
-            if (
-              e.target === e.currentTarget &&
-              (e.key === "Delete" || e.key === "Backspace")
-            ) {
-              onDelete(item)
-              e.stopPropagation()
-            }
-          },
-          [item, onDelete],
-        )}
+        onClick={(e: React.MouseEvent) => onClick?.(e, item)}
+        onKeyDown={(e: React.KeyboardEvent) => {
+          if (
+            e.target === e.currentTarget &&
+            (e.key === "Delete" || e.key === "Backspace")
+          ) {
+            onDelete(item)
+            e.stopPropagation()
+          }
+        }}
         tabIndex={-1}
       >
         <Cell>

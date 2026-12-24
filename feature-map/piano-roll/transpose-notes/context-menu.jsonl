@@ -1,0 +1,14 @@
+{"do":"open","song":"two-tracks"}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"pianoRoll","from":{"tick":0,"pitch":68},"to":{"tick":1440,"pitch":58}}
+{"do":"click","on":"pianoRoll","at":{"tick":2400,"pitch":62},"button":"right"}
+{"do":"click","on":"text","at":{"name":"+1 Oct"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":72,"duration":480},{"tick":960,"pitch":76,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"click","on":"pianoRoll","at":{"tick":2400,"pitch":62},"button":"right"}
+{"do":"click","on":"text","at":{"name":"-1 Oct"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"click","on":"pianoRoll","at":{"tick":2400,"pitch":62},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Transpose"}}
+{"do":"input","value":3,"on":"field","at":{}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":63,"duration":480},{"tick":960,"pitch":67,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

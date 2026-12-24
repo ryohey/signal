@@ -1,0 +1,11 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"trackList.channel","at":{"track":"bass"}}
+{"do":"input","value":"5","on":"field","at":{"name":"Channel"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":1}
+{"see":"played.notes","is":[{"at":0,"pitch":60,"seconds":0.5,"channel":1},{"at":0.5,"pitch":36,"seconds":null,"channel":5},{"at":1,"pitch":64,"seconds":null,"channel":1}],"within":{"at":0.02,"seconds":0.02}}

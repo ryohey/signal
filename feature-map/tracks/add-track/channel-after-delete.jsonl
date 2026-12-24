@@ -1,0 +1,5 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"trackList","at":{"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Delete Track"}}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"bass","channel":2,"color":null},{"name":"","channel":2,"color":null}]}

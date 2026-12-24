@@ -6,7 +6,6 @@ import PlayArrow from "mdi-react/PlayArrowIcon.js"
 import ShareIcon from "mdi-react/ShareIcon.js"
 import { observer } from "mobx-react-lite"
 import { type FC, useState } from "react"
-import { Helmet } from "react-helmet-async"
 import { Link } from "wouter"
 import { playSong } from "../actions/song.js"
 import { Alert } from "../components/Alert.js"
@@ -172,9 +171,7 @@ export const SongPage: FC<SongPageProps> = observer(({ songId }) => {
 
   return (
     <PageLayout>
-      <Helmet>
-        <title>{`${song.name} - signal`}</title>
-      </Helmet>
+      <title>{`${song.name} - signal`}</title>
       <Header>
         <BigPlayButton isPlaying={isPlaying} onMouseDown={onClickPlay} />
         <HeaderRight>

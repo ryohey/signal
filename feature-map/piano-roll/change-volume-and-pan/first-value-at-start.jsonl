@@ -1,0 +1,4 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"ruler","at":{"tick":1920}}
+{"do":"input","value":40,"on":"toolbar.volume"}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"controller 7","value":40},{"tick":0,"kind":"programChange","value":0}]}

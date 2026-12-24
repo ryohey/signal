@@ -2,7 +2,7 @@
 
 import { onAuthStateChanged } from "firebase/auth"
 import * as firebaseui from "firebaseui"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useEffectEvent, useRef } from "react"
 
 export interface Props {
   // The Firebase UI Web UI Config object.
@@ -26,10 +26,12 @@ export const FirebaseAuthUI = ({
   className,
   style,
 }: Props) => {
-  const [userSignedIn, setUserSignedIn] = useState(false)
   const elementRef = useRef(null)
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
+  const onWidgetCreated = useEffectEvent((widget: firebaseui.auth.AuthUI) => {
+    uiCallback?.(widget)
+  })
+
   useEffect(() => {
     // Get or Create a firebaseUI instance.
     const firebaseUiWidget =
@@ -40,28 +42,30 @@ export const FirebaseAuthUI = ({
       firebaseUiWidget.reset()
     }
 
-    // We track the auth state to reset firebaseUi if the user signs out.
+    // Render the firebaseUi Widget.
+    const start = () => {
+      // @ts-expect-error
+      firebaseUiWidget.start(elementRef.current, uiConfig)
+    }
+
+    // We track the auth state to restart firebaseUi if the user signs out.
+    let userSignedIn = false
     const unregisterAuthObserver = onAuthStateChanged(firebaseAuth, (user) => {
       if (!user && userSignedIn) {
         firebaseUiWidget.reset()
+        start()
       }
-      setUserSignedIn(!!user)
+      userSignedIn = !!user
     })
 
-    // Trigger the callback if any was set.
-    if (uiCallback) {
-      uiCallback(firebaseUiWidget)
-    }
-
-    // Render the firebaseUi Widget.
-    // @ts-expect-error
-    firebaseUiWidget.start(elementRef.current, uiConfig)
+    onWidgetCreated(firebaseUiWidget)
+    start()
 
     return () => {
       unregisterAuthObserver()
       firebaseUiWidget.reset()
     }
-  }, [firebaseui, uiConfig])
+  }, [firebaseAuth, uiConfig])
 
   return <div ref={elementRef} className={className} style={style} />
 }

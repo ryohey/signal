@@ -6,7 +6,7 @@ import {
   Label,
   Select,
 } from "@signal-app/ui"
-import { type FC, useCallback } from "react"
+import type { FC } from "react"
 import {
   type Language,
   Localized,
@@ -72,12 +72,9 @@ const ThemeSelect: FC = () => {
 
 const ShowNoteLabelCheckbox: FC = () => {
   const { showNoteLabels, setShowNoteLabels } = useSettings()
-  const onCheckedChange = useCallback(
-    (checked: boolean) => {
-      setShowNoteLabels(checked)
-    },
-    [setShowNoteLabels],
-  )
+  const onCheckedChange = (checked: boolean) => {
+    setShowNoteLabels(checked)
+  }
 
   return (
     <Checkbox

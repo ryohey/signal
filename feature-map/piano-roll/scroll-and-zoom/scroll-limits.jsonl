@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"wheel","direction":"left","notches":5,"on":"pianoRoll","at":{"tick":1920,"pitch":62}}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"wheel","direction":"up","notches":100,"on":"pianoRoll","at":{"tick":1920,"pitch":62}}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":127.5,"lowestPitch":104.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"wheel","direction":"down","notches":200,"on":"pianoRoll","at":{"tick":1920,"pitch":110}}
+{"see":"view","is":{"fromTick":0,"toTick":9990,"highestPitch":22.1,"lowestPitch":-0.5},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

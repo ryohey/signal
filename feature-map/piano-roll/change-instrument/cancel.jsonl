@@ -1,0 +1,10 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.instrument"}
+{"do":"click","on":"text","at":{"name":"🎻 Strings"}}
+{"do":"click","on":"text","at":{"name":"Cello"}}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0}]}
+{"see":"value","on":"toolbar.instrument","is":"🎹Acoustic Grand Piano"}
+{"do":"click","on":"toolbar.instrument"}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0}]}

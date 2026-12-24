@@ -1,0 +1,17 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"New"}}
+{"do":"click","on":"pianoRoll","at":{"tick":960,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"see":"dialog","is":"Save As"}
+{"see":"value","on":"field","at":{"index":1},"is":""}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"visible","text":"Song created","is":false}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save","Import MIDI","Export MIDI","Export"]}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"visible","text":"Untitled song","is":false}

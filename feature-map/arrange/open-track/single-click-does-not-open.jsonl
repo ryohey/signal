@@ -1,0 +1,7 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"arrange.track","at":{"track":"bass"}}
+{"do":"click","on":"arrange","at":{"tick":960,"track":"bass"},"times":2}
+{"see":"screen","is":"arrange"}
+{"do":"screen","name":"pianoRoll"}
+{"see":"value","on":"toolbar.trackName","is":"piano"}

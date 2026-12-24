@@ -1,0 +1,7 @@
+{"do":"open","song":"tempo-changes"}
+{"do":"screen","name":"tempo"}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"tempo","from":{"tick":0,"bpm":40},"to":{"tick":2400,"bpm":45}}
+{"do":"key","keys":"Delete"}
+{"see":"song.tempo","is":[],"within":{"bpm":0.6}}
+{"see":"value","on":"transport.tempo","is":"120"}

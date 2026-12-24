@@ -1,5 +1,4 @@
 import type { Getter, Setter, WritableAtom } from "jotai"
-import { cloneDeep } from "lodash"
 
 // An atom whose value takes part in undo/redo. Wrapping an atom is the only
 // registration step: nothing central holds a roster of features, so adding a
@@ -15,6 +14,7 @@ export type HistoryAtomsSnapshot = ReadonlyMap<AnyHistoryAtom, unknown>
  *
  * Takes an already-created atom rather than an initial value so that any
  * writable atom qualifies, including derived ones such as `focusAtom`.
+ * Values are snapshotted with structuredClone, so they must be plain data.
  */
 export function historyAtom<T, Args extends unknown[], R>(
   a: WritableAtom<T, Args, R>,
@@ -24,7 +24,7 @@ export function historyAtom<T, Args extends unknown[], R>(
 }
 
 export const snapshotHistoryAtoms = (get: Getter): HistoryAtomsSnapshot =>
-  new Map([...historyAtoms].map((a) => [a, cloneDeep(get(a))]))
+  new Map([...historyAtoms].map((a) => [a, structuredClone(get(a))]))
 
 export const restoreHistoryAtoms = (
   set: Setter,

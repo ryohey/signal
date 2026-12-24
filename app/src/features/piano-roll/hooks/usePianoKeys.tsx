@@ -1,7 +1,8 @@
-import { useCallback, useMemo, useState } from "react"
+import { useState } from "react"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
-import { useStores } from "../../../hooks/useStores"
-import { useTrack } from "../../../hooks/useTrack"
+import { useTrackPatch } from "../../../hooks/useTrackPatch"
+import { synth } from "../../../services/services"
+import { useIsRhythmTrack } from "./useIsRhythmTrack"
 import { useKeyScroll } from "./useKeyScroll"
 import { usePianoRoll } from "./usePianoRoll"
 import { useMidiInputNoteNumbers } from "./usePreviewNoteNumbers"
@@ -13,52 +14,36 @@ export function usePianoKeys() {
     transform: { numberOfKeys, pixelsPerKey: keyHeight },
   } = useKeyScroll()
   const [touchingKeys, setTouchingKeys] = useState<Set<number>>(new Set())
-  const { previewNoteOn, previewNoteOff } = usePreviewNote()
+  const { previewNoteOn, previewNoteOff } = usePreviewNote(selectedTrackId)
   const midiInputKeys = useMidiInputNoteNumbers()
-  const { synth } = useStores()
-  const { programNumber, isRhythmTrack } = useTrack(selectedTrackId)
-  const selectedKeys = useMemo(
-    () =>
-      new Set([...touchingKeys, ...previewingNoteNumbers]).union(midiInputKeys),
-    [touchingKeys, previewingNoteNumbers, midiInputKeys],
-  )
+  const isRhythmTrack = useIsRhythmTrack()
+  const { programNumber } = useTrackPatch(selectedTrackId)
+  const selectedKeys = new Set([
+    ...touchingKeys,
+    ...previewingNoteNumbers,
+  ]).union(midiInputKeys)
 
-  const onMouseDownKey = useCallback(
-    (noteNumber: number) => {
-      previewNoteOn(noteNumber)
-      setTouchingKeys(new Set([noteNumber]))
-    },
-    [previewNoteOn],
-  )
+  const onMouseDownKey = (noteNumber: number) => {
+    previewNoteOn(noteNumber)
+    setTouchingKeys(new Set([noteNumber]))
+  }
 
-  const onMouseMoveKey = useCallback(
-    (noteNumber: number) => {
-      previewNoteOff()
-      previewNoteOn(noteNumber)
-      setTouchingKeys(new Set([noteNumber]))
-    },
-    [previewNoteOff, previewNoteOn],
-  )
+  const onMouseMoveKey = (noteNumber: number) => {
+    previewNoteOff()
+    previewNoteOn(noteNumber)
+    setTouchingKeys(new Set([noteNumber]))
+  }
 
-  const onMouseUpKey = useCallback(() => {
+  const onMouseUpKey = () => {
     previewNoteOff()
     setTouchingKeys(new Set())
-  }, [previewNoteOff])
+  }
 
-  const keyNames = useMemo<Map<number, string> | null>(() => {
-    if (!isRhythmTrack || !synth.loadedSoundFont) {
-      return null
-    }
-
-    const presets = synth.loadedSoundFont.getDrumKitPresets().get(programNumber)
-    if (!presets) {
-      return null
-    }
-
-    return mapmap(presets.samples, (samples) => {
-      return samples[0]?.name
-    })
-  }, [synth.loadedSoundFont, isRhythmTrack, programNumber])
+  const keyNames = getDrumKeyNames(
+    synth.loadedSoundFont,
+    isRhythmTrack,
+    programNumber,
+  )
 
   return {
     selectedKeys,
@@ -70,6 +55,27 @@ export function usePianoKeys() {
     keyHeight,
     keyNames,
   }
+}
+
+type LoadedSoundFont = typeof synth.loadedSoundFont
+
+function getDrumKeyNames(
+  soundFont: LoadedSoundFont,
+  isRhythmTrack: boolean,
+  programNumber: number,
+): Map<number, string> | null {
+  if (!isRhythmTrack || !soundFont) {
+    return null
+  }
+
+  const presets = soundFont.getDrumKitPresets().get(programNumber)
+  if (!presets) {
+    return null
+  }
+
+  return mapmap(presets.samples, (samples) => {
+    return samples[0]?.name
+  })
 }
 
 function mapmap<K, V, R>(

@@ -4,7 +4,8 @@ import {
   ContextMenuHotKey as HotKey,
   MenuItem,
 } from "@signal-app/ui"
-import React, { type FC, useCallback, useState } from "react"
+import { type FC, useState } from "react"
+import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { envString } from "../../../localize/envString"
 import { Localized } from "../../../localize/useLocalization"
@@ -17,51 +18,50 @@ export interface RulerContextMenuProps extends ContextMenuProps {
   selectedTimeSignatureEventIds: Set<number>
 }
 
-const _RulerContextMenu: FC<RulerContextMenuProps> = ({
+export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   tick,
   selectedTimeSignatureEventIds,
   ...props
 }) => {
   const { setLoopBegin, setLoopEnd } = usePlayer()
   const { removeTimeSignatures } = useRulerEditor()
+  const { pushHistory } = useHistory()
   const addTimeSignature = useAddTimeSignature()
   const [isOpenTimeSignatureDialog, setOpenTimeSignatureDialog] =
     useState(false)
 
   const isTimeSignatureSelected = selectedTimeSignatureEventIds.size > 0
 
-  const onClickAddTimeSignature = useCallback(() => {
+  const onClickAddTimeSignature = () => {
     setOpenTimeSignatureDialog(true)
-  }, [])
+  }
 
-  const onClickRemoveTimeSignature = useCallback(() => {
+  const onClickRemoveTimeSignature = () => {
+    pushHistory()
     removeTimeSignatures(Array.from(selectedTimeSignatureEventIds))
-  }, [removeTimeSignatures, selectedTimeSignatureEventIds])
+  }
 
-  const onClickSetLoopStart = useCallback(() => {
+  const onClickSetLoopStart = () => {
     setLoopBegin(tick)
-  }, [tick, setLoopBegin])
+  }
 
-  const onClickSetLoopEnd = useCallback(() => {
+  const onClickSetLoopEnd = () => {
     setLoopEnd(tick)
-  }, [tick, setLoopEnd])
+  }
 
-  const closeOpenTimeSignatureDialog = useCallback(() => {
+  const closeOpenTimeSignatureDialog = () => {
     setOpenTimeSignatureDialog(false)
-  }, [])
+  }
 
-  const _addTimeSignature = useCallback(
-    ({
-      numerator,
-      denominator,
-    }: {
-      numerator: number
-      denominator: number
-    }) => {
-      addTimeSignature(tick, numerator, denominator)
-    },
-    [tick, addTimeSignature],
-  )
+  const _addTimeSignature = ({
+    numerator,
+    denominator,
+  }: {
+    numerator: number
+    denominator: number
+  }) => {
+    addTimeSignature(tick, numerator, denominator)
+  }
 
   return (
     <>
@@ -92,5 +92,3 @@ const _RulerContextMenu: FC<RulerContextMenuProps> = ({
     </>
   )
 }
-
-export const RulerContextMenu = React.memo(_RulerContextMenu)

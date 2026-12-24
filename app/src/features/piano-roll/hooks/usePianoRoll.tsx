@@ -1,17 +1,24 @@
-import { type TrackId, UNASSIGNED_TRACK_ID } from "@signal-app/core"
-import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
-import { useAtomCallback } from "jotai/utils"
+import {
+  type Song,
+  type TrackId,
+  type TrackRemovedEvent,
+  UNASSIGNED_TRACK_ID,
+} from "@signal-app/core"
+import { atom, useStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
-import { atomEffect } from "jotai-effect"
-import { createContext, useCallback, useContext, useMemo } from "react"
+import { atomSlice, useAtomSlice } from "jotai-slice"
+import { createContext, use, useEffect } from "react"
 import type { KeySignature } from "../../../entities/scale/KeySignature"
 import { addedSet, deletedSet } from "../../../helpers/set"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
 import { QuantizerProvider, useQuantizer } from "../../../hooks/useQuantizer"
-import { useSong } from "../../../hooks/useSong"
-import { useStores } from "../../../hooks/useStores"
-import { TickScrollProvider, useTickScroll } from "../../../hooks/useTickScroll"
+import { useSongSelector } from "../../../hooks/useSongSelector"
+import {
+  TickScrollProvider,
+  tickScrollSlice,
+} from "../../../hooks/useTickScroll"
+import { songStore } from "../../../services/services"
 import type { Selection } from "../entities/Selection"
 import { EventViewProvider } from "./useEventView"
 
@@ -25,7 +32,7 @@ type PianoRollStore = {
 export const PianoRollStoreContext = createContext<PianoRollStore>(null!)
 
 export function PianoRollScope({ children }: { children: React.ReactNode }) {
-  const { quantizerScope, tickScrollScope, beatsScope } = useContext(
+  const { quantizerScope, tickScrollScope, beatsScope } = use(
     PianoRollStoreContext,
   )
   return (
@@ -39,161 +46,143 @@ export function PianoRollScope({ children }: { children: React.ReactNode }) {
   )
 }
 
-export function usePianoRoll() {
-  const { songStore } = useStores()
-  const store = useStore()
+export const usePianoRoll = (store?: Store) =>
+  useAtomSlice(pianoRollSlice, store === undefined ? undefined : { store })
 
-  return {
-    get notGhostTrackIds() {
-      return useAtomValue(notGhostTrackIdsAtom, { store })
-    },
-    get mouseMode() {
-      return useAtomValue(mouseModeAtom, { store })
-    },
-    get keySignature() {
-      return useAtomValue(keySignatureAtom, { store })
-    },
-    get selection() {
-      return useAtomValue(selectionAtom, { store })
-    },
-    get selectedTrackId() {
-      return useAtomValue(selectedTrackIdAtom, { store })
-    },
-    get selectedTrackIndex() {
-      const { tracks } = useSong()
-      const selectedTrackId = useAtomValue(selectedTrackIdAtom, { store })
-      return useMemo(
-        () => tracks.findIndex((t) => t.id === selectedTrackId),
-        [tracks, selectedTrackId],
-      )
-    },
-    get selectedNoteIds() {
-      return useAtomValue(selectedNoteIdsAtom, { store })
-    },
-    get ghostTrackIds() {
-      const { tracks } = useSong()
-      const notGhostTrackIds = useAtomValue(notGhostTrackIdsAtom, { store })
-      const selectedTrackId = useAtomValue(selectedTrackIdAtom, { store })
-      const allTrackIds = useMemo(
-        () => tracks.map((track) => track.id),
-        [tracks],
-      )
-      return useMemo(
-        () =>
-          allTrackIds.filter(
-            (id) => !notGhostTrackIds.has(id) && id !== selectedTrackId,
-          ),
-        [allTrackIds, notGhostTrackIds, selectedTrackId],
-      )
-    },
-    get previewingNoteNumbers() {
-      return useAtomValue(previewingNoteNumbersAtom, { store })
-    },
-    get openTransposeDialog() {
-      return useAtomValue(openTransposeDialogAtom, { store })
-    },
-    get newNoteVelocity() {
-      return useAtomValue(newNoteVelocityAtom, { store })
-    },
-    get lastNoteDuration() {
-      return useAtomValue(lastNoteDurationAtom, { store })
-    },
-    get activePane() {
-      return useAtomValue(activePaneAtom, { store })
-    },
-    resetSelection: useSetAtom(resetSelectionAtom, { store }),
-    setNotGhostTrackIds: useSetAtom(notGhostTrackIdsAtom, { store }),
-    setOpenTransposeDialog: useSetAtom(openTransposeDialogAtom, { store }),
-    setKeySignature: useSetAtom(keySignatureAtom, { store }),
-    setMouseMode: useSetAtom(mouseModeAtom, { store }),
-    addPreviewingNoteNumbers: useSetAtom(addPreviewingNoteNumbersAtom, {
-      store,
-    }),
-    removePreviewingNoteNumbers: useSetAtom(removePreviewingNoteNumbersAtom, {
-      store,
-    }),
-    setSelection: useSetAtom(selectionAtom, { store }),
-    setSelectedTrackId: useSetAtom(selectedTrackIdAtom, { store }),
-    setSelectedTrackIndex: useAtomCallback(
-      useCallback(
-        (_get, set, index: number) =>
-          set(selectedTrackIdAtom, songStore.song.tracks[index]?.id),
-        [songStore.song.tracks],
-      ),
-      { store },
-    ),
-    setSelectedNoteIds: useSetAtom(selectedNoteIdsAtom, { store }),
-    getSelection: useSetAtom(getSelectionAtom, { store }),
-    getSelectedTrack: useAtomCallback(
-      useCallback(
-        (get) => {
-          const selectedTrackId = get(selectedTrackIdAtom)
-          return songStore.song.getTrack(selectedTrackId)
-        },
-        [songStore],
-      ),
-      { store },
-    ),
-    getSelectedNoteIds: useSetAtom(getSelectedNoteIdsAtom, { store }),
-    setLastNoteDuration: useSetAtom(lastNoteDurationAtom, { store }),
-    toggleTool: useSetAtom(toggleToolAtom, { store }),
-    setNewNoteVelocity: useSetAtom(newNoteVelocityAtom, { store }),
-    setActivePane: useSetAtom(activePaneAtom, { store }),
+export function usePianoRollSelectedTrackIndex() {
+  const { selectedTrackId } = usePianoRoll()
+  return useSongSelector((song) => song.trackIds.indexOf(selectedTrackId))
+}
+
+export function useSetPianoRollSelectedTrackIndex() {
+  const { setSelectedTrackId } = usePianoRoll()
+  return (index: number) => {
+    const trackId = songStore.song.tracks[index]?.id
+    if (trackId !== undefined) {
+      setSelectedTrackId(trackId)
+    }
   }
 }
 
-export function usePianoRollTickScroll() {
-  const { tickScrollScope } = useContext(PianoRollStoreContext)
-  return useTickScroll(tickScrollScope)
+export function usePianoRollGhostTrackIds() {
+  const trackIds = useSongSelector((song) => song.trackIds)
+  const { notGhostTrackIds, selectedTrackId } = usePianoRoll()
+  return trackIds.filter(
+    (id) => !notGhostTrackIds.has(id) && id !== selectedTrackId,
+  )
 }
 
 export function usePianoRollQuantizer() {
-  const { quantizerScope } = useContext(PianoRollStoreContext)
+  const { quantizerScope } = use(PianoRollStoreContext)
   return useQuantizer(quantizerScope)
 }
 
-// atoms
-const mouseModeAtom = atom<"pencil" | "selection">("pencil")
-const selectedTrackIdAtom = historyAtom(atom<TrackId>(UNASSIGNED_TRACK_ID))
-const selectionAtom = historyAtom(atom<Selection | null>(null))
-const selectedNoteIdsAtom = historyAtom(atom<readonly number[]>([]))
-const lastNoteDurationAtom = atom<number | null>(null)
-const notGhostTrackIdsAtom = atom<ReadonlySet<TrackId>>(new Set<TrackId>())
-const newNoteVelocityAtom = atom<number>(100)
-const keySignatureAtom = atom<KeySignature | null>(null)
-const openTransposeDialogAtom = atom<boolean>(false)
-const previewingNoteNumbersAtom = atom<ReadonlySet<number>>(new Set<number>())
-const activePaneAtom = atom<"notes" | "control" | null>(null)
+const state = {
+  mouseMode: atom<"pencil" | "selection">("pencil"),
+  selectedTrackId: historyAtom(atom<TrackId>(UNASSIGNED_TRACK_ID)),
+  selection: historyAtom(atom<Selection | null>(null)),
+  selectedNoteIds: historyAtom(atom<readonly number[]>([])),
+  lastNoteDuration: atom<number | null>(null),
+  notGhostTrackIds: atom<ReadonlySet<TrackId>>(new Set<TrackId>()),
+  newNoteVelocity: atom(100),
+  keySignature: atom<KeySignature | null>(null),
+  openTransposeDialog: atom(false),
+  previewingNoteNumbers: atom<ReadonlySet<number>>(new Set<number>()),
+  // the pane that has DOM focus; only this pane keeps a selection
+  activePane: atom<"notes" | "control" | null>(null),
+}
 
-// actions
-const resetSelectionAtom = atom(null, (_get, set) => {
-  set(selectionAtom, null)
-  set(selectedNoteIdsAtom, [])
+export const pianoRollSlice = atomSlice({
+  state,
+  actions: {
+    resetSelection: atom(null, (_get, set) => {
+      set(state.selection, null)
+      set(state.selectedNoteIds, [])
+    }),
+    addPreviewingNoteNumbers: atom(null, (_get, set, noteNumber: number) =>
+      set(state.previewingNoteNumbers, addedSet(noteNumber)),
+    ),
+    removePreviewingNoteNumbers: atom(null, (_get, set, noteNumber: number) =>
+      set(state.previewingNoteNumbers, deletedSet(noteNumber)),
+    ),
+    getSelection: atom(null, (get) => get(state.selection)),
+    getSelectedNoteIds: atom(null, (get) => get(state.selectedNoteIds)),
+    toggleTool: atom(null, (_get, set) =>
+      set(state.mouseMode, (prev) =>
+        prev === "pencil" ? "selection" : "pencil",
+      ),
+    ),
+    // select the neighboring track when the selected track is removed
+    selectNeighborOfRemovedTrack: atom(
+      null,
+      (get, set, { trackId, index }: TrackRemovedEvent) => {
+        if (get(state.selectedTrackId) !== trackId) {
+          return
+        }
+        const { tracks } = songStore.song
+        const neighbor = tracks[Math.min(index, tracks.length - 1)]
+        if (neighbor !== undefined) {
+          set(state.selectedTrackId, neighbor.id)
+        }
+      },
+    ),
+    // forget the ghost track setting of a removed track
+    removeNotGhostTrackId: atom(null, (_get, set, trackId: TrackId) =>
+      set(state.notGhostTrackIds, deletedSet(trackId)),
+    ),
+    // select the first non-conductor track and reset the view state for a newly loaded song.
+    // Call it through the tick scroll scope so that it also resets the piano roll's scroll position.
+    resetForLoadedSong: atom(null, (_get, set, song: Song) => {
+      set(tickScrollSlice.actions.setScrollLeftInPixels, 0)
+      set(state.notGhostTrackIds, new Set())
+      set(state.selection, null)
+      set(state.selectedNoteIds, [])
+      set(
+        state.selectedTrackId,
+        song.tracks.find((t) => !t.isConductorTrack)?.id ?? UNASSIGNED_TRACK_ID,
+      )
+    }),
+  },
 })
-const addPreviewingNoteNumbersAtom = atom(
-  null,
-  (_get, set, noteNumber: number) =>
-    set(previewingNoteNumbersAtom, addedSet(noteNumber)),
-)
-const removePreviewingNoteNumbersAtom = atom(
-  null,
-  (_get, set, noteNumber: number) =>
-    set(previewingNoteNumbersAtom, deletedSet(noteNumber)),
-)
-const getSelectionAtom = atom(null, (get) => get(selectionAtom))
-const getSelectedNoteIdsAtom = atom(null, (get) => get(selectedNoteIdsAtom))
-const toggleToolAtom = atom(null, (_get, set) =>
-  set(mouseModeAtom, (prev) => (prev === "pencil" ? "selection" : "pencil")),
-)
 
-// effects
+// reset selection when the control pane takes focus,
+// so that only one pane has a selection at a time
+export function useResetSelectionOnControlPaneActive() {
+  const store = useStore()
 
-// reset selection when change track or mouse mode
-export const resetSelectionEffectAtom = atomEffect((get, set) => {
-  // observe change track or mouse mode
-  get(selectedTrackIdAtom)
-  get(mouseModeAtom)
+  useEffect(
+    () =>
+      store.sub(state.activePane, () => {
+        if (store.get(state.activePane) === "control") {
+          store.set(pianoRollSlice.actions.resetSelection)
+        }
+      }),
+    [store],
+  )
+}
 
-  set(selectionAtom, null)
-  set(selectedNoteIdsAtom, [])
-})
+// reset selection when the selected track changes
+export function useResetSelectionOnTrackChange() {
+  const store = useStore()
+
+  useEffect(
+    () =>
+      store.sub(state.selectedTrackId, () =>
+        store.set(pianoRollSlice.actions.resetSelection),
+      ),
+    [store],
+  )
+}
+
+// reset selection when the mouse mode changes
+export function useResetSelectionOnToolChange() {
+  const store = useStore()
+
+  useEffect(
+    () =>
+      store.sub(state.mouseMode, () =>
+        store.set(pianoRollSlice.actions.resetSelection),
+      ),
+    [store],
+  )
+}

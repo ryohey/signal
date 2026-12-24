@@ -33,6 +33,15 @@ describe("queries/items", () => {
     ])
   })
 
+  it("getEventIdsInSelection leaves out the name and the color of the track", () => {
+    const { editor, tracks } = createSongArrangeEditor(1)
+    tracks[0].setName("piano")
+    tracks[0].setColor({ red: 1, green: 2, blue: 3, alpha: 255 })
+    const note = addNoteToTrack(tracks[0], { tick: 0 })
+
+    expect(getEventIdsInSelection(selection)(editor)).toEqual({ 0: [note.id] })
+  })
+
   it("getEventIdsInSelection includes non-note events in the range", () => {
     const { editor, tracks } = createSongArrangeEditor(1)
     const note = addNoteToTrack(tracks[0], { tick: 10 })

@@ -14,7 +14,7 @@ import {
   VisuallyHidden,
 } from "@signal-app/ui"
 import type { ProgramChangeEvent } from "midifile-ts"
-import React, { type FC, useCallback } from "react"
+import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useInstrumentBrowser } from "../hooks/useInstrumentBrowser"
 import { useShowBank } from "../hooks/useShowBank"
@@ -85,7 +85,7 @@ export interface InstrumentBrowserProps {
 
 const dialogStyle = { maxWidth: "calc(100vw - 2rem)" }
 
-const _InstrumentBrowser: FC<InstrumentBrowserProps> = ({
+export const InstrumentBrowser: FC<InstrumentBrowserProps> = ({
   isOpen,
   onOpenChange,
   ...props
@@ -105,8 +105,6 @@ const _InstrumentBrowser: FC<InstrumentBrowserProps> = ({
     )}
   </Dialog>
 )
-
-export const InstrumentBrowser = React.memo(_InstrumentBrowser)
 
 // Mounted only while open, so the draft state starts from the latest track state
 const InstrumentBrowserContent: FC<
@@ -134,10 +132,8 @@ const InstrumentBrowserContent: FC<
   } = useInstrumentBrowser(trackId, targetEvent)
   const [showBank, setShowBank] = useShowBank()
 
-  const handleChangeRhythmTrack = useCallback(
-    (state: CheckedState) => changeRhythmTrack(state === true),
-    [changeRhythmTrack],
-  )
+  const handleChangeRhythmTrack = (state: CheckedState) =>
+    changeRhythmTrack(state === true)
 
   const categoryOptions = categoryIndices.map((i) => ({
     value: i,
@@ -182,20 +178,20 @@ const InstrumentBrowserContent: FC<
     ),
   }))
 
-  const handleClickOK = useCallback(() => {
+  const handleClickOK = () => {
     applyInstrument()
     onClose()
-  }, [applyInstrument, onClose])
+  }
 
-  const handleClickInsert = useCallback(() => {
+  const handleClickInsert = () => {
     insertInstrumentAtCurrentPosition()
     onClose()
-  }, [insertInstrumentAtCurrentPosition, onClose])
+  }
 
-  const handleClickDelete = useCallback(() => {
+  const handleClickDelete = () => {
     deleteTargetEvent()
     onClose()
-  }, [deleteTargetEvent, onClose])
+  }
 
   return (
     <>

@@ -1,0 +1,16 @@
+{"do":"open","song":"two-tracks","with":["desktop","soundFont"]}
+{"do":"desktopMenu","name":"Settings"}
+{"do":"click","on":"text","at":{"name":"SoundFont"}}
+{"do":"click","on":"text","at":{"name":"Add"}}
+{"do":"click","on":"text","at":{"name":"A320U_drums.sf2"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"reload"}
+{"do":"desktopMenu","name":"Settings"}
+{"do":"click","on":"text","at":{"name":"SoundFont"}}
+{"see":"visible","text":"/sounds","is":true}
+{"see":"value","on":"text","at":{"name":"A320U_drums.sf2"},"is":true}
+{"see":"messages","is":[]}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"pianoRoll","at":{"tick":0,"pitch":60}}
+{"do":"desktopMenu","name":"Export WAV"}
+{"see":"exportedSound","is":{"name":"song.wav","seconds":2.25,"sampleRate":44100,"channels":2,"level":-46.8},"within":{"seconds":0.1,"level":1}}

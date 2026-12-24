@@ -1,9 +1,10 @@
 import styled from "@emotion/styled"
 import type { FC } from "react"
-import { NumberInput } from "../../../components/inputs/NumberInput"
-import { useTempoForm } from "../hooks/useTempoForm"
+import { CommittedNumberInput } from "../../../components/inputs/CommittedNumberInput"
+import { useChangeTempo } from "../hooks/useChangeTempo"
+import { useCurrentTempo } from "../hooks/useCurrentTempo"
 
-const TempoInput = styled(NumberInput)`
+const TempoInput = styled(CommittedNumberInput)`
   background: transparent;
   -webkit-appearance: none;
   border: none;
@@ -42,7 +43,8 @@ const TempoWrapper = styled.div`
 `
 
 export const TempoForm: FC = () => {
-  const { tempo, changeTempo } = useTempoForm()
+  const tempo = useCurrentTempo()
+  const changeTempo = useChangeTempo()
 
   return (
     <TempoWrapper>
@@ -52,8 +54,7 @@ export const TempoForm: FC = () => {
         min={1}
         max={512}
         value={Math.round(tempo * 100) / 100}
-        step={1}
-        onChange={changeTempo}
+        onCommit={changeTempo}
       />
     </TempoWrapper>
   )

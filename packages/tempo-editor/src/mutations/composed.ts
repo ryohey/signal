@@ -1,5 +1,5 @@
 import { closedRange, interpolate, Range } from "@signal-app/core"
-import { max, min } from "lodash"
+import { max, min } from "lodash-es"
 import type { TempoItem } from "../entities"
 import type { ClipboardData } from "../entities/clipboardTypes"
 import { moveTempoItem } from "../entities/tempo/transform"

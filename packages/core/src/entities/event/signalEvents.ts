@@ -1,4 +1,4 @@
-import { isEqual } from "lodash"
+import { isEqual } from "lodash-es"
 import type { SequencerSpecificEvent } from "midifile-ts"
 import type { TrackColor } from "../track/TrackColor"
 import type { TrackEvent, TrackEventOf } from "./TrackEvent"

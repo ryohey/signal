@@ -1,0 +1,5 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList","at":{"track":"strings"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Delete Track"}}
+{"see":"song.trackNames","is":["","piano","bass","drums"]}
+{"see":"song.notes","track":"#2","is":[{"tick":0,"pitch":36,"duration":960},{"tick":1920,"pitch":41,"duration":960}]}

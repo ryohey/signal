@@ -1,4 +1,4 @@
-import { type FirebaseApp, initializeApp } from "firebase/app"
+import { initializeApp } from "firebase/app"
 import { type Auth, connectAuthEmulator, getAuth } from "firebase/auth"
 import {
   connectFirestoreEmulator,
@@ -58,7 +58,6 @@ const modules = (() => {
   }
 })()
 
-export const app = modules.app as FirebaseApp
 export const auth = modules.auth as Auth
 export const firestore = modules.firestore as Firestore
 export const functions = modules.functions as Functions

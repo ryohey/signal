@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"wheel","direction":"up","hold":["Mod"],"on":"arrange","at":{"tick":3840,"track":"piano"}}
+{"see":"view","is":{"fromTick":504,"toTick":10513},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"wheel","direction":"down","hold":["Mod"],"on":"arrange","at":{"tick":3840,"track":"piano"}}
+{"see":"view","is":{"fromTick":0,"toTick":11776},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"do":"wheel","direction":"up","hold":["Alt"],"on":"arrange","at":{"tick":3840,"track":"piano"}}
+{"see":"view","is":{"fromTick":498,"toTick":10739},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

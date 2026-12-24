@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save As"}}
+{"see":"files","is":[{"how":"saveAs","name":"untitled"}]}
+{"do":"key","keys":"Mod+S"}
+{"see":"files","is":[{"how":"overwrite","name":"untitled"}]}

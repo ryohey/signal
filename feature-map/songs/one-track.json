@@ -1,0 +1,13 @@
+{
+  "tempo": [{ "tick": 0, "bpm": 120 }],
+  "tracks": [
+    {
+      "name": "piano",
+      "channel": 0,
+      "notes": [
+        { "tick": 960, "pitch": 60, "duration": 480 },
+        { "tick": 1920, "pitch": 64, "duration": 480 }
+      ]
+    }
+  ]
+}

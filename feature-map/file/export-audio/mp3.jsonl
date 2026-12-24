@@ -1,0 +1,6 @@
+{"do":"open","song":"two-tracks","with":["soundFont"]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Export"}}
+{"do":"click","on":"text","at":{"name":"MP3"}}
+{"see":"exportedSound","is":{"name":"song.mp3","seconds":4.55,"sampleRate":44100,"channels":2,"level":-16.3},"within":{"seconds":0.1,"level":1}}
+{"see":"files","is":[{"how":"download","name":"song.mp3"}]}

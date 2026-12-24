@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import type { EventInputProp } from "@signal-app/event-list-editor"
-import { type FC, useCallback, useState } from "react"
+import { type FC, useRef, useState } from "react"
 
 type EventListInputProps = EventInputProp & {
   type: "number" | "text"
@@ -34,58 +34,59 @@ export const EventListInput: FC<EventListInputProps> = ({
 }) => {
   const [isFocus, setFocus] = useState(false)
   const [inputValue, setInputValue] = useState("")
+  const isCancelled = useRef(false)
 
-  const sendChange = useCallback(() => {
-    onChange(inputValue)
-  }, [inputValue, onChange])
+  const sendChange = () => {
+    if (inputValue !== value) {
+      onChange(inputValue)
+    }
+  }
 
-  const onKeyDown: React.KeyboardEventHandler<HTMLInputElement> = useCallback(
-    (e) => {
-      if (e.key === "Enter") {
-        const inputs = Array.from(
-          e.currentTarget?.parentElement?.parentElement?.parentElement?.querySelectorAll(
-            "input",
-          ) ?? [],
-        ).filter((e) => !e.disabled)
-        const index = inputs.indexOf(e.currentTarget)
-        const elm = inputs[index + 1]
-        elm?.focus()
-        elm?.select()
-        e.preventDefault()
-      }
-
-      if (e.key === "Escape") {
-        // TODO: Reset inputValue to value
-        e.currentTarget.blur()
-      }
-
-      if (e.key === "Enter" || e.key === "Tab") {
+  const onKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (e) => {
+    if (e.key === "Enter") {
+      const inputs = Array.from(
+        e.currentTarget?.parentElement?.parentElement?.parentElement?.querySelectorAll(
+          "input",
+        ) ?? [],
+      ).filter((e) => !e.disabled)
+      const index = inputs.indexOf(e.currentTarget)
+      const elm = inputs[index + 1]
+      if (elm !== undefined) {
+        // leaving this input sends the change
+        elm.focus()
+        elm.select()
+      } else {
         sendChange()
       }
-    },
-    [sendChange],
-  )
+      e.preventDefault()
+    }
+
+    if (e.key === "Escape") {
+      isCancelled.current = true
+      e.currentTarget.blur()
+    }
+  }
 
   return (
     <StyledInput
       type={type}
       value={isFocus ? inputValue : value}
-      onFocus={useCallback(() => {
+      onFocus={() => {
+        isCancelled.current = false
         setFocus(true)
         setInputValue(value)
-      }, [value])}
-      onBlur={useCallback(() => {
+      }}
+      onBlur={() => {
         setFocus(false)
-        sendChange()
-      }, [sendChange])}
-      onChange={useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>) => {
-          if (isFocus) {
-            setInputValue(e.target.value)
-          }
-        },
-        [isFocus],
-      )}
+        if (!isCancelled.current) {
+          sendChange()
+        }
+      }}
+      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+        if (isFocus) {
+          setInputValue(e.target.value)
+        }
+      }}
       disabled={value === null}
       onKeyDown={onKeyDown}
     />

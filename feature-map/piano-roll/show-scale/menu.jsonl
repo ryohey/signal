@@ -1,0 +1,13 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"see":"menu","is":["Show Scale"]}
+{"do":"click","on":"text","at":{"name":"Show Scale"}}
+{"see":"dialog","is":"Scale"}
+{"see":"value","on":"field","at":{"name":"Key"},"is":"C"}
+{"see":"value","on":"field","at":{"index":2},"is":"Major"}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"see":"menu","is":["Show Scale","Hide Scale"]}
+{"do":"click","on":"text","at":{"name":"Hide Scale"}}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"see":"menu","is":["Show Scale"]}

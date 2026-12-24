@@ -1,0 +1,30 @@
+# Change the instrument in the middle of a song
+
+## What it does
+
+Puts an instrument change at the playback position, so that a track switches to another instrument from there on. Each change shows as a label with the instrument name at its time in the piano roll, and can be edited, moved, or deleted there.
+
+## Ways in
+
+- Move the playback position, open the instrument button in the toolbar, choose, press the arrow next to OK, then Insert: `insert-button`
+- Double-click a label to choose another instrument: `double-click-label`
+- Drag a label to another time: `drag-label`
+- Right-click a label to delete it: `right-click-label`
+- Double-click a label and press Delete in the dialog: `dialog-delete`
+
+## Rules
+
+- [observed] Insert adds a change at the playback position and keeps the earlier one. The toolbar button shows the instrument in effect at the playback position. `insert-button`
+- [observed] The inserted change does not snap to the grid. `insert-at-playback-position`
+- [observed] One undo takes back an insert and one redo repeats it. `insert-button`
+- [observed] Pressing OK instead of Insert, with the position after a change, replaces the instrument of that change and adds none. `ok-after-change`
+- [observed] Choosing another instrument from a label changes that change only, and one undo takes it back. `double-click-label`
+- [observed] A dragged label snaps to the grid, and one undo puts it back. `drag-label`
+- [observed] Deleting by right-click is a step for undo. `right-click-label`
+- [observed] Deleting with the dialog's Delete button is a step for undo. `dialog-delete`
+- [observed] Inserting twice at the same time keeps only the last instrument. `same-time-twice`
+
+## Pitfalls
+
+- The OK button itself does not insert. Insert is behind the arrow next to it.
+- The dialog opened from a label has no Insert.

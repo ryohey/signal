@@ -5,20 +5,24 @@ import {
   type TrackId,
 } from "@signal-app/core"
 import type { PatchTree } from "@signal-app/player"
-import { difference, range, sortBy, uniq } from "lodash"
+import { difference, range, sortBy, uniq } from "lodash-es"
 import type { ProgramChangeEvent } from "midifile-ts"
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { isNotUndefined } from "../../../helpers/array"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
+import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
-import { useSong } from "../../../hooks/useSong"
-import { usePatchAt, useTrack } from "../../../hooks/useTrack"
+import { useSongCallback } from "../../../hooks/useSongCallback"
+import { useTrackCallback } from "../../../hooks/useTrackCallback"
+import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { drumKitProgramNumbers, getCategoryIndex } from "../../../midi/GM"
 import { useLoadedSoundFont } from "../../soundfont/hooks/useSoundFont"
 import { useInsertTrackInstrument } from "./useInsertTrackInstrument"
 import { useSetTrackInstrument } from "./useSetTrackInstrument"
 
 const defaultPatch: Patch = { programNumber: 0, bankMSB: 0, bankLSB: 0 }
+
+// Channel 10 of General MIDI
+const rhythmChannel = 9
 
 const gmProgramNumbers = range(0, 128)
 
@@ -58,87 +62,90 @@ export function useInstrumentBrowser(
   trackId: TrackId,
   targetEvent?: TrackEventOf<ProgramChangeEvent>,
 ) {
-  const { isRhythmTrack, channel, setChannel, removeProgramChange } =
-    useTrack(trackId)
-  const { isPlaying, sendEvent, position } = usePlayer()
-  const currentPatch = usePatchAt(trackId, targetEvent?.tick ?? position)
+  const trackChannel = useTrackSelector(trackId, (track) => track.channel)
+  const { pushHistory } = useHistory()
+  const removeProgramChange = useTrackCallback(
+    trackId,
+    (track, eventId: number) => track.removeProgramChange(eventId),
+  )
+  const getPatch = useTrackCallback(trackId, (track, tick: number) =>
+    track.getPatch(tick),
+  )
+  const { sendEvent, getIsPlaying, getPosition } = usePlayer()
   const setTrackInstrumentAction = useSetTrackInstrument(
     trackId,
     targetEvent?.id,
   )
   const insertTrackInstrumentAction = useInsertTrackInstrument(trackId)
-  const { tracks, getTrack } = useSong()
-  const { previewNoteOn } = usePreviewNote()
+  const getOtherTrackChannels = useSongCallback((song, trackId: TrackId) =>
+    song.tracks.filter((t) => t.id !== trackId).map((t) => t.channel),
+  )
+  // What plays on the channel at `tick`, from this track if it is there
+  const getChannelPatch = useSongCallback(
+    (song, trackId: TrackId, channel: number, tick: number) => {
+      const tracks = song.tracks.filter((t) => t.channel === channel)
+      const track = tracks.find((t) => t.id === trackId) ?? tracks[0]
+      return track?.getPatch(tick) ?? defaultPatch
+    },
+  )
   const soundFont = useLoadedSoundFont()
 
-  // Only the patch is a draft until OK.
-  // Rhythm track changes are applied to the track immediately.
+  // The patch and the channel are a draft until OK.
   // Another program change can share the target's tick, so the program comes
   // from the target itself.
-  const [initialPatch] = useState({
-    ...currentPatch,
-    programNumber: targetEvent?.value ?? currentPatch.programNumber,
+  const [initialPatch] = useState(() => {
+    const patch = getPatch(targetEvent?.tick ?? getPosition()) ?? defaultPatch
+    return {
+      ...patch,
+      programNumber: targetEvent?.value ?? patch.programNumber,
+    }
   })
-  const [initialIsRhythmTrack] = useState(isRhythmTrack)
   const [patch, setPatch] = useState(initialPatch)
+  const [channel, setChannel] = useState(trackChannel)
+  const isRhythmTrack = channel === rhythmChannel
+  const initialIsRhythmTrack = trackChannel === rhythmChannel
+  const { previewNoteOn } = usePreviewNote(trackId, channel)
 
-  const patches = useMemo(
-    () =>
-      isRhythmTrack
-        ? withBank0(soundFont?.drumPatches, drumKitProgramNumbers)
-        : withBank0(soundFont?.melodicPatches, gmProgramNumbers),
-    [soundFont, isRhythmTrack],
-  )
+  const patches = isRhythmTrack
+    ? withBank0(soundFont?.drumPatches, drumKitProgramNumbers)
+    : withBank0(soundFont?.melodicPatches, gmProgramNumbers)
 
   // The program the browser opened with is listed even when the SoundFont
   // lacks it, so the list never opens empty with nothing selected
-  const programNumbers = useMemo(
-    () =>
-      sortBy(
-        uniq([
-          ...patches.keys(),
-          ...(isRhythmTrack === initialIsRhythmTrack
-            ? [initialPatch.programNumber]
-            : []),
-        ]),
-      ),
-    [patches, isRhythmTrack, initialIsRhythmTrack, initialPatch.programNumber],
+  const programNumbers = sortBy(
+    uniq([
+      ...patches.keys(),
+      ...(isRhythmTrack === initialIsRhythmTrack
+        ? [initialPatch.programNumber]
+        : []),
+    ]),
   )
 
   // Drum kits have no General MIDI categories, so they share one
-  const categoryIndices = useMemo(
-    () => (isRhythmTrack ? [0] : uniq(programNumbers.map(getCategoryIndex))),
-    [programNumbers, isRhythmTrack],
-  )
+  const categoryIndices = isRhythmTrack
+    ? [0]
+    : uniq(programNumbers.map(getCategoryIndex))
 
   const selectedCategoryIndex = isRhythmTrack
     ? 0
     : getCategoryIndex(patch.programNumber)
 
-  const categoryInstruments = useMemo(
-    () =>
-      isRhythmTrack
-        ? programNumbers
-        : programNumbers.filter(
-            (p) => getCategoryIndex(p) === selectedCategoryIndex,
-          ),
-    [programNumbers, selectedCategoryIndex, isRhythmTrack],
-  )
+  const categoryInstruments = isRhythmTrack
+    ? programNumbers
+    : programNumbers.filter(
+        (p) => getCategoryIndex(p) === selectedCategoryIndex,
+      )
 
   // Like the program, the bank the browser opened with is listed even when the
   // SoundFont lacks it, so the bank lists never open with nothing selected
   const isInitialProgram =
     isRhythmTrack === initialIsRhythmTrack &&
     patch.programNumber === initialPatch.programNumber
-  const bankMSBs = useMemo(
-    () =>
-      sortBy(
-        uniq([
-          ...getBankMSBs(patches, patch.programNumber),
-          ...(isInitialProgram ? [initialPatch.bankMSB] : []),
-        ]),
-      ),
-    [patches, patch.programNumber, isInitialProgram, initialPatch.bankMSB],
+  const bankMSBs = sortBy(
+    uniq([
+      ...getBankMSBs(patches, patch.programNumber),
+      ...(isInitialProgram ? [initialPatch.bankMSB] : []),
+    ]),
   )
   const bankLSBs = sortBy(
     uniq([
@@ -151,128 +158,106 @@ export function useInstrumentBrowser(
 
   const hasPreviewed = useRef(false)
 
-  const selectPatch = useCallback(
-    (newPatch: Patch) => {
-      setPatch(newPatch)
-      if (channel === undefined) {
-        return
-      }
-      hasPreviewed.current = true
-      patchMidiEvents(0, channel, newPatch).forEach((e) => sendEvent(e))
-      if (!isPlaying) {
-        previewNoteOn(isRhythmTrack ? 38 : 64, 500)
-      }
-    },
-    [channel, previewNoteOn, sendEvent, isPlaying, isRhythmTrack],
-  )
+  const selectPatch = (newPatch: Patch) => {
+    setPatch(newPatch)
+    if (channel === undefined) {
+      return
+    }
+    hasPreviewed.current = true
+    patchMidiEvents(0, channel, newPatch).forEach((e) => sendEvent(e))
+    if (!getIsPlaying()) {
+      previewNoteOn(isRhythmTrack ? 38 : 64, 500)
+    }
+  }
 
   // The patch that picking a program, or a bank MSB of it, selects. The lists
   // label their entries with it too, so a label names what a click plays.
-  const choosePatch = useCallback(
-    (
-      programNumber: number,
-      bankMSB = pickBank(getBankMSBs(patches, programNumber)),
-    ) => ({
-      programNumber,
-      bankMSB,
-      bankLSB: pickBank(getBankLSBs(patches, programNumber, bankMSB)),
-    }),
-    [patches],
-  )
+  const choosePatch = (
+    programNumber: number,
+    bankMSB = pickBank(getBankMSBs(patches, programNumber)),
+  ) => ({
+    programNumber,
+    bankMSB,
+    bankLSB: pickBank(getBankLSBs(patches, programNumber, bankMSB)),
+  })
 
   // Clicking the selected bank MSB again plays it again and keeps the bank LSB
-  const selectBankMSB = useCallback(
-    (bankMSB: number) =>
-      selectPatch(
-        bankMSB === patch.bankMSB
-          ? patch
-          : choosePatch(patch.programNumber, bankMSB),
-      ),
-    [selectPatch, choosePatch, patch],
-  )
+  const selectBankMSB = (bankMSB: number) =>
+    selectPatch(
+      bankMSB === patch.bankMSB
+        ? patch
+        : choosePatch(patch.programNumber, bankMSB),
+    )
 
-  const selectBankLSB = useCallback(
-    (bankLSB: number) => selectPatch({ ...patch, bankLSB }),
-    [selectPatch, patch],
-  )
+  const selectBankLSB = (bankLSB: number) => selectPatch({ ...patch, bankLSB })
 
-  const selectInstrument = useCallback(
-    (programNumber: number) => selectPatch(choosePatch(programNumber)),
-    [selectPatch, choosePatch],
-  )
+  const selectInstrument = (programNumber: number) =>
+    selectPatch(choosePatch(programNumber))
 
   // Choose the first instrument of the category
-  const selectCategory = useCallback(
-    (categoryIndex: number) => {
-      // Drum kits share one category whatever their program numbers are
-      const programNumber = isRhythmTrack
-        ? programNumbers[0]
-        : programNumbers.find((p) => getCategoryIndex(p) === categoryIndex)
-      if (programNumber !== undefined) {
-        selectInstrument(programNumber)
-      }
-    },
-    [programNumbers, selectInstrument, isRhythmTrack],
-  )
-
-  // A previewed bank would stay latched on the channel, since songs without
-  // bank select never send one, so on close the track's own patch at the
-  // playhead goes back to the synth. Before the track's first program change
-  // that is the default patch, which is what the channel plays after a reset.
-  // The ref holds the latest values, since the cleanup runs on unmount.
-  const restoreTrackPatch = useRef(() => {})
-  restoreTrackPatch.current = () => {
-    const track = getTrack(trackId)
-    if (hasPreviewed.current && channel !== undefined && track !== undefined) {
-      patchMidiEvents(0, channel, track.getPatch(position)).forEach((e) =>
-        sendEvent(e),
-      )
+  const selectCategory = (categoryIndex: number) => {
+    // Drum kits share one category whatever their program numbers are
+    const programNumber = isRhythmTrack
+      ? programNumbers[0]
+      : programNumbers.find((p) => getCategoryIndex(p) === categoryIndex)
+    if (programNumber !== undefined) {
+      selectInstrument(programNumber)
     }
   }
-  useEffect(() => () => restoreTrackPatch.current(), [])
 
-  const changeRhythmTrack = useCallback(
-    (newRhythmTrack: boolean) => {
-      if (newRhythmTrack === isRhythmTrack) {
-        return
-      }
-      // The previews went to the channel the track leaves, so it gets the
-      // track's patch back now
-      restoreTrackPatch.current()
-      hasPreviewed.current = false
-      if (newRhythmTrack) {
-        setChannel(9)
-      } else {
-        // 適当なチャンネルに変える
-        const channels = range(16)
-        const usedChannels = tracks
-          .filter((t) => t.id !== trackId)
-          .map((t) => t.channel)
-        const availableChannel =
-          Math.min(
-            ...difference(channels, usedChannels).filter(isNotUndefined),
-          ) || 0
-        setChannel(availableChannel)
-      }
-      setPatch(defaultPatch)
-      setTrackInstrumentAction(defaultPatch)
-    },
-    [isRhythmTrack, trackId, setChannel, tracks, setTrackInstrumentAction],
-  )
+  // A previewed bank would stay latched on the channel, since songs without
+  // bank select never send one, so on close the patch that belongs to the
+  // channel at the playhead goes back to the synth. Before the first program
+  // change that is the default patch, which is what the channel plays after a
+  // reset.
+  const restoreChannelPatch = () => {
+    if (hasPreviewed.current && channel !== undefined) {
+      const channelPatch = getChannelPatch(trackId, channel, getPosition())
+      patchMidiEvents(0, channel, channelPatch).forEach((e) => sendEvent(e))
+    }
+  }
+  const onClose = useEffectEvent(restoreChannelPatch)
+  useEffect(() => () => onClose(), [])
 
-  const applyInstrument = useCallback(() => {
-    setTrackInstrumentAction(patch)
-  }, [setTrackInstrumentAction, patch])
+  const changeRhythmTrack = (newRhythmTrack: boolean) => {
+    if (newRhythmTrack === isRhythmTrack) {
+      return
+    }
+    // The previews went to the channel the draft leaves, so it gets its own
+    // patch back now
+    restoreChannelPatch()
+    hasPreviewed.current = false
+    if (newRhythmTrack === initialIsRhythmTrack) {
+      setChannel(trackChannel)
+      setPatch(initialPatch)
+      return
+    }
+    if (newRhythmTrack) {
+      setChannel(rhythmChannel)
+    } else {
+      // The lowest channel no other track uses
+      const usedChannels = getOtherTrackChannels(trackId)
+      setChannel(
+        difference(range(16), [...usedChannels, rhythmChannel])[0] ?? 0,
+      )
+    }
+    setPatch(defaultPatch)
+  }
 
-  const insertInstrumentAtCurrentPosition = useCallback(() => {
-    insertTrackInstrumentAction(patch, position)
-  }, [insertTrackInstrumentAction, patch, position])
+  const applyInstrument = () => {
+    setTrackInstrumentAction(patch, channel)
+  }
 
-  const deleteTargetEvent = useCallback(() => {
+  const insertInstrumentAtCurrentPosition = () => {
+    insertTrackInstrumentAction(patch, getPosition(), channel)
+  }
+
+  const deleteTargetEvent = () => {
     if (targetEvent !== undefined) {
+      pushHistory()
       removeProgramChange(targetEvent.id)
     }
-  }, [targetEvent, removeProgramChange])
+  }
 
   return {
     patch,

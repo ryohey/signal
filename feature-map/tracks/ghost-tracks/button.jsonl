@@ -1,0 +1,6 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList.ghost","at":{"track":"bass"}}
+{"see":"value","on":"trackList.ghost","at":{"track":"bass"},"is":false}
+{"see":"value","on":"trackList.ghost","at":{"track":"strings"},"is":true}
+{"do":"click","on":"trackList.ghost","at":{"track":"bass"}}
+{"see":"value","on":"trackList.ghost","at":{"track":"bass"},"is":true}

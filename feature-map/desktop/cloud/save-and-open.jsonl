@@ -1,0 +1,17 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"desktopMenu","name":"Save"}
+{"see":"visible","text":"Song created","is":true}
+{"do":"click","on":"pianoRoll","at":{"tick":3360,"pitch":65}}
+{"do":"desktopMenu","name":"Save"}
+{"see":"visible","text":"Song saved","is":true}
+{"see":"files","is":[]}
+{"do":"desktopMenu","name":"New"}
+{"see":"dialog","is":null}
+{"do":"desktopMenu","name":"Open"}
+{"see":"cloudFiles","is":["one-track"]}
+{"do":"click","on":"text","at":{"name":"one-track"}}
+{"do":"click","on":"toolbar.eventList"}
+{"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["960","Note","480","100"],["1920","Note","480","100"],["2880","Note","240","100"],["3360","Note","240","100"]]}

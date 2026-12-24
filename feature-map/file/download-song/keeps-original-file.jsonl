@@ -1,0 +1,6 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Download MIDI File"}}
+{"see":"files","is":[{"how":"download","name":"no name.mid"}]}
+{"do":"key","keys":"Mod+S"}
+{"see":"files","is":[{"how":"overwrite","name":"one-track.mid"}]}

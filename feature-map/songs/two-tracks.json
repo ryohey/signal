@@ -1,0 +1,20 @@
+{
+  "tempo": [{ "tick": 0, "bpm": 120 }],
+  "tracks": [
+    {
+      "name": "piano",
+      "channel": 0,
+      "notes": [
+        { "tick": 0, "pitch": 60, "duration": 480 },
+        { "tick": 960, "pitch": 64, "duration": 480 },
+        { "tick": 1920, "pitch": 67, "duration": 480 }
+      ],
+      "controls": [{ "tick": 960, "controller": 11, "value": 90 }]
+    },
+    {
+      "name": "bass",
+      "channel": 1,
+      "notes": [{ "tick": 480, "pitch": 36, "duration": 960 }]
+    }
+  ]
+}

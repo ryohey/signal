@@ -1,6 +1,6 @@
 import { HitArea } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
-import { type FC, useCallback, useMemo } from "react"
+import type { FC } from "react"
 import { Selection } from "../../../../components/GLNodes/Selection"
 import { Selection as SelectionEntity } from "../../entities/Selection"
 import { useDragSelectionLeftEdgeGesture } from "../../gestures/useDragSelectionLeftEdgeGesture"
@@ -12,12 +12,8 @@ import { usePianoRoll } from "../../hooks/usePianoRoll"
 export const NoteSelection: FC<{ zIndex: number }> = ({ zIndex }) => {
   const { transform } = useNoteCoordTransform()
   const { selection } = usePianoRoll()
-  const selectionBounds = useMemo(() => {
-    if (selection === null) {
-      return null
-    }
-    return SelectionEntity.getBounds(selection, transform)
-  }, [selection, transform])
+  const selectionBounds =
+    selection === null ? null : SelectionEntity.getBounds(selection, transform)
 
   if (selectionBounds === null) {
     return <></>
@@ -36,54 +32,36 @@ const NoteSelectionContent: FC<{ rect: Rect; zIndex: number }> = ({
   const dragSelectionRightEdgeAction = useDragSelectionRightEdgeGesture()
 
   const edgeSize = Math.min(rect.width / 3, 8)
-  const leftEdgeBounds: Rect = useMemo(
-    () => ({
-      x: rect.x,
-      y: rect.y,
-      width: edgeSize,
-      height: rect.height,
-    }),
-    [rect.x, rect.y, rect.height, edgeSize],
-  )
-  const centerBounds: Rect = useMemo(
-    () => ({
-      x: rect.x + edgeSize,
-      y: rect.y,
-      width: rect.width - edgeSize * 2,
-      height: rect.height,
-    }),
-    [rect.x, rect.y, rect.width, rect.height, edgeSize],
-  )
-  const rightEdgeBounds: Rect = useMemo(
-    () => ({
-      x: rect.x + rect.width - edgeSize,
-      y: rect.y,
-      width: edgeSize,
-      height: rect.height,
-    }),
-    [rect.x, rect.y, rect.width, rect.height, edgeSize],
-  )
-  const onMouseDownLeft = useCallback(
-    (e: MouseEvent) => {
-      e.stopPropagation()
-      dragSelectionLeftEdgeAction(e, selectedNoteIds)
-    },
-    [dragSelectionLeftEdgeAction, selectedNoteIds],
-  )
-  const onMouseDownCenter = useCallback(
-    (e: MouseEvent) => {
-      e.stopPropagation()
-      moveSelectionAction(e)
-    },
-    [moveSelectionAction],
-  )
-  const onMouseDownRight = useCallback(
-    (e: MouseEvent) => {
-      e.stopPropagation()
-      dragSelectionRightEdgeAction(e, selectedNoteIds)
-    },
-    [dragSelectionRightEdgeAction, selectedNoteIds],
-  )
+  const leftEdgeBounds: Rect = {
+    x: rect.x,
+    y: rect.y,
+    width: edgeSize,
+    height: rect.height,
+  }
+  const centerBounds: Rect = {
+    x: rect.x + edgeSize,
+    y: rect.y,
+    width: rect.width - edgeSize * 2,
+    height: rect.height,
+  }
+  const rightEdgeBounds: Rect = {
+    x: rect.x + rect.width - edgeSize,
+    y: rect.y,
+    width: edgeSize,
+    height: rect.height,
+  }
+  const onMouseDownLeft = (e: MouseEvent) => {
+    e.stopPropagation()
+    dragSelectionLeftEdgeAction(e, selectedNoteIds)
+  }
+  const onMouseDownCenter = (e: MouseEvent) => {
+    e.stopPropagation()
+    moveSelectionAction(e)
+  }
+  const onMouseDownRight = (e: MouseEvent) => {
+    e.stopPropagation()
+    dragSelectionRightEdgeAction(e, selectedNoteIds)
+  }
 
   return (
     <>

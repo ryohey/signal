@@ -1,10 +1,9 @@
 import { type Point, Rect } from "@signal-app/geometry"
-import { useCallback, useMemo } from "react"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import type { ControlCoordTransform } from "../../entities/ControlCoordTransform"
 import { useDragSelectionGesture } from "../../gestures/useDragSelectionGesture"
-import { useControlPane } from "../../hooks/useControlPane"
+import { useControlSelection } from "../../hooks/useControlSelection"
 import { LineGraphItems } from "./LineGraphItems"
 
 export const ControlLineGraphItems = ({
@@ -26,39 +25,29 @@ export const ControlLineGraphItems = ({
   circleRadius: number
   controlTransform: ControlCoordTransform
 }) => {
-  const { selectedEventIds } = useControlPane()
+  const { selectedEventIds } = useControlSelection()
   const { mouseMode } = usePianoRoll()
   const { scrollLeft } = useTickScroll()
   const dragSelectionGesture = useDragSelectionGesture()
 
-  const controlPoints = useMemo(
-    () =>
-      items.map((p) => ({
-        ...Rect.fromPointWithSize(p, circleRadius * 2),
-        id: p.id,
-      })),
-    [items, circleRadius],
-  )
+  const controlPoints = items.map((p) => ({
+    ...Rect.fromPointWithSize(p, circleRadius * 2),
+    id: p.id,
+  }))
 
-  const getLocal = useCallback(
-    (e: MouseEvent): Point => ({
-      x: e.offsetX + scrollLeft,
-      y: e.offsetY,
-    }),
-    [scrollLeft],
-  )
+  const getLocal = (e: MouseEvent): Point => ({
+    x: e.offsetX + scrollLeft,
+    y: e.offsetY,
+  })
 
-  const handleMouseDownItem = useCallback(
-    (e: MouseEvent, hitEventId: number) => {
-      if (mouseMode !== "selection") {
-        return
-      }
-      e.stopPropagation()
-      const local = getLocal(e)
-      dragSelectionGesture(e, hitEventId, local, controlTransform)
-    },
-    [mouseMode, dragSelectionGesture, getLocal, controlTransform],
-  )
+  const handleMouseDownItem = (e: MouseEvent, hitEventId: number) => {
+    if (mouseMode !== "selection") {
+      return
+    }
+    e.stopPropagation()
+    const local = getLocal(e)
+    dragSelectionGesture(e, hitEventId, local, controlTransform)
+  }
 
   return (
     <LineGraphItems

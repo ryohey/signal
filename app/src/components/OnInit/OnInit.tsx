@@ -1,19 +1,19 @@
+import { isRunningInElectron } from "@signal-app/core"
 import { useProgress } from "dialog-hooks"
-import { type FC, useEffect, useRef, useState } from "react"
+import { type FC, useEffect, useEffectEvent, useRef, useState } from "react"
 import { useSetSong } from "../../actions"
 import { songFromArrayBuffer } from "../../actions/file"
 import { useLoadSongFromExternalMidiFile } from "../../features/cloud-file/hooks/cloudSong"
 import { useMIDIDevice } from "../../features/midi-device/hooks/useMIDIDevice"
 import { useSoundFont } from "../../features/soundfont/hooks/useSoundFont"
-import { isRunningInElectron } from "../../helpers/platform"
 import { useAutoSave } from "../../hooks/useAutoSave"
-import { useStores } from "../../hooks/useStores"
 import { useLocalization } from "../../localize/useLocalization"
+import { initServices } from "../../services/initServices"
 import { AutoSaveDialog } from "../AutoSaveDialog/AutoSaveDialog"
 import { InitializeErrorDialog } from "./InitializeErrorDialog"
 
 export const OnInit: FC = () => {
-  const rootStore = useStores()
+  "use no memo"
   const setSong = useSetSong()
   const loadSongFromExternalMidiFile = useLoadSongFromExternalMidiFile()
 
@@ -30,7 +30,7 @@ export const OnInit: FC = () => {
   const init = async () => {
     const closeProgress = showProgress(localized["initializing"])
     try {
-      await rootStore.init()
+      await initServices()
       await initSoundFont()
       await initMIDIDevice()
     } catch (e) {
@@ -105,19 +105,20 @@ export const OnInit: FC = () => {
     }
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
+  const onMount = useEffectEvent(async () => {
+    await init()
+    await loadExternalMidiIfNeeded()
+    await loadArgumentFileIfNeeded()
+    await checkAutoSave()
+  })
+
   useEffect(() => {
     // StrictMode runs effects twice in development
     if (didInit.current) {
       return
     }
     didInit.current = true
-    ;(async () => {
-      await init()
-      await loadExternalMidiIfNeeded()
-      await loadArgumentFileIfNeeded()
-      await checkAutoSave()
-    })()
+    onMount()
   }, [])
 
   return (

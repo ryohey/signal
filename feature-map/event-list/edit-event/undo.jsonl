@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"input","value":40,"on":"toolbar.volume"}
+{"do":"input","value":"30","on":"eventList","at":{"row":3,"column":"Value"}}
+{"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["0","Volume","","30"],["960","Note","480","100"],["1920","Note","480","100"]]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["0","Volume","","40"],["960","Note","480","100"],["1920","Note","480","100"]]}

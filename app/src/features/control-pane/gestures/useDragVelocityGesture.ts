@@ -1,10 +1,10 @@
 import type { NoteVelocity } from "@signal-app/velocity-editor"
-import { useCallback } from "react"
 import type { MouseDownHandler } from "../../../gesture/MouseGesture"
 import { observeDrag } from "../../../helpers/observeDrag"
+import { useHistory } from "../../../hooks/useHistory"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import type { VelocityTransform } from "../entities/VelocityTransform"
-import { useChangeNotesVelocity } from "../hooks/useChangeNotesVelocity"
+import { useVelocityEditor } from "../hooks/useVelocityEditor"
 
 const clampVelocity = (velocity: number): number =>
   Math.min(127, Math.max(1, velocity))
@@ -24,56 +24,46 @@ export const applyVelocityDelta = (
 export const useDragVelocityGesture = (
   velocityTransform: VelocityTransform,
 ): MouseDownHandler<[number]> => {
-  const { selectedNoteIds } = usePianoRoll()
-  const { pushHistory, getVelocities, setVelocity, setVelocities } =
-    useChangeNotesVelocity()
+  const { selectedNoteIds, setNewNoteVelocity } = usePianoRoll()
+  const velocityEditor = useVelocityEditor()
+  const { pushHistory } = useHistory()
 
-  return useCallback(
-    (e: MouseEvent, noteId: number) => {
-      const startY = e.clientY - e.offsetY
-      const calcValue = (e: MouseEvent) => {
-        const offsetY = e.clientY - startY
-        return velocityTransform.getVelocity(offsetY)
+  return (e: MouseEvent, noteId: number) => {
+    const startY = e.clientY - e.offsetY
+    const calcValue = (e: MouseEvent) => {
+      const offsetY = e.clientY - startY
+      return velocityTransform.getVelocity(offsetY)
+    }
+
+    // Dragging a note that belongs to a multi-note selection moves the
+    // whole selection by the same relative delta; any other drag sets the
+    // dragged note to the height of the pointer.
+    const baseVelocities =
+      selectedNoteIds.length > 1 && selectedNoteIds.includes(noteId)
+        ? velocityEditor.getVelocities(selectedNoteIds)
+        : null
+    const startValue = calcValue(e)
+
+    const changeVelocity = (e: MouseEvent) => {
+      const value = calcValue(e)
+      if (baseVelocities === null) {
+        velocityEditor.setVelocity([noteId], value)
+        setNewNoteVelocity(value)
+        return
       }
+      const velocities = applyVelocityDelta(baseVelocities, value - startValue)
+      velocityEditor.setVelocities(velocities)
+      setNewNoteVelocity(
+        velocities.find(({ id }) => id === noteId)?.velocity ?? value,
+      )
+    }
 
-      // Dragging a note that belongs to a multi-note selection moves the
-      // whole selection by the same relative delta; any other drag keeps
-      // the original behavior of setting the dragged note absolutely.
-      const baseVelocities =
-        selectedNoteIds.length > 1 && selectedNoteIds.includes(noteId)
-          ? getVelocities(selectedNoteIds)
-          : null
-      const startValue = calcValue(e)
+    e.stopPropagation()
 
-      e.stopPropagation()
-      // One history entry per drag, taken before the first change.
-      pushHistory()
+    // The whole drag is one step for undo
+    pushHistory()
+    changeVelocity(e)
 
-      const applyVelocity = (e: MouseEvent) => {
-        const value = calcValue(e)
-        if (baseVelocities !== null) {
-          const items = applyVelocityDelta(baseVelocities, value - startValue)
-          const draggedVelocity =
-            items.find((item) => item.id === noteId)?.velocity ?? value
-          setVelocities(items, draggedVelocity)
-        } else {
-          setVelocity([noteId], value)
-        }
-      }
-
-      applyVelocity(e)
-
-      observeDrag({
-        onMouseMove: (e) => applyVelocity(e),
-      })
-    },
-    [
-      getVelocities,
-      pushHistory,
-      selectedNoteIds,
-      setVelocities,
-      setVelocity,
-      velocityTransform,
-    ],
-  )
+    observeDrag({ onMouseMove: changeVelocity })
+  }
 }

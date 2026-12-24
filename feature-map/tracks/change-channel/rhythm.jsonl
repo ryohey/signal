@@ -1,0 +1,7 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"trackList.channel","at":{"track":"bass"}}
+{"do":"input","value":"10 (Rhythm Track)","on":"field","at":{"name":"Channel"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"bass","channel":10,"color":null}]}
+{"see":"visible","text":"Standard Drum Kit","is":true}
+{"see":"song.controls","track":"bass","is":[{"tick":0,"kind":"programChange","value":0}]}

@@ -1,0 +1,7 @@
+{"do":"open","song":"time-signatures"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"ruler.timeSignature","at":{"tick":3840},"times":2}
+{"do":"input","value":7,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":3840,"beats":"7/4"}]}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":3840,"beats":"7/4"}]}

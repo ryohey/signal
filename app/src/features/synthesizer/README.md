@@ -17,8 +17,8 @@ Tune the SoundFont synthesizer: sample rate and a few of SpessaSynth's global sy
 
 ## Design Notes
 
-- Values live in `services/synthesizerSettings.ts` (localStorage) so `RootStore` can read them before React starts. A stored rate the browser rejects at startup is dropped.
-- `RootStore` keeps the rate it started with. The UI and export read it from there. If the rate can't be saved, the app doesn't reload.
+- Values live in `services/synthesizerSettings.ts` (localStorage) so `services/services.ts` can read them before React starts. A stored rate the browser rejects at startup is dropped.
+- `chosenSampleRate` in `services/services.ts` is the rate it started with. The UI and export read it from there. If the rate can't be saved, the app doesn't reload.
 - The synth state (programs, controllers, SysEx) can't be copied to a new spessasynth synth, so rebuilding it from the song kept missing cases. A reload starts from the same state as opening the app.
 - Reset in `SynthesizerSettingsDialog` leaves the effect levels alone, since they aren't visible there.
 - Sliders apply while dragging and save when released.

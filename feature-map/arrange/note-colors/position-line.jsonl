@@ -1,0 +1,8 @@
+{"do":"open","song":"middle-row"}
+{"do":"screen","name":"arrange"}
+{"see":"color","on":"arrange","at":{"tick":1920,"track":"piano"},"is":"#3a3f4a"}
+{"do":"click","on":"ruler","at":{"tick":1920}}
+{"see":"color","on":"arrange","at":{"tick":1920,"track":"piano"},"is":"#ff0000"}
+{"see":"color","on":"arrange","at":{"tick":1920,"track":"drums"},"is":"#ff0000"}
+{"do":"click","on":"transport.stop"}
+{"see":"color","on":"arrange","at":{"tick":1920,"track":"piano"},"is":"#3a3f4a"}

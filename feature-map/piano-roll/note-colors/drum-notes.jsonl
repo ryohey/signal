@@ -1,0 +1,7 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList","at":{"track":"drums"}}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"see":"color","on":"pianoRoll.note","at":{"tick":2880,"pitch":62,"part":"center"},"is":"#e3e7fa"}
+{"do":"key","keys":"Escape"}
+{"see":"color","on":"pianoRoll.note","at":{"tick":2880,"pitch":62,"part":"center"},"is":"#374cb7"}
+{"see":"color","on":"pianoRoll","at":{"tick":3000,"pitch":62},"is":"#25262d"}

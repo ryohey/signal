@@ -1,0 +1,10 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"key","keys":"Mod+N"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save As","Download MIDI File","Sign up to use cloud save","Export"]}
+{"do":"key","keys":"Escape"}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"key","keys":"Mod+S"}
+{"see":"files","is":[{"how":"saveAs","name":"untitled"}]}
+{"do":"key","keys":"Mod+N"}
+{"see":"messages","is":[]}

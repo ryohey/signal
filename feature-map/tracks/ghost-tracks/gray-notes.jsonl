@@ -1,0 +1,8 @@
+{"do":"open","song":"four-tracks"}
+{"see":"color","on":"pianoRoll","at":{"tick":960,"pitch":55},"is":"#444444"}
+{"do":"click","on":"trackList.ghost","at":{"track":"strings"}}
+{"see":"color","on":"pianoRoll","at":{"tick":960,"pitch":55},"is":"#2b2e36"}
+{"do":"click","on":"trackList.ghost","at":{"track":"strings"}}
+{"see":"color","on":"pianoRoll","at":{"tick":960,"pitch":55},"is":"#444444"}
+{"do":"click","on":"trackList.ghost","at":{"track":"piano"}}
+{"see":"color","on":"pianoRoll.note","at":{"tick":1920,"pitch":62,"part":"center"},"is":"#374cb7"}

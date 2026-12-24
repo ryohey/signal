@@ -1,0 +1,16 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save","Save As","Download MIDI File","Sign up to use cloud save","Export"]}
+{"do":"key","keys":"Escape"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Import MIDI","Export MIDI","Export"]}
+{"do":"key","keys":"Escape"}
+{"do":"drag","on":"pianoRoll.note","from":{"tick":960,"pitch":60,"part":"center"},"to":{"tick":960,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"do":"drag","on":"pianoRoll.note","from":{"tick":1920,"pitch":64,"part":"center"},"to":{"tick":1920,"pitch":65}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save","Save As","Rename","Import MIDI","Export MIDI","Publish","Export"]}

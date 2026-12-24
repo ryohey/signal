@@ -14,8 +14,8 @@ const newSongWithTrack = () => {
 
 describe("createPianoRollEditor", () => {
   it("runs a composed mutation in one transaction, emitting a single change", () => {
-    const { song, track } = newSongWithTrack()
-    const editor = createPianoRollEditor(song, track.id)
+    const { track } = newSongWithTrack()
+    const editor = createPianoRollEditor(track)
     const first = editor.addNote({
       tick: 10,
       duration: 10,

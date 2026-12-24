@@ -1,0 +1,13 @@
+{"do":"open","song":"one-track"}
+{"see":"value","on":"transport.loop","is":null}
+{"do":"click","on":"ruler","at":{"tick":960},"hold":["Mod"]}
+{"see":"loop","is":{"begin":960,"end":960},"within":{"begin":5,"end":5}}
+{"see":"value","on":"transport.loop","is":false}
+{"do":"click","on":"ruler","at":{"tick":2880},"hold":["Alt"]}
+{"see":"loop","is":{"begin":960,"end":2880},"within":{"begin":5,"end":5}}
+{"see":"value","on":"transport.loop","is":false}
+{"see":"value","on":"transport.position","is":"0001:01:000"}
+{"do":"click","on":"transport.loop"}
+{"see":"value","on":"transport.loop","is":true}
+{"do":"click","on":"transport.loop"}
+{"see":"value","on":"transport.loop","is":false}

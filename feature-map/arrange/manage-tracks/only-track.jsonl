@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"arrange.track","at":{"track":"piano"},"button":"right"}
+{"see":"menu","is":["Add Track","Duplicate Track"]}
+{"do":"click","on":"text","at":{"name":"Add Track"}}
+{"do":"click","on":"arrange.track","at":{"track":"#1"},"button":"right"}
+{"see":"song.trackNames","is":["","piano",""]}
+{"see":"menu","is":["Add Track","Delete Track","Duplicate Track"]}

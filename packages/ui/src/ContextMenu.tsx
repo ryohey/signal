@@ -1,16 +1,8 @@
 import styled from "@emotion/styled"
 import { FocusScope } from "@radix-ui/react-focus-scope"
-import * as Portal from "@radix-ui/react-portal"
-import {
-  type FC,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react"
+import { type FC, type ReactNode, useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 import { MenuContextProvider } from "./Menu"
-import { Positioned } from "./Positioned"
 
 export const ContextMenuHotKey = styled.div`
   font-size: 0.9em;
@@ -28,7 +20,8 @@ const Wrapper = styled.div`
   bottom: 0;
 `
 
-const Content = styled(Positioned)`
+const Content = styled.div`
+  position: absolute;
   background: var(--color-background-secondary);
   border-radius: 0.5rem;
   box-shadow: 0 1rem 3rem var(--color-shadow);
@@ -58,16 +51,13 @@ export const ContextMenu: FC<ContextMenuProps> = ({
   children,
 }) => {
   const [menuHeight, setMenuHeight] = useState(0)
-  const listRef = useCallback((list: HTMLUListElement | null) => {
+  const listRef = (list: HTMLUListElement | null) => {
     if (list?.parentElement) {
       setMenuHeight(list.parentElement.offsetHeight)
     }
-  }, [])
+  }
 
-  const onClickContent = useCallback(
-    (e: React.MouseEvent) => e.stopPropagation(),
-    [],
-  )
+  const onClickContent = (e: React.MouseEvent) => e.stopPropagation()
 
   // Menu cannot handle keydown while disabling focus, so we deal with global keydown event
   useEffect(() => {
@@ -83,16 +73,13 @@ export const ContextMenu: FC<ContextMenuProps> = ({
     }
   }, [isOpen, handleClose])
 
-  const contextValue = useMemo(
-    () => ({
-      onOpenChange: (open: boolean) => {
-        if (!open) {
-          handleClose()
-        }
-      },
-    }),
-    [handleClose],
-  )
+  const contextValue = {
+    onOpenChange: (open: boolean) => {
+      if (!open) {
+        handleClose()
+      }
+    },
+  }
 
   if (!isOpen) {
     return <></>
@@ -105,17 +92,16 @@ export const ContextMenu: FC<ContextMenuProps> = ({
     Math.min(position.y, window.innerHeight - menuHeight),
   )
 
-  return (
-    <Portal.Root>
-      <Wrapper onClick={handleClose}>
-        <FocusScope>
-          <Content left={fixedX} top={fixedY} onClick={onClickContent}>
-            <MenuContextProvider value={contextValue}>
-              <List ref={listRef}>{children}</List>
-            </MenuContextProvider>
-          </Content>
-        </FocusScope>
-      </Wrapper>
-    </Portal.Root>
+  return createPortal(
+    <Wrapper onClick={handleClose}>
+      <FocusScope>
+        <Content style={{ left: fixedX, top: fixedY }} onClick={onClickContent}>
+          <MenuContextProvider value={contextValue}>
+            <List ref={listRef}>{children}</List>
+          </MenuContextProvider>
+        </Content>
+      </FocusScope>
+    </Wrapper>,
+    document.body,
   )
 }

@@ -1,0 +1,9 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"arrange.track","at":{"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Duplicate Track"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"piano","channel":3,"color":null},{"name":"bass","channel":2,"color":null}]}
+{"see":"song.notes","track":"#2","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":64,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"see":"song.controls","track":"#2","is":[{"tick":0,"kind":"programChange","value":0},{"tick":960,"kind":"controller 11","value":90}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.trackNames","is":["","piano","bass"]}

@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"click","on":"pianoRoll","at":{"tick":3360,"pitch":65}}
+{"do":"key","keys":"Mod+Z"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"see":"files","is":[{"how":"overwrite","name":"one-track.mid"}]}

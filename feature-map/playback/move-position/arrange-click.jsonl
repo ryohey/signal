@@ -1,0 +1,4 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"arrange","at":{"tick":1900,"track":"piano"}}
+{"see":"value","on":"transport.position","is":"0002:01:000"}

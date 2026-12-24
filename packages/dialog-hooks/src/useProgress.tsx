@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type FC,
-  type ReactNode,
-  useContext,
-  useState,
-} from "react"
+import { createContext, type FC, type ReactNode, use, useState } from "react"
 
 export interface ProgressMessage {
   message: string
@@ -32,7 +26,7 @@ export const ProgressProvider: FC<{
     setMessages((arr) => arr.filter((m) => m.key !== key))
 
   return (
-    <ProgressContext.Provider
+    <ProgressContext
       value={{
         addMessage(message) {
           setMessages((arr) => [...arr, message])
@@ -44,12 +38,12 @@ export const ProgressProvider: FC<{
       {messages.map((m) => (
         <Progress key={m.key} open={true} message={m.message} />
       ))}
-    </ProgressContext.Provider>
+    </ProgressContext>
   )
 }
 
 export const useProgress = () => {
-  const { addMessage } = useContext(ProgressContext)
+  const { addMessage } = use(ProgressContext)
 
   return {
     show(message: string) {

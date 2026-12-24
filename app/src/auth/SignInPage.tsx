@@ -45,9 +45,9 @@ export const SignInPage: FC = () => {
             ],
             callbacks: {
               signInSuccessWithAuthResult: ({ credential }) => {
-                const redirectUrl = new URLSearchParams(location.search).get(
-                  "redirect_uri",
-                )
+                const redirectUrl = new URLSearchParams(
+                  window.location.search,
+                ).get("redirect_uri")
                 if (
                   redirectUrl &&
                   (redirectUrl.startsWith("jp.codingcafe.signal://") ||
@@ -57,7 +57,7 @@ export const SignInPage: FC = () => {
                     redirectUrl + "?credential=" + JSON.stringify(credential)
 
                   try {
-                    location.assign(url)
+                    window.location.assign(url)
                     setIsSucceeded(true)
                   } catch {
                     alert("Failed to open the app. Please try again.")

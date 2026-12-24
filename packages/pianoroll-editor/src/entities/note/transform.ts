@@ -1,4 +1,3 @@
-import { NoteNumber } from "@signal-app/core"
 import type { NoteEvent } from "./NoteEvent"
 
 export const moveEvent =
@@ -15,13 +14,6 @@ export const quantizeNote =
   (note) => ({
     ...note,
     tick: quantizeRound(note.tick),
-  })
-
-export const transposeNote =
-  (deltaPitch: number): NoteTransform =>
-  (note) => ({
-    ...note,
-    noteNumber: NoteNumber.clamp(note.noteNumber + deltaPitch),
   })
 
 export const sortedNotes = (

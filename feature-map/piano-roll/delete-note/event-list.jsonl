@@ -1,0 +1,5 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"click","on":"eventList","at":{"row":3,"column":"Event"}}
+{"do":"key","keys":"Delete"}
+{"see":"song.notes","track":"piano","is":[{"tick":1920,"pitch":64,"duration":480}]}

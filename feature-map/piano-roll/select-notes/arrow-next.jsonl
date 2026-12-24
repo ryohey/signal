@@ -1,0 +1,9 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"pianoRoll.note","at":{"tick":0,"pitch":60,"part":"center"}}
+{"do":"key","keys":"ArrowRight"}
+{"do":"key","keys":"ArrowUp"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":65,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
+{"do":"key","keys":"ArrowRight"}
+{"do":"key","keys":"ArrowRight"}
+{"do":"key","keys":"ArrowUp"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":960,"pitch":65,"duration":480},{"tick":1920,"pitch":68,"duration":480}]}

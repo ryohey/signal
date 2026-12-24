@@ -1,0 +1,8 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList","at":{"track":"strings"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Delete Track"}}
+{"see":"value","on":"toolbar.trackName","is":"bass"}
+{"do":"click","on":"trackList","at":{"track":"#3"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Delete Track"}}
+{"see":"value","on":"toolbar.trackName","is":"bass"}
+{"see":"song.trackNames","is":["","piano","bass"]}

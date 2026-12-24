@@ -1,0 +1,9 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"text","at":{"name":"Volume"}}
+{"do":"click","on":"control.settings"}
+{"do":"click","on":"text","at":{"name":"Volume"}}
+{"do":"click","on":"text","at":{"name":"Remove"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"see":"visible","text":"Volume","is":false}
+{"do":"drag","on":"velocity","from":{"tick":1800,"value":40},"to":{"tick":2040,"value":40}}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":60,"duration":1920,"velocity":80},{"tick":1920,"pitch":64,"duration":1920,"velocity":40}]}

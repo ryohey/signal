@@ -3,7 +3,7 @@ import {
   type TrackEvent,
   uSecPerBeatToBPM,
 } from "@signal-app/core"
-import { clamp, flow } from "lodash"
+import { clamp, flow } from "lodash-es"
 import { MIDIControlEventNames } from "midifile-ts"
 
 export interface EventInputProp {
@@ -69,7 +69,7 @@ export function getEventController<T extends TrackEvent>(
             value: {
               type: "number",
               value: e.value.toFixed(0),
-              update: intConverter(0, 16384, (value) => ({ value })),
+              update: intConverter(0, 16383, (value) => ({ value })),
             },
           }
         default:

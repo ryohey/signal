@@ -7,10 +7,10 @@ import {
   DialogContent,
   DialogTitle,
 } from "@signal-app/ui"
-import { range } from "lodash"
+import { range } from "lodash-es"
 import ChevronDoubleLeftIcon from "mdi-react/ChevronDoubleLeftIcon"
 import ChevronDoubleRightIcon from "mdi-react/ChevronDoubleRightIcon"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import { DraggableList } from "../../../../components/DraggableList/DraggableList"
 import { useRootView } from "../../../../hooks/useRootView"
 import { Localized } from "../../../../localize/useLocalization"
@@ -78,7 +78,8 @@ const InsertButton = styled(Button)`
 export const ControlSettingDialog = () => {
   const { openControlSettingDialog: open, setOpenControlSettingDialog } =
     useRootView()
-  const { controlModes, setControlModes } = useControlPane()
+  const { controlMode, controlModes, setControlMode, setControlModes } =
+    useControlPane()
   const [selectedLeftMode, setSelectedLeftMode] = useState<ControlMode | null>(
     null,
   )
@@ -103,10 +104,15 @@ export const ControlSettingDialog = () => {
       selectedRightMode !== null && isEqualControlMode(mode, selectedRightMode),
   }))
 
-  const onClose = useCallback(
-    () => setOpenControlSettingDialog(false),
-    [setOpenControlSettingDialog],
-  )
+  const onClose = () => setOpenControlSettingDialog(false)
+
+  // The pane goes to another tab when the one it shows is gone
+  const removeControlModes = (nextModes: ControlMode[]) => {
+    setControlModes(nextModes)
+    if (!nextModes.some((mode) => isEqualControlMode(mode, controlMode))) {
+      setControlMode(nextModes[0] ?? { type: "velocity" })
+    }
+  }
 
   const onClickAdd = () => {
     if (selectedRightMode) {
@@ -117,7 +123,7 @@ export const ControlSettingDialog = () => {
 
   const onClickRemove = () => {
     if (selectedLeftMode) {
-      setControlModes(
+      removeControlModes(
         controlModes.filter(
           (mode) => !isEqualControlMode(mode, selectedLeftMode),
         ),
@@ -140,7 +146,7 @@ export const ControlSettingDialog = () => {
   }
 
   const onClickRestoreDefaults = () => {
-    setControlModes(defaultControlModes)
+    removeControlModes(defaultControlModes)
   }
 
   return (

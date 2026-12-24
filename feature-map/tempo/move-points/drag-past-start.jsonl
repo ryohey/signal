@@ -1,0 +1,8 @@
+{"do":"open","song":"tempo-changes"}
+{"do":"screen","name":"tempo"}
+{"do":"click","on":"tempo","at":{"tick":960,"bpm":90}}
+{"do":"click","on":"tempo","at":{"tick":2880,"bpm":200}}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"tempo","from":{"tick":600,"bpm":40},"to":{"tick":3000,"bpm":45}}
+{"do":"drag","on":"tempo.point","from":{"tick":2880},"to":{"tick":1440,"bpm":200}}
+{"see":"song.tempo","is":[{"tick":0,"bpm":90.15},{"tick":480,"bpm":160},{"tick":1440,"bpm":199.8}],"within":{"bpm":0.6}}

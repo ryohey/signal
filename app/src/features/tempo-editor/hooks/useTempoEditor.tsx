@@ -1,11 +1,12 @@
 import type { TempoEditor } from "@signal-app/tempo-editor"
-import { atom, useAtomValue, useSetAtom } from "jotai"
+import { atom } from "jotai"
 import type { Store } from "jotai/vanilla/store"
-import { createContext, useContext } from "react"
+import { atomSlice, useAtomSlice } from "jotai-slice"
+import { createContext, use } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
 import { QuantizerProvider } from "../../../hooks/useQuantizer"
-import { TickScrollProvider, useTickScroll } from "../../../hooks/useTickScroll"
+import { TickScrollProvider } from "../../../hooks/useTickScroll"
 import type { TempoSelection } from "../entities/TempoSelection"
 
 type TempoEditorStore = {
@@ -20,7 +21,7 @@ export const TempoEditorStoreContext = createContext<TempoEditorStore>(null!)
 export const TempoEditorContext = createContext<TempoEditor>(null!)
 
 export function TempoEditorScope({ children }: { children: React.ReactNode }) {
-  const { tickScrollScope, quantizerScope, beatsScope } = useContext(
+  const { tickScrollScope, quantizerScope, beatsScope } = use(
     TempoEditorStoreContext,
   )
 
@@ -33,40 +34,24 @@ export function TempoEditorScope({ children }: { children: React.ReactNode }) {
   )
 }
 
-export function useTempoTickScroll() {
-  const { tickScrollScope } = useContext(TempoEditorStoreContext)
-  return useTickScroll(tickScrollScope)
-}
-
 export function useTempoEditorService() {
-  return useContext(TempoEditorContext)
+  return use(TempoEditorContext)
 }
 
-export function useTempoEditor() {
-  return {
-    get selection() {
-      return useAtomValue(selectionAtom)
-    },
-    get selectedEventIds() {
-      return useAtomValue(selectedEventIdsAtom)
-    },
-    get mouseMode() {
-      return useAtomValue(mouseModeAtom)
-    },
-    setSelection: useSetAtom(selectionAtom),
-    setSelectedEventIds: useSetAtom(selectedEventIdsAtom),
-    setMouseMode: useSetAtom(mouseModeAtom),
-    resetSelection: useSetAtom(resetSelectionAtom),
-  }
+const state = {
+  selection: historyAtom(atom<TempoSelection | null>(null)),
+  selectedEventIds: historyAtom(atom<readonly number[]>([])),
+  mouseMode: atom<"pencil" | "selection">("pencil"),
 }
 
-// atoms
-const mouseModeAtom = atom<"pencil" | "selection">("pencil")
-const selectionAtom = historyAtom(atom<TempoSelection | null>(null))
-const selectedEventIdsAtom = historyAtom(atom<readonly number[]>([]))
-
-// actions
-const resetSelectionAtom = atom(null, (_get, set) => {
-  set(selectionAtom, null)
-  set(selectedEventIdsAtom, [])
+const tempoEditorSlice = atomSlice({
+  state,
+  actions: {
+    resetSelection: atom(null, (_get, set) => {
+      set(state.selection, null)
+      set(state.selectedEventIds, [])
+    }),
+  },
 })
+
+export const useTempoEditor = () => useAtomSlice(tempoEditorSlice)

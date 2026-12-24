@@ -1,0 +1,12 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"chooseFile","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Import MIDI"}}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save As","Rename","Import MIDI","Export MIDI","Publish","Export"]}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"visible","text":"two-tracks","is":true}

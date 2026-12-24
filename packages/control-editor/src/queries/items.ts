@@ -1,5 +1,5 @@
 import { isEventInRange, isNotUndefined, type Range } from "@signal-app/core"
-import { maxBy, min } from "lodash"
+import { maxBy, min } from "lodash-es"
 import type { ControlItem } from "../entities/ControlItem"
 import type { ClipboardData } from "../entities/clipboardTypes"
 import type { ControlEditorQuery } from "./type"

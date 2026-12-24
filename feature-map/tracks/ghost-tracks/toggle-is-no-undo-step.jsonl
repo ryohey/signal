@@ -1,0 +1,6 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"pianoRoll","at":{"tick":2400,"pitch":60}}
+{"do":"click","on":"trackList.ghost","at":{"track":"bass"}}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":0,"pitch":64,"duration":480},{"tick":1920,"pitch":62,"duration":480}]}
+{"see":"value","on":"trackList.ghost","at":{"track":"bass"},"is":false}

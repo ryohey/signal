@@ -7,7 +7,7 @@ import {
   DialogTitle,
   VisuallyHidden,
 } from "@signal-app/ui"
-import range from "lodash/range"
+import { range } from "lodash-es"
 import type { FC } from "react"
 import { Localized } from "../../localize/useLocalization"
 

@@ -22,6 +22,8 @@ export interface ScrollBarProps {
   children?: React.ReactNode
   isVertical: boolean
   barLength: number
+  // Length of the visible area; defaults to barLength
+  viewportLength?: number
   scrollOffset?: number
   contentLength?: number
   onScroll?: (scroll: number) => void
@@ -90,24 +92,21 @@ const Container = styled.div`
   }
 `
 
-const _ScrollBar: React.ForwardRefRenderFunction<
-  HTMLDivElement,
-  ScrollBarProps
-> = (
-  {
-    isVertical,
-    barLength,
-    scrollOffset = 50,
-    contentLength = 1000,
-    onScroll,
-    children,
-  },
+export const ScrollBar = ({
+  isVertical,
+  barLength,
+  viewportLength = barLength,
+  scrollOffset = 50,
+  contentLength = 1000,
+  onScroll,
+  children,
   ref,
-) => {
+}: ScrollBarProps & { ref?: React.Ref<HTMLDivElement> }) => {
+  "use memo"
   const buttonLength = BUTTON_SIZE
-  const maxOffset = contentLength - barLength
+  const maxOffset = contentLength - viewportLength
   const maxLength = barLength - buttonLength * 2
-  const valueRatio = normalize(barLength / contentLength)
+  const valueRatio = normalize(viewportLength / contentLength)
   const thumbLength = Math.max(MIN_THUMB_LENGTH, maxLength * valueRatio)
   const disabled = maxOffset <= 0
 
@@ -257,8 +256,6 @@ const _ScrollBar: React.ForwardRefRenderFunction<
   )
 }
 
-export const ScrollBar = React.forwardRef(_ScrollBar)
-
 function getPoint(e: MouseEvent | React.MouseEvent): Point {
   return {
     x: e.pageX,
@@ -269,17 +266,7 @@ function getPoint(e: MouseEvent | React.MouseEvent): Point {
 type VerticalScrollBar_Props = Omit<ScrollBarProps, "isVertical" | "barLength">
 type HorizontalScrollBar_Props = VerticalScrollBar_Props
 
-const VerticalScrollBar_: FC<
-  React.PropsWithChildren<VerticalScrollBar_Props>
-> = (props) => {
-  const ref = useRef<HTMLDivElement>(null)
-  const size = useComponentSize(ref)
-  return (
-    <ScrollBar ref={ref} isVertical={true} {...props} barLength={size.height} />
-  )
-}
-
-const HorizontalScrollBar_: FC<
+export const HorizontalScrollBar: FC<
   React.PropsWithChildren<HorizontalScrollBar_Props>
 > = (props) => {
   const ref = useRef<HTMLDivElement>(null)
@@ -288,17 +275,3 @@ const HorizontalScrollBar_: FC<
     <ScrollBar ref={ref} isVertical={false} {...props} barLength={size.width} />
   )
 }
-
-export type VerticalScrollBarProps = Omit<VerticalScrollBar_Props, "size">
-export type HorizontalScrollBarProps = Omit<HorizontalScrollBar_Props, "size">
-
-const areEqual = (
-  props: VerticalScrollBar_Props,
-  nextProps: VerticalScrollBar_Props,
-) =>
-  props.scrollOffset === nextProps.scrollOffset &&
-  props.contentLength === nextProps.contentLength &&
-  props.onScroll === nextProps.onScroll
-
-export const VerticalScrollBar = React.memo(VerticalScrollBar_, areEqual)
-export const HorizontalScrollBar = React.memo(HorizontalScrollBar_, areEqual)

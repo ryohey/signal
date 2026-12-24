@@ -1,0 +1,7 @@
+{"do":"open","song":"four-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":3000,"track":"bass"},"to":{"tick":2400,"track":"strings"}}
+{"do":"key","keys":"Delete"}
+{"see":"song.notes","track":"bass","is":[{"tick":0,"pitch":36,"duration":960}]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":0,"pitch":64,"duration":480},{"tick":1920,"pitch":62,"duration":480}]}
+{"see":"song.notes","track":"drums","is":[{"tick":0,"pitch":36,"duration":120},{"tick":480,"pitch":38,"duration":120},{"tick":960,"pitch":36,"duration":120},{"tick":1440,"pitch":38,"duration":120}]}

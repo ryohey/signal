@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"dropFile","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Download MIDI File"}}
+{"see":"files","is":[{"how":"download","name":"no name.mid"}]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save As","Download MIDI File","Sign up to use cloud save","Export"]}

@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"text","at":{"name":"Conductor Track"},"times":2}
+{"see":"screen","is":"pianoRoll"}
+{"see":"value","on":"toolbar.trackName","is":"Conductor Track"}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":67}}
+{"see":"song.notes","track":"#0","is":[]}

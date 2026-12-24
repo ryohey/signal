@@ -1,0 +1,12 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"transport.fastForward"}
+{"do":"click","on":"transport.fastForward"}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0004:01:000"}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0005:01:000"}
+{"do":"click","on":"transport.rewind"}
+{"do":"click","on":"transport.rewind"}
+{"see":"value","on":"transport.position","is":"0003:01:000"}
+{"do":"click","on":"transport.rewind"}
+{"see":"value","on":"transport.position","is":"0002:01:000"}

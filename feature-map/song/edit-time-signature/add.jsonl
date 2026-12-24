@@ -1,0 +1,13 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"ruler","at":{"tick":2880},"button":"right"}
+{"see":"menu","is":["Set Loop Start","Set Loop End","Add Time Signature"]}
+{"do":"click","on":"text","at":{"name":"Add Time Signature"}}
+{"do":"input","value":6,"on":"field","at":{"index":1}}
+{"do":"input","value":"8","on":"field","at":{"index":2}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"6/8"},{"tick":3840,"beats":"3/4"}]}
+{"do":"click","on":"ruler","at":{"tick":3840},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Add Time Signature"}}
+{"do":"input","value":5,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"6/8"},{"tick":3840,"beats":"3/4"}]}

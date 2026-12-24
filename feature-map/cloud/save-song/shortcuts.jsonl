@@ -1,0 +1,23 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"key","keys":"Mod+S"}
+{"see":"visible","text":"Song created","is":true}
+{"do":"key","keys":"Mod+Shift+S"}
+{"see":"dialog","is":"Save As"}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"key","keys":"Alt+Shift+S"}
+{"see":"dialog","is":"Save As"}
+{"see":"value","on":"field","at":{"index":1},"is":"one-track"}
+{"do":"input","value":"second","on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"pianoRoll","at":{"tick":3360,"pitch":65}}
+{"do":"key","keys":"Alt+S"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save As","Rename","Import MIDI","Export MIDI","Publish","Export"]}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"visible","text":"second","is":true}
+{"do":"click","on":"text","at":{"name":"second"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240},{"tick":3360,"pitch":65,"duration":240}]}

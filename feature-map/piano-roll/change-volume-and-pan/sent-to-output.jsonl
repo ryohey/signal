@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"input","value":40,"on":"toolbar.volume"}
+{"do":"input","value":100,"on":"toolbar.pan"}
+{"see":"played.controls","is":[{"kind":"controller 7","value":40,"channel":1},{"kind":"controller 10","value":100,"channel":1}]}

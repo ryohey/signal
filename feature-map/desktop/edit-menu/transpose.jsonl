@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"desktopMenu","name":"Select All"}
+{"do":"desktopMenu","name":"Transpose"}
+{"see":"dialog","is":"Transpose"}
+{"do":"input","value":3,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":63,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}

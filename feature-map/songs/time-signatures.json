@@ -1,0 +1,18 @@
+{
+  "tempo": [{ "tick": 0, "bpm": 120 }],
+  "timeSignatures": [
+    { "tick": 0, "numerator": 4, "denominator": 4 },
+    { "tick": 3840, "numerator": 3, "denominator": 4 }
+  ],
+  "tracks": [
+    {
+      "name": "piano",
+      "channel": 0,
+      "notes": [
+        { "tick": 0, "pitch": 60, "duration": 480 },
+        { "tick": 3840, "pitch": 64, "duration": 480 },
+        { "tick": 5280, "pitch": 67, "duration": 480 }
+      ]
+    }
+  ]
+}

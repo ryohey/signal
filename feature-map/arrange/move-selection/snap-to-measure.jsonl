@@ -1,0 +1,5 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":120,"track":"piano"},"to":{"tick":1800,"track":"piano"}}
+{"do":"drag","on":"arrange","from":{"tick":600,"track":"piano"},"to":{"tick":1800,"track":"piano"}}
+{"see":"song.notes","track":"piano","is":[{"tick":1920,"pitch":60,"duration":480},{"tick":1920,"pitch":67,"duration":480},{"tick":2880,"pitch":64,"duration":480}]}

@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"toolbar.quantizeValue"}
+{"do":"click","on":"text","at":{"name":"Triplet"}}
+{"do":"key","keys":"Escape"}
+{"see":"visible","text":"3","is":true}
+{"do":"click","on":"pianoRoll","at":{"tick":3300,"pitch":62}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":3200,"pitch":62,"duration":160}]}

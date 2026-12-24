@@ -1,12 +1,12 @@
 import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
-import { type FC, useCallback, useMemo } from "react"
+import type { FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { Cursor } from "../../../../components/GLNodes/Cursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import type { AbstractMouseEvent } from "../../../../hooks/useContextMenu"
-import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
 import { useDragScrollGesture } from "../../hooks/useDragScrollGesture"
 import { useSelectionGesture } from "../../hooks/useSelectionGesture"
 import { useTrackScroll } from "../../hooks/useTrackScroll"
@@ -25,55 +25,39 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
 }) => {
   const beats = useBeats()
   const { scrollTop, contentHeight: height } = useTrackScroll()
-  const { cursorX, scrollLeft } = useTickScroll()
+  const { scrollLeft } = useTickScroll()
+  const cursorX = useCursorX()
   const theme = useTheme()
 
   const selectionGesture = useSelectionGesture()
   const dragScrollGesture = useDragScrollGesture()
 
-  const scrollXMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, 0),
-    [scrollLeft],
-  )
+  const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
+  const scrollYMatrix = matrixFromTranslation(0, -scrollTop)
+  const scrollXYMatrix = matrixFromTranslation(-scrollLeft, -scrollTop)
 
-  const scrollYMatrix = useMemo(
-    () => matrixFromTranslation(0, -scrollTop),
-    [scrollTop],
-  )
-
-  const scrollXYMatrix = useMemo(
-    () => matrixFromTranslation(-scrollLeft, -scrollTop),
-    [scrollLeft, scrollTop],
-  )
-
-  const onMouseDown = useCallback(
-    (e: React.MouseEvent) => {
-      switch (e.button) {
-        case 0:
-          selectionGesture(e)
-          break
-        case 1:
-          dragScrollGesture(e)
-          break
-        case 2:
-          onContextMenu(e)
-          break
-        default:
-          break
-      }
-    },
-    [selectionGesture, dragScrollGesture, onContextMenu],
-  )
+  const onMouseDown = (e: React.MouseEvent) => {
+    switch (e.button) {
+      case 0:
+        selectionGesture(e)
+        break
+      case 1:
+        dragScrollGesture(e)
+        break
+      case 2:
+        onContextMenu(e)
+        break
+      default:
+        break
+    }
+  }
 
   return (
     <GLCanvas
       width={width}
       height={height}
       onMouseDown={onMouseDown}
-      onContextMenu={useCallback(
-        (e: React.MouseEvent) => e.preventDefault(),
-        [],
-      )}
+      onContextMenu={(e: React.MouseEvent) => e.preventDefault()}
       style={{ backgroundColor: theme.editorBackgroundColor }}
     >
       <Transform matrix={scrollYMatrix}>

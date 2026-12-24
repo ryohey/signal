@@ -1,0 +1,11 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0002:01:000"}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0003:01:000"}
+{"do":"click","on":"transport.rewind"}
+{"see":"value","on":"transport.position","is":"0002:01:000"}
+{"do":"click","on":"transport.rewind"}
+{"see":"value","on":"transport.position","is":"0001:01:000"}
+{"do":"click","on":"transport.rewind"}
+{"see":"value","on":"transport.position","is":"0001:01:000"}

@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"chooseFile","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Open"}}
+{"see":"song.trackNames","is":["","piano","bass"]}
+{"see":"messages","is":[]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"see":"menu","is":["New","Open","Save","Save As","Download MIDI File","Sign up to use cloud save","Export"]}

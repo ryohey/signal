@@ -1,0 +1,12 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"ruler","at":{"tick":1920},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Add Time Signature"}}
+{"do":"input","value":2,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"2/4"},{"tick":3840,"beats":"3/4"}]}
+{"do":"click","on":"ruler.timeSignature","at":{"tick":3840},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Remove Time Signature"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"2/4"}]}
+{"do":"click","on":"ruler","at":{"tick":960}}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"2/4"},{"tick":3840,"beats":"3/4"}]}
