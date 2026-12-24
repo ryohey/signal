@@ -16,6 +16,7 @@ import { useContextMenu } from "../../../hooks/useContextMenu"
 import { useRouter } from "../../../hooks/useRouter"
 import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useTickScroll } from "../../../hooks/useTickScroll"
+import { useTouch } from "../../../hooks/useTouch"
 import { Ruler } from "../../ruler"
 import { TrackName } from "../../track-list/components/TrackName"
 import { useArrangeNoteTransform } from "../hooks/useArrangeNoteTransform"
@@ -101,7 +102,7 @@ export const ArrangeView: FC = () => {
   const selectTrack = useSelectTrack()
   const rulerSelectionGesture = useRulerSelectionGesture()
 
-  const ref = useRef(null)
+  const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
 
   const setScrollLeft = (v: number) => {
@@ -160,6 +161,21 @@ export const ArrangeView: FC = () => {
     }
   }
 
+  useTouch(ref, {
+    onScroll: ({ x, y }) => {
+      setScrollLeftInPixels((prev) => prev - x)
+      setScrollTop((prev) => prev - y)
+      setAutoScroll(false)
+    },
+    onPinch: (axis, ratio, center) => {
+      if (axis === "x") {
+        scaleAroundPointX(ratio - 1, center.x)
+      } else {
+        setScaleY((prev) => prev * ratio)
+      }
+    },
+  })
+
   const openTrack = (trackId: TrackId) => {
     setPath("/track")
     selectTrack(trackId)
@@ -215,7 +231,7 @@ export const ArrangeView: FC = () => {
           }}
         >
           <Ruler
-            onMouseDown={rulerSelectionGesture}
+            onPointerDown={rulerSelectionGesture}
             style={{
               background: theme.backgroundColor,
               borderBottom: `1px solid ${theme.dividerColor}`,

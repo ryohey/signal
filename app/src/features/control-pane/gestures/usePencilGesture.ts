@@ -1,6 +1,6 @@
 import type { InterpolationPoint } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -18,7 +18,7 @@ const useUpdateValueEvents = () => {
     controlEditor.updateItemsInRange(from, to, quantizeFloor, quantizeUnit)
 }
 
-export const usePencilGesture = (): MouseDownHandler<
+export const usePencilGesture = (): PointerDownHandler<
   [Point, ControlCoordTransform]
 > => {
   const { setSelectedEventIds, setSelection } = useControlSelection()
@@ -42,7 +42,7 @@ export const usePencilGesture = (): MouseDownHandler<
     let lastTick = pos.tick
     let lastValue = pos.value
 
-    observeDrag({
+    observeDrag(e, {
       onMouseMove: (e) => {
         const posPx = getClientPos(e)
         const deltaPx = Point.sub(posPx, startClientPos)

@@ -39,7 +39,9 @@ const state = {
   canvasHeight: atom(0),
   scaleY: atom(
     (get) => get(rawScaleYAtom),
-    (get, set, scaleY: number) => {
+    (get, set, value: SetStateAction<number>) => {
+      const scaleY =
+        typeof value === "function" ? value(get(rawScaleYAtom)) : value
       set(rawScaleYAtom, clamp(scaleY, SCALE_Y_MIN, SCALE_Y_MAX))
       set(state.scrollTop, get(rawScrollTopAtom))
     },

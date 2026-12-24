@@ -1,4 +1,4 @@
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { useSelectNote } from "../hooks/selection"
@@ -7,7 +7,7 @@ import { useMoveDraggableGesture } from "./useMoveDraggableGesture"
 
 export function useDragNoteEdgeGesture(
   edge: "left" | "right" | "center",
-): MouseDownHandler<[{ id: number; noteNumber: number }]> {
+): PointerDownHandler<[{ id: number; noteNumber: number }]> {
   const { selectedTrackId, selectedNoteIds, setLastNoteDuration } =
     usePianoRoll()
   const channel = useTrackSelector(selectedTrackId, (track) => track.channel)

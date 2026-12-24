@@ -1,12 +1,12 @@
 import { Range } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { getClientPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import type { TempoCoordTransform } from "../entities/TempoCoordTransform"
 import { useTempoEditor, useTempoEditorService } from "./useTempoEditor"
 
-export const useCreateSelectionGesture = (): MouseDownHandler<
+export const useCreateSelectionGesture = (): PointerDownHandler<
   [Point, TempoCoordTransform]
 > => {
   const { setSelectedEventIds, setSelection } = useTempoEditor()
@@ -24,7 +24,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler<
     }
     setSelection(selection)
 
-    observeDrag({
+    observeDrag(e, {
       onMouseMove: (e) => {
         const posPx = getClientPos(e)
         const deltaPx = Point.sub(posPx, startClientPos)

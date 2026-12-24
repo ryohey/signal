@@ -1,7 +1,7 @@
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 
-export const useRemoveNoteFromSelectionGesture = (): MouseDownHandler<
+export const useRemoveNoteFromSelectionGesture = (): PointerDownHandler<
   [number]
 > => {
   const { selectedNoteIds, setSelectedNoteIds } = usePianoRoll()

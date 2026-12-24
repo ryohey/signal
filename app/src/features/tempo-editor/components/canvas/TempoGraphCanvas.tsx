@@ -38,7 +38,7 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
 
   const scrollLeft = Math.floor(_scrollLeft)
 
-  const getLocal = (e: MouseEvent) => ({
+  const getLocal = (e: PointerEvent) => ({
     x: e.offsetX + scrollLeft,
     y: e.offsetY,
   })
@@ -46,7 +46,7 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   const currentGesture =
     mouseMode === "pencil" ? pencilGesture : createSelectionGesture
 
-  const onMouseDownGraph = (e: React.MouseEvent) => {
+  const onPointerDownGraph = (e: React.PointerEvent) => {
     switch (e.button) {
       case 0:
         currentGesture(e.nativeEvent, getLocal(e.nativeEvent), transform)
@@ -69,7 +69,7 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
       <GLCanvas
         width={width}
         height={height}
-        onMouseDown={onMouseDownGraph}
+        onPointerDown={onPointerDownGraph}
         cursor={cursor}
       >
         <Lines width={width} zIndex={0} />

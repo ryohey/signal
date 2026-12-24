@@ -1,5 +1,5 @@
 import { NoteNumber } from "@signal-app/core"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useSongSelector } from "../../../hooks/useSongSelector"
@@ -10,7 +10,7 @@ import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
 import { useDragNoteCenterGesture } from "./useDragNoteEdgeGesture"
 
-export const useCreateNoteGesture = (): MouseDownHandler => {
+export const useCreateNoteGesture = (): PointerDownHandler => {
   const { selectedTrackId, newNoteVelocity, lastNoteDuration } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound, quantizeFloor, quantizeUnit } = useQuantizer()

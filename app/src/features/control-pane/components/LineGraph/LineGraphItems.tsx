@@ -15,7 +15,7 @@ export interface LineGraphItemsProps {
   selectedEventIds: readonly number[]
   lineWidth: number
   zIndex: number
-  onMouseDownItem?: (e: MouseEvent, itemId: number) => void
+  onPointerDownItem?: (e: PointerEvent, itemId: number) => void
 }
 
 export const LineGraphItems: FC<LineGraphItemsProps> = ({
@@ -26,7 +26,7 @@ export const LineGraphItems: FC<LineGraphItemsProps> = ({
   controlPoints,
   lineWidth,
   zIndex,
-  onMouseDownItem,
+  onPointerDownItem,
 }) => {
   const theme = useTheme()
   const right = scrollLeft + width
@@ -59,14 +59,28 @@ export const LineGraphItems: FC<LineGraphItemsProps> = ({
       {controlPoints.map((item) => (
         <LineGraphItemHitArea
           key={item.id}
-          bounds={item}
+          bounds={getHitBounds(item)}
           itemId={item.id}
           zIndex={zIndex}
-          onMouseDown={onMouseDownItem}
+          onPointerDown={onPointerDownItem}
         />
       ))}
     </>
   )
+}
+
+// The points are too small for a finger
+const TOUCH_HIT_SIZE = 24
+const isTouchScreen = window.matchMedia?.("(pointer: coarse)").matches ?? false
+
+const getHitBounds = (bounds: Rect): Rect => {
+  const margin = isTouchScreen ? (TOUCH_HIT_SIZE - bounds.width) / 2 : 0
+  return {
+    x: bounds.x - margin,
+    y: bounds.y - margin,
+    width: bounds.width + margin * 2,
+    height: bounds.height + margin * 2,
+  }
 }
 
 const createLineRects = (
@@ -102,12 +116,16 @@ const LineGraphItemHitArea: FC<{
   bounds: Rect
   itemId: number
   zIndex: number
-  onMouseDown?: ((e: MouseEvent, itemId: number) => void) | undefined
-}> = ({ bounds, itemId, zIndex, onMouseDown }) => {
-  const handleMouseDown = (e: MouseEvent) => {
-    onMouseDown?.(e, itemId)
+  onPointerDown?: ((e: PointerEvent, itemId: number) => void) | undefined
+}> = ({ bounds, itemId, zIndex, onPointerDown }) => {
+  const handlePointerDown = (e: PointerEvent) => {
+    onPointerDown?.(e, itemId)
   }
   return (
-    <HitArea bounds={bounds} zIndex={zIndex} onMouseDown={handleMouseDown} />
+    <HitArea
+      bounds={bounds}
+      zIndex={zIndex}
+      onPointerDown={handlePointerDown}
+    />
   )
 }

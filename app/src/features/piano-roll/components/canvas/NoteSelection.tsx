@@ -6,6 +6,11 @@ import { Selection as SelectionEntity } from "../../entities/Selection"
 import { useDragSelectionLeftEdgeGesture } from "../../gestures/useDragSelectionLeftEdgeGesture"
 import { useDragSelectionRightEdgeGesture } from "../../gestures/useDragSelectionRightEdgeGesture"
 import { useMoveSelectionGesture } from "../../gestures/useMoveSelectionGesture"
+import {
+  getEdgeSize,
+  getTouchedPosition,
+  type HorizontalPosition,
+} from "../../helpers/edge"
 import { useNoteCoordTransform } from "../../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
 
@@ -27,11 +32,12 @@ const NoteSelectionContent: FC<{ rect: Rect; zIndex: number }> = ({
   zIndex,
 }) => {
   const { selectedNoteIds, activePane } = usePianoRoll()
+  const { getLocal } = useNoteCoordTransform()
   const moveSelectionAction = useMoveSelectionGesture()
   const dragSelectionLeftEdgeAction = useDragSelectionLeftEdgeGesture()
   const dragSelectionRightEdgeAction = useDragSelectionRightEdgeGesture()
 
-  const edgeSize = Math.min(rect.width / 3, 8)
+  const edgeSize = getEdgeSize(rect)
   const leftEdgeBounds: Rect = {
     x: rect.x,
     y: rect.y,
@@ -50,18 +56,28 @@ const NoteSelectionContent: FC<{ rect: Rect; zIndex: number }> = ({
     width: edgeSize,
     height: rect.height,
   }
-  const onMouseDownLeft = (e: MouseEvent) => {
+  const onPointerDown = (e: PointerEvent, position: HorizontalPosition) => {
     e.stopPropagation()
-    dragSelectionLeftEdgeAction(e, selectedNoteIds)
+
+    const pressedPosition =
+      e.pointerType === "touch"
+        ? getTouchedPosition(rect, getLocal(e).x)
+        : position
+
+    switch (pressedPosition) {
+      case "left":
+        return dragSelectionLeftEdgeAction(e, selectedNoteIds)
+      case "center":
+        return moveSelectionAction(e)
+      case "right":
+        return dragSelectionRightEdgeAction(e, selectedNoteIds)
+    }
   }
-  const onMouseDownCenter = (e: MouseEvent) => {
-    e.stopPropagation()
-    moveSelectionAction(e)
-  }
-  const onMouseDownRight = (e: MouseEvent) => {
-    e.stopPropagation()
-    dragSelectionRightEdgeAction(e, selectedNoteIds)
-  }
+  const onPointerDownLeft = (e: PointerEvent) => onPointerDown(e, "left")
+  const onPointerDownCenter = (e: PointerEvent) => onPointerDown(e, "center")
+  const onPointerDownRight = (e: PointerEvent) => onPointerDown(e, "right")
+  // A right double-click only changes the tool outside of the selection
+  const onMouseDown = (e: MouseEvent) => e.stopPropagation()
 
   return (
     <>
@@ -75,21 +91,24 @@ const NoteSelectionContent: FC<{ rect: Rect; zIndex: number }> = ({
         bounds={leftEdgeBounds}
         zIndex={zIndex}
         cursor="w-resize"
-        onMouseDown={onMouseDownLeft}
+        onPointerDown={onPointerDownLeft}
+        onMouseDown={onMouseDown}
       />
       {/* center */}
       <HitArea
         bounds={centerBounds}
         zIndex={zIndex}
         cursor="move"
-        onMouseDown={onMouseDownCenter}
+        onPointerDown={onPointerDownCenter}
+        onMouseDown={onMouseDown}
       />
       {/* right edge */}
       <HitArea
         bounds={rightEdgeBounds}
         zIndex={zIndex}
         cursor="e-resize"
-        onMouseDown={onMouseDownRight}
+        onPointerDown={onPointerDownRight}
+        onMouseDown={onMouseDown}
       />
     </>
   )

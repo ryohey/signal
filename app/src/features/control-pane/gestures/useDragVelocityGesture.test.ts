@@ -36,22 +36,25 @@ vi.mock("../hooks/useVelocityEditor", () => ({
   }),
 }))
 
-let dragHandler: { onMouseMove?: (e: MouseEvent) => void } | undefined
+let dragHandler: { onMouseMove?: (e: PointerEvent) => void } | undefined
 vi.mock("../../../helpers/observeDrag", () => ({
-  observeDrag: (handler: { onMouseMove?: (e: MouseEvent) => void }) => {
+  observeDrag: (
+    _e: PointerEvent,
+    handler: { onMouseMove?: (e: PointerEvent) => void },
+  ) => {
     dragHandler = handler
   },
 }))
 
 // With a height of 127, VelocityTransform.getVelocity(y) is 127 - y, so a
-// mousedown at clientY=1000/offsetY=63 starts at velocity 64 and moving the
+// pointerdown at clientY=1000/offsetY=63 starts at velocity 64 and moving the
 // pointer to clientY=c gives 64 + (1000 - c).
 const mouseEventAt = (clientY: number, offsetY = 0) =>
   ({
     clientY,
     offsetY,
     stopPropagation: vi.fn(),
-  }) as unknown as MouseEvent
+  }) as unknown as PointerEvent
 
 const renderGesture = () =>
   renderHook(() => useDragVelocityGesture(new VelocityTransform(127)))
@@ -117,7 +120,7 @@ describe("useDragVelocityGesture", () => {
     expect(pushHistoryMock).toHaveBeenCalledTimes(1)
     expect(getVelocitiesMock).toHaveBeenCalledWith([1, 2, 3])
     expect(setVelocityMock).not.toHaveBeenCalled()
-    // Mousedown itself is delta 0: the selection is left unchanged.
+    // The press itself is delta 0: the selection is left unchanged.
     expect(setVelocitiesMock).toHaveBeenLastCalledWith([
       { id: 1, velocity: 100 },
       { id: 2, velocity: 60 },

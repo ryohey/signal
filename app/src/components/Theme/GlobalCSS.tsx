@@ -58,6 +58,8 @@ export const GlobalCSS = () => {
           color: ${theme.textColor};
           background-color: ${theme.backgroundColor};
           overscroll-behavior: none;
+          /* Lists still scroll, because a scroll container has its own touch-action. */
+          touch-action: none;
           font-family: ${theme.font};
           font-size: 0.75rem;
         }

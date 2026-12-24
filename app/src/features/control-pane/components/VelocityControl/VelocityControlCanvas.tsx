@@ -31,11 +31,11 @@ export const VelocityControlCanvas: FC<{ width: number; height: number }> = ({
         style={{
           backgroundColor: theme.editorBackgroundColor,
         }}
-        onMouseDown={velocityPaintGesture}
+        onPointerDown={velocityPaintGesture}
       >
         <Transform matrix={scrollXMatrix}>
           <VelocityItems
-            onMouseDown={dragVelocityGesture}
+            onPointerDown={dragVelocityGesture}
             velocityTransform={velocityTransform}
             zIndex={1}
           />

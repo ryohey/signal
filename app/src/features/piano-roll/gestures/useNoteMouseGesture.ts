@@ -1,13 +1,12 @@
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { usePianoRoll } from "../hooks/usePianoRoll"
-import { useChangeToolGesture } from "./useChangeToolGesture"
 import { useDragScrollGesture } from "./useDragScrollGesture"
 import { usePencilGesture } from "./usePencilGesture"
 import { useSelectionGesture } from "./useSelectionGesture"
 
-export const useNoteMouseGesture = (): MouseDownHandler<
+export const useNoteMouseGesture = (): PointerDownHandler<
   [],
-  React.MouseEvent
+  React.PointerEvent
 > => {
   const { mouseMode } = usePianoRoll()
   const pencilGesture = usePencilGesture()
@@ -15,26 +14,11 @@ export const useNoteMouseGesture = (): MouseDownHandler<
   const currentGesture =
     mouseMode === "pencil" ? pencilGesture : selectionGesture
   const dragScrollAction = useDragScrollGesture()
-  const changeToolAction = useChangeToolGesture()
-
-  const getGestureForMouseDown = (e: MouseEvent) => {
-    // Common Action
-
-    // wheel drag to start scrolling
-    if (e.button === 1) {
-      return dragScrollAction
-    }
-
-    // Right Double-click
-    if (e.button === 2 && e.detail % 2 === 0) {
-      return changeToolAction
-    }
-
-    return currentGesture
-  }
 
   return (ev) => {
     const e = ev.nativeEvent
-    getGestureForMouseDown(e)(e)
+    // wheel drag to start scrolling
+    const gesture = e.button === 1 ? dragScrollAction : currentGesture
+    gesture(e)
   }
 }

@@ -139,8 +139,10 @@ export type PointTarget = z.infer<typeof pointSchema>
 
 const button = z.enum(["right", "middle"]).optional()
 
+// The mouse is used if no fingers are given.
 const clickFields = {
   button,
+  fingers: z.literal(1).optional(),
   times: z.literal(2).optional(),
   hold: modifiers,
 }
@@ -158,6 +160,7 @@ const drag = <N extends string, F extends z.ZodType, T extends z.ZodType>(
     from,
     to,
     button,
+    fingers: z.union([z.literal(1), z.literal(2)]).optional(),
     hold: modifiers,
     holdWhileMoving: modifiers,
   })
@@ -209,6 +212,25 @@ const wheelSchemas = [
 ] as const
 export type WheelStep = z.infer<(typeof wheelSchemas)[number]>
 
+// Two fingers that move apart, or together if `scale` is below 1.
+const pinch = <N extends string, S extends z.ZodType>(on: N, at: S) =>
+  z.strictObject({
+    do: z.literal("pinch"),
+    on: z.literal(on),
+    at,
+    direction: z.enum(["horizontal", "vertical"]),
+    scale: z.number().positive(),
+  })
+
+const pinchSchemas = [
+  pinch("pianoRoll", pianoRollPoint),
+  pinch("control", valuePoint),
+  pinch("velocity", valuePoint),
+  pinch("arrange", arrangePoint),
+  pinch("tempo", tempoPoint),
+] as const
+export type PinchStep = z.infer<(typeof pinchSchemas)[number]>
+
 const inputFields = {
   do: z.literal("input"),
   value: z.union([z.string(), z.number()]),
@@ -238,6 +260,7 @@ const clickSchemas = [...pointSchema.options, ...elementSchema.options].map(
 export type ClickStep = (PointTarget | ElementTarget) & {
   do: "click"
   button?: "right" | "middle" | undefined
+  fingers?: 1 | undefined
   times?: 2 | undefined
   hold?: ("Shift" | "Mod" | "Alt")[] | undefined
 }
@@ -335,9 +358,15 @@ const simpleSchemas = [
 ] as const
 
 export type SimpleStep = z.infer<(typeof simpleSchemas)[number]>
-export type DoStep = SimpleStep | ClickStep | DragStep | WheelStep | InputStep
+export type DoStep =
+  | SimpleStep
+  | ClickStep
+  | DragStep
+  | WheelStep
+  | PinchStep
+  | InputStep
 export type PointerStep = Extract<
-  ClickStep | DragStep | WheelStep,
+  ClickStep | DragStep | WheelStep | PinchStep,
   { on: PointTarget["on"] }
 >
 
@@ -519,6 +548,10 @@ export const extrasOf = (steps: readonly Step[]): readonly Extra[] => {
 export const needsDrawing = (steps: readonly Step[]): boolean =>
   steps.some((s) => "see" in s && s.see === "color")
 
+export const usesTouch = (step: Step): boolean =>
+  "do" in step &&
+  (step.do === "pinch" || ("fingers" in step && step.fingers !== undefined))
+
 // These steps only work while the Firebase emulators are running.
 export const needsCloud = (steps: readonly Step[]): boolean =>
   steps.some((s) => "do" in s && (s.do === "account" || s.do === "visit"))
@@ -556,6 +589,8 @@ const schemaFor = (step: AnyStep): z.ZodType => {
       return ofPlace<(typeof dragSchemas)[number]>(dragSchemas, step.on)
     case "wheel":
       return ofPlace<(typeof wheelSchemas)[number]>(wheelSchemas, step.on)
+    case "pinch":
+      return ofPlace<(typeof pinchSchemas)[number]>(pinchSchemas, step.on)
     case "input":
       return ofPlace<(typeof inputSchemas)[number]>(inputSchemas, step.on)
   }

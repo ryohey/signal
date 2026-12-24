@@ -1,0 +1,3 @@
+{"do":"open","song":"one-track"}
+{"do":"drag","on":"pianoRoll","from":{"tick":2880,"pitch":62},"to":{"tick":3600,"pitch":65},"fingers":1}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":3600,"pitch":65,"duration":240}]}

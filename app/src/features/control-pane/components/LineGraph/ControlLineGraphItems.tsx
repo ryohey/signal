@@ -35,12 +35,12 @@ export const ControlLineGraphItems = ({
     id: p.id,
   }))
 
-  const getLocal = (e: MouseEvent): Point => ({
+  const getLocal = (e: PointerEvent): Point => ({
     x: e.offsetX + scrollLeft,
     y: e.offsetY,
   })
 
-  const handleMouseDownItem = (e: MouseEvent, hitEventId: number) => {
+  const handlePointerDownItem = (e: PointerEvent, hitEventId: number) => {
     if (mouseMode !== "selection") {
       return
     }
@@ -58,7 +58,7 @@ export const ControlLineGraphItems = ({
       controlPoints={controlPoints}
       lineWidth={lineWidth}
       zIndex={zIndex}
-      onMouseDownItem={handleMouseDownItem}
+      onPointerDownItem={handlePointerDownItem}
     />
   )
 }

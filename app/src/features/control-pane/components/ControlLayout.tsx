@@ -3,6 +3,8 @@ import useComponentSize from "@rehooks/component-size"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
 import React, { type FC, type HTMLAttributes, useRef } from "react"
 import { useRootView } from "../../../hooks/useRootView"
+import { useTickScroll } from "../../../hooks/useTickScroll"
+import { useTouch } from "../../../hooks/useTouch"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import {
   type ControlMode,
@@ -151,9 +153,25 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   ...props
 }) => {
   const ref = useRef(null)
+  const contentRef = useRef<HTMLDivElement>(null)
   const containerSize = useComponentSize(ref)
   const { setActivePane } = usePianoRoll()
   const { controlMode: mode, setControlMode } = useControlPane()
+
+  const { setScrollLeftInPixels, setAutoScroll, scaleAroundPointX } =
+    useTickScroll()
+
+  useTouch(contentRef, {
+    onScroll: ({ x }) => {
+      setScrollLeftInPixels((prev) => prev - x)
+      setAutoScroll(false)
+    },
+    onPinch: (axis, ratio, center) => {
+      if (axis === "x") {
+        scaleAroundPointX(ratio - 1, center.x)
+      }
+    },
+  })
 
   const onFocus = () => setActivePane(pane)
   const onBlur = () => setActivePane(null)
@@ -173,7 +191,7 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
         {toolbarTrailing}
       </TabBarWrapper>
       {/* only the graph takes focus, so clicking the tabs does not activate the pane */}
-      <Content tabIndex={0} onFocus={onFocus} onBlur={onBlur}>
+      <Content ref={contentRef} tabIndex={0} onFocus={onFocus} onBlur={onBlur}>
         {content(controlSize)}
       </Content>
     </Parent>

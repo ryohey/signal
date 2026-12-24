@@ -1,6 +1,6 @@
 import { Point } from "@signal-app/geometry"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
-import { observeDrag2 } from "../../../helpers/observeDrag"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
+import { observeDrag } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { Selection } from "../entities/Selection"
@@ -9,7 +9,7 @@ import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
 
 // 選択範囲外でクリックした場合は選択範囲をリセット
-export const useCreateSelectionGesture = (): MouseDownHandler => {
+export const useCreateSelectionGesture = (): PointerDownHandler => {
   const { setSelection, setSelectedNoteIds } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound } = useQuantizer()
@@ -17,7 +17,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler => {
   const pianoRollEditor = usePianoRollEditor()
   const { setPosition, getIsPlaying } = usePlayer()
 
-  return (e: MouseEvent) => {
+  return (e: PointerEvent) => {
     let selection = _selection
 
     const local = getLocal(e)
@@ -31,7 +31,7 @@ export const useCreateSelectionGesture = (): MouseDownHandler => {
     selection = Selection.fromPoints(start, start)
     setSelection(selection)
 
-    observeDrag2(e, {
+    observeDrag(e, {
       onMouseMove: (_e, delta) => {
         const offsetPos = Point.add(startPos, delta)
         const end = transform.getNotePointFractional(offsetPos)

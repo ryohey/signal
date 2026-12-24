@@ -1,5 +1,5 @@
 import type { NoteVelocity } from "@signal-app/velocity-editor"
-import type { MouseDownHandler } from "../../../gesture/MouseGesture"
+import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
@@ -23,14 +23,14 @@ export const applyVelocityDelta = (
 
 export const useDragVelocityGesture = (
   velocityTransform: VelocityTransform,
-): MouseDownHandler<[number]> => {
+): PointerDownHandler<[number]> => {
   const { selectedNoteIds, setNewNoteVelocity } = usePianoRoll()
   const velocityEditor = useVelocityEditor()
   const { pushHistory } = useHistory()
 
-  return (e: MouseEvent, noteId: number) => {
+  return (e: PointerEvent, noteId: number) => {
     const startY = e.clientY - e.offsetY
-    const calcValue = (e: MouseEvent) => {
+    const calcValue = (e: PointerEvent) => {
       const offsetY = e.clientY - startY
       return velocityTransform.getVelocity(offsetY)
     }
@@ -44,7 +44,7 @@ export const useDragVelocityGesture = (
         : null
     const startValue = calcValue(e)
 
-    const changeVelocity = (e: MouseEvent) => {
+    const changeVelocity = (e: PointerEvent) => {
       const value = calcValue(e)
       if (baseVelocities === null) {
         velocityEditor.setVelocity([noteId], value)
@@ -64,6 +64,6 @@ export const useDragVelocityGesture = (
     pushHistory()
     changeVelocity(e)
 
-    observeDrag({ onMouseMove: changeVelocity })
+    observeDrag(e, { onMouseMove: changeVelocity })
   }
 }
