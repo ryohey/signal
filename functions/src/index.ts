@@ -3,7 +3,6 @@ import axios from "axios"
 import * as admin from "firebase-admin"
 import { FieldValue } from "firebase-admin/firestore"
 import * as functions from "firebase-functions/v1"
-import { google } from "googleapis"
 
 admin.initializeApp()
 
@@ -66,6 +65,9 @@ export const disableApp = functions.pubsub
       return null
     }
 
+    // Most of the loading time of this file, which every function would pay for,
+    // and a deployment fails when it takes longer than 10 seconds
+    const { google } = await import("googleapis")
     const auth = new google.auth.GoogleAuth({
       scopes: ["https://www.googleapis.com/auth/cloud-platform"],
     })
@@ -102,3 +104,31 @@ export const syncUserToSongs = functions.firestore
       })
     })
   })
+
+// Deletes everything that belongs to the person who calls it. The account goes
+// last, so that the call can be repeated when something before it failed.
+export const deleteAccount = functions.https.onCall(async (_data, context) => {
+  const userId = context.auth?.uid
+  if (userId === undefined) {
+    throw new functions.https.HttpsError(
+      "unauthenticated",
+      "You must be logged in to delete the account.",
+    )
+  }
+
+  const firestore = admin.firestore()
+  const snapshots = await Promise.all(
+    ["songs", "songData"].map((name) =>
+      firestore.collection(name).where("userId", "==", userId).get(),
+    ),
+  )
+  const refs = [
+    ...snapshots.flatMap((snapshot) => snapshot.docs.map((doc) => doc.ref)),
+    firestore.collection("users").doc(userId),
+  ]
+  const writer = firestore.bulkWriter()
+  const deletions = Promise.all(refs.map((ref) => writer.delete(ref)))
+  await Promise.all([deletions, writer.close()])
+
+  await admin.auth().deleteUser(userId)
+})

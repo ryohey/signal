@@ -4,7 +4,7 @@ import {
   createUserRepository,
 } from "@signal-app/api"
 import { Player, SoundFontSynth } from "@signal-app/player"
-import { auth, firestore } from "../firebase/firebase.js"
+import { auth, firestore, functions } from "../firebase/firebase.js"
 import { EventSource } from "../services/EventSource.js"
 import { AuthStore } from "./AuthStore.js"
 import { CommunitySongStore } from "./CommunitySongStore.js"
@@ -12,7 +12,7 @@ import RootViewStore from "./RootViewStore.js"
 import { SongStore } from "./SongStore.js"
 
 export default class RootStore {
-  readonly userRepository = createUserRepository(firestore, auth)
+  readonly userRepository = createUserRepository(firestore, auth, functions)
   readonly cloudSongRepository = createCloudSongRepository(firestore, auth)
   readonly cloudSongDataRepository = createCloudSongDataRepository(
     firestore,

@@ -11,6 +11,7 @@ import {
   duplicateSelection,
   moveEvents,
   pasteEventsAt,
+  quantizeSelection,
   removeSelection,
   transposeSelection,
 } from "./composed"
@@ -91,6 +92,16 @@ describe("mutations/composed", () => {
     expect(note?.noteNumber).toBe(65)
     const after = tracks[0].events.find((e) => e.id === controller.id)
     expect(after).toMatchObject({ tick: 20, value: 64 })
+  })
+
+  it("quantizeSelection rounds the start of notes and leaves controllers untouched", () => {
+    const { editor, tracks } = createSongArrangeEditor(1)
+    addNoteToTrack(tracks[0], { tick: 14 })
+    addControllerToTrack(tracks[0], { tick: 23 })
+
+    quantizeSelection(selection, (tick) => Math.round(tick / 10) * 10)(editor)
+
+    expect(tracks[0].events.map((e) => e.tick)).toStrictEqual([10, 23])
   })
 
   it("batchUpdateSelectionVelocity updates notes and leaves controllers untouched", () => {

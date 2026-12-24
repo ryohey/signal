@@ -26,8 +26,7 @@ In the desktop app the File menu of the menu bar starts a new song, opens and sa
 - [observed] After saving, the window closes without asking. `save`, `save-as`
 - [observed] Save As writes a new file, and later saves write to that file. `save-as`
 - [observed] Cancelling the dialog of Save or Save As writes nothing and shows no message. The song still counts as unsaved. `save-cancel`
-- [observed] Closing the window without changes closes it. With unsaved changes the app first asks "Your edits have not been saved. Be sure to download it before exiting. Do you really want to close it?" with Close and Cancel. Cancel keeps the window open. `close-window`
-- [observed] Needs a decision: the question on closing tells the user to download the song, although the desktop app has Save and no download. `close-window`
+- [observed] Closing the window without changes closes it. With unsaved changes the app first asks "Your edits have not been saved. Do you really want to close the window?" with Close and Cancel. Cancel keeps the window open. `close-window`
 - [observed] Export writes song.wav or song.mp3 of the whole song, and shows "Exporting audio..." meanwhile. `export`
 - [observed] Exporting does not save the song: closing the window still asks. `export`
 - [observed] Open, Save, and Save As read and write the files of the computer, also with spaces and Japanese characters in the name. The title of the window shows the file, and a star while there are unsaved changes. `real-files`

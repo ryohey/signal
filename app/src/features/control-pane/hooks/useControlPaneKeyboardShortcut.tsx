@@ -5,6 +5,7 @@ import {
   useDeleteControlSelection,
   useDuplicateControlSelection,
   usePasteControlSelection,
+  useSelectAllControlEvents,
 } from "./control"
 import { useControlSelection } from "./useControlSelection"
 
@@ -14,12 +15,18 @@ export const useControlPaneKeyboardShortcut = () => {
   const copyControlSelection = useCopyControlSelection()
   const duplicateControlSelection = useDuplicateControlSelection()
   const pasteControlSelection = usePasteControlSelection()
+  const selectAllControlEvents = useSelectAllControlEvents()
   const cutControlSelection = useCutControlSelection()
 
   const actions = [
     { code: "Escape", run: resetSelection },
     { code: "Backspace", run: deleteControlSelection },
     { code: "Delete", run: deleteControlSelection },
+    {
+      code: "KeyA",
+      metaKey: true,
+      run: selectAllControlEvents,
+    },
     {
       code: "KeyC",
       metaKey: true,

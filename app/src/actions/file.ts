@@ -91,8 +91,12 @@ export const saveFile = async (song: Song) => {
   }
 }
 
-export const saveFileAs = async (song: Song) => {
-  let fileHandle: FileSystemFileHandle | null = null
+// Writes the song to a file that the user picks. Returns null when nothing was
+// written. The song itself is left alone.
+export const exportFile = async (
+  song: Song,
+): Promise<FileSystemFileHandle | null> => {
+  let fileHandle: FileSystemFileHandle
   try {
     fileHandle = await window.showSaveFilePicker({
       types: [
@@ -104,26 +108,31 @@ export const saveFileAs = async (song: Song) => {
     })
   } catch (ex) {
     if ((ex as Error).name === "AbortError") {
-      return
+      return null
     }
     const msg = "An error occured trying to open the file."
     console.error(msg, ex)
     alert(msg)
-    return
+    return null
   }
   try {
-    if (fileHandle === null) {
-      return
-    }
     const data = songToMidi(song).buffer as ArrayBuffer
     await writeFile(fileHandle, data)
-    song.fileHandle = fileHandle
-    song.name = getNameFromPathOrName(fileHandle.name)
-    song.isSaved = true
+    return fileHandle
   } catch (ex) {
     const msg = "Unable to save file."
     console.error(msg, ex)
     alert(msg)
+    return null
+  }
+}
+
+export const saveFileAs = async (song: Song) => {
+  const fileHandle = await exportFile(song)
+  if (fileHandle === null) {
     return
   }
+  song.fileHandle = fileHandle
+  song.name = getNameFromPathOrName(fileHandle.name)
+  song.isSaved = true
 }

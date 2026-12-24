@@ -16,5 +16,5 @@ export const cloudMidiRepository = createCloudMidiRepository(
   firestore,
   functions,
 )
-export const userRepository = createUserRepository(firestore, auth)
+export const userRepository = createUserRepository(firestore, auth, functions)
 export const soundFontRepository = new SoundFontRepository()

@@ -14,7 +14,6 @@ export const OnBeforeUnload = () => {
       return
     }
     if (!isSaved()) {
-      const message = localized["confirm-close"]
       if (isRunningInElectron()) {
         // do not close the window immediately
         e.returnValue = false
@@ -22,7 +21,7 @@ export const OnBeforeUnload = () => {
         window.electronAPI
           .showMessageBox({
             type: "question",
-            message,
+            message: localized["confirm-close-window"],
             buttons: [localized["close"], localized["cancel"]],
           })
           .then((button) => {
@@ -31,7 +30,7 @@ export const OnBeforeUnload = () => {
             }
           })
       } else {
-        e.returnValue = message
+        e.returnValue = localized["confirm-close"]
       }
     }
   })

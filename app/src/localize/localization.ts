@@ -81,6 +81,8 @@ export default {
       "Your edits have not been saved. Are you sure you want to continue?",
     "confirm-close":
       "Your edits have not been saved. Be sure to download it before exiting. Do you really want to close it?",
+    "confirm-close-window":
+      "Your edits have not been saved. Do you really want to close the window?",
     "auto-scroll": "Auto Scroll",
     help: "Help",
     close: "Close",
@@ -493,6 +495,8 @@ export default {
       "Vos modifications n'ont pas été enregistrées. Êtes-vous sûr(e) de vouloir continuer?",
     "confirm-close":
       "Vos modifications n'ont pas été enregistrées. Téléchargez-le avant de le fermer. Êtes-vous sûr(e) de vouloir quitter?",
+    "confirm-close-window":
+      "Vos modifications n'ont pas été enregistrées. Voulez-vous vraiment fermer la fenêtre ?",
     "auto-scroll": "Défilement Automatique",
     help: "Aide",
     close: "Fermer",
@@ -905,6 +909,8 @@ export default {
     "confirm-new": "編集中の楽曲が破棄されます。本当に新規作成しますか？",
     "confirm-open": "編集中の楽曲が破棄されます。本当に開きますか？",
     "confirm-close": "編集中の楽曲が破棄されます。本当にページを閉じますか？",
+    "confirm-close-window":
+      "編集中の楽曲は保存されていません。保存せずにウィンドウを閉じますか？",
     "auto-scroll": "自動でスクロール",
     help: "ヘルプ",
     close: "閉じる",
@@ -1309,6 +1315,7 @@ export default {
     "confirm-new": "正在编辑曲目，您确定要新建一个吗？",
     "confirm-open": "正在编辑曲目，您确定要打开另一个吗？",
     "confirm-close": "正在编辑曲目，您确定要关闭吗？",
+    "confirm-close-window": "您的编辑尚未保存。确定要关闭窗口吗？",
     "auto-scroll": "自动滚动",
     help: "帮助",
     close: "关闭",
@@ -1712,6 +1719,7 @@ export default {
     "confirm-new": "正在編輯曲目，您確定要新增嗎？",
     "confirm-open": "正在編輯曲目，您確定要開啟嗎？",
     "confirm-close": "正在編輯曲目，您確定要關閉嗎？",
+    "confirm-close-window": "您的編輯尚未儲存。確定要關閉視窗嗎？",
     "auto-scroll": "自動滾動",
     help: "說明",
     close: "關閉",
@@ -2120,6 +2128,8 @@ export default {
     "confirm-open": "Vaše úpravy neboli uložené. Naozaj chcete pokračovať?",
     "confirm-close":
       "Vaše úpravy neboli uložené. Pred zatvorením si ich nezabudnite stiahnuť. Naozaj chcete zatvoriť?",
+    "confirm-close-window":
+      "Vaše úpravy neboli uložené. Naozaj chcete zavrieť okno?",
     "auto-scroll": "Automatické posúvanie",
     help: "Pomoc",
     close: "Zatvoriť",

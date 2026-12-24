@@ -17,9 +17,11 @@ From the menu under the name at the top right of the app, a signed-in person can
 - [observed] User Settings opens a dialog with Profile and Delete Account. Profile there opens the same page and leaves the dialog open. Cancel closes it. `profile`
 - [observed] Delete Account first asks for confirmation and says that all songs and accounts stored in the cloud will be deleted and cannot be restored. `cancel`
 - [observed] Cancel in the confirmation closes it, and the person stays signed in. `cancel`
-- [observed] Delete closes the confirmation and signs the person out, also after a reload. `delete`
-- [observed] Needs a decision: a song that was published stays listed on the page with published songs after the account is deleted, although the confirmation says that all songs will be deleted. `delete`
+- [observed] Delete closes the confirmation and signs the person out without a message, also after a reload. `delete`
 
 ## Pitfalls
 
+- The function deleteAccount in `functions/` removes the songs of the person, published ones too, then the profile and the account. Replays stand in for it, so no log checks this.
+- The function has to be deployed before a version of the app that calls it. Without it, Delete shows a message and the account stays.
+- To check the function itself, start the emulators with `pnpm run firebase` and delete an account in the app that `pnpm dev` starts.
 - The menu under the name on the pages with published songs has Edit Profile and no User Settings. The account is deleted from the app.

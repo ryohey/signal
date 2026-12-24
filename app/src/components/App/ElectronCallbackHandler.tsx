@@ -44,7 +44,11 @@ export const ElectronCallbackHandler: FC = () => {
         }
       }}
       onOpenFile={async ({ filePath }) => {
-        await electronSongFile.openFile(filePath)
+        if (isLoggedIn) {
+          await electronSongFile.openFile(filePath, cloudSongFile.saveIfNeeded)
+        } else {
+          await electronSongFile.openFile(filePath)
+        }
       }}
       onSaveFile={async () => {
         if (isLoggedIn) {
