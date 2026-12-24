@@ -22,6 +22,7 @@ Changes the tempo from any point in the song. The tempo screen shows it as a gra
 - [observed] One undo takes back moving a point, and one redo repeats it. `undo-and-redo`
 - [observed] The number typed into the transport bar is applied on Enter or when the field loses focus, and is one step for undo. `type-in-transport-bar`, `type-and-enter`, `undo-after-typing`
 - [observed] Escape in the transport bar throws away what was typed. `type-and-escape`
+- [observed] Keys such as Mod+Z work right after Enter in the transport bar. `undo-key-after-enter`
 - [observed] Moving the playback position onto a point shows its tempo in the transport bar and does not change the song. `playhead-on-a-point`
 
 ## Pitfalls

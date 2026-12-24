@@ -17,7 +17,7 @@ The control pane below the piano roll shows one graph at a time: velocity, pitch
 - [observed] Drawing in the graph edits what the chosen tab stands for. Choosing a tab changes nothing in the song. `tabs`
 - [observed] An added tab is still there after the page is reloaded. `add-tab`
 - [observed] Needs a decision: the tab labelled Balance writes controller 9. In the MIDI standard, Balance is controller 8, which the list calls CC8. `add-tab`
-- [observed] Needs a decision: removing the tab that is shown takes the tab away, but its graph stays open and can still be drawn in. `remove-tab`
+- [observed] Removing the tab that is shown opens the first tab that is left. `remove-tab`
 - [observed] Restore Defaults brings removed tabs back and takes added tabs away. `restore-defaults`
 - [observed] Needs a decision: undo after closing the settings takes back the last edit of the song and also the tab added since then. Redo brings the tab back. `undo-tab-list`
 

@@ -18,7 +18,7 @@ Copies what is in a selected range of the arrange view, notes and changes such a
 - [observed] Without a selection, paste goes to the track that was clicked last. `paste-without-selection`
 - [observed] Content that would land below the last track is left out. No track is added. `paste-past-last-track`
 - [observed] Cut and paste are one undo step each. `cut-and-paste-to-other-tracks`
-- [observed] Needs a decision: copying a range that includes the start of the song also copies the track name and instrument setting. Pasting on another track renames it, so two tracks end up with the same name. `first-measure-paste`
+- [observed] Copying a range that includes the start of the song also copies the instrument setting, but not the name or the color of the track. `first-measure-paste`
 
 ## Pitfalls
 

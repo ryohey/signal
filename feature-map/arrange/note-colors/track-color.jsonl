@@ -5,5 +5,5 @@
 {"see":"color","on":"pianoRoll.note","at":{"tick":0,"pitch":62,"part":"center"},"is":"#bb5963"}
 {"do":"click","on":"text","at":{"name":"Arrange"}}
 {"see":"color","on":"arrange","at":{"tick":960,"track":"piano"},"is":"#3c57dd"}
-{"see":"color","on":"arrange","at":{"tick":960,"track":"bass"},"is":"#3c57dd"}
+{"see":"color","on":"arrange","at":{"tick":960,"track":"bass"},"is":"#e46771"}
 {"see":"color","on":"arrange","at":{"tick":960,"track":"drums"},"is":"#3c57dd"}

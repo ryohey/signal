@@ -3,7 +3,4 @@
 {"do":"input","value":"low","on":"field","at":{"name":"Track Name"}}
 {"do":"click","on":"text","at":{"name":"OK"}}
 {"do":"key","keys":"Mod+Z"}
-{"see":"song.trackNames","is":["","piano","low"]}
-{"do":"click","on":"trackList","at":{"track":"#1"}}
-{"do":"key","keys":"Mod+Z"}
 {"see":"song.trackNames","is":["","piano","bass"]}

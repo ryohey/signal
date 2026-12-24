@@ -5,5 +5,5 @@
 {"do":"click","on":"text","at":{"name":"Remove"}}
 {"do":"click","on":"text","at":{"name":"Close"}}
 {"see":"visible","text":"Volume","is":false}
-{"do":"click","on":"control","at":{"tick":2400,"value":30}}
-{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90},{"tick":2400,"kind":"controller 7","value":30}]}
+{"do":"drag","on":"velocity","from":{"tick":1800,"value":40},"to":{"tick":2040,"value":40}}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":60,"duration":1920,"velocity":80},{"tick":1920,"pitch":64,"duration":1920,"velocity":40}]}

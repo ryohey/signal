@@ -4,4 +4,4 @@
 {"do":"key","keys":"Delete"}
 {"see":"song.notes","track":"piano","is":[{"tick":1920,"pitch":67,"duration":480}]}
 {"see":"song.controls","track":"piano","is":[]}
-{"see":"song.trackNames","is":["","","bass"]}
+{"see":"song.trackNames","is":["","piano","bass"]}

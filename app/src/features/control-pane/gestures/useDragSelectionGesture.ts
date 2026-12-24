@@ -44,9 +44,11 @@ export const useDragSelectionGesture = (): MouseDownHandler<
     let lastDeltaValue = 0
 
     observeDrag2(e, {
-      onMouseMove: (_e, delta) => {
+      onMouseMove: (e, delta) => {
         const deltaTick = transform.getTick(delta.x)
-        const quantizedDraggedTick = quantizeRound(draggedItem.tick + deltaTick)
+        // Shift turns the snapping off, as when moving notes
+        const round = e.shiftKey ? Math.round : quantizeRound
+        const quantizedDraggedTick = round(draggedItem.tick + deltaTick)
         const quantizedDeltaTick = quantizedDraggedTick - draggedItem.tick
 
         const currentValue = transform.getValue(startPoint.y + delta.y)
