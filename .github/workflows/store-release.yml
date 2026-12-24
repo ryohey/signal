@@ -104,7 +104,7 @@ jobs:
   mac:
     needs: test
     if: github.event_name == 'push' || inputs.store != 'windows'
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 120
     environment: store-release
     env:
