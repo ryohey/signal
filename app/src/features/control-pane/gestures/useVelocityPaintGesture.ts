@@ -31,8 +31,7 @@ export const useVelocityPaintGesture = (
 
     let lastTick = transform.getTick(startPoint.x)
     let lastValue = calcValue(e)
-
-    pushHistory()
+    let isChanged = false
 
     observeDrag2(e, {
       onMouseMove: (e, delta) => {
@@ -40,6 +39,11 @@ export const useVelocityPaintGesture = (
         const tick = transform.getTick(local.x)
         const value = calcValue(e)
 
+        // The whole drag is one step for undo
+        if (!isChanged) {
+          isChanged = true
+          pushHistory()
+        }
         velocityEditor.updateVelocityInRange(
           selectedNoteIds,
           lastTick,

@@ -1,7 +1,6 @@
 import styled from "@emotion/styled"
 import type { FC } from "react"
 import { NumberInput } from "../../../components/inputs/NumberInput"
-import { useHistory } from "../../../hooks/useHistory"
 import { useChangeTempo } from "../hooks/useChangeTempo"
 import { useCurrentTempo } from "../hooks/useCurrentTempo"
 
@@ -46,11 +45,9 @@ const TempoWrapper = styled.div`
 export const TempoForm: FC = () => {
   const tempo = useCurrentTempo()
   const changeTempo = useChangeTempo()
-  const { pushHistory } = useHistory()
 
   return (
-    // What is typed until the field loses focus is one step for undo
-    <TempoWrapper onFocus={pushHistory}>
+    <TempoWrapper>
       <label htmlFor="tempo-input">BPM</label>
       <TempoInput
         id="tempo-input"
