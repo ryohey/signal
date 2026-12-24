@@ -3,10 +3,12 @@ import type { CloudSong } from "@signal-app/api"
 import { useToast } from "dialog-hooks"
 import Circle from "mdi-react/CircleIcon.js"
 import Pause from "mdi-react/PauseIcon.js"
+import PencilIcon from "mdi-react/PencilIcon.js"
 import PlayArrow from "mdi-react/PlayArrowIcon.js"
 import { observer } from "mobx-react-lite"
 import type { FC } from "react"
 import { playSong } from "../actions/song.js"
+import { getEditUrl } from "../helpers/editUrl.js"
 import { formatTimeAgo } from "../helpers/formatTimeAgo.js"
 import { useIsPlaying } from "../hooks/useIsPlaying.js"
 import { useStores } from "../hooks/useStores.js"
@@ -68,7 +70,6 @@ const PlayButton: FC<{ isPlaying: boolean }> = ({ isPlaying }) => {
 const Wrapper = styled.div`
   display: flex;
   padding: 0.5rem 0;
-  cursor: pointer;
   border-radius: 0.5rem;
 
   &:hover {
@@ -80,6 +81,28 @@ const Wrapper = styled.div`
     .circle {
       display: none;
     }
+  }
+`
+
+// Everything but the edit link plays the song
+const Main = styled.div`
+  display: flex;
+  flex-grow: 1;
+  cursor: pointer;
+`
+
+const EditLink = styled.a`
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  font-size: 90%;
+  text-decoration: none;
+  flex-shrink: 0;
+
+  &:hover {
+    background: var(--color-highlight);
   }
 `
 
@@ -118,50 +141,61 @@ const Labels = styled.div`
 
 export interface SongListItemProps {
   song: CloudSong
+  canEdit: boolean
 }
 
-export const SongListItem: FC<SongListItemProps> = observer(({ song }) => {
-  const rootStore = useStores()
-  const {
-    player,
-    songStore: { currentSong },
-  } = rootStore
-  const toast = useToast()
+export const SongListItem: FC<SongListItemProps> = observer(
+  ({ song, canEdit }) => {
+    const rootStore = useStores()
+    const {
+      player,
+      songStore: { currentSong },
+    } = rootStore
+    const toast = useToast()
 
-  const isPlaying = useIsPlaying() && currentSong?.metadata.id === song.id
-  const onClick = () => {
-    if (isPlaying) {
-      player.stop()
-    } else {
-      try {
-        playSong(rootStore)(song)
-      } catch (e) {
-        toast.error(`Failed to play: ${(e as Error).message}`)
+    const isPlaying = useIsPlaying() && currentSong?.metadata.id === song.id
+    const onClick = () => {
+      if (isPlaying) {
+        player.stop()
+      } else {
+        try {
+          playSong(rootStore)(song)
+        } catch (e) {
+          toast.error(`Failed to play: ${(e as Error).message}`)
+        }
       }
     }
-  }
 
-  return (
-    <Wrapper onClick={onClick}>
-      <PlayButton isPlaying={isPlaying} />
-      <Content>
-        <Labels>
-          <Title>
-            {song.name.length > 0 ? (
-              song.name
-            ) : (
-              <Localized name="untitled-song" />
-            )}
-          </Title>
-          <Username>{song.user?.name}</Username>
-        </Labels>
-        {!song.isPublic && <Tag>Private</Tag>}
-      </Content>
-      <PlayCount>
-        <PlayArrow size={14} style={{ marginRight: "0.25rem" }} />
-        {song.playCount ?? 0}
-      </PlayCount>
-      <Time>{formatTimeAgo(song.updatedAt)}</Time>
-    </Wrapper>
-  )
-})
+    return (
+      <Wrapper>
+        <Main onClick={onClick}>
+          <PlayButton isPlaying={isPlaying} />
+          <Content>
+            <Labels>
+              <Title>
+                {song.name.length > 0 ? (
+                  song.name
+                ) : (
+                  <Localized name="untitled-song" />
+                )}
+              </Title>
+              <Username>{song.user?.name}</Username>
+            </Labels>
+            {!song.isPublic && <Tag>Private</Tag>}
+          </Content>
+          <PlayCount>
+            <PlayArrow size={14} style={{ marginRight: "0.25rem" }} />
+            {song.playCount ?? 0}
+          </PlayCount>
+          <Time>{formatTimeAgo(song.updatedAt)}</Time>
+        </Main>
+        {canEdit && (
+          <EditLink href={getEditUrl(song.id)} target="_blank">
+            <PencilIcon size="1rem" style={{ marginRight: "0.25rem" }} />
+            <Localized name="edit" />
+          </EditLink>
+        )}
+      </Wrapper>
+    )
+  },
+)

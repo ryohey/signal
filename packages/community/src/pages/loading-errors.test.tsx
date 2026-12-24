@@ -16,6 +16,7 @@ vi.mock("../hooks/useStores.js", () => ({
     cloudSongDataRepository: {},
     userRepository: { get: getUser },
     player: {},
+    authStore: { authUser: null },
     songStore: { currentSong: null },
   }),
 }))

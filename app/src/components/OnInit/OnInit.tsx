@@ -4,8 +4,10 @@ import { type FC, useEffect, useEffectEvent, useRef, useState } from "react"
 import { useSetSong } from "../../actions"
 import { songFromArrayBuffer } from "../../actions/file"
 import { useLoadSongFromExternalMidiFile } from "../../features/cloud-file/hooks/cloudSong"
+import { useOpenSongFromUrl } from "../../features/cloud-file/hooks/useOpenSongFromUrl"
 import { useMIDIDevice } from "../../features/midi-device/hooks/useMIDIDevice"
 import { useSoundFont } from "../../features/soundfont/hooks/useSoundFont"
+import { getCloudSongId, getExternalMidiUrl } from "../../helpers/songUrl"
 import { useAutoSave } from "../../hooks/useAutoSave"
 import { useLocalization } from "../../localize/useLocalization"
 import { initServices } from "../../services/initServices"
@@ -26,6 +28,10 @@ export const OnInit: FC = () => {
   const { initSoundFont } = useSoundFont()
   const { initMIDIDevice } = useMIDIDevice()
   const didInit = useRef(false)
+  const openSongFromUrl = useOpenSongFromUrl((e) => {
+    setIsErrorDialogOpen(true)
+    setErrorMessage(e.message)
+  })
 
   const init = async () => {
     const closeProgress = showProgress(localized["initializing"])
@@ -42,13 +48,13 @@ export const OnInit: FC = () => {
   }
 
   const loadExternalMidiIfNeeded = async () => {
-    const params = new URLSearchParams(window.location.search)
-    const openParam = params.get("open")
+    const { href } = window.location
+    const midiUrl = getExternalMidiUrl(href)
 
-    if (openParam) {
+    if (midiUrl !== null && getCloudSongId(href) === null) {
       const closeProgress = showProgress(localized["loading-external-midi"])
       try {
-        const song = await loadSongFromExternalMidiFile(openParam)
+        const song = await loadSongFromExternalMidiFile(midiUrl)
         setSong(song)
       } catch (e) {
         setIsErrorDialogOpen(true)
@@ -81,9 +87,10 @@ export const OnInit: FC = () => {
 
   const checkAutoSave = async () => {
     // Skip auto save restore if external file loading is present
-    const params = new URLSearchParams(window.location.search)
-    const openParam = params.get("open")
-    if (openParam) {
+    // A cloud song does not skip it, because its address is also there when the
+    // page is reloaded after a crash
+    const { href } = window.location
+    if (getExternalMidiUrl(href) !== null && getCloudSongId(href) === null) {
       return
     }
 
@@ -107,6 +114,7 @@ export const OnInit: FC = () => {
 
   const onMount = useEffectEvent(async () => {
     await init()
+    await openSongFromUrl()
     await loadExternalMidiIfNeeded()
     await loadArgumentFileIfNeeded()
     await checkAutoSave()

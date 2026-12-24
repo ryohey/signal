@@ -2,6 +2,7 @@ import styled from "@emotion/styled"
 import type { CloudSong } from "@signal-app/api"
 import { useToast } from "dialog-hooks"
 import DownloadIcon from "mdi-react/DownloadIcon.js"
+import PencilIcon from "mdi-react/PencilIcon.js"
 import PlayArrow from "mdi-react/PlayArrowIcon.js"
 import ShareIcon from "mdi-react/ShareIcon.js"
 import { observer } from "mobx-react-lite"
@@ -14,6 +15,7 @@ import { Button } from "../components/Button.js"
 import { CircularProgress } from "../components/CircularProgress.js"
 import { ShareDialog } from "../components/ShareDialog.js"
 import { downloadBlob } from "../helpers/downloadBlob.js"
+import { getEditUrl } from "../helpers/editUrl.js"
 import { useAsyncEffect } from "../hooks/useAsyncEffect.js"
 import { useIsPlaying } from "../hooks/useIsPlaying.js"
 import { useStores } from "../hooks/useStores.js"
@@ -71,6 +73,10 @@ const ActionButton = styled(Button)`
   margin-right: 0.5rem;
 `
 
+const EditLink = styled(ActionButton.withComponent("a"))`
+  text-decoration: none;
+`
+
 const Stats = styled.div`
   margin-bottom: 1rem;
 `
@@ -88,6 +94,7 @@ export const SongPage: FC<SongPageProps> = observer(({ songId }) => {
     cloudSongRepository,
     cloudSongDataRepository,
     player,
+    authStore: { authUser },
     songStore: { currentSong },
   } = rootStore
 
@@ -202,6 +209,12 @@ export const SongPage: FC<SongPageProps> = observer(({ songId }) => {
           </PlayCount>
         </Stats>
         <Actions>
+          {song.userId === authUser?.uid && (
+            <EditLink href={getEditUrl(song.id)} target="_blank">
+              <PencilIcon size="1rem" style={{ marginRight: "0.5rem" }} />
+              <Localized name="edit" />
+            </EditLink>
+          )}
           <ActionButton onClick={onClickDownload}>
             <DownloadIcon size="1rem" style={{ marginRight: "0.5rem" }} />
             <Localized name="download" />

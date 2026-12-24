@@ -1,5 +1,7 @@
 import type { CloudSong } from "@signal-app/api"
 import { type Song, songFromMidi, songToMidi } from "@signal-app/core"
+import { FirebaseError } from "firebase/app"
+import { auth } from "../../../firebase/firebase"
 import { basename } from "../../../helpers/path"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import {
@@ -19,6 +21,31 @@ export const useLoadSong = () => {
     song.cloudSongDataId = cloudSong.songDataId
     song.isSaved = true
     return song
+  }
+}
+
+// null: there is no such song, or it belongs to somebody else
+export const useLoadOwnSong = () => {
+  "use memo"
+  const loadSong = useLoadSong()
+  return async (cloudSongId: string) => {
+    const cloudSong = await getReadableSong(cloudSongId)
+    if (cloudSong === null || cloudSong.userId !== auth.currentUser?.uid) {
+      return null
+    }
+    return await loadSong(cloudSong)
+  }
+}
+
+const getReadableSong = async (cloudSongId: string) => {
+  try {
+    return await cloudSongRepository.get(cloudSongId)
+  } catch (e) {
+    // Firestore also answers this for a song that does not exist
+    if (e instanceof FirebaseError && e.code === "permission-denied") {
+      return null
+    }
+    throw e
   }
 }
 

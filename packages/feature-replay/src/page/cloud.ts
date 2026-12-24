@@ -172,6 +172,7 @@ export const installCloud = () => {
     text
       .replaceAll(window.location.origin, "")
       .replace(/\/(users|songs)\/[^/?&#]+/g, "/$1/<id>")
+      .replace(/([?&]song=)[^&#]+/g, "$1<id>")
 
   let openedPages: string[] = []
   window.addEventListener("click", (e) => {
