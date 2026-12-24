@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useEffectEvent } from "react"
+import { observeTap } from "../gesture/observeTap"
 import { observeTouch, type TouchHandler } from "../gesture/observeTouch"
 
 // Scrolls and zooms the canvases in the element with two fingers.
@@ -11,11 +12,16 @@ export function useTouch(
     (...args) => handler.onPinch?.(...args),
   )
 
-  useEffect(
-    () =>
-      ref.current === null
-        ? undefined
-        : observeTouch(ref.current, { onScroll, onPinch }),
-    [ref],
-  )
+  useEffect(() => {
+    const element = ref.current
+    if (element === null) {
+      return
+    }
+    const stopTouch = observeTouch(element, { onScroll, onPinch })
+    const stopTap = observeTap(element)
+    return () => {
+      stopTouch()
+      stopTap()
+    }
+  }, [ref])
 }
