@@ -1,0 +1,45 @@
+# Checks every night that the desktop app of main works on macOS and Windows, by
+# running the scripts of the feature map. Never runs for pull requests: start it
+# by hand to check a branch. Uses no secrets and uploads nothing.
+name: Desktop app
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 3:17 in Japan
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-app-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The app does not start without values. The checks never reach Firebase.
+  FIREBASE_API_KEY: replay
+  FIREBASE_AUTH_DOMAIN: replay.invalid
+  FIREBASE_PROJECT_ID: replay
+  FIREBASE_STORAGE_BUCKET: replay
+  FIREBASE_MESSAGING_SENDER_ID: "0"
+  FIREBASE_APP_ID: replay
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      SKIP_SIGNING: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: npx electron-forge package
+        working-directory: electron
+      - run: pnpm replay desktop
+        timeout-minutes: 15

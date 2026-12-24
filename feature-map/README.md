@@ -147,7 +147,7 @@ SKIP_SIGNING=true npm run package --prefix electron
 pnpm replay desktop                   # or some features: pnpm replay desktop desktop/window
 ```
 
-They use the keyboard, so leave the computer alone for the minutes they take. On macOS the terminal needs the permission for Accessibility. The songs and settings of an installed signal are not touched. CI runs them on macOS and Windows when `electron/` changes.
+They use the keyboard, so leave the computer alone for the minutes they take. On macOS the terminal needs the permission for Accessibility. The songs and settings of an installed signal are not touched. The workflow "Desktop app" runs them on macOS and Windows every night, and by hand, but not for pull requests.
 
 ### Cloud
 
