@@ -272,6 +272,11 @@ export const installEnvironment = () => {
       fileToOpen = { name, bytes: new Uint8Array(bytes) }
     },
     dropFile: (name, bytes) => {
+      // files dropped by a script have no handle
+      Object.assign(DataTransferItem.prototype, {
+        getAsFileSystemHandle: async () =>
+          createFileHandle(name, "overwrite", new Uint8Array(bytes)),
+      })
       const dataTransfer = new DataTransfer()
       dataTransfer.items.add(
         new File([new Uint8Array(bytes)], name, { type: "audio/midi" }),

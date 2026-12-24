@@ -4,7 +4,7 @@
 {"do":"click","on":"text","at":{"name":"Add"}}
 {"do":"click","on":"text","at":{"name":"A320U_drums.sf2"}}
 {"do":"click","on":"text","at":{"name":"Scan"}}
-{"see":"value","on":"text","at":{"name":"A320U_drums.sf2"},"is":false}
+{"see":"value","on":"text","at":{"name":"A320U_drums.sf2"},"is":true}
 {"see":"value","on":"text","at":{"name":"A320U.sf2 (Signal Factory Sound)"},"is":false}
 {"see":"messages","is":[]}
 {"do":"click","on":"text","at":{"name":"Close"}}
@@ -13,5 +13,5 @@
 {"do":"reload"}
 {"do":"desktopMenu","name":"Settings"}
 {"do":"click","on":"text","at":{"name":"SoundFont"}}
-{"see":"messages","is":["Failed to load SoundFont: SoundFont not found"]}
-{"see":"value","on":"text","at":{"name":"A320U_drums.sf2"},"is":false}
+{"see":"messages","is":[]}
+{"see":"value","on":"text","at":{"name":"A320U_drums.sf2"},"is":true}

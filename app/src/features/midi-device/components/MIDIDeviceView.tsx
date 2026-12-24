@@ -10,7 +10,7 @@ import {
 } from "@signal-app/ui"
 import BluetoothIcon from "mdi-react/BluetoothIcon"
 import type { FC } from "react"
-import { Localized } from "../../../localize/useLocalization"
+import { Localized, useLocalization } from "../../../localize/useLocalization"
 import { useBLEMIDIDevice } from "../hooks/useBLEMIDIDevice"
 import { type Device, useMIDIDevice } from "../hooks/useMIDIDevice"
 
@@ -88,6 +88,7 @@ const Divider = styled.div`
 `
 
 export const MIDIDeviceView: FC = () => {
+  const localized = useLocalization()
   const {
     inputDevices: midiInputDevices,
     outputDevices,
@@ -138,7 +139,7 @@ export const MIDIDeviceView: FC = () => {
               {isBluetoothSupported && (
                 <IconButton
                   onClick={requestBluetoothMIDIDevice}
-                  title="Connect Bluetooth MIDI Device"
+                  title={localized["connect-bluetooth-midi"]}
                 >
                   <BluetoothIcon />
                 </IconButton>

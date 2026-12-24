@@ -14,8 +14,8 @@ The app keeps a copy of a song with unsaved changes. When it is started again, i
 - [observed] After a change and a wait of 11 seconds, a reload shows the dialog Restore Auto Saved Song. Restore brings back the song with the change. `restore`
 - [observed] Delete closes the dialog, and the song is not offered again. `delete`
 - [observed] Closing the dialog with Escape keeps the copy, and it is offered again at the next start. `dismiss`
-- [observed] A restored song that is left unsaved is offered again after a later crash, once a few seconds have passed. After saving it, it is not. `after-save`
-- [observed] Needs a decision: reloading right after Restore gives an empty song and no offer, so the restored work is lost. `reload-after-restore`
+- [observed] After saving a restored song, it is not offered again. `after-save`
+- [observed] Restoring keeps the copy until the song is saved, so it is offered again when the app is reloaded right after Restore. `reload-after-restore`
 
 ## Pitfalls
 

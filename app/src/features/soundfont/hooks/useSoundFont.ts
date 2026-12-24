@@ -6,7 +6,7 @@ import {
   type SoundFontItem,
 } from "@signal-app/core"
 import { SoundFont } from "@signal-app/player"
-import { atom } from "jotai"
+import { atom, type Getter } from "jotai"
 import { atomWithStorage } from "jotai/utils"
 import { focusAtom } from "jotai-optics"
 import { atomSlice, useAtomSlice } from "jotai-slice"
@@ -85,6 +85,10 @@ const selectedSoundFontIdAtom = focusAtom(storageAtom, (optic) =>
 )
 const scanPathsAtom = focusAtom(storageAtom, (optic) => optic.prop("scanPaths"))
 
+// Undefined when the selected SoundFont is no longer in the list
+const findSelectedFile = (get: Getter) =>
+  get(filesAtom).find((f) => f.id === get(selectedSoundFontIdAtom))
+
 // actions
 const loadSoundFontAtom = atom(null, async (_get, set, id: number) => {
   try {
@@ -114,17 +118,31 @@ const scanSoundFontsAtom = atom(null, async (get, set) => {
     return
   }
   const scanPaths = get(scanPathsAtom)
+  const selectedFile = findSelectedFile(get)
   await soundFontRepository.removeScanned(scanPaths)
   const items = await scanSoundFonts(scanPaths)
   await soundFontRepository.saveMany(items)
   await set(updateFileListAtom)
+
+  if (findSelectedFile(get) !== undefined) {
+    return
+  }
+  // A scan gives every file a new id
+  const rescannedFile = get(filesAtom).find(
+    (f) =>
+      f.name === selectedFile?.name && f.scanPath === selectedFile?.scanPath,
+  )
+  if (rescannedFile !== undefined) {
+    set(selectedSoundFontIdAtom, rescannedFile.id)
+  } else {
+    await set(loadSoundFontAtom, defaultSoundFontId)
+  }
 })
 
 const initSoundFontAtom = atom(null, async (get, set) => {
   await soundFontRepository.init()
-  const soundFontId = get(selectedSoundFontIdAtom) ?? defaultSoundFontId
-  await set(loadSoundFontAtom, soundFontId)
   await set(updateFileListAtom)
+  await set(loadSoundFontAtom, findSelectedFile(get)?.id ?? defaultSoundFontId)
 })
 
 const addSoundFontAtom = atom(
@@ -135,9 +153,12 @@ const addSoundFontAtom = atom(
   },
 )
 
-const removeSoundFontAtom = atom(null, async (_get, set, id: number) => {
+const removeSoundFontAtom = atom(null, async (get, set, id: number) => {
   await soundFontRepository.remove(id)
   await set(updateFileListAtom)
+  if (get(selectedSoundFontIdAtom) === id) {
+    await set(loadSoundFontAtom, defaultSoundFontId)
+  }
 })
 
 const removeScanPathAtom = atom(null, async (get, set, path: string) => {

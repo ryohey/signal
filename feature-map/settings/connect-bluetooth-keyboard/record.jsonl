@@ -3,7 +3,7 @@
 {"do":"click","on":"text","at":{"name":"MIDI"}}
 {"do":"click","on":"settings.bluetooth"}
 {"do":"click","on":"text","at":{"name":"Close"}}
-{"see":"value","on":"transport.record","is":null}
+{"see":"value","on":"transport.record","is":false}
 {"do":"key","keys":"R"}
 {"see":"value","on":"transport.play","is":true}
 {"do":"wait","seconds":1}

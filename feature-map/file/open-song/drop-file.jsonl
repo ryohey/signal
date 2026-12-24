@@ -2,6 +2,6 @@
 {"do":"dropFile","song":"two-tracks"}
 {"see":"messages","is":[]}
 {"do":"click","on":"text","at":{"name":"File"}}
-{"see":"menu","is":["New","Open","Save As","Download MIDI File","Sign up to use cloud save","Export"]}
+{"see":"menu","is":["New","Open","Save","Save As","Download MIDI File","Sign up to use cloud save","Export"]}
 {"do":"key","keys":"Escape"}
 {"see":"song.trackNames","is":["","piano","bass"]}

@@ -16,7 +16,8 @@ export function useAutoSave() {
       const restoredSong = autoSaveService.restore()
       if (restoredSong) {
         setSong(restoredSong)
-        autoSaveService.clearAutoSave()
+        // Nothing but the copy holds this song, so keep it until the song is saved
+        restoredSong.isSaved = false
       }
     },
     getLastSaveTime: autoSaveService.getLastSaveTime,

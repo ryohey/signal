@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track","keepUnsaved":true}
+{"do":"dropFile","song":"two-tracks"}
+{"do":"key","keys":"Mod+S"}
+{"see":"files","is":[{"how":"overwrite","name":"two-tracks.mid"}]}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"see":"files","is":[{"how":"overwrite","name":"two-tracks.mid"}]}

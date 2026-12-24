@@ -2,6 +2,7 @@ import styled from "@emotion/styled"
 import type { FC, PropsWithChildren } from "react"
 import { useSetSong } from "../../actions"
 import { songFromFile } from "../../actions/file"
+import { getDroppedFileHandle } from "../../helpers/getDroppedFileHandle"
 import { useSongCallback } from "../../hooks/useSongCallback"
 import { useLocalization } from "../../localize/useLocalization"
 
@@ -25,11 +26,14 @@ export const DropZone: FC<PropsWithChildren> = ({ children }) => {
   const onDrop = async (e: React.DragEvent) => {
     e.preventDefault()
     const file = e.dataTransfer.files[0]
+    // The transfer is emptied after this event, so ask before any await
+    const fileHandlePromise = getDroppedFileHandle(e.dataTransfer)
     if (file.type !== "audio/midi" && file.type !== "audio/mid") {
       return
     }
     if (isSaved() || window.confirm(localized["confirm-open"])) {
       const newSong = await songFromFile(file)
+      newSong.fileHandle = await fileHandlePromise
       setSong(newSong)
     }
   }
