@@ -7,6 +7,7 @@ import { range, throttle } from "lodash-es"
 import { type AnyEvent, MIDIControlEvents } from "midifile-ts"
 import { EventScheduler, type EventSchedulerSource } from "./EventScheduler.js"
 import { controllerMidiEvent, gsResetMidiEvent } from "./MidiEventFactory.js"
+import { type PlaybackTimeline, timelineAt } from "./PlaybackTimeline.js"
 import type { PlayerEvent } from "./PlayerEvent.js"
 import type { SendableEvent, SynthOutput } from "./SynthOutput.js"
 import type { DistributiveOmit } from "./types.js"
@@ -90,6 +91,12 @@ export class Player {
 
   get position() {
     return this._currentTick.value
+  }
+
+  // What is heard when. Pass it to getTickAtTime with performance.now() to get
+  // the audible tick, while position is the end of what has been scheduled.
+  get timeline(): PlaybackTimeline {
+    return this.scheduler?.timeline ?? timelineAt(this.position)
   }
 
   get isPlaying() {
