@@ -6,7 +6,7 @@
   "functions": {
     "source": "functions",
     "predeploy": "npm --prefix functions run build",
-    "runtime": "nodejs18"
+    "runtime": "nodejs22"
   },
   "emulators": {
     "auth": {

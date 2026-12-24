@@ -2,13 +2,14 @@
 {"do":"account","name":"Alice"}
 {"do":"click","on":"text","at":{"name":"Sign In"}}
 {"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
-{"do":"answer","with":"cancel"}
 {"do":"openFromDesktop","song":"two-tracks"}
-{"see":"messages","is":["Your edits have not been saved. Are you sure you want to continue?"]}
+{"see":"dialog","is":"Do you want to save your changes to the song?"}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
 {"see":"visible","text":"bass","is":false}
-{"do":"desktopMenu","name":"Save"}
 {"do":"openFromDesktop","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"Yes"}}
 {"see":"visible","text":"bass","is":true}
+{"see":"messages","is":[]}
 {"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
 {"do":"desktopMenu","name":"Save"}
 {"see":"visible","text":"Song created","is":true}

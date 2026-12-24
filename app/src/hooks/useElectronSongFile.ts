@@ -64,8 +64,11 @@ export const useElectronSongFile = () => {
         alert((e as Error).message)
       }
     },
-    openFile: async (filePath: string) => {
-      if (!confirmOpen()) {
+    openFile: async (
+      filePath: string,
+      confirm: () => boolean | Promise<boolean> = confirmOpen,
+    ) => {
+      if (!(await confirm())) {
         return
       }
       try {

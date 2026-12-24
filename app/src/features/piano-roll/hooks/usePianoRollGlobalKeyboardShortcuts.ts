@@ -1,7 +1,7 @@
-import { isRunningInElectron } from "@signal-app/core"
-import { useEffect } from "react"
+import { useElectronMenu } from "../../../hooks/useElectronMenu"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
+import { isControlPaneFocused } from "../../control-pane/helpers/isControlPaneFocused"
 import {
   useCopySelection,
   useDeleteSelection,
@@ -69,77 +69,23 @@ function useElectronShortcuts() {
   const { setOpenTransposeDialog } = usePianoRoll()
   const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
 
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onDuplicate(duplicateSelection)
+  // the control pane handles these while it has the focus
+  const unlessInControlPane = (run: () => void) => () => {
+    if (!isControlPaneFocused()) {
+      run()
     }
-    return undefined
-  }, [duplicateSelection])
+  }
 
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onDelete(deleteSelection)
-    }
-    return undefined
-  }, [deleteSelection])
-
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onSelectAll(selectAllNotes)
-    }
-    return undefined
-  }, [selectAllNotes])
-
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onSelectNextNote(selectNextNote)
-    }
-    return undefined
-  }, [selectNextNote])
-
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onSelectPreviousNote(selectPreviousNote)
-    }
-    return undefined
-  }, [selectPreviousNote])
-
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onQuantize(quantizeSelectedNotes)
-    }
-    return undefined
-  }, [quantizeSelectedNotes])
-
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onTransposeUpOctave(() =>
-        transposeSelection(12),
-      )
-    }
-    return undefined
-  }, [transposeSelection])
-
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onTransposeDownOctave(() =>
-        transposeSelection(-12),
-      )
-    }
-    return undefined
-  }, [transposeSelection])
-
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onTranspose(() => setOpenTransposeDialog(true))
-    }
-    return undefined
-  }, [setOpenTransposeDialog])
-
-  useEffect(() => {
-    if (isRunningInElectron()) {
-      return window.electronAPI.onVelocity(() => setOpenVelocityDialog(true))
-    }
-    return undefined
-  }, [setOpenVelocityDialog])
+  useElectronMenu({
+    onDuplicate: unlessInControlPane(duplicateSelection),
+    onDelete: unlessInControlPane(deleteSelection),
+    onSelectAll: unlessInControlPane(selectAllNotes),
+    onSelectNextNote: selectNextNote,
+    onSelectPreviousNote: selectPreviousNote,
+    onQuantize: quantizeSelectedNotes,
+    onTransposeUpOctave: () => transposeSelection(12),
+    onTransposeDownOctave: () => transposeSelection(-12),
+    onTranspose: () => setOpenTransposeDialog(true),
+    onVelocity: () => setOpenVelocityDialog(true),
+  })
 }

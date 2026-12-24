@@ -112,6 +112,8 @@ const MODIFIERS = ["Mod", "Shift", "Alt"]
 const CLOUD_IS_QUIET = 80
 // and the same in turns of the page, for when the computer is busy
 const QUIET_TURNS = 10
+// real milliseconds in which a SoundFont is loaded even on a busy computer
+const SOUND_FONT_TIMEOUT = 10_000
 const EMULATOR_PORTS = ["9099", "8080", "5001"]
 const SIGNED_OUT = "Sign In"
 const EXPORT = "Export MIDI"
@@ -1029,6 +1031,24 @@ export class Replayer {
     }
   }
 
+  // Loading a SoundFont takes real time, which the clock of the page cannot
+  // shorten, and the app selects it only afterwards.
+  private async checkWhenLoaded(step: SeeStep): Promise<string | null> {
+    const deadline = Date.now() + SOUND_FONT_TIMEOUT
+    for (;;) {
+      const message = await this.check(step)
+      if (
+        message === null ||
+        step.see !== "value" ||
+        !this.has("soundFont") ||
+        Date.now() > deadline
+      ) {
+        return message
+      }
+      await this.waitForPicture()
+    }
+  }
+
   async run(
     steps: readonly Step[],
     observed?: Omit<SeeStep, "is">,
@@ -1040,7 +1060,7 @@ export class Replayer {
     for (const [index, step] of steps.entries()) {
       try {
         if (isSeeStep(step)) {
-          const message = await this.check(step)
+          const message = await this.checkWhenLoaded(step)
           if (message !== null) {
             failures.push({ step: index, message })
           }

@@ -5,6 +5,6 @@
 {"do":"click","on":"text","at":{"name":"Close"}}
 {"do":"click","on":"text","at":{"name":"Balance"}}
 {"do":"click","on":"control","at":{"tick":960,"value":30}}
-{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"controller 9","value":30},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90}]}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"controller 8","value":30},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1920,"kind":"controller 7","value":90}]}
 {"do":"reload"}
 {"see":"visible","text":"Balance","is":true}

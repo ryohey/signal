@@ -46,6 +46,7 @@ export const createControlEditor = (track: Track, type: ValueEventType) => {
 
     // queries
 
+    listItems: editor.getItems,
     getItemsByIds: bindQuery(getItemsByIds),
     getItemsClipboardData: bindQuery(getItemsClipboardData),
     getItemsInRangeWithPrevious: bindQuery(getItemsInRangeWithPrevious),

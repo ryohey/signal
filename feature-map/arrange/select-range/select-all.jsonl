@@ -1,0 +1,6 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"key","keys":"Mod+A"}
+{"do":"key","keys":"Delete"}
+{"see":"song.notes","track":"piano","is":[]}
+{"see":"song.notes","track":"bass","is":[]}

@@ -8,12 +8,13 @@
 {"do":"click","on":"text","at":{"name":"Export MIDI"}}
 {"see":"files","is":[{"how":"saveAs","name":"untitled"}]}
 {"do":"click","on":"text","at":{"name":"File"}}
-{"see":"menu","is":["New","Open","Import MIDI","Export MIDI","Export"]}
+{"see":"menu","is":["New","Open","Save","Import MIDI","Export MIDI","Export"]}
+{"do":"click","on":"text","at":{"name":"New"}}
+{"see":"dialog","is":"Do you want to save your changes to the song?"}
+{"do":"click","on":"text","at":{"name":"No"}}
+{"see":"dialog","is":null}
+{"see":"song.trackNames","is":["",""]}
+{"do":"click","on":"text","at":{"name":"File"}}
 {"do":"click","on":"text","at":{"name":"Open"}}
 {"see":"dialog","is":"Files"}
 {"see":"visible","text":"No files","is":true}
-{"do":"click","on":"text","at":{"name":"Close"}}
-{"do":"click","on":"text","at":{"name":"File"}}
-{"do":"click","on":"text","at":{"name":"New"}}
-{"see":"dialog","is":null}
-{"see":"song.trackNames","is":["",""]}

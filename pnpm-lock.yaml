@@ -172,8 +172,8 @@ catalogs:
       specifier: 9.4.0
       version: 9.4.0
     midifile-ts:
-      specifier: 1.5.2
-      version: 1.5.2
+      specifier: 1.5.3
+      version: 1.5.3
     mobx:
       specifier: 6.15.3
       version: 6.15.3
@@ -232,8 +232,8 @@ catalogs:
       specifier: 1.3.0
       version: 1.3.0
     web-ble-midi:
-      specifier: 0.1.0
-      version: 0.1.0
+      specifier: 0.1.1
+      version: 0.1.1
     workbox-build:
       specifier: 7.4.0
       version: 7.4.0
@@ -418,7 +418,7 @@ importers:
         version: 9.4.0(react@19.2.4)
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       react:
         specifier: 'catalog:'
         version: 19.2.4
@@ -442,7 +442,7 @@ importers:
         version: 1.3.0
       web-ble-midi:
         specifier: 'catalog:'
-        version: 0.1.0
+        version: 0.1.1
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -542,7 +542,7 @@ importers:
         version: 25.6.0
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -573,7 +573,7 @@ importers:
         version: link:../observable
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -631,7 +631,7 @@ importers:
         version: 9.4.0(react@19.2.4)
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       mobx:
         specifier: 'catalog:'
         version: 6.15.3
@@ -689,7 +689,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -723,10 +723,10 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       web-ble-midi:
         specifier: 'catalog:'
-        version: 0.1.0
+        version: 0.1.1
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -779,7 +779,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
     devDependencies:
       '@types/lodash-es':
         specifier: 'catalog:'
@@ -798,7 +798,7 @@ importers:
     dependencies:
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       playwright:
         specifier: 'catalog:'
         version: 1.63.0
@@ -881,7 +881,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -909,7 +909,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       spessasynth_core:
         specifier: 'catalog:'
         version: 4.4.12
@@ -940,7 +940,7 @@ importers:
         version: link:../observable
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -965,7 +965,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.2
+        version: 1.5.3
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -4820,8 +4820,8 @@ packages:
     resolution: {integrity: sha512-MWikgl9n9M3w+bpsY3He8L+w9eF9338xRl8IAO5viDizwSzziFEyUzo2xrrloB64ADbTf8uA8vRqqttDTOmccg==}
     engines: {node: '>=0.10.0'}
 
-  midifile-ts@1.5.2:
-    resolution: {integrity: sha512-5uiYIpTOBfrhudNt13wf7YsEIuvEbgkwAf7u4atibc3bITVZdSRc7uz3wN8/1igFmHZvtq29oRRaZJ3Z8CCApQ==}
+  midifile-ts@1.5.3:
+    resolution: {integrity: sha512-NuFusCl5XY8Jm7oyWmwyrIbLBI4lTtHxXOaUWhrV/pVHhwIUSVmOtol+YQdxXaHhmrrs5he3wp6qv2SAeKK9lQ==}
 
   min-indent@1.0.1:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
@@ -5933,8 +5933,8 @@ packages:
   wav-encoder@1.3.0:
     resolution: {integrity: sha512-FXJdEu2qDOI+wbVYZpu21CS1vPEg5NaxNskBr4SaULpOJMrLE6xkH8dECa7PiS+ZoeyvP7GllWUAxPN3AvFSEw==}
 
-  web-ble-midi@0.1.0:
-    resolution: {integrity: sha512-2glSTCs/WEnlY+Y0JL8Nda7AU9bg6J5TusBBqzuOBe7OJUAUWDXkG8cC6PLjvXRa6mnGc5xgNayzAyMX/f34Ww==}
+  web-ble-midi@0.1.1:
+    resolution: {integrity: sha512-XGAMgcpa5WTymOtaC3+0bTJJzw50QgnAQkEVU7LZBHSiU5/EwrS4hkAMjQhXtGTsDoM4WINWrtTdTYzkqGt2Ow==}
 
   web-vitals@4.2.4:
     resolution: {integrity: sha512-r4DIlprAGwJ7YM11VZp4R884m0Vmgr6EAKe3P+kO0PPj3Unqyvv59rczf6UiGcb9Z8QxZVcqKNwv/g0WNdWwsw==}
@@ -10161,7 +10161,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  midifile-ts@1.5.2: {}
+  midifile-ts@1.5.3: {}
 
   min-indent@1.0.1: {}
 
@@ -11321,7 +11321,7 @@ snapshots:
 
   wav-encoder@1.3.0: {}
 
-  web-ble-midi@0.1.0: {}
+  web-ble-midi@0.1.1: {}
 
   web-vitals@4.2.4: {}
 

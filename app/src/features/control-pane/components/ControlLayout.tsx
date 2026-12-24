@@ -191,7 +191,13 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
         {toolbarTrailing}
       </TabBarWrapper>
       {/* only the graph takes focus, so clicking the tabs does not activate the pane */}
-      <Content ref={contentRef} tabIndex={0} onFocus={onFocus} onBlur={onBlur}>
+      <Content
+        ref={contentRef}
+        tabIndex={0}
+        data-pane={pane}
+        onFocus={onFocus}
+        onBlur={onBlur}
+      >
         {content(controlSize)}
       </Content>
     </Parent>

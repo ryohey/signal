@@ -1,0 +1,5 @@
+{"do":"open","song":"tempo-changes"}
+{"do":"screen","name":"tempo"}
+{"do":"key","keys":"Mod+A"}
+{"do":"key","keys":"Delete"}
+{"see":"song.tempo","is":[]}

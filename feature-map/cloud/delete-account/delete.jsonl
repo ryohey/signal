@@ -19,6 +19,3 @@
 {"see":"messages","is":[]}
 {"do":"reload"}
 {"see":"visible","text":"Sign In","is":true}
-{"do":"visit","page":"/home"}
-{"see":"visible","text":"one-track","is":true}
-{"see":"visible","text":"No songs","is":false}

@@ -5,6 +5,7 @@ import {
   useDeleteTempoSelection,
   useDuplicateTempoSelection,
   usePasteTempoSelection,
+  useSelectAllTempoEvents,
 } from "./tempo"
 import { useTempoEditor } from "./useTempoEditor"
 
@@ -16,6 +17,7 @@ export const useTempoEditorKeyboardShortcut = () => {
   const cutTempoSelection = useCutTempoSelection()
   const duplicateTempoSelection = useDuplicateTempoSelection()
   const pasteTempoSelection = usePasteTempoSelection()
+  const selectAllTempoEvents = useSelectAllTempoEvents()
 
   const actions = [
     {
@@ -29,6 +31,11 @@ export const useTempoEditorKeyboardShortcut = () => {
     { code: "Escape", run: resetSelection },
     { code: "Backspace", run: deleteTempoSelection },
     { code: "Delete", run: deleteTempoSelection },
+    {
+      code: "KeyA",
+      metaKey: true,
+      run: selectAllTempoEvents,
+    },
     {
       code: "KeyC",
       metaKey: true,

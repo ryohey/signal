@@ -1,0 +1,8 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"text","at":{"name":"Volume"}}
+{"do":"click","on":"toolbar.selection"}
+{"do":"click","on":"control.point","at":{"tick":960}}
+{"do":"key","keys":"Mod+A"}
+{"do":"key","keys":"Delete"}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192}]}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":60,"duration":1920,"velocity":80},{"tick":1920,"pitch":64,"duration":1920,"velocity":100}]}

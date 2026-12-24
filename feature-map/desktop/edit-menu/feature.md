@@ -8,12 +8,12 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 
 - Choose Undo or Redo: `undo-redo`
 - Choose Cut, Copy, or Paste: `cut-copy-paste` (notes), `arrange-clipboard`, `control-pane`, `tempo-screen`
-- Choose Duplicate or Delete: `duplicate-and-delete`
-- Choose Select All: `cut-copy-paste`
+- Choose Duplicate or Delete: `duplicate-and-delete`, `arrange-other-items`, `control-pane`, `tempo-screen`
+- Choose Select All: `cut-copy-paste`, `arrange-other-items`, `control-pane`, `tempo-screen`
 - Choose Select Next Note or Select Previous Note: `select-next-previous`
 - Choose Octave Up or Octave Down: `octave`
 - Choose Transpose: `transpose`
-- Choose Quantize: `quantize`
+- Choose Quantize: `quantize`, `arrange-quantize`
 - Choose Velocity: `velocity`
 - Choose Settings or Help: `settings-and-help`
 - Choose Support in the Help menu: `menu-bar`
@@ -31,13 +31,12 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 - [observed] Velocity opens the dialog Velocity, which sets the velocity of the selected notes. `velocity`
 - [observed] Settings and Help open their dialogs on every screen. `settings-and-help`
 - [observed] In the arrange view, Cut, Copy, and Paste work on the selected range, and Undo takes back a cut. `arrange-clipboard`
-- [observed] Needs a decision: in the arrange view, Duplicate, Delete, Octave Up, Quantize, Transpose, Velocity, and Select All followed by Delete do nothing to the selected range. `arrange-other-items`
-- [observed] Needs a decision: notes selected in the piano roll stay selected on the arrange view. Delete and Octave Up do nothing there, and Delete removes them after going back. `hidden-piano-roll-selection`
-- [observed] In the control pane, Cut, Copy, and Paste work on the selected controller events. `control-pane`
-- [observed] Needs a decision: with controller events selected, Delete and Duplicate do nothing to them. `control-pane`
-- [observed] Needs a decision: in the control pane, Select All selects the notes of the piano roll, so Delete then removes all notes and keeps the controller events. `control-pane`
-- [observed] On the tempo screen, Cut, Copy, and Paste work on the selected tempo points. `tempo-screen`
-- [observed] Needs a decision: on the tempo screen, Delete, Duplicate, and Select All do nothing to the tempo points. `tempo-screen`
+- [observed] In the arrange view, Duplicate, Delete, Octave Up, Octave Down, Transpose, and Velocity work on the selected range. Select All selects the whole song in every track. `arrange-other-items`
+- [observed] In the arrange view, Quantize snaps the starts of the notes in the range to the grid chosen in the toolbar there, by default whole measures. With nothing selected it changes nothing. `arrange-quantize`
+- [observed] Leaving the piano roll drops the selection there, so Delete does nothing after coming back. `hidden-piano-roll-selection`
+- [observed] While working in the control pane, Cut, Copy, Paste, Delete, and Duplicate work on the selected controller events, and Select All selects all events of the shown controller. `control-pane`
+- [observed] Delete in the control pane keeps notes that are selected in the piano roll. `control-pane-and-notes`
+- [observed] On the tempo screen, Cut, Copy, Paste, Delete, and Duplicate work on the selected tempo points, and Select All selects all of them. `tempo-screen`
 - [observed] The menu bar has the same items on macOS and Windows, except that macOS also has Settings in the menu of the app and Close Window instead of Exit. Support opens the support page in the browser. `menu-bar`
 - [observed] The keys of Undo, Redo, Select All, Copy, Paste, Duplicate, Delete, and Transpose do the same as the items. `keys`
 - [observed] In a field, such as the name of a track, letters and the keys of Undo, Cut, Copy, Paste, Delete, and Select All work on the text, and never on the notes behind the dialog. `typing-in-fields`

@@ -1,9 +1,13 @@
+import { useElectronMenu } from "../../../hooks/useElectronMenu"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
+import { isControlPaneFocused } from "../helpers/isControlPaneFocused"
 import {
   useCopyControlSelection,
   useDeleteControlSelection,
+  useDuplicateControlSelection,
   usePasteControlSelection,
+  useSelectAllControlEvents,
 } from "./control"
 import { useControlSelection } from "./useControlSelection"
 
@@ -12,7 +16,9 @@ export function useControlPaneGlobalKeyboardShortcut() {
   const { selectedEventIds: controlSelectedEventIds } = useControlSelection()
   const copyControlSelection = useCopyControlSelection()
   const deleteControlSelection = useDeleteControlSelection()
+  const duplicateControlSelection = useDuplicateControlSelection()
   const pasteControlSelection = usePasteControlSelection()
+  const selectAllControlEvents = useSelectAllControlEvents()
 
   const onCopy = () => {
     if (path !== "/track") {
@@ -44,5 +50,18 @@ export function useControlPaneGlobalKeyboardShortcut() {
     onCopy,
     onCut,
     onPaste,
+  })
+
+  // the piano roll handles the menu when the focus is elsewhere
+  const whenFocused = (run: () => void) => () => {
+    if (isControlPaneFocused()) {
+      run()
+    }
+  }
+
+  useElectronMenu({
+    onDuplicate: whenFocused(duplicateControlSelection),
+    onDelete: whenFocused(deleteControlSelection),
+    onSelectAll: whenFocused(selectAllControlEvents),
   })
 }

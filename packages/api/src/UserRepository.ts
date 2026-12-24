@@ -1,4 +1,4 @@
-import { type Auth, deleteUser } from "firebase/auth"
+import type { Auth } from "firebase/auth"
 import {
   collection,
   doc,
@@ -13,12 +13,14 @@ import {
   Timestamp,
   where,
 } from "firebase/firestore"
+import { type Functions, httpsCallable } from "firebase/functions"
 import type { AuthUser, IUserRepository, User } from "./IUserRepository.js"
 
 export const createUserRepository = (
   firestore: Firestore,
   auth: Auth,
-): IUserRepository => new UserRepository(firestore, auth)
+  functions: Functions,
+): IUserRepository => new UserRepository(firestore, auth, functions)
 
 export interface FirestoreUser {
   name: string
@@ -31,6 +33,7 @@ class UserRepository implements IUserRepository {
   constructor(
     private readonly firestore: Firestore,
     private readonly auth: Auth,
+    private readonly functions: Functions,
   ) {}
   private get userCollection() {
     return collection(this.firestore, "users").withConverter(userConverter)
@@ -68,10 +71,9 @@ class UserRepository implements IUserRepository {
     if (this.auth.currentUser === null) {
       throw new Error("You must be logged in to delete the current user")
     }
-    await runTransaction(this.firestore, async (transaction) => {
-      transaction.delete(this.userRef)
-    })
-    deleteUser(this.auth.currentUser)
+    // Deletes the songs, the profile and the account
+    await httpsCallable(this.functions, "deleteAccount")()
+    await this.auth.signOut()
   }
 
   async getCurrentUser() {
