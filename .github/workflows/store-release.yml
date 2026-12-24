@@ -104,8 +104,7 @@ jobs:
   mac:
     needs: test
     if: github.event_name == 'push' || inputs.store != 'windows'
-    # The arm64 runners of macOS are often not available for hours
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     timeout-minutes: 120
     environment: store-release
     env:
