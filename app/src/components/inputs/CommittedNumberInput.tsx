@@ -31,17 +31,16 @@ export const CommittedNumberInput: FC<CommittedNumberInputProps> = ({
     if (!isCancelled.current && typeof draft === "number" && draft !== value) {
       onCommit(clamp(draft, min, max))
     }
-    isCancelled.current = false
     setDraft(null)
   }
 
   return (
     <NumericFormat
-      // @ts-expect-error - React 19 type compatibility issue with react-number-format
       value={draft === null ? value : (draft ?? "")}
       onValueChange={({ floatValue }, { source }) => {
         // It also notifies when the value prop changes, which is no input
         if (source === "event") {
+          isCancelled.current = false
           setDraft(floatValue)
         }
       }}
