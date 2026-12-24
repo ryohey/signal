@@ -17,7 +17,7 @@ Removes the selected points of the tempo graph. The tempo before them then lasts
 - [observed] Escape deselects. Delete with nothing selected changes nothing and is not a step for undo. `escape-deselects`
 - [observed] Every point can be deleted, including the one at the start. The transport bar then shows 120. `delete-all`
 - [observed] One undo brings back the deleted points, and one redo deletes them again. `undo-and-redo`
-- [observed] Needs a decision: when the point at the start has a tempo other than 120 and is deleted with the playback position at the start, a new point of 120 appears there. `delete-first-point`
+- [observed] Needs a decision: the point at the start can be deleted, which leaves the start without a point. `delete-first-point`
 
 ## Pitfalls
 

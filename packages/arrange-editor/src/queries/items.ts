@@ -1,4 +1,10 @@
-import { isEventInRange, Range, type TrackEvent } from "@signal-app/core"
+import {
+  isEventInRange,
+  isSignalTrackColorEvent,
+  isTrackNameEvent,
+  Range,
+  type TrackEvent,
+} from "@signal-app/core"
 import type { ArrangeNote } from "../entities/ArrangeNote"
 import type { ArrangeSelection } from "../entities/ArrangeSelection"
 import type { ArrangeEventsClipboardData } from "../entities/clipboardTypes"
@@ -8,6 +14,11 @@ import type { ArrangeEditorQuery } from "./type"
 // query. Selection and mutation deliberately work on every event type.
 export const listNotes: ArrangeEditorQuery<readonly ArrangeNote[]> = (editor) =>
   editor.getArrangeNotes()
+
+// The name and the color are events at the start of a track, but they belong to
+// the track and not to a range of time. They stay when the range is edited.
+const isTrackAttribute = (event: TrackEvent) =>
+  isTrackNameEvent(event) || isSignalTrackColorEvent(event)
 
 // returns { trackIndex: [eventId] } for every event in the selected tick
 // range, whatever its type — a controller point inside the range travels
@@ -27,6 +38,7 @@ export const getEventIdsInSelection =
       ids[trackIndex] = editor
         .getEvents(trackIndex)
         .filter(isEventInRange(tickRange))
+        .filter((e) => !isTrackAttribute(e))
         .map((e) => e.id)
     }
     return ids

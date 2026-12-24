@@ -1,6 +1,12 @@
-import { describe, expect, it } from "vitest"
+import type { TrackNameEvent } from "midifile-ts"
+import { describe, expect, it, vi } from "vitest"
 import { TickOrderedArray } from "../../../data/OrdererdArray/TickOrderedArray"
-import type { NoteEvent, TrackEvent } from "../../event/TrackEvent"
+import { trackNameMidiEvent } from "../../../midi/MidiEvent"
+import type {
+  NoteEvent,
+  TrackEvent,
+  TrackEventOf,
+} from "../../event/TrackEvent"
 import { addEvent, removeEvent, updateEvent } from "./primitives"
 
 describe("track mutations/primitives", () => {
@@ -47,6 +53,20 @@ describe("track mutations/primitives", () => {
     expect(updated?.duration).toBe(789)
     expect(updated?.velocity).toBe(50)
     expect(updated?.noteNumber).toBe(200)
+  })
+
+  it("updateEvent should change nothing when the values are already there", () => {
+    const events = new TickOrderedArray<TrackEvent>()
+    const created = addEvent<TrackEventOf<TrackNameEvent>>({
+      ...trackNameMidiEvent(0, "piano"),
+      tick: 0,
+    })(events)
+    const listener = vi.fn()
+    events.onChange.subscribe(listener)
+
+    updateEvent<TrackEvent>(created.id, trackNameMidiEvent(0, "piano"))(events)
+
+    expect(listener).not.toHaveBeenCalled()
   })
 
   it("removeEvent should remove a single event by id", () => {

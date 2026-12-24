@@ -7,4 +7,4 @@
 {"do":"key","keys":"Mod+Z"}
 {"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["960","Note","480","100"],["1920","Note","480","100"]]}
 {"do":"key","keys":"Mod+N"}
-{"see":"messages","is":[]}
+{"see":"messages","is":["Your edits have not been saved. Are you sure you want to continue?"]}

@@ -39,6 +39,7 @@ export class Song {
 
   private lastTrackId = 0
   private readonly _measures = new ObservableValue<Measure[]>([])
+  private readonly _onContentChanged = new Emitter()
   private readonly _onEndOfSongChanged = new Emitter()
   private readonly _onTrackRemoved = new Emitter<TrackRemovedEvent>()
   private readonly _onTrackInserted = new Emitter<TrackInsertedEvent>()
@@ -84,6 +85,7 @@ export class Song {
         ),
       ])(() => {
         this._isSaved.set(false)
+        this._onContentChanged.emit()
       }),
       // when tracks change, update the snapshot
       this.onTracksChanged.subscribe(() => {
@@ -293,6 +295,13 @@ export class Song {
 
   get onIsSavedChanged(): Observable {
     return this._isSaved.onChanged
+  }
+
+  // Notifies when the name, the tracks with their events, or the timebase
+  // changes: everything that makes the song unsaved. An edit that writes the
+  // values already there notifies too.
+  get onContentChanged(): Observable {
+    return this._onContentChanged
   }
 
   get cloudSongId(): string | null {

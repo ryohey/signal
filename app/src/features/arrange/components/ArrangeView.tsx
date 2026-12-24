@@ -215,7 +215,7 @@ export const ArrangeView: FC = () => {
           }}
         >
           <Ruler
-            {...rulerSelectionGesture}
+            onMouseDown={rulerSelectionGesture}
             style={{
               background: theme.backgroundColor,
               borderBottom: `1px solid ${theme.dividerColor}`,

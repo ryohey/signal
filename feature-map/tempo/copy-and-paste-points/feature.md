@@ -19,7 +19,7 @@ Copies or cuts the selected tempo points and pastes them at the playback positio
 - [observed] Cut removes the selected points. Undo takes back the paste first, then the cut. `cut-and-paste`
 - [observed] A pasted point replaces a point at the same time. `paste-replaces-a-point`
 - [observed] Needs a decision: Duplicate puts the first copy on the time of the last selected point, which is overwritten. The copies become the selection. `duplicate`
-- [observed] Needs a decision: with a single point selected, Duplicate changes nothing but still counts as a step for undo, so the next undo seems to do nothing. `duplicate-one-point`
+- [observed] Needs a decision: with a single point selected, Duplicate changes nothing. It adds no step for undo. `duplicate-one-point`
 
 ## Pitfalls
 

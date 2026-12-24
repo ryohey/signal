@@ -22,7 +22,8 @@ export const updateEvent =
       console.warn(`unknown id: ${id}`)
       return null
     }
-    const newObj = { ...anObj, ...obj }
+    // Left out as in addEvent, so writing the same values is no change
+    const newObj = { ...anObj, ...omit(obj, ["deltaTime", "channel"]) }
     if (isEqual(newObj, anObj)) {
       return null
     }

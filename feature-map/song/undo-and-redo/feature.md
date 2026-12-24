@@ -18,7 +18,7 @@ Takes back the latest change to the song, one step at a time, and repeats a step
 - [observed] After a new change, the steps that were taken back cannot be redone. Clicking a note to select it keeps them. `new-edit-drops-redo`
 - [observed] A new song starts with no history. `new-song`
 - [observed] Opening a file starts with no history. `open-song`
-- [observed] Needs a decision: clicking a tempo point to select it, without moving it, counts as a step. It drops what could be redone, and one undo after it seems to do nothing. `click-tempo-point`
+- [observed] Clicking a tempo point to select it, without moving it, is no step. What could be redone stays. `click-tempo-point`
 
 ## Pitfalls
 

@@ -20,9 +20,8 @@ Gives the selected points of the control pane one value, typed into a dialog or 
 - [observed] Pitch bend is shown and typed with 0 in the middle. `pitch-bend`
 - [observed] With nothing selected, a number beside the graph puts an event at the playback position, or changes the one already there. `axis-label-no-selection`
 - [observed] One undo takes back the whole change, and one redo repeats it. `undo-and-redo`
-- [observed] Needs a decision: after the dialog closes, keys such as Mod+Z do nothing until something is clicked. Undo in the Edit menu works. `keys-after-dialog`
+- [observed] Keys such as Mod+Z work right after the dialog closes. `keys-after-dialog`
 
 ## Pitfalls
 
-- With the pencil tool, the right-click that opens the menu also draws an event.
 - Set Value is only offered while points are selected.

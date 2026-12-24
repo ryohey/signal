@@ -6,4 +6,4 @@
 {"do":"key","keys":"Mod+V"}
 {"see":"song.notes","track":"bass","is":[{"tick":480,"pitch":36,"duration":960},{"tick":3840,"pitch":60,"duration":480},{"tick":4800,"pitch":64,"duration":480}]}
 {"see":"song.controls","track":"bass","is":[{"tick":0,"kind":"programChange","value":0},{"tick":3840,"kind":"programChange","value":0},{"tick":4800,"kind":"controller 11","value":90}]}
-{"see":"song.trackNames","is":["","piano","piano"]}
+{"see":"song.trackNames","is":["","piano","bass"]}

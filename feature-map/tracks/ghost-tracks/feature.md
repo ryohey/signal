@@ -17,8 +17,8 @@ The piano roll can show the notes of other tracks in gray behind the notes of th
 - [observed] The notes of another track that has a color of its own are a grayed shade of that color. `colored-track-is-tinted`
 - [observed] With Alt, all tracks are turned off if half of them or fewer are off. If more than half are off, all are turned on. Which button is clicked does not matter. `alt-click-all`
 - [observed] Gray notes cannot be edited. Clicking on one with the pencil draws a new note in the chosen track, and Select All takes only the notes of the chosen track. `ghost-notes-cannot-be-edited`
-- [observed] Needs a decision: turning a track on or off adds an undo step that changes nothing visible. The first Undo after it seems to do nothing and does not turn the track back. The second takes back the edit before. `toggle-takes-an-undo-step`
-- [observed] Needs a decision: turning a track on or off after an Undo throws away what could be redone. `toggle-drops-redo`
+- [observed] Turning a track on or off is no step for undo, and undo does not turn it back. `toggle-is-no-undo-step`
+- [observed] What could be redone stays after turning a track on or off. `toggle-keeps-redo`
 
 ## Pitfalls
 

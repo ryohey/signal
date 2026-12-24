@@ -17,8 +17,8 @@ Gives a track another name. Its notes and channel stay as they are.
 - [observed] In the toolbar, clicking elsewhere or pressing Escape throws away what was typed. `toolbar-discard`
 - [observed] A track with an empty name is shown as Track with its channel number. `empty-name`
 - [observed] One undo takes back a rename, and one redo repeats it. `undo-and-redo`
-- [observed] Needs a decision: right after OK in the dialog, or Enter in the toolbar, the undo shortcut does nothing until something else is clicked. `undo-key-after-dialog`, `toolbar-enter`
-- [observed] Needs a decision: OK without any change still counts as an undo step, so the next undo appears to do nothing. `unchanged-ok`
+- [observed] The undo shortcut works right after OK in the dialog, or Enter in the toolbar. `undo-key-after-dialog`, `toolbar-enter`
+- [observed] OK without any change adds no step for undo. `unchanged-ok`
 
 ## Pitfalls
 

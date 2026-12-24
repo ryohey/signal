@@ -43,7 +43,7 @@ export class SongArrangeEditor {
 
   getArrangeNotes = (): readonly ArrangeNote[] =>
     this.tracks.flatMap((track, index) =>
-      getArrangeNotesInTrack(track.id, index)(track),
+      getArrangeNotesInTrack(track.id, index, track.color)(track),
     )
 
   // mutations

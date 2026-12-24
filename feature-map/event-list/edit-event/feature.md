@@ -20,7 +20,7 @@ Shows the events of the track being edited as a list next to the piano roll, wit
 - [observed] Escape drops the typed value. `leave-field`
 - [observed] The name of the track is a row of the list, and editing it renames the track. `track-name`
 - [observed] While notes are selected, the list shows only those. `selected-notes`
-- [observed] Needs a decision: an edit in the list is not an undo step of its own. Undo takes it back only together with the step before it. `undo`
+- [observed] An edit in the list is a step for undo. `undo`
 
 ## Pitfalls
 

@@ -22,7 +22,7 @@ export const useGlobalKeyboardShortcut = () => {
   const { setPath } = useRouter()
   const { playOrPause } = usePlayer()
   const isSaved = useSongCallback((song) => song.isSaved)
-  const { undo, redo } = useHistory()
+  const { undo, redo, pushHistory } = useHistory()
   const { createNewSong, openSong, saveSong, saveAsSong, downloadSong } =
     useSongFile()
   const {
@@ -106,7 +106,10 @@ export const useGlobalKeyboardShortcut = () => {
     // Fast forward one bar (D)
     { code: "KeyD", run: () => fastForwardOneBar({ player, songStore }) },
     // Toggle recording (R)
-    { code: "KeyR", run: () => toggleRecording({ player, midiRecorder }) },
+    {
+      code: "KeyR",
+      run: () => toggleRecording({ player, midiRecorder, pushHistory }),
+    },
     // Switch to piano roll (Meta-1)
     {
       code: "Digit1",

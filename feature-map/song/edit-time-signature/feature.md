@@ -21,8 +21,8 @@ Sets the time signature from the start of any bar. Time signatures are shown as 
 - [observed] Needs a decision: adding where a time signature already starts does nothing, without a message. What was entered in the dialog is dropped. `add`
 - [observed] Needs a decision: a selected time signature can be removed by right-clicking any other place of the ruler. `remove`
 - [observed] Needs a decision: the time signature at the start can be removed. The bar numbers then start again from 1 at the next time signature. `remove-first`
-- [observed] Needs a decision: removing a time signature is not a step for undo. The next undo takes back the operation before it, and the removal with it. `undo-after-remove`
-- [observed] Needs a decision: after the dialog closes, keyboard shortcuts such as Mod+Z do nothing until something else is clicked. `undo-and-redo`
+- [observed] Removing a time signature is a step for undo. `undo-after-remove`
+- [observed] Keyboard shortcuts such as Mod+Z work right after the dialog closes. `undo-and-redo`
 
 ## Pitfalls
 

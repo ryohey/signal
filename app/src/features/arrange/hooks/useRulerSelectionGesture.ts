@@ -12,7 +12,7 @@ export const useRulerSelectionGesture = (): MouseDownHandler<
   [],
   MouseEvent
 > => {
-  const { resetSelection, setSelection } = useArrangeView()
+  const { setSelection } = useArrangeView()
   const { quantizeFloor, quantizeCeil } = useQuantizer()
   const arrangeEditor = useArrangeEditor()
   const { transform, scrollLeft } = useTickScroll()
@@ -33,8 +33,6 @@ export const useRulerSelectionGesture = (): MouseDownHandler<
     )
   }
 
-  let selection: ArrangeSelection | null = null
-
   return (e: MouseEvent) => {
     if (e.button !== 0 || e.ctrlKey || e.altKey) {
       return
@@ -44,15 +42,12 @@ export const useRulerSelectionGesture = (): MouseDownHandler<
     const startClientX = e.nativeEvent.clientX
     const startTick = transform.getTick(startPosX)
 
-    resetSelection()
-
     observeDrag({
       onMouseMove: (e) => {
         const deltaPx = e.clientX - startClientX
         const selectionToPx = startPosX + deltaPx
         const endTick = transform.getTick(selectionToPx)
-        selection = selectionFromTickRange([startTick, endTick])
-        setSelection(selection)
+        setSelection(selectionFromTickRange([startTick, endTick]))
       },
     })
   }

@@ -1,0 +1,13 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"trackList.icon","at":{"track":"strings"},"times":2}
+{"do":"click","on":"text","at":{"name":"Rhythm Track"}}
+{"do":"click","on":"text","at":{"name":"Cancel"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"strings","channel":2,"color":null},{"name":"bass","channel":3,"color":null},{"name":"drums","channel":10,"color":null}]}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"programChange","value":48}]}
+{"see":"value","on":"toolbar.instrument","is":"🧑‍🤝‍🧑String Ensemble 1"}
+{"do":"click","on":"trackList.icon","at":{"track":"strings"},"times":2}
+{"do":"click","on":"text","at":{"name":"Rhythm Track"}}
+{"do":"click","on":"text","at":{"name":"Rhythm Track"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.tracks","is":[{"name":"","channel":null,"color":null},{"name":"piano","channel":1,"color":null},{"name":"strings","channel":2,"color":null},{"name":"bass","channel":3,"color":null},{"name":"drums","channel":10,"color":null}]}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"programChange","value":48}]}

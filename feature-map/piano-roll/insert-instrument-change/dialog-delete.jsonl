@@ -8,4 +8,4 @@
 {"do":"click","on":"text","at":{"name":"Delete"}}
 {"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0}]}
 {"do":"key","keys":"Mod+Z"}
-{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0}]}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":1920,"kind":"programChange","value":40}]}

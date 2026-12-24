@@ -9,4 +9,4 @@
 {"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"2/4"}]}
 {"do":"click","on":"ruler","at":{"tick":960}}
 {"do":"key","keys":"Mod+Z"}
-{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":3840,"beats":"3/4"}]}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"2/4"},{"tick":3840,"beats":"3/4"}]}
