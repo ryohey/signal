@@ -42,9 +42,8 @@ export const useOpenSongFromUrl = (onError: (e: Error) => void) => {
       await action()
     } catch (e) {
       onError(e as Error)
-    } finally {
-      closeProgress()
     }
+    closeProgress()
   }
 
   const onSignIn = useEffectEvent(async () => {
