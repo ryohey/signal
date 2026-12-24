@@ -1,6 +1,7 @@
 import { Point } from "@signal-app/geometry"
 import { usePianoRoll } from "../../../features/piano-roll/hooks/usePianoRoll"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
+import { getClientPos, getOffsetPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { useTickScroll } from "../../../hooks/useTickScroll"
@@ -18,14 +19,12 @@ export const useVelocityPaintGesture = (
 
   return (ev: React.PointerEvent) => {
     const e = ev.nativeEvent
-    const startPoint = {
-      x: e.offsetX + scrollLeft,
-      y: e.offsetY,
-    }
-    const startY = e.clientY - e.offsetY
+    const offset = getOffsetPos(e)
+    const startPoint = Point.add(offset, { x: scrollLeft, y: 0 })
+    const startY = getClientPos(e).y - offset.y
 
     const calcValue = (e: PointerEvent) => {
-      const offsetY = e.clientY - startY
+      const offsetY = getClientPos(e).y - startY
       return velocityTransform.getVelocity(offsetY)
     }
 

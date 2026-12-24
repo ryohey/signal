@@ -1,8 +1,10 @@
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
+import { Point } from "@signal-app/geometry"
 import type { CSSProperties, FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
+import { getOffsetPos } from "../../../../helpers/mouseEvent"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useCreateSelectionGesture } from "../../hooks/useCreateSelectionGesture"
@@ -38,10 +40,8 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
 
   const scrollLeft = Math.floor(_scrollLeft)
 
-  const getLocal = (e: PointerEvent) => ({
-    x: e.offsetX + scrollLeft,
-    y: e.offsetY,
-  })
+  const getLocal = (e: PointerEvent) =>
+    Point.add(getOffsetPos(e), { x: scrollLeft, y: 0 })
 
   const currentGesture =
     mouseMode === "pencil" ? pencilGesture : createSelectionGesture

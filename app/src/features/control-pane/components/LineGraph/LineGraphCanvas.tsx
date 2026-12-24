@@ -1,11 +1,12 @@
 import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
 import { isEventInRange, Range } from "@signal-app/core"
-import type { Point } from "@signal-app/geometry"
+import { Point } from "@signal-app/geometry"
 import type { PointerEventHandler } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
+import { getOffsetPos } from "../../../../helpers/mouseEvent"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useContextMenu } from "../../../../hooks/useContextMenu"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
@@ -74,10 +75,8 @@ export const LineGraphCanvas = ({
 
   const scrollXMatrix = matrixFromTranslation(-Math.floor(scrollLeft), 0)
 
-  const getLocal = (e: PointerEvent): Point => ({
-    x: e.offsetX + scrollLeft,
-    y: e.offsetY,
-  })
+  const getLocal = (e: PointerEvent): Point =>
+    Point.add(getOffsetPos(e), { x: scrollLeft, y: 0 })
 
   const pencilPointerDown: PointerEventHandler = (ev) => {
     if (ev.button !== 0) {

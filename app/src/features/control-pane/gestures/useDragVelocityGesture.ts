@@ -1,5 +1,6 @@
 import type { NoteVelocity } from "@signal-app/velocity-editor"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
+import { getClientPos, getOffsetPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
@@ -29,9 +30,9 @@ export const useDragVelocityGesture = (
   const { pushHistory } = useHistory()
 
   return (e: PointerEvent, noteId: number) => {
-    const startY = e.clientY - e.offsetY
+    const startY = getClientPos(e).y - getOffsetPos(e).y
     const calcValue = (e: PointerEvent) => {
-      const offsetY = e.clientY - startY
+      const offsetY = getClientPos(e).y - startY
       return velocityTransform.getVelocity(offsetY)
     }
 

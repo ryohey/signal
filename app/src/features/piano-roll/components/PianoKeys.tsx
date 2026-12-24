@@ -7,6 +7,7 @@ import type { FC } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import { KeySignature } from "../../../entities/scale/KeySignature"
+import { getOffsetPos } from "../../../helpers/mouseEvent"
 import { noteNameWithOctString } from "../../../helpers/noteNumberString"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useContextMenu } from "../../../hooks/useContextMenu"
@@ -337,10 +338,7 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
       return noteNumber
     }
 
-    const startPosition = {
-      x: e.nativeEvent.offsetX,
-      y: e.nativeEvent.offsetY,
-    }
+    const startPosition = getOffsetPos(e.nativeEvent)
 
     let prevNoteNumber = posToNoteNumber(startPosition.x, startPosition.y)
     onMouseDownKey(prevNoteNumber)
