@@ -74,6 +74,7 @@ const ActionButton = styled(Button)`
 `
 
 const EditLink = styled(ActionButton.withComponent("a"))`
+  box-sizing: border-box;
   text-decoration: none;
 `
 

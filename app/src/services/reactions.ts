@@ -1,5 +1,5 @@
 import { isRunningInElectron } from "@signal-app/core"
-import { switchSubscription } from "@signal-app/observable"
+import { combineSubscription, switchSubscription } from "@signal-app/observable"
 import { withCloudSongId } from "../helpers/songUrl"
 import { autoSaveService, midiRecorder, player, songStore } from "./services"
 
@@ -29,10 +29,13 @@ export const registerReactions = () => {
   // Keep the address of the open cloud song in the address bar, so that it can
   // be bookmarked and survives a reload
   if (!isRunningInElectron()) {
-    switchSubscription(
+    combineSubscription([
       songStore.onSongChanged.subscribe,
-      () => songStore.song.onCloudSongIdChanged.subscribe,
-    )(() => {
+      switchSubscription(
+        songStore.onSongChanged.subscribe,
+        () => songStore.song.onCloudSongIdChanged.subscribe,
+      ),
+    ])(() => {
       const { href } = window.location
       const newHref = withCloudSongId(href, songStore.song.cloudSongId)
       if (newHref !== href) {

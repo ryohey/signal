@@ -1,0 +1,14 @@
+{"do":"open","song":"one-track"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign In"}}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"do":"click","on":"pianoRoll","at":{"tick":2880,"pitch":62}}
+{"do":"click","on":"text","at":{"name":"File"}}
+{"do":"click","on":"text","at":{"name":"Save"}}
+{"do":"click","on":"text","at":{"name":"Alice"}}
+{"do":"click","on":"text","at":{"name":"Sign Out"}}
+{"do":"reload"}
+{"do":"account","name":"Alice"}
+{"do":"click","on":"text","at":{"name":"Sign in with Google"}}
+{"see":"dialog","is":null}
+{"see":"song.notes","track":"#1","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2880,"pitch":62,"duration":240}]}
