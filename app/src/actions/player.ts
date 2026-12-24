@@ -1,5 +1,5 @@
 import { Measure, type SongStore } from "@signal-app/core"
-import type { Player } from "@signal-app/player"
+import { getTickAtTime, type Player } from "@signal-app/player"
 
 export const stop = ({
   player,
@@ -8,6 +8,27 @@ export const stop = ({
 }) => {
   player.stop()
   player.position = 0
+}
+
+// Stays at the tick that was heard last, not at the end of what was scheduled
+export const pause = ({
+  player,
+}: {
+  player: Pick<Player, "stopAt" | "timeline">
+}) => {
+  player.stopAt(getTickAtTime(player.timeline, performance.now()))
+}
+
+export const playOrPause = ({
+  player,
+}: {
+  player: Pick<Player, "isPlaying" | "play" | "stopAt" | "timeline">
+}) => {
+  if (player.isPlaying) {
+    pause({ player })
+  } else {
+    player.play()
+  }
 }
 
 export const rewindOneBar = ({

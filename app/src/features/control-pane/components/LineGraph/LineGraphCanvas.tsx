@@ -4,11 +4,11 @@ import { isEventInRange, Range } from "@signal-app/core"
 import type { Point } from "@signal-app/geometry"
 import type { MouseEventHandler } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
-import { Cursor } from "../../../../components/GLNodes/Cursor"
+import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useContextMenu } from "../../../../hooks/useContextMenu"
-import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
+import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
 import { ControlCoordTransform } from "../../entities/ControlCoordTransform"
 import { useCreateSelectionGesture } from "../../gestures/useCreateSelectionGesture"
@@ -42,7 +42,6 @@ export const LineGraphCanvas = ({
   const beats = useBeats()
   const theme = useTheme()
   const { transform: tickTransform, scrollLeft } = useTickScroll()
-  const cursorX = useCursorX()
   const effectiveCurveType =
     controlPencilMode === "line" ? "linear" : controlCurveType
   const handlePencilMouseDown = usePencilGesture()
@@ -135,9 +134,9 @@ export const LineGraphCanvas = ({
               controlTransform={controlTransform}
             />
             <LineGraphSelection zIndex={2} transform={controlTransform} />
-            <Cursor x={cursorX} height={height} zIndex={3} />
           </Transform>
         </GLCanvas>
+        <PlaybackCursor width={width} height={height} />
         {curveDragState !== null &&
           (controlPencilMode === "line" || controlPencilMode === "curve") && (
             <DragPreview

@@ -1,4 +1,9 @@
-import { fastForwardOneBar, rewindOneBar, stop } from "../../../actions"
+import {
+  fastForwardOneBar,
+  playOrPause,
+  rewindOneBar,
+  stop,
+} from "../../../actions"
 import { toggleRecording } from "../../../actions/toggleRecording"
 import { useHistory } from "../../../hooks/useHistory"
 import { useIsPlaying, usePlayerLoop } from "../../../hooks/usePlayer"
@@ -17,7 +22,7 @@ export function useTransportPanel() {
   const loop = usePlayerLoop()
 
   return {
-    play: player.playOrPause,
+    play: () => playOrPause({ player }),
     stop: () => stop({ player }),
     rewindOneBar: () => rewindOneBar({ player, songStore }),
     fastForwardOneBar: () => fastForwardOneBar({ player, songStore }),

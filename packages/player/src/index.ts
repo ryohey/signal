@@ -2,6 +2,7 @@ export {
   getTickAtTime,
   type PlaybackSegment,
   type PlaybackTimeline,
+  timelineAt,
 } from "./PlaybackTimeline.js"
 export * from "./Player.js"
 export * from "./PlayerEvent.js"

@@ -2,11 +2,11 @@ import { useTheme } from "@emotion/react"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
 import { type FC, type MouseEventHandler, useEffect } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
-import { Cursor } from "../../../../components/GLNodes/Cursor"
+import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useContextMenu } from "../../../../hooks/useContextMenu"
-import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
+import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useNoteMouseGesture } from "../../gestures/useNoteMouseGesture"
 import { useKeyScroll } from "../../hooks/useKeyScroll"
 import {
@@ -32,7 +32,6 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
   const ghostTrackIds = usePianoRollGhostTrackIds()
   const beats = useBeats()
   const { setCanvasWidth, scrollLeft } = useTickScroll()
-  const cursorX = useCursorX()
   const { scrollTop, setCanvasHeight } = useKeyScroll()
 
   const mouseHandler = useNoteMouseGesture()
@@ -85,7 +84,6 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
         </Transform>
         <Transform matrix={scrollXMatrix}>
           <Beats height={height} beats={beats} zIndex={1} />
-          <Cursor x={cursorX} height={height} zIndex={5} />
         </Transform>
         <Transform matrix={scrollXYMatrix}>
           {ghostTrackIds.map((trackId) => (
@@ -95,6 +93,7 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
           <NoteSelection zIndex={4} />
         </Transform>
       </GLCanvas>
+      <PlaybackCursor width={width} height={height} />
       <PianoSelectionContextMenu {...menuProps} />
     </>
   )

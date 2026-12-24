@@ -1,6 +1,12 @@
-import type { LoopSetting } from "@signal-app/player"
-import { useSyncExternalStore } from "react"
+import { getTickAtTime, type LoopSetting } from "@signal-app/player"
+import { useLayoutEffect, useSyncExternalStore } from "react"
+import { playOrPause } from "../actions/player"
 import { player } from "../services/services"
+
+// The tick that is heard now. During playback player.position is ahead of it, and
+// it moves on without any notification.
+export const getHeardTick = () =>
+  getTickAtTime(player.timeline, performance.now())
 
 export function usePlayer() {
   return {
@@ -10,7 +16,7 @@ export function usePlayer() {
     setPosition: (tick: number) => {
       player.position = tick
     },
-    playOrPause: player.playOrPause,
+    playOrPause: () => playOrPause({ player }),
     play: player.play,
     stop: player.stop,
     reset: player.reset,
@@ -35,6 +41,30 @@ export function usePlayerPosition() {
     player.onPositionChanged.subscribe,
     () => player.position,
   )
+}
+
+// Calls onTick with the tick that is heard now: when onTick changes, in every
+// frame during playback, and when the position changes otherwise. It does not
+// render the component, so use it to move an element directly.
+export function useHeardTickEffect(onTick: (tick: number) => void) {
+  const isPlaying = useIsPlaying()
+
+  useLayoutEffect(() => {
+    const update = () => onTick(getHeardTick())
+    update()
+
+    if (!isPlaying) {
+      return player.onPositionChanged.subscribe(update)
+    }
+
+    let frame = 0
+    const onFrame = () => {
+      update()
+      frame = requestAnimationFrame(onFrame)
+    }
+    frame = requestAnimationFrame(onFrame)
+    return () => cancelAnimationFrame(frame)
+  }, [onTick, isPlaying])
 }
 
 export function useIsPlaying() {

@@ -8,8 +8,8 @@
 {"do":"click","on":"transport.play"}
 {"do":"wait","seconds":2}
 {"see":"played.notes","is":[{"at":0,"pitch":60,"seconds":0.3,"channel":1}],"within":{"at":0.02,"seconds":0.02}}
-{"see":"value","on":"transport.position","is":"0001:03:240"}
+{"see":"value","on":"transport.position","is":"0001:03:144"}
 {"do":"click","on":"transport.play"}
 {"do":"wait","seconds":2}
 {"see":"played.notes","is":[{"at":0,"pitch":64,"seconds":0.5,"channel":1}],"within":{"at":0.02,"seconds":0.02}}
-{"see":"value","on":"transport.position","is":"0002:04:000"}
+{"see":"value","on":"transport.position","is":"0002:03:384"}

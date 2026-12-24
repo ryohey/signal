@@ -2,9 +2,9 @@
 {"do":"click","on":"transport.play"}
 {"do":"wait","seconds":1.15}
 {"do":"click","on":"transport.play"}
-{"see":"value","on":"transport.position","is":"0001:03:384"}
+{"see":"value","on":"transport.position","is":"0001:03:288"}
 {"do":"click","on":"toolbar.instrument"}
 {"do":"click","on":"text","at":{"name":"🎻 Strings"}}
 {"do":"click","on":"dialog.dropdown"}
 {"do":"click","on":"text","at":{"name":"Insert"}}
-{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":1344,"kind":"programChange","value":40}]}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":1248,"kind":"programChange","value":40}]}

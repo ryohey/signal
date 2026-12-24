@@ -1,10 +1,10 @@
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
 import type { CSSProperties, FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
-import { Cursor } from "../../../../components/GLNodes/Cursor"
+import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
-import { useCursorX, useTickScroll } from "../../../../hooks/useTickScroll"
+import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useCreateSelectionGesture } from "../../hooks/useCreateSelectionGesture"
 import { useDragScrollGesture } from "../../hooks/useDragScrollGesture"
 import { usePencilGesture } from "../../hooks/usePencilGesture"
@@ -18,6 +18,7 @@ export interface TempoGraphCanvasProps {
   width: number
   height: number
   style?: CSSProperties
+  // must position the element, the cursor is placed in it
   className?: string
 }
 
@@ -31,7 +32,6 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   const { transform } = useTempoTransform()
   const beats = useBeats()
   const { scrollLeft: _scrollLeft } = useTickScroll()
-  const cursorX = useCursorX()
   const pencilGesture = usePencilGesture()
   const createSelectionGesture = useCreateSelectionGesture()
   const dragScrollGesture = useDragScrollGesture()
@@ -65,21 +65,21 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
     mouseMode === "pencil" ? `url("./cursor-pencil.svg") 0 20, pointer` : "auto"
 
   return (
-    <GLCanvas
-      width={width}
-      height={height}
-      onMouseDown={onMouseDownGraph}
-      style={style}
-      className={className}
-      cursor={cursor}
-    >
-      <Lines width={width} zIndex={0} />
-      <Transform matrix={scrollXMatrix}>
-        <Beats height={height} beats={beats} zIndex={1} />
-        <TempoItems width={width} zIndex={2} />
-        <TempoGraphSelection zIndex={3} />
-        <Cursor x={cursorX} height={height} zIndex={4} />
-      </Transform>
-    </GLCanvas>
+    <div style={{ ...style, width, height }} className={className}>
+      <GLCanvas
+        width={width}
+        height={height}
+        onMouseDown={onMouseDownGraph}
+        cursor={cursor}
+      >
+        <Lines width={width} zIndex={0} />
+        <Transform matrix={scrollXMatrix}>
+          <Beats height={height} beats={beats} zIndex={1} />
+          <TempoItems width={width} zIndex={2} />
+          <TempoGraphSelection zIndex={3} />
+        </Transform>
+      </GLCanvas>
+      <PlaybackCursor width={width} height={height} />
+    </div>
   )
 }

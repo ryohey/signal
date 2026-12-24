@@ -83,7 +83,7 @@ export class Player {
     if (this.disableSeek) {
       return
     }
-    tick = Math.min(Math.max(Math.floor(tick), 0), this.eventSource.endOfSong)
+    tick = this.clampTick(tick)
     this.scheduler?.scheduleSeek(tick)
     this._currentTick.set(tick)
     this._onSeek.emit({ tick })
@@ -180,6 +180,19 @@ export class Player {
     this.scheduler?.scheduleStop()
     // prevent a pending throttled sync from overwriting a position set right after stop()
     this.syncPosition.cancel()
+  }
+
+  // Stops and stays at the tick, which is not notified as a seek
+  stopAt = (tick: number) => {
+    this.stop()
+    tick = this.clampTick(tick)
+    // the stop comes first, so this only updates the timeline
+    this.scheduler?.scheduleSeek(tick)
+    this._currentTick.set(tick)
+  }
+
+  private clampTick(tick: number) {
+    return Math.min(Math.max(Math.floor(tick), 0), this.eventSource.endOfSong)
   }
 
   private finalizeStop() {

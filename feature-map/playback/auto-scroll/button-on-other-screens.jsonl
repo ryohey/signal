@@ -9,4 +9,4 @@
 {"see":"value","on":"toolbar.autoScroll","is":true}
 {"do":"click","on":"toolbar.autoScroll"}
 {"see":"value","on":"toolbar.autoScroll","is":false}
-{"see":"view","is":{"fromTick":13680,"toTick":26480},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}
+{"see":"view","is":{"fromTick":13580,"toTick":26380},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

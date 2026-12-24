@@ -108,6 +108,7 @@ Core objects (`Song`, `Track`) are mutable. React Compiler assumes that values r
 | Read or write the song in a handler | `useSongCallback((song, name: string) => { song.name = name })` | Receives the current song at call time. |
 | Read or write a track in a handler | `useTrackCallback(trackId, (track, ...args) => ...)` | Returns `undefined` without calling the callback if the track does not exist. |
 | Playback position or state for rendering | `usePlayerPosition()`, `useIsPlaying()`, `usePlayerLoop()` | |
+| The playhead, or anything else that moves in every frame | `useHeardTickEffect()` | `usePlayerPosition()` is up to 100 ms ahead of the sound and changes every 50 ms. Do not put the heard tick in React state. |
 | Player operations, or the position in a handler | `usePlayer()` | `getPosition()` and `getIsPlaying()` read at call time without subscribing. |
 | An editor facade | `useSongEditor`, `useTrackEditor`, `useConductorTrackEditor` | The factory receives the core instance as an argument. Use `useDisposableTrackEditor` for a facade with `dispose`. |
 

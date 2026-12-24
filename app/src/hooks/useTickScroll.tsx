@@ -7,7 +7,8 @@ import { clamp } from "lodash-es"
 import { type SetStateAction, useEffect } from "react"
 import { Layout } from "../Constants"
 import { TickTransform } from "../entities/transform/TickTransform"
-import { useIsPlaying, usePlayerPosition } from "./usePlayer"
+import { player } from "../services/services"
+import { getHeardTick, useIsPlaying } from "./usePlayer"
 import { useSongSelector } from "./useSongSelector"
 
 interface TickScrollConfig {
@@ -42,7 +43,6 @@ export function TickScrollProvider({
 } & TickScrollConfig) {
   const endOfSong = useSongSelector((song) => song.endOfSong)
   const isPlaying = useIsPlaying()
-  const position = usePlayerPosition()
   const triggerAutoScroll = useSetAtom(triggerAutoScrollAtom, { store: scope })
   const setEndTick = useSetAtom(endTickAtom, { store: scope })
 
@@ -60,10 +60,13 @@ export function TickScrollProvider({
   }, [setEndTick, endOfSong])
 
   useEffect(() => {
-    if (isPlaying) {
-      triggerAutoScroll(position)
+    if (!isPlaying) {
+      return
     }
-  }, [triggerAutoScroll, isPlaying, position])
+    const follow = () => triggerAutoScroll(getHeardTick())
+    follow()
+    return player.onPositionChanged.subscribe(follow)
+  }, [triggerAutoScroll, isPlaying])
 
   return <ScopeProvider scope={scope}>{children}</ScopeProvider>
 }
@@ -73,12 +76,6 @@ export function useTickScroll(store?: Store) {
     tickScrollSlice,
     store === undefined ? undefined : { store },
   )
-}
-
-export function useCursorX(store?: Store) {
-  const position = usePlayerPosition()
-  const { transform } = useTickScroll(store)
-  return transform.getX(position)
 }
 
 // private atoms
