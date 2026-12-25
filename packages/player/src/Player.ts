@@ -72,8 +72,9 @@ export class Player {
     )
     this._isPlaying.set(true)
     this.output.activate()
-    // The song may have changed since the position was set
-    this.sendCurrentStateEvents()
+    // The song may have changed since the position was set. The scheduler sends
+    // the events at the position itself.
+    this.sendCurrentStateEvents(this._currentTick.value - 1)
     this.interval = setInterval(() => this._onTimer(), TIMER_INTERVAL)
     this.output.activate()
   }
@@ -91,16 +92,16 @@ export class Player {
       // the scheduler also restores the state at the tick
       this.scheduler.scheduleSeek(tick)
     } else {
-      this.sendCurrentStateEvents()
+      this.sendCurrentStateEvents(tick)
     }
     this._onSeek.emit({ tick })
   }
 
-  // Restores the instrument, volume, tempo, etc. at the current position.
+  // Restores the instrument, volume, tempo, etc. at the tick.
   // Sent without a track, because a muted track can be unmuted later.
-  private sendCurrentStateEvents() {
+  private sendCurrentStateEvents(tick: number) {
     const events = this.eventSource.getCurrentStateEvents(
-      this._currentTick.value,
+      tick,
     ) as readonly DistributiveOmit<PlayerEvent, "tick">[]
     events.forEach((e) => this.applyOrSendEvent(e))
   }

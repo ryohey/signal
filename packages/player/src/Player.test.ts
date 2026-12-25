@@ -434,7 +434,7 @@ describe("Player", () => {
       player.play()
       timer.advance(50)
       expect(output.take()).toEqual([
-        call(0, 0, programChange(1000, 2)),
+        call(0, 0, programChange(999, 2)),
         call(50, 0, notes[10], 0),
       ])
     })

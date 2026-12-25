@@ -1,0 +1,10 @@
+{"do":"open","song":"settings-at-start"}
+{"do":"click","on":"text","at":{"name":"Settings"}}
+{"do":"click","on":"text","at":{"name":"MIDI"}}
+{"do":"click","on":"text","at":{"name":"Test Synthesizer"}}
+{"do":"click","on":"text","at":{"name":"Close"}}
+{"do":"click","on":"ruler","at":{"tick":1920}}
+{"see":"played.controls","is":[{"kind":"controller 7","value":40,"channel":1},{"kind":"programChange","value":48,"channel":1},{"kind":"pitchBend","value":12288,"channel":1}]}
+{"do":"click","on":"transport.play"}
+{"do":"wait","seconds":2}
+{"see":"played.notes","is":[{"at":0,"pitch":64,"seconds":0.38,"channel":1},{"at":0.38,"pitch":65,"seconds":0.38,"channel":1}],"within":{"at":0.02,"seconds":0.02}}
