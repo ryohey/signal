@@ -101,6 +101,7 @@ export const removeSelection =
     }
   }
 
+// Rhythm tracks are skipped, because their pitches are different instruments.
 export const transposeSelection =
   (
     selection: ArrangeSelection,
@@ -110,6 +111,9 @@ export const transposeSelection =
     const eventsByTrackIndex = getEventsInSelection(selection)(editor)
     for (const trackIndexStr in eventsByTrackIndex) {
       const trackIndex = parseInt(trackIndexStr, 10)
+      if (editor.isRhythmTrack(trackIndex)) {
+        continue
+      }
       eventsByTrackIndex[trackIndex]
         .filter(isNoteEvent)
         .forEach((note: NoteEvent) =>

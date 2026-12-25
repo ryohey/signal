@@ -94,6 +94,18 @@ describe("mutations/composed", () => {
     expect(after).toMatchObject({ tick: 20, value: 64 })
   })
 
+  it("transposeSelection skips rhythm tracks", () => {
+    const { editor, tracks } = createSongArrangeEditor(3)
+    tracks[1].channel = 9
+    tracks.forEach((track) => addNoteToTrack(track, { tick: 10 }))
+
+    transposeSelection({ ...selection, toTrackIndex: 3 }, 5)(editor)
+
+    expect(
+      tracks.map((track) => track.events.find(isNoteEvent)?.noteNumber),
+    ).toStrictEqual([65, 60, 65])
+  })
+
   it("quantizeSelection rounds the start of notes and leaves controllers untouched", () => {
     const { editor, tracks } = createSongArrangeEditor(1)
     addNoteToTrack(tracks[0], { tick: 14 })
