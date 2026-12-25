@@ -1,0 +1,6 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"pianoRoll","at":{"tick":3000,"pitch":60}}
+{"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Select Notes of This Pitch"}}
+{"do":"key","keys":"ArrowUp"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":61,"duration":480},{"tick":0,"pitch":64,"duration":480},{"tick":1920,"pitch":62,"duration":480},{"tick":2880,"pitch":61,"duration":240}]}

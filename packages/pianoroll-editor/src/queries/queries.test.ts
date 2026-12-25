@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { createTrackNoteMapper } from "../testUtils"
-import { getNoteIdsInSelection } from "./queries"
+import { getNoteIdsInSelection, getNoteIdsOfPitch } from "./queries"
 
 describe("queries", () => {
   it("getNoteIdsInSelection should select notes by tick and note ranges", () => {
@@ -35,5 +35,15 @@ describe("queries", () => {
     })(editor)
 
     expect(noteIds).toStrictEqual([first.id])
+  })
+
+  it("getNoteIdsOfPitch returns every note of the pitch", () => {
+    const editor = createTrackNoteMapper()
+    const [first, , third] = [60, 72, 60].map((noteNumber, i) =>
+      editor.addNote({ tick: i * 10, duration: 10, noteNumber, velocity: 100 }),
+    )
+
+    expect(getNoteIdsOfPitch(60)(editor)).toStrictEqual([first.id, third.id])
+    expect(getNoteIdsOfPitch(61)(editor)).toStrictEqual([])
   })
 })

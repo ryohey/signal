@@ -3,7 +3,7 @@ import styled from "@emotion/styled"
 import { Point } from "@signal-app/geometry"
 import Color from "color"
 import type React from "react"
-import type { FC } from "react"
+import { type FC, useState } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import { KeySignature } from "../../../entities/scale/KeySignature"
@@ -305,6 +305,7 @@ export interface PianoKeysProps {
 export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
   const blackKeyWidth = Layout.keyWidth * Layout.blackKeyWidthRatio
   const { onContextMenu, menuProps } = useContextMenu()
+  const [menuNoteNumber, setMenuNoteNumber] = useState(0)
   const {
     keyHeight,
     numberOfKeys,
@@ -314,28 +315,28 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
     onMouseUpKey,
   } = usePianoKeys()
 
+  const blackKeyArea = keyNames
+    ? Layout.drumKeysWidth + blackKeyWidth
+    : blackKeyWidth
+
+  function posToNoteNumber(x: number, y: number): number {
+    const noteNumberFloat = numberOfKeys - y / keyHeight
+    const noteNumber = Math.floor(noteNumberFloat)
+    const isBlack = Colors[noteNumber % Colors.length] !== 0
+
+    // If you are on the white tab below a black key, round to the nearest
+    // white note.
+    if (x > blackKeyArea && isBlack) {
+      const touchingNextWhite =
+        Math.round(noteNumberFloat) - Math.floor(noteNumberFloat)
+      return touchingNextWhite ? noteNumber + 1 : noteNumber - 1
+    }
+    return noteNumber
+  }
+
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) {
       return
-    }
-
-    const blackKeyArea = keyNames
-      ? Layout.drumKeysWidth + blackKeyWidth
-      : blackKeyWidth
-
-    function posToNoteNumber(x: number, y: number): number {
-      const noteNumberFloat = numberOfKeys - y / keyHeight
-      const noteNumber = Math.floor(noteNumberFloat)
-      const isBlack = Colors[noteNumber % Colors.length] !== 0
-
-      // If you are on the white tab below a black key, round to the nearest
-      // white note.
-      if (x > blackKeyArea && isBlack) {
-        const touchingNextWhite =
-          Math.round(noteNumberFloat) - Math.floor(noteNumberFloat)
-        return touchingNextWhite ? noteNumber + 1 : noteNumber - 1
-      }
-      return noteNumber
     }
 
     const startPosition = getOffsetPos(e.nativeEvent)
@@ -358,11 +359,17 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
     })
   }
 
+  const onContextMenuKey = (e: React.MouseEvent) => {
+    const { x, y } = getOffsetPos(e.nativeEvent)
+    setMenuNoteNumber(posToNoteNumber(x, y))
+    onContextMenu(e)
+  }
+
   return (
     <>
       <Wrapper
         onPointerDown={onPointerDown}
-        onContextMenu={onContextMenu}
+        onContextMenu={onContextMenuKey}
         style={{ width, height: keyHeight * numberOfKeys }}
       >
         {keyNames && (
@@ -377,7 +384,7 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
           }}
         />
       </Wrapper>
-      <PianoKeysContextMenu {...menuProps} />
+      <PianoKeysContextMenu {...menuProps} noteNumber={menuNoteNumber} />
     </>
   )
 }

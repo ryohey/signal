@@ -197,3 +197,13 @@ export const useSelectAllNotes = () => {
     setSelectedNoteIds(pianoRollEditor.getAllNoteIds())
   }
 }
+
+export const useSelectNotesOfPitch = () => {
+  const { setSelection, setSelectedNoteIds } = usePianoRoll()
+  const pianoRollEditor = usePianoRollEditor()
+
+  return (noteNumber: number) => {
+    setSelection(null)
+    setSelectedNoteIds(pianoRollEditor.getNoteIdsOfPitch(noteNumber))
+  }
+}
