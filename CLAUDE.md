@@ -35,10 +35,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Dependencies
 
-- Package manager is pnpm (workspace defined in `pnpm-workspace.yaml`; `electron/`, `functions/` stay on npm)
+- Package manager is pnpm (workspace defined in `pnpm-workspace.yaml`; `electron/` stays on npm)
 - External library versions are pinned in the `catalog:` section of `pnpm-workspace.yaml`; reference them as `"catalog:"` in `package.json`
 - Internal packages are referenced as `"workspace:*"`
 - pnpm does not hoist, so every package must declare what it imports (including `@types/*`)
+
+### Backend
+
+- Firestore rules, indexes, and Cloud Functions live in [signal-backend](https://github.com/ryohey/signal-backend), the only repository that deploys to Firebase
+- `pnpm run firebase` - Start the Firebase emulators from a clone of signal-backend next to this repository
 
 ### Docker
 
