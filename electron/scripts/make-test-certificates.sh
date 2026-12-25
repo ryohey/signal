@@ -32,8 +32,8 @@ EOF
 }
 make_certificate distribution "$distribution" codeSigning
 make_certificate installer "$installer" 1.2.840.113635.100.4.9
-# Both certificates can share one private key, which Xcode does not do but a
-# common signing request does. Made with macOS, as Keychain Access writes them.
+# Certificates made from one signing request share the private key. Exported with
+# macOS, because Keychain Access then writes the key twice, with the same ID.
 security create-keychain -p test export.keychain-db
 for name in distribution installer; do
   "$openssl" pkcs12 -export -inkey key.pem -in "$name.pem" -passout pass:test -out "$name.p12"

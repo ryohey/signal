@@ -20,7 +20,17 @@ security import "$certificates" -k "$keychain" -f pkcs12 -P "$APPLE_CERTIFICATES
   -T /usr/bin/codesign -T /usr/bin/productbuild -T /usr/bin/productsign
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
 security list-keychains -d user -s "$keychain" login.keychain-db
-rm "$certificates"
+
+# When two certificates in the .p12 share one private key, only one of them is
+# imported. Add each certificate again on its own, it then finds the key.
+folder=$(mktemp -d)
+/usr/bin/openssl pkcs12 -in "$certificates" -nokeys -passin env:APPLE_CERTIFICATES_PASSWORD |
+  awk -v folder="$folder" '/BEGIN CERTIFICATE/ { n++; on = 1 } on { print > (folder "/" n ".pem") } /END CERTIFICATE/ { on = 0 }'
+for certificate in "$folder"/*.pem; do
+  # fails for a certificate that is already there, the check below decides
+  security add-certificates -k "$keychain" "$certificate" || true
+done
+rm -r "$folder" "$certificates"
 
 # An expired or untrusted certificate is only in the list without -v
 identities=$(security find-identity -v "$keychain")
