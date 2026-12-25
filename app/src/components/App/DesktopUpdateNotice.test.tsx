@@ -5,7 +5,7 @@ import { DesktopUpdateNotice } from "./DesktopUpdateNotice"
 const mocks = vi.hoisted(() => ({
   isLoggedIn: true,
   show: vi.fn(),
-  getMinimum: vi.fn(),
+  getConfig: vi.fn(),
   getVersion: vi.fn(),
 }))
 
@@ -14,12 +14,14 @@ vi.mock("../../hooks/useAuth", () => ({
   useAuth: () => ({ isLoggedIn: mocks.isLoggedIn }),
 }))
 vi.mock("../../services/cloud", () => ({
-  getCloud: () => ({ api: { desktop: { $get: mocks.getMinimum } } }),
+  getCloud: () => ({ api: { config: { $get: mocks.getConfig } } }),
 }))
 
 const setup = (version: string, minimumVersion: string) => {
   mocks.getVersion.mockResolvedValue(version)
-  mocks.getMinimum.mockResolvedValue({ json: async () => ({ minimumVersion }) })
+  mocks.getConfig.mockResolvedValue({
+    json: async () => ({ desktop: { minimumVersion } }),
+  })
   vi.stubGlobal("electronAPI", { getVersion: mocks.getVersion })
   render(<DesktopUpdateNotice />)
 }
@@ -45,6 +47,6 @@ describe("DesktopUpdateNotice", () => {
   it("does not ask people who are signed out", () => {
     mocks.isLoggedIn = false
     setup("0.5.1", "0.6.0")
-    expect(mocks.getMinimum).not.toHaveBeenCalled()
+    expect(mocks.getConfig).not.toHaveBeenCalled()
   })
 })

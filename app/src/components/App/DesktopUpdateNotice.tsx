@@ -6,9 +6,12 @@ import { useLocalization } from "../../localize/useLocalization"
 import { getCloud } from "../../services/cloud"
 
 const isUpdateRequired = async () => {
-  const res = await getCloud().api.desktop.$get()
-  const { minimumVersion } = await res.json()
-  return isOlderVersion(await window.electronAPI.getVersion(), minimumVersion)
+  const res = await getCloud().api.config.$get()
+  const { desktop } = await res.json()
+  return isOlderVersion(
+    await window.electronAPI.getVersion(),
+    desktop.minimumVersion,
+  )
 }
 
 // Asks people who use the cloud to update the desktop app before the cloud
