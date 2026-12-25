@@ -8,9 +8,9 @@ import {
   PrimaryButton,
 } from "@signal-app/ui"
 import type { FC } from "react"
+import { deleteAccount } from "../../auth/deleteAccount"
 import { useRootView } from "../../hooks/useRootView"
 import { Localized } from "../../localize/useLocalization"
-import { userRepository } from "../../services/repositories"
 
 export const DeleteAccountDialog: FC = () => {
   const { openDeleteAccountDialog, setOpenDeleteAccountDialog } = useRootView()
@@ -21,7 +21,7 @@ export const DeleteAccountDialog: FC = () => {
 
   const onClickDelete = async () => {
     try {
-      await userRepository.delete()
+      await deleteAccount()
       setOpenDeleteAccountDialog(false)
     } catch (e) {
       alert(`Failed to delete account: ${e}`)

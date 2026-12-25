@@ -28,6 +28,7 @@ catalog:
   "@ryohey/webgl-react": 0.7.2
   "@sentry/browser": 10.39.0
   "@sentry/react": 10.39.0
+  "@signal-app/api": 0.3.0
   "@svgr/plugin-svgo": 8.1.0
   "@testing-library/dom": 10.4.1
   "@testing-library/jest-dom": 6.9.1
@@ -47,8 +48,6 @@ catalog:
   color: 5.0.3
   concurrently: 9.2.1
   cpx: 1.5.0
-  firebase: 12.9.0
-  firebaseui: 6.1.0
   gl-matrix: 3.4.4
   jotai-optics: 0.4.0
   jotai-scope: 0.10.0

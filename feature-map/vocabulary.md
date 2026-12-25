@@ -174,7 +174,7 @@ Signing in needs an `account` step. Whatever provider is chosen, the person with
 {"do":"click","on":"text","at":{"name":"Sign in with Google"}}
 ```
 
-- Every replay starts with an empty cloud that no other replay can see.
+- Every replay starts with an empty cloud. The people in it exist in no other replay.
 - In a log with `account`, the song is only read by a `see` that starts with `song.`, as with `"keepUnsaved":true`. While somebody is signed in, that does not save the song. It opens the File menu, so no dialog may be open.
 - An opened song counts as saved, and Save is off until something changes.
 - `song.` checks and all places on a canvas only work on `/edit`.

@@ -9,7 +9,6 @@ export const sourceDirs = [
   "src",
   "../packages/ui/src",
   "../packages/dialog-hooks/src",
-  "../packages/firebaseui-web-react/src",
 ].map((dir) => path.join(import.meta.dirname, dir) + path.sep)
 
 // The compiler reports errors even for functions with the "use no memo"

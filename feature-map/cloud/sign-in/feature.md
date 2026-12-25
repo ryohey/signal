@@ -15,6 +15,7 @@ Signs a person in with an account of Google, GitHub or Apple, and out again. Whi
 - [observed] Choosing Google signs the person in, closes the dialog, shows "Successfully signed in" and shows the name at the top right. `google`
 - [observed] Signing in with GitHub works from the dialog that the File menu opens. `file-menu`
 - [observed] Without an account chosen in the window of the provider, the dialog stays open. Close then leaves the person signed out, without a message. `close-without-signing-in`
+- [observed] When the browser blocks the window of the provider, the dialog stays open and says so.
 - [observed] Signed out, the File menu offers New, Open, Save, Save As, Download MIDI File, "Sign up to use cloud save" and Export. `close-without-signing-in`
 - [observed] Signed in, the File menu has Import MIDI and Export MIDI instead of Save As and Download MIDI File, and no "Sign up to use cloud save". `google`, `file-menu`
 - [observed] The person stays signed in after reloading the page. `sign-out`

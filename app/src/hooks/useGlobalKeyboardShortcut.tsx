@@ -17,7 +17,7 @@ import { useSongCallback } from "./useSongCallback"
 import { useSongFile } from "./useSongFile"
 
 export const useGlobalKeyboardShortcut = () => {
-  const { authUser } = useAuth()
+  const { isLoggedIn } = useAuth()
   const { setOpenHelpDialog } = useRootView()
   const { setPath } = useRouter()
   const { playOrPause } = usePlayer()
@@ -40,7 +40,7 @@ export const useGlobalKeyboardShortcut = () => {
   }
 
   const handleOpen = async () => {
-    if (authUser) {
+    if (isLoggedIn) {
       await openCloudSong()
     } else if (isRunningInElectron()) {
       await electronSongFile.openSong()
@@ -52,7 +52,7 @@ export const useGlobalKeyboardShortcut = () => {
   }
 
   const handleSave = async () => {
-    if (authUser) {
+    if (isLoggedIn) {
       await saveCloudSong()
     } else if (isRunningInElectron()) {
       await electronSongFile.saveSong()
@@ -64,7 +64,7 @@ export const useGlobalKeyboardShortcut = () => {
   }
 
   const handleSaveAs = async () => {
-    if (authUser) {
+    if (isLoggedIn) {
       await saveCloudAsSong()
     } else if (isRunningInElectron()) {
       await electronSongFile.saveAsSong()

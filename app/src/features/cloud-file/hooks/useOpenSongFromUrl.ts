@@ -2,12 +2,12 @@ import type { Song } from "@signal-app/core"
 import { useProgress, useToast } from "dialog-hooks"
 import { useEffect, useEffectEvent, useState } from "react"
 import { useSetSong } from "../../../actions"
-import { auth } from "../../../firebase/firebase"
 import { getCloudSongId } from "../../../helpers/songUrl"
 import { useAuth } from "../../../hooks/useAuth"
 import { useAutoSave } from "../../../hooks/useAutoSave"
 import { useRootView } from "../../../hooks/useRootView"
 import { useLocalization } from "../../../localize/useLocalization"
+import { getCloud } from "../../../services/cloud"
 import { songStore } from "../../../services/services"
 import { useLoadOwnSong } from "./cloudSong"
 
@@ -16,7 +16,7 @@ import { useLoadOwnSong } from "./cloudSong"
 export const useOpenSongFromUrl = (onError: (e: Error) => void) => {
   const setSong = useSetSong()
   const loadOwnSong = useLoadOwnSong()
-  const { authUser } = useAuth()
+  const { isLoggedIn } = useAuth()
   const { shouldShowAutoSaveDialog } = useAutoSave()
   const { setOpenSignInDialog } = useRootView()
   const { show: showProgress } = useProgress()
@@ -59,10 +59,10 @@ export const useOpenSongFromUrl = (onError: (e: Error) => void) => {
   })
 
   useEffect(() => {
-    if (authUser !== null && waiting !== null) {
+    if (isLoggedIn && waiting !== null) {
       onSignIn()
     }
-  }, [authUser, waiting])
+  }, [isLoggedIn, waiting])
 
   return async () => {
     const songId = getCloudSongId(window.location.href)
@@ -70,9 +70,7 @@ export const useOpenSongFromUrl = (onError: (e: Error) => void) => {
       return
     }
     await withProgress(async () => {
-      // The user of the last visit is restored asynchronously
-      await auth.authStateReady()
-      if (auth.currentUser !== null) {
+      if ((await getCloud().auth.getAccount()) !== null) {
         await open(songId)
         return
       }

@@ -63,22 +63,11 @@ export default defineConfig(({ mode }) => {
       alias: {
         react: path.resolve(__dirname, "node_modules/react"),
       },
-      dedupe: [
-        "react",
-        "react-dom",
-        "firebase",
-        "firebase/app",
-        "firebase/auth",
-        "firebase/firestore",
-        "firebase/functions",
-      ],
+      dedupe: ["react", "react-dom"],
     },
     envDir: "..",
     define: {
       "process.env": env,
-    },
-    optimizeDeps: {
-      include: ["firebase/app", "firebase/firestore"],
     },
   }
 })

@@ -1,7 +1,9 @@
+import type { SignInProvider } from "@signal-app/api"
 import { useToast } from "dialog-hooks"
 import type { FC } from "react"
 import { useRootView } from "../../hooks/useRootView"
 import { useLocalization } from "../../localize/useLocalization"
+import { getCloud } from "../../services/cloud"
 import { SignInDialogContent } from "./SignInDialogContent"
 
 export const SignInDialog: FC = () => {
@@ -11,21 +13,17 @@ export const SignInDialog: FC = () => {
 
   const onClose = () => setOpenSignInDialog(false)
 
-  const signInSuccessWithAuthResult = async () => {
+  const onClickProvider = async (provider: SignInProvider) => {
+    await getCloud().auth.signIn(provider)
     setOpenSignInDialog(false)
     toast.success(localized["success-sign-in"])
-  }
-
-  const signInFailure = (error: firebaseui.auth.AuthUIError) => {
-    console.warn(error)
   }
 
   return (
     <SignInDialogContent
       open={openSignInDialog}
       onClose={onClose}
-      onSuccess={signInSuccessWithAuthResult}
-      onFailure={signInFailure}
+      onClickProvider={onClickProvider}
     />
   )
 }

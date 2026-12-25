@@ -38,7 +38,7 @@ Each feature in `src/features` should:
 ## React Compiler
 
 React Compiler is enabled in opt-out mode (`compilationMode: "infer"`, configured in `reactCompiler.mts`).
-Every component and hook under `src` is compiled, and so are the React packages bundled from their source (`@signal-app/ui`, `dialog-hooks`, `@signal-app/firebaseui-web-react`; listed in `sourceDirs`). Do not add `useMemo`, `useCallback`, or `React.memo` for new code, except for list items as noted below.
+Every component and hook under `src` is compiled, and so are the React packages bundled from their source (`@signal-app/ui`, `dialog-hooks`; listed in `sourceDirs`). Do not add `useMemo`, `useCallback`, or `React.memo` for new code, except for list items as noted below.
 Add the `"use no memo"` directive to a component or hook that the compiler cannot handle or that breaks the Rules of React:
 
 ```tsx
