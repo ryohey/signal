@@ -2,7 +2,7 @@
 
 ## What it does
 
-Moves all notes in a selected range of the arrange view up or down in pitch by a number of semitones.
+Moves the notes in a selected range of the arrange view up or down in pitch by a number of semitones. Drum tracks stay as they are.
 
 ## Ways in
 
@@ -12,7 +12,7 @@ Moves all notes in a selected range of the arrange view up or down in pitch by a
 
 ## Rules
 
-- [observed] Notes in the range on all selected tracks change, the drum track included. Notes outside the range stay. `key-dialog`
+- [observed] Notes in the range on all selected tracks change, except on the drum track, where a pitch is a different drum. Notes outside the range stay. `key-dialog`
 - [observed] Only pitch changes. Times, lengths and changes such as volume stay. `menu-octave`
 - [observed] The range stays selected, so it can be transposed again. `menu-octave`
 - [observed] Close leaves the notes as they were. `close-dialog`

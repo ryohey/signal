@@ -41,6 +41,9 @@ export class SongArrangeEditor {
   getEventById = (trackIndex: number, id: number): TrackEvent | undefined =>
     this.tracks[trackIndex]?.getEventById(id)
 
+  isRhythmTrack = (trackIndex: number): boolean =>
+    this.tracks[trackIndex]?.isRhythmTrack ?? false
+
   getArrangeNotes = (): readonly ArrangeNote[] =>
     this.tracks.flatMap((track, index) =>
       getArrangeNotesInTrack(track.id, index, track.color)(track),
