@@ -72,6 +72,8 @@ export class Player {
     )
     this._isPlaying.set(true)
     this.output.activate()
+    // The song may have changed since the position was set
+    this.sendCurrentStateEvents()
     this.interval = setInterval(() => this._onTimer(), TIMER_INTERVAL)
     this.output.activate()
   }
@@ -84,9 +86,23 @@ export class Player {
       return
     }
     tick = this.clampTick(tick)
-    this.scheduler?.scheduleSeek(tick)
     this._currentTick.set(tick)
+    if (this.scheduler !== null) {
+      // the scheduler also restores the state at the tick
+      this.scheduler.scheduleSeek(tick)
+    } else {
+      this.sendCurrentStateEvents()
+    }
     this._onSeek.emit({ tick })
+  }
+
+  // Restores the instrument, volume, tempo, etc. at the current position.
+  // Sent without a track, because a muted track can be unmuted later.
+  private sendCurrentStateEvents() {
+    const events = this.eventSource.getCurrentStateEvents(
+      this._currentTick.value,
+    ) as readonly DistributiveOmit<PlayerEvent, "tick">[]
+    events.forEach((e) => this.applyOrSendEvent(e))
   }
 
   get position() {
@@ -235,6 +251,23 @@ export class Player {
     }
   }, 50)
 
+  private applyOrSendEvent(
+    e: DistributiveOmit<PlayerEvent, "tick">,
+    delayTime?: number,
+    timestampNow?: number,
+    trackId?: number,
+  ) {
+    if (
+      e.type === "channel" ||
+      e.type === "sysEx" ||
+      e.type === "dividedSysEx"
+    ) {
+      this.sendEvent(e, delayTime, timestampNow, trackId)
+    } else {
+      this.applyPlayerEvent(e)
+    }
+  }
+
   private applyPlayerEvent(
     e: DistributiveOmit<AnyEvent, "deltaTime" | "channel">,
   ) {
@@ -263,16 +296,8 @@ export class Player {
     )
 
     events.forEach(({ event: e, timestamp: time }) => {
-      if (
-        e.type === "channel" ||
-        e.type === "sysEx" ||
-        e.type === "dividedSysEx"
-      ) {
-        const delayTime = (time - timestamp) / 1000
-        this.sendEvent(e, delayTime, timestamp, e.trackId ?? undefined)
-      } else {
-        this.applyPlayerEvent(e)
-      }
+      const delayTime = (time - timestamp) / 1000
+      this.applyOrSendEvent(e, delayTime, timestamp, e.trackId ?? undefined)
     })
 
     if (shouldStop) {
