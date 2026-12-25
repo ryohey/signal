@@ -15,7 +15,7 @@ import { LegacyFileMenu } from "./LegacyFileMenu"
 import { Tab } from "./Navigation"
 
 export const FileMenuButton: FC = () => {
-  const { authUser: user } = useAuth()
+  const { isLoggedIn } = useAuth()
   const { setOpenSignInDialog } = useRootView()
   const exportSong = useExportSong()
   const theme = useTheme()
@@ -42,13 +42,13 @@ export const FileMenuButton: FC = () => {
         </Tab>
       }
     >
-      {user === null && hasFSAccess && <FileMenu />}
+      {!isLoggedIn && hasFSAccess && <FileMenu />}
 
-      {user === null && !hasFSAccess && <LegacyFileMenu />}
+      {!isLoggedIn && !hasFSAccess && <LegacyFileMenu />}
 
-      {user && <CloudFileMenu />}
+      {isLoggedIn && <CloudFileMenu />}
 
-      {user === null && (
+      {!isLoggedIn && (
         <>
           <MenuDivider />
           <MenuItem

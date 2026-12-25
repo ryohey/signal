@@ -1,20 +1,13 @@
 import { useToast } from "dialog-hooks"
-import {
-  GithubAuthProvider,
-  GoogleAuthProvider,
-  OAuthProvider,
-  signInWithCredential,
-} from "firebase/auth"
 import type { FC } from "react"
-import type { FirebaseCredential } from "../../../../electron/src/FirebaseCredential"
 import { useCloudFile } from "../../features/cloud-file/hooks/useCloudFile"
 import { useExportSong } from "../../features/export/hooks/useExport"
-import { auth } from "../.././firebase/firebase"
 import { useAuth } from "../../hooks/useAuth"
 import { useElectronSongFile } from "../../hooks/useElectronSongFile"
 import { useHistory } from "../../hooks/useHistory"
 import { useRootView } from "../../hooks/useRootView"
 import { useSongFile } from "../../hooks/useSongFile"
+import { getCloud } from "../../services/cloud"
 import { ElectronCallback } from "./ElectronCallback"
 
 export const ElectronCallbackHandler: FC = () => {
@@ -97,35 +90,13 @@ export const ElectronCallbackHandler: FC = () => {
       onOpenHelp={() => {
         setOpenHelpDialog(true)
       }}
-      onBrowserSignInCompleted={async ({ credential: credentialJSON }) => {
-        const credential = createCredential(credentialJSON)
+      onBrowserSignInCompleted={async ({ credential }) => {
         try {
-          await signInWithCredential(auth, credential)
+          await getCloud().auth.signInWithCredential(credential)
         } catch {
           toast.error("Failed to sign in")
         }
       }}
     />
   )
-}
-
-function createCredential(credential: FirebaseCredential) {
-  switch (credential.providerId) {
-    case "google.com":
-      return GoogleAuthProvider.credential(
-        credential.idToken,
-        credential.accessToken,
-      )
-    case "github.com":
-      return GithubAuthProvider.credential(credential.accessToken)
-    case "apple.com": {
-      const provider = new OAuthProvider("apple.com")
-      return provider.credential({
-        idToken: credential.idToken,
-        accessToken: credential.accessToken,
-      })
-    }
-    default:
-      throw new Error("Invalid provider")
-  }
 }

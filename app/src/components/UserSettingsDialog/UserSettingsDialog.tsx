@@ -21,16 +21,16 @@ const UserCardWrapper = styled.div`
 `
 
 const UserCard = () => {
-  const { authUser: user } = useAuth()
+  const { account } = useAuth()
 
-  if (user === null) {
+  if (account === null) {
     return <></>
   }
 
   return (
     <UserCardWrapper>
-      <UserIcon src={user.photoURL ?? undefined} />
-      <p>{user.displayName}</p>
+      <UserIcon src={account.photoURL ?? undefined} />
+      <p>{account.name}</p>
     </UserCardWrapper>
   )
 }
@@ -51,7 +51,7 @@ export const UserSettingsDialog: FC = () => {
     setOpenUserSettingsDialog,
     setOpenDeleteAccountDialog,
   } = useRootView()
-  const { authUser: user } = useAuth()
+  const { account } = useAuth()
 
   const onClickCancel = () => {
     setOpenUserSettingsDialog(false)
@@ -63,8 +63,8 @@ export const UserSettingsDialog: FC = () => {
   }
 
   const onClickProfile = () => {
-    if (user !== null) {
-      window.open(`https://signalmidi.app/users/${user.uid}`)
+    if (account !== null) {
+      window.open(`https://signalmidi.app/users/${account.id}`)
     }
   }
 

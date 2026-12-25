@@ -9,7 +9,7 @@ import { Localized } from "../../localize/useLocalization"
 import { IconStyle, Tab, TabTitle } from "./Navigation"
 
 export const UserButton: FC = () => {
-  const { authUser: user, signOut } = useAuth()
+  const { account, signOut } = useAuth()
   const { setOpenSignInDialog, setOpenUserSettingsDialog } = useRootView()
 
   const [open, setOpen] = useState(false)
@@ -29,8 +29,8 @@ export const UserButton: FC = () => {
   }
 
   const onClickProfile = () => {
-    if (user !== null) {
-      window.open(`https://signalmidi.app/users/${user.uid}`)
+    if (account !== null) {
+      window.open(`https://signalmidi.app/users/${account.id}`)
     }
     setOpen(false)
   }
@@ -42,7 +42,7 @@ export const UserButton: FC = () => {
   const theme = useTheme()
   const ref = useRef<HTMLDivElement>(null)
 
-  if (user === null) {
+  if (account === null) {
     return (
       <Tab onClick={onClickSignIn}>
         <AccountCircle style={IconStyle} />
@@ -65,9 +65,9 @@ export const UserButton: FC = () => {
               borderRadius: "0.65rem",
               border: `1px solid ${theme.dividerColor}`,
             }}
-            src={user.photoURL ?? undefined}
+            src={account.photoURL ?? undefined}
           />
-          <TabTitle>{user.displayName}</TabTitle>
+          <TabTitle>{account.name}</TabTitle>
         </Tab>
       }
     >

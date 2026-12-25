@@ -1,24 +1,24 @@
-import type { CloudSong } from "@signal-app/api"
-import { type Song, songFromMidi, songToMidi } from "@signal-app/core"
-import { FirebaseError } from "firebase/app"
-import { auth } from "../../../firebase/firebase"
+import { type Song, songFromMidi } from "@signal-app/core"
 import { basename } from "../../../helpers/path"
 import { useSongCallback } from "../../../hooks/useSongCallback"
+import { getCloud } from "../../../services/cloud"
 import {
-  cloudMidiRepository,
-  cloudSongDataRepository,
-  cloudSongRepository,
-  userRepository,
-} from "../../../services/repositories"
+  type CloudSong,
+  createCloudSong,
+  getCloudSong,
+  getCloudSongMidi,
+  getExternalMidi,
+  publishCloudSong,
+  unpublishCloudSong,
+  updateCloudSong,
+} from "../cloudSongs"
 
 export const useLoadSong = () => {
   "use memo"
-  return async (cloudSong: CloudSong) => {
-    const songData = await cloudSongDataRepository.get(cloudSong.songDataId)
-    const song = songFromMidi(songData)
-    song.name = cloudSong.name
-    song.cloudSongId = cloudSong.id
-    song.cloudSongDataId = cloudSong.songDataId
+  return async ({ id, name }: Pick<CloudSong, "id" | "name">) => {
+    const song = songFromMidi(await getCloudSongMidi(id))
+    song.name = name
+    song.cloudSongId = id
     song.isSaved = true
     return song
   }
@@ -29,88 +29,45 @@ export const useLoadOwnSong = () => {
   "use memo"
   const loadSong = useLoadSong()
   return async (cloudSongId: string) => {
-    const cloudSong = await getReadableSong(cloudSongId)
-    if (cloudSong === null || cloudSong.userId !== auth.currentUser?.uid) {
+    const cloudSong = await getCloudSong(cloudSongId)
+    const account = await getCloud().auth.getAccount()
+    if (cloudSong === null || cloudSong.author.id !== account?.id) {
       return null
     }
     return await loadSong(cloudSong)
   }
 }
 
-const getReadableSong = async (cloudSongId: string) => {
-  try {
-    return await cloudSongRepository.get(cloudSongId)
-  } catch (e) {
-    // Firestore also answers this for a song that does not exist
-    if (e instanceof FirebaseError && e.code === "permission-denied") {
-      return null
-    }
-    throw e
-  }
-}
-
 const createSong = async (song: Song) => {
-  const bytes = songToMidi(song)
-  const songDataId = await cloudSongDataRepository.create({ data: bytes })
-  const songId = await cloudSongRepository.create({
-    name: song.name,
-    songDataId: songDataId,
-  })
-
-  song.cloudSongDataId = songDataId
-  song.cloudSongId = songId
+  song.cloudSongId = await createCloudSong(song)
   song.isSaved = true
 }
 
-const updateSong = async (song: Song) => {
-  if (song.cloudSongId === null || song.cloudSongDataId === null) {
-    throw new Error("This song is not loaded from the cloud")
+const getCloudSongId = (song: Song) => {
+  if (song.cloudSongId === null) {
+    throw new Error("This song is not saved in the cloud")
   }
+  return song.cloudSongId
+}
 
-  const bytes = songToMidi(song)
-
-  await cloudSongRepository.update(song.cloudSongId, {
-    name: song.name,
-  })
-
-  await cloudSongDataRepository.update(song.cloudSongDataId, {
-    data: bytes,
-  })
-
+const updateSong = async (song: Song) => {
+  await updateCloudSong(getCloudSongId(song), song)
   song.isSaved = true
 }
 
 export const useLoadSongFromExternalMidiFile = () => {
   "use memo"
   return async (midiFileUrl: string) => {
-    const id = await cloudMidiRepository.storeMidiFile(midiFileUrl)
-    const data = await cloudMidiRepository.get(id)
-    const song = songFromMidi(data)
+    const song = songFromMidi(await getExternalMidi(midiFileUrl))
     song.name = basename(midiFileUrl) ?? ""
     song.isSaved = true
     return song
   }
 }
 
-const publishSong = async (song: Song) => {
-  const user = await userRepository.getCurrentUser()
-  if (user === null) {
-    throw new Error("Failed to get current user, please re-sign in")
-  }
-  if (song.cloudSongId === null || song.cloudSongDataId === null) {
-    throw new Error("This song is not saved in the cloud")
-  }
-  await cloudSongDataRepository.publish(song.cloudSongDataId)
-  await cloudSongRepository.publish(song.cloudSongId, user)
-}
+const publishSong = (song: Song) => publishCloudSong(getCloudSongId(song))
 
-const unpublishSong = async (song: Song) => {
-  if (song.cloudSongId === null || song.cloudSongDataId === null) {
-    throw new Error("This song is not loaded from the cloud")
-  }
-  await cloudSongDataRepository.unpublish(song.cloudSongDataId)
-  await cloudSongRepository.unpublish(song.cloudSongId)
-}
+const unpublishSong = (song: Song) => unpublishCloudSong(getCloudSongId(song))
 
 export const useCreateSong = () => useSongCallback(createSong)
 

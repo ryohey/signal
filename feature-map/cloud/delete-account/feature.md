@@ -21,7 +21,6 @@ From the menu under the name at the top right of the app, a signed-in person can
 
 ## Pitfalls
 
-- The function deleteAccount in the repository signal-backend removes the songs of the person, published ones too, then the profile and the account. Replays stand in for it, so no log checks this.
-- The function has to be deployed before a version of the app that calls it. Without it, Delete shows a message and the account stays.
-- To check the function itself, start the emulators with `pnpm run firebase` and delete an account in the app that `pnpm dev` starts.
+- The API of the repository signal-backend removes the songs of the person, published ones too, then the profile and the account. Its tests check this, and no log does.
+- For versions from before the API, replays stand in for the function that deletes the account.
 - The menu under the name on the pages with published songs has Edit Profile and no User Settings. The account is deleted from the app.

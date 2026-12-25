@@ -34,13 +34,12 @@ const snapshot = (get: Getter): HistorySnapshot => ({
 })
 
 const restore = (set: Setter, snapshot: HistorySnapshot) => {
-  const { fileHandle, filepath, cloudSongId, cloudSongDataId } = songStore.song
+  const { fileHandle, filepath, cloudSongId } = songStore.song
   const song = Song.deserialize(snapshot.song)
   // Undo changes the content of the song, not where it is saved
   song.fileHandle = fileHandle
   song.filepath = filepath
   song.cloudSongId = cloudSongId
-  song.cloudSongDataId = cloudSongDataId
   songStore.song = song
   restoreHistoryAtoms(set, snapshot.atoms)
 }

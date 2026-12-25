@@ -34,7 +34,6 @@ export class Song {
   private readonly _name = new ObservableValue<string>("")
   fileHandle: FileSystemFileHandle | null = null
   private readonly _cloudSongId = new ObservableValue<string | null>(null)
-  cloudSongDataId: string | null = null
   private readonly _isSaved = new ObservableValue<boolean>(true)
 
   private lastTrackId = 0

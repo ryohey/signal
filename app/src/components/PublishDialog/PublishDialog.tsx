@@ -12,6 +12,7 @@ import {
 import { useToast } from "dialog-hooks"
 import OpenInNewIcon from "mdi-react/OpenInNewIcon"
 import { type FC, useEffect, useEffectEvent, useState } from "react"
+import { getCloudSong } from "../../features/cloud-file/cloudSongs"
 import {
   usePublishSong,
   useUnpublishSong,
@@ -19,7 +20,6 @@ import {
 import { useRootView } from "../../hooks/useRootView"
 import { useSongSelector } from "../../hooks/useSongSelector"
 import { Localized, useLocalization } from "../../localize/useLocalization"
-import { cloudSongRepository } from "../../services/repositories"
 import { LinkShare } from "../ui/LinkShare"
 
 type PublishState = "publishable" | "published" | "notPublishable"
@@ -43,7 +43,7 @@ export const PublishDialog: FC = () => {
       setIsLoading(false)
       return
     }
-    const cloudSong = await cloudSongRepository.get(cloudSongId)
+    const cloudSong = await getCloudSong(cloudSongId)
     setPublishState(cloudSong?.isPublic ? "published" : "publishable")
     setIsLoading(false)
   })

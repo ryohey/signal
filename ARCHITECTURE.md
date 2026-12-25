@@ -22,7 +22,7 @@ flowchart LR
   BRIDGE --> CORE[@signal-app/core\ndomain engine]
   CORE --> PLAYER[@signal-app/player\nscheduling/rendering]
   PLAYER --> AUDIO[Web Audio / Synth outputs]
-  UI --> API[@signal-app/api repositories]
+  UI --> API["@signal-app/api client (npm)"]
   API --> FB[Firebase Auth/Firestore/Functions]
   UI --> ELEC[Electron API optional]
 ```

@@ -150,7 +150,7 @@ They use the keyboard, so leave the computer alone for the minutes they take. On
 
 ### Cloud
 
-Logs with an `account` step need the Firebase emulators for authentication and Firestore on their usual ports. Start them in another terminal with `pnpm run firebase`, which needs a clone of [signal-backend](https://github.com/ryohey/signal-backend) next to this repository. Without them, `check` skips these logs and says so. The builds stay the same: the replay sends what they ask Firebase to the emulators.
+Logs with an `account` step need the Firebase emulators for authentication, Firestore and functions on their usual ports. Start them in another terminal with `pnpm run firebase`, which needs a clone of [signal-backend](https://github.com/ryohey/signal-backend) next to this repository. Without them, `check` skips these logs and says so. The builds stay the same: the replay sends what they ask Firebase to the emulators.
 
 See [vocabulary.md](vocabulary.md) for how to write logs, and [packages/feature-replay](../packages/feature-replay/README.md) for how they are replayed.
 

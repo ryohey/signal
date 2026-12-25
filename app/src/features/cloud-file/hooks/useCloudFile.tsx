@@ -1,4 +1,3 @@
-import type { CloudSong } from "@signal-app/api"
 import { emptySong } from "@signal-app/core"
 import { useDialog, useProgress, usePrompt, useToast } from "dialog-hooks"
 import { atom } from "jotai"
@@ -12,11 +11,8 @@ import { useRootView } from "../../../hooks/useRootView"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useLocalization } from "../../../localize/useLocalization"
 import { downloadSongAsMidi } from "../../../midi/downloadSongAsMidi"
-import {
-  cloudSongDataRepository,
-  cloudSongRepository,
-} from "../../../services/repositories"
 import { songStore } from "../../../services/services"
+import { type CloudSong, deleteCloudSong, listOwnSongs } from "../cloudSongs"
 import { useCreateSong, useUpdateSong } from "./cloudSong"
 
 export const useCloudFile = () => {
@@ -216,18 +212,16 @@ const sortedFilesAtom = atom((get) => {
 // actions
 const loadFilesAtom = atom(null, async (_get, set) => {
   set(isLoadingAtom, true)
-  const files = await cloudSongRepository.getMySongs()
+  const files = await listOwnSongs()
   set(filesAtom, files)
   set(isLoadingAtom, false)
 })
 
 const deleteSongAtom = atom(null, async (_get, set, song: CloudSong) => {
-  await cloudSongDataRepository.delete(song.songDataId)
-  await cloudSongRepository.delete(song.id)
+  await deleteCloudSong(song.id)
 
   if (songStore.song.cloudSongId === song.id) {
     songStore.song.cloudSongId = null
-    songStore.song.cloudSongDataId = null
   }
   await set(loadFilesAtom)
 })

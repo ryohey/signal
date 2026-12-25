@@ -1,11 +1,10 @@
 import styled from "@emotion/styled"
+import type { SignInProvider } from "@signal-app/api"
 import { type FC, useState } from "react"
-import "firebase/auth"
-import { GithubAuthProvider, GoogleAuthProvider } from "firebase/auth"
-import { auth } from "../firebase/firebase"
 import { Localized } from "../localize/useLocalization"
+import { getCloud } from "../services/cloud"
+import { SignInButtons } from "./SignInButtons"
 import { SignInSuccessPage } from "./SignInSuccessPage"
-import { StyledFirebaseAuth } from "./StyledFirebaseAuth"
 
 const Title = styled.div`
   font-size: 1.25rem;
@@ -26,6 +25,23 @@ const Container = styled.div`
 export const SignInPage: FC = () => {
   const [isSucceeded, setIsSucceeded] = useState(false)
 
+  // The desktop app opens this page, and signs in with what it gets back
+  const onClick = async (provider: SignInProvider) => {
+    const credential = await getCloud().auth.requestCredential(provider)
+    const redirectUrl = new URLSearchParams(window.location.search).get(
+      "redirect_uri",
+    )
+    if (
+      redirectUrl?.startsWith("jp.codingcafe.signal://") ||
+      redirectUrl?.startsWith("jp.codingcafe.signal.dev://")
+    ) {
+      window.location.assign(
+        `${redirectUrl}?credential=${JSON.stringify(credential)}`,
+      )
+      setIsSucceeded(true)
+    }
+  }
+
   if (isSucceeded) {
     return <SignInSuccessPage />
   }
@@ -36,44 +52,7 @@ export const SignInPage: FC = () => {
         <Localized name="sign-in" />
       </Title>
       <Content>
-        <StyledFirebaseAuth
-          uiConfig={{
-            signInOptions: [
-              GoogleAuthProvider.PROVIDER_ID,
-              GithubAuthProvider.PROVIDER_ID,
-              "apple.com",
-            ],
-            callbacks: {
-              signInSuccessWithAuthResult: ({ credential }) => {
-                const redirectUrl = new URLSearchParams(
-                  window.location.search,
-                ).get("redirect_uri")
-                if (
-                  redirectUrl &&
-                  (redirectUrl.startsWith("jp.codingcafe.signal://") ||
-                    redirectUrl.startsWith("jp.codingcafe.signal.dev://"))
-                ) {
-                  const url =
-                    redirectUrl + "?credential=" + JSON.stringify(credential)
-
-                  try {
-                    window.location.assign(url)
-                    setIsSucceeded(true)
-                  } catch {
-                    alert("Failed to open the app. Please try again.")
-                  }
-                }
-                return false
-              },
-              signInFailure(error) {
-                console.error(error)
-                alert("Failed to sign in. Please try again.")
-              },
-            },
-            signInFlow: "popup",
-          }}
-          firebaseAuth={auth}
-        />
+        <SignInButtons onClick={onClick} />
       </Content>
     </Container>
   )

@@ -117,11 +117,9 @@ describe("useHistory", () => {
     const { edit, undo } = setup()
     edit(() => addNote(480))
     songStore.song.cloudSongId = "song"
-    songStore.song.cloudSongDataId = "data"
     songStore.song.filepath = "/song.mid"
     undo()
     expect(songStore.song.cloudSongId).toBe("song")
-    expect(songStore.song.cloudSongDataId).toBe("data")
     expect(songStore.song.filepath).toBe("/song.mid")
   })
 })

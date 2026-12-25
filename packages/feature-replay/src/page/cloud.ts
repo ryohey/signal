@@ -18,6 +18,10 @@ export type PageCloud = {
 // Runs inside the page, see runtime.ts.
 export const installCloud = () => {
   const HOST = "http://127.0.0.1"
+  // The emulator runs functions only for the project in .firebaserc of
+  // signal-backend. What they store is shared by all replays, but belongs to
+  // people that only exist in one of them.
+  const FUNCTIONS_PROJECT = "signal-9546d"
   const now = performance.now.bind(performance)
 
   const redirect = (address: string): string => {
@@ -30,11 +34,11 @@ export const installCloud = () => {
         return `${HOST}:8080${url.pathname}${url.search}`
       default: {
         // <region>-<project>.cloudfunctions.net
-        const [, region, project] =
-          url.hostname.match(/^(\w+-\w+)-(.+)\.cloudfunctions\.net$/) ?? []
+        const [, region] =
+          url.hostname.match(/^(\w+-\w+)-.+\.cloudfunctions\.net$/) ?? []
         return region === undefined
           ? address
-          : `${HOST}:5001/${project}/${region}${url.pathname}`
+          : `${HOST}:5001/${FUNCTIONS_PROJECT}/${region}${url.pathname}${url.search}`
       }
     }
   }
@@ -94,8 +98,8 @@ export const installCloud = () => {
       return Response.json({ authorizedDomains: [window.location.hostname] })
     }
     if (/:5001\/.*\/deleteAccount$/.test(url)) {
-      // the emulator runs functions for a single project, and every replay has
-      // one of its own, so the function would not find the account
+      // Versions from before the API called this function. It would look for
+      // their songs in another project than they are in, see replay.ts.
       return Response.json({ result: null })
     }
     const isCounted = !isStream(url)

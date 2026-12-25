@@ -1,5 +1,7 @@
 import styled from "@emotion/styled"
 import {
+  Alert,
+  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -7,11 +9,10 @@ import {
   DialogTitle,
 } from "@signal-app/ui"
 import type { FC } from "react"
-import { StyledFirebaseAuth } from "../../auth/StyledFirebaseAuth"
-import "firebase/auth"
-import { Alert, Button } from "@signal-app/ui"
-import { GithubAuthProvider, GoogleAuthProvider } from "firebase/auth"
-import { auth } from "../.././firebase/firebase"
+import {
+  SignInButtons,
+  type SignInButtonsProps,
+} from "../../auth/SignInButtons"
 import { Localized } from "../../localize/useLocalization"
 
 const BetaLabel = styled.span`
@@ -30,15 +31,13 @@ const Description = styled(DialogDescription)`
 export interface SignInDialogContentProps {
   open: boolean
   onClose: () => void
-  onSuccess: () => void
-  onFailure: (error: firebaseui.auth.AuthUIError) => void
+  onClickProvider: SignInButtonsProps["onClick"]
 }
 
 export const SignInDialogContent: FC<SignInDialogContentProps> = ({
   open,
   onClose,
-  onSuccess,
-  onFailure,
+  onClickProvider,
 }) => {
   return (
     <Dialog open={open} onOpenChange={onClose} style={{ minWidth: "20rem" }}>
@@ -53,24 +52,7 @@ export const SignInDialogContent: FC<SignInDialogContentProps> = ({
         <Description>
           <Localized name="cloud-description" />
         </Description>
-        <StyledFirebaseAuth
-          uiConfig={{
-            signInOptions: [
-              GoogleAuthProvider.PROVIDER_ID,
-              GithubAuthProvider.PROVIDER_ID,
-              "apple.com",
-            ],
-            callbacks: {
-              signInSuccessWithAuthResult() {
-                onSuccess()
-                return false
-              },
-              signInFailure: onFailure,
-            },
-            signInFlow: "popup",
-          }}
-          firebaseAuth={auth}
-        />
+        <SignInButtons onClick={onClickProvider} />
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>
