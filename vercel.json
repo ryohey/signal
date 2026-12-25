@@ -36,10 +36,26 @@
     },
     { "source": "/edit", "destination": "/edit.html" },
     { "source": "/auth", "destination": "/auth.html" },
-    { "source": "/profile", "destination": "/community.html" },
-    { "source": "/home", "destination": "/community.html" },
-    { "source": "/users/:path*", "destination": "/community.html" },
-    { "source": "/songs/:path*", "destination": "/community.html" }
+    {
+      "source": "/profile",
+      "destination": "https://signal-community-gamma.vercel.app/profile"
+    },
+    {
+      "source": "/home",
+      "destination": "https://signal-community-gamma.vercel.app/home"
+    },
+    {
+      "source": "/users/:path*",
+      "destination": "https://signal-community-gamma.vercel.app/users/:path*"
+    },
+    {
+      "source": "/songs/:path*",
+      "destination": "https://signal-community-gamma.vercel.app/songs/:path*"
+    },
+    {
+      "source": "/community-assets/:path*",
+      "destination": "https://signal-community-gamma.vercel.app/community-assets/:path*"
+    }
   ],
   "builds": [
     {
