@@ -7,7 +7,7 @@ Architecture map of the Signal monorepo.
 Turbo monorepo:
 
 - `app`: React editor app.
-- `packages`: Shared packages for app, community, and runtime.
+- `packages`: Shared packages for app and runtime.
 - `feature-map`: What the app can do, in words, operation logs, and fast tests.
 - `electron`: Desktop shell.
 

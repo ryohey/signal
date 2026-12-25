@@ -62,8 +62,6 @@ export const installScreen = () => {
     plus: "M19,13H13V19",
     minus: "M19,13H5V11",
     menuLeft: "M14,7L9,12",
-    skipPrevious: "M6,18V6H8",
-    skipNext: "M16,18H18V6",
     note: "M12 3V13.55",
     up: "M7.41,15.41",
     down: "M7.41,8.58",
@@ -325,25 +323,6 @@ export const installScreen = () => {
         }
         return null
       }
-      case "community": {
-        const player = iconsIn("skipNext")[0]?.parentElement?.parentElement
-        switch (name) {
-          case "songPlay":
-            // the count of plays has a smaller icon of the same shape
-            return ["play", "pause"]
-              .flatMap((icon) => iconsIn(icon))
-              .filter((svg) => player?.contains(svg) !== true)
-              .sort((a, b) => toRect(b).width - toRect(a).width)[0]
-              ?.parentElement
-          case "play":
-            return buttonWith(["play", "pause"], player, on)
-          case "previous":
-            return buttonWith(["skipPrevious"], player, on)
-          case "next":
-            return buttonWith(["skipNext"], player, on)
-        }
-        return null
-      }
       case "dialog":
         return iconsIn("down", topDialog() ?? document)[0]?.closest("button")
       default:
@@ -506,9 +485,6 @@ export const installScreen = () => {
             ":scope > div > [data-radio-button]",
           ))) ||
       found
-    if (query.on === "community.play" || query.on === "community.songPlay") {
-      return iconsIn("pause", element).length > 0
-    }
     return CURVE_TOOLS.includes(query.on)
       ? isUnderlined(element)
       : query.on === "trackList.channel" ||

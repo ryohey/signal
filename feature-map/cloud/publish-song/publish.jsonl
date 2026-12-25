@@ -21,6 +21,3 @@
 {"see":"visible","text":"Unpublish","is":true}
 {"do":"click","on":"text","at":{"name":"Close"}}
 {"see":"dialog","is":null}
-{"do":"visit","page":"/home"}
-{"see":"visible","text":"No songs","is":false}
-{"see":"visible","text":"one-track","is":true}

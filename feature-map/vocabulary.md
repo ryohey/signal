@@ -29,7 +29,6 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 | `{"do":"desktopMenu","name":"Save As"}` | Choose an item of the menu bar of the desktop app. See [Desktop app](#desktop-app) |
 | `{"do":"openFromDesktop","song":"tempo-changes"}` | Open a MIDI file with the desktop app from outside, as with a double click on it |
 | `{"do":"account","name":"Alice"}` | Who signs in at the next sign-in window. The window is closed without signing in otherwise. See [Cloud](#cloud) |
-| `{"do":"visit","page":"/home"}` | Go to another page of the site: `/home` with the published songs, `/profile`, or `/edit`, which is the app itself |
 
 - `click` and `drag` accept `"button":"right"` or `"middle"`. `click` accepts `"times":2` for a double click.
 - `click`, `drag`, and `wheel` accept `"hold":["Shift"]` with `Shift`, `Mod`, and `Alt`. To press the key only after the mouse button is down, give `drag` a `"holdWhileMoving":["Shift"]`.
@@ -95,7 +94,6 @@ The rest needs no `at`:
 - `scrollbar.horizontal.` and `scrollbar.vertical.` with `back`, `forward`, `zoomIn`, `zoomOut`, `resetZoom`
 - `dialog.dropdown`, the arrow next to the OK button
 - `settings.bluetooth`, the button next to the MIDI inputs
-- `community.` with `songPlay`, the large button on the page of a song, and `play`, `previous`, `next` of the player at the bottom. They are on the pages with published songs
 
 `input` works on `transport.tempo`, `toolbar.volume`, `toolbar.pan`, `toolbar.trackName` (double click it first, and finish with Enter), `field`, and `eventList`.
 
@@ -177,7 +175,7 @@ Signing in needs an `account` step. Whatever provider is chosen, the person with
 ```
 
 - Every replay starts with an empty cloud that no other replay can see.
-- In a log with `account` or `visit`, the song is only read by a `see` that starts with `song.`, as with `"keepUnsaved":true`. While somebody is signed in, that does not save the song. It opens the File menu, so no dialog may be open.
+- In a log with `account`, the song is only read by a `see` that starts with `song.`, as with `"keepUnsaved":true`. While somebody is signed in, that does not save the song. It opens the File menu, so no dialog may be open.
 - An opened song counts as saved, and Save is off until something changes.
 - `song.` checks and all places on a canvas only work on `/edit`.
 - Dates and times are those of the real clock. Do not put them in a check.

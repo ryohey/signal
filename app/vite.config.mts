@@ -33,17 +33,12 @@ export default defineConfig(({ mode }) => {
               res.end()
               return
             }
-            if (req.url === "/home") {
-              req.url = "/community"
-            }
-            if (req.url === "/profile") {
-              req.url = "/community"
-            }
-            if (req.url?.startsWith("/users/")) {
-              req.url = "/community"
-            }
-            if (req.url?.startsWith("/songs/")) {
-              req.url = "/community"
+            // These pages are in the signal-community repository. This is the
+            // address of its dev server.
+            if (/^\/(home|profile|users\/|songs\/)/.test(req.url ?? "")) {
+              res.writeHead(302, { Location: `http://localhost:5173${req.url}` })
+              res.end()
+              return
             }
             next()
           })
@@ -55,7 +50,6 @@ export default defineConfig(({ mode }) => {
         input: {
           main: path.resolve(__dirname, "edit.html"),
           auth: path.resolve(__dirname, "auth.html"),
-          community: path.resolve(__dirname, "community.html"),
         },
       },
       minify: false,

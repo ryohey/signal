@@ -77,10 +77,6 @@ export const WIDGETS = [
   "scrollbar.vertical.resetZoom",
   "dialog.dropdown",
   "settings.bluetooth",
-  "community.songPlay",
-  "community.play",
-  "community.previous",
-  "community.next",
 ] as const
 export type Widget = (typeof WIDGETS)[number]
 
@@ -341,11 +337,6 @@ const simpleSchemas = [
   z.strictObject({ do: z.literal("reload") }),
   // who signs in at the next sign-in window, which is closed if not given
   z.strictObject({ do: z.literal("account"), name: z.string().min(1) }),
-  // another page of the site, which has no song open
-  z.strictObject({
-    do: z.literal("visit"),
-    page: z.enum(["/edit", "/home", "/profile"]),
-  }),
   // a key of a connected MIDI keyboard
   z.strictObject({
     do: z.literal("midiKey"),
@@ -554,7 +545,7 @@ export const usesTouch = (step: Step): boolean =>
 
 // These steps only work while the Firebase emulators are running.
 export const needsCloud = (steps: readonly Step[]): boolean =>
-  steps.some((s) => "do" in s && (s.do === "account" || s.do === "visit"))
+  steps.some((s) => "do" in s && s.do === "account")
 
 export const isSeeStep = (step: Step): step is SeeStep => "see" in step
 

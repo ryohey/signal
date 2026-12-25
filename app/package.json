@@ -48,7 +48,6 @@
     "@sentry/react": "catalog:",
     "@signal-app/api": "workspace:*",
     "@signal-app/arrange-editor": "workspace:*",
-    "@signal-app/community": "workspace:*",
     "@signal-app/control-editor": "workspace:*",
     "@signal-app/core": "workspace:*",
     "@signal-app/event-list-editor": "workspace:*",

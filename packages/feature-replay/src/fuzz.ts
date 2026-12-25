@@ -175,7 +175,7 @@ export const vary = (step: DoStep, random: Random): DoStep => {
 
 // Operations that say nothing about the app, or that take real time.
 const NOT_FOR_RANDOM: ((step: DoStep) => boolean)[] = [
-  (s) => ["open", "visit", "account", "closeWindow", "reload"].includes(s.do),
+  (s) => ["open", "account", "closeWindow", "reload"].includes(s.do),
   (s) => s.do === "wait" && s.seconds > 10,
   (s) => s.do === "desktopMenu" && s.name.startsWith("Export"),
   usesTouch,
