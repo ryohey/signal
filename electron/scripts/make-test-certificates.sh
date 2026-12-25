@@ -32,7 +32,17 @@ EOF
 }
 make_certificate distribution "$distribution" codeSigning
 make_certificate installer "$installer" 1.2.840.113635.100.4.9
-"$openssl" pkcs12 -export -inkey key.pem -in distribution.pem -certfile installer.pem -passout pass:test -out certificates.p12
+# Both certificates can share one private key, which Xcode does not do but a
+# common signing request does. Made with macOS, as Keychain Access writes them.
+security create-keychain -p test export.keychain-db
+for name in distribution installer; do
+  "$openssl" pkcs12 -export -inkey key.pem -in "$name.pem" -passout pass:test -out "$name.p12"
+  security import "$name.p12" -k export.keychain-db -P test -A
+done
+security set-key-partition-list -S apple-tool:,apple: -s -k test export.keychain-db > /dev/null
+security export -k export.keychain-db -t identities -f pkcs12 -P test -o certificates.p12
+security delete-keychain export.keychain-db
+"$openssl" pkcs12 -in certificates.p12 -passin pass:test -nodes | grep -E "localKeyID|^subject|BEGIN"
 
 cat > profile.plist <<EOF
 <?xml version="1.0" encoding="UTF-8"?>

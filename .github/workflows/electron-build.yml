@@ -59,6 +59,7 @@ jobs:
       - uses: ./.github/actions/build-electron
       - run: node electron/scripts/download-mac-electron.mjs
       - run: ./electron/scripts/make-test-certificates.sh
+        timeout-minutes: 5
       - run: ./electron/scripts/install-mac-certificates.sh
       - run: npx electron-forge make --arch=universal --platform=mas
         working-directory: electron
