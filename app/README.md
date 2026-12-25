@@ -35,6 +35,14 @@ Each feature in `src/features` should:
 - Depend on stable package interfaces.
 - Avoid direct imports of core internal state implementation details.
 
+## Text and Page Translation
+
+The page translation of browsers replaces text nodes with elements of its own. When React then removes or updates a text node that it holds, it throws and the whole app goes blank, or the text stops updating. React holds a text node only when the text has siblings, or is returned by a component without an element around it. So:
+
+- Give a text that can change or disappear an element of its own: `<span>{name}</span> <Icon />`. `<Localized>` already does this.
+- Join the parts of a text into one string: `` {`${percent}%`} `` instead of `{percent}%`.
+- An `<option>` can only hold text. Use the string from `useLocalization()` there, not `<Localized>`.
+
 ## React Compiler
 
 React Compiler is enabled in opt-out mode (`compilationMode: "infer"`, configured in `reactCompiler.mts`).

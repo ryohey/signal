@@ -14,7 +14,7 @@ import { range } from "lodash-es"
 import { type FC, useEffect, useEffectEvent, useState } from "react"
 import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
-import { Localized } from "../../../localize/useLocalization"
+import { Localized, useLocalization } from "../../../localize/useLocalization"
 import { useSetTrackName } from "../hooks/useSetTrackName"
 import { TrackName } from "./TrackName"
 
@@ -28,6 +28,7 @@ const ChannelSelect: FC<{
   channel: number | undefined
   onChange: (channel: number) => void
 }> = ({ channel, onChange }) => {
+  const localized = useLocalization()
   return (
     <Select
       value={channel}
@@ -35,15 +36,7 @@ const ChannelSelect: FC<{
     >
       {range(0, 16).map((v) => (
         <option key={v} value={v.toString()}>
-          {v + 1}
-          {v === 9 ? (
-            <>
-              {" "}
-              (<Localized name="rhythm-track" />)
-            </>
-          ) : (
-            ""
-          )}
+          {v === 9 ? `${v + 1} (${localized["rhythm-track"]})` : v + 1}
         </option>
       ))}
     </Select>

@@ -49,7 +49,7 @@ export const AutoSaveDialog: React.FC<AutoSaveDialogProps> = ({
         {lastSaveTime && (
           <p>
             <Localized name="auto-save-dialog-last-save-time" />{" "}
-            {formatTime(lastSaveTime)}
+            <span>{formatTime(lastSaveTime)}</span>
           </p>
         )}
       </DialogContent>

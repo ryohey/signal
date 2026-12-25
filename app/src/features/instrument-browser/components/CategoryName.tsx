@@ -46,7 +46,7 @@ export const FancyCategoryName: FC<{ programNumber: number }> = ({
   const emoji = categoryEmojis[getCategoryIndex(programNumber)]
   return (
     <>
-      {emoji} <CategoryName programNumber={programNumber} />
+      <span>{emoji}</span> <CategoryName programNumber={programNumber} />
     </>
   )
 }
@@ -54,7 +54,7 @@ export const FancyCategoryName: FC<{ programNumber: number }> = ({
 export const DrumKitCategoryName: FC = () => {
   return (
     <>
-      🥁 <Localized name="Drum Kits" />
+      <span>🥁</span> <Localized name="Drum Kits" />
     </>
   )
 }

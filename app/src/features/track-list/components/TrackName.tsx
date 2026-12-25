@@ -9,7 +9,7 @@ export const TrackName: FC<{ trackId: TrackId }> = ({ trackId }) => {
   const channel = useTrackSelector(trackId, (track) => track.channel)
 
   if (name && name.length > 0) {
-    return <>{name}</>
+    return <span>{name}</span>
   }
   if (channel === undefined) {
     return (
@@ -20,7 +20,7 @@ export const TrackName: FC<{ trackId: TrackId }> = ({ trackId }) => {
   }
   return (
     <>
-      <Localized name="track" /> {channel + 1}
+      <Localized name="track" /> <span>{channel + 1}</span>
     </>
   )
 }
