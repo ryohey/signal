@@ -188,6 +188,9 @@ export default {
     "loading-external-midi": "Loading external MIDI file...",
     "cloud-song-not-found": "Song not found, or it belongs to another account",
     "sign-in-to-open-song": "Sign in to open this song",
+    "update-required": "Please update signal",
+    "update-required-description":
+      "This version will stop working with the cloud soon. Update signal in the store to keep opening and saving your songs.",
     initializing: "Initializing...",
     profile: "Profile",
     "publish-notice":
@@ -614,6 +617,9 @@ export default {
     "cloud-song-not-found":
       "Musique introuvable, ou elle appartient à un autre compte",
     "sign-in-to-open-song": "Connectez-vous pour ouvrir cette musique",
+    "update-required": "Veuillez mettre signal à jour",
+    "update-required-description":
+      "Cette version ne pourra bientôt plus utiliser le cloud. Mettez signal à jour dans la boutique pour continuer à ouvrir et enregistrer vos musiques.",
     initializing: "Initialisation...",
     profile: "Profil",
     "publish-notice":
@@ -1034,6 +1040,9 @@ export default {
     "loading-external-midi": "外部のMIDIファイルを読み込み中...",
     "cloud-song-not-found": "曲が見つからないか、別のアカウントの曲です",
     "sign-in-to-open-song": "この曲を開くにはサインインしてください",
+    "update-required": "signalをアップデートしてください",
+    "update-required-description":
+      "このバージョンでは、まもなくクラウドが使えなくなります。曲を開いたり保存したりし続けるには、ストアでsignalをアップデートしてください。",
     initializing: "起動中...",
     profile: "プロフィール",
     "publish-notice":
@@ -1446,6 +1455,9 @@ export default {
     "loading-external-midi": "正在加载外部MIDI文件...",
     "cloud-song-not-found": "找不到该歌曲，或该歌曲属于其他账户",
     "sign-in-to-open-song": "请登录以打开此歌曲",
+    "update-required": "请更新 signal",
+    "update-required-description":
+      "此版本即将无法使用云端功能。请在应用商店更新 signal，以便继续打开和保存歌曲。",
     initializing: "正在启动...",
     profile: "个人资料",
     "publish-notice": "发布曲目后，其他用户就可以收听。",
@@ -1857,6 +1869,9 @@ export default {
     "loading-external-midi": "正在讀取MIDI檔...",
     "cloud-song-not-found": "找不到該歌曲，或該歌曲屬於其他帳戶",
     "sign-in-to-open-song": "請登入以開啟此歌曲",
+    "update-required": "請更新 signal",
+    "update-required-description":
+      "此版本即將無法使用雲端功能。請在應用程式商店更新 signal，以便繼續開啟和儲存歌曲。",
     initializing: "啟動中...",
     profile: "個人資訊",
     "publish-notice": "一旦公開樂曲，其他的使用者也將可以聆聽您的曲目。",
@@ -2276,6 +2291,9 @@ export default {
     "loading-external-midi": "Načítavanie externého MIDI súboru...",
     "cloud-song-not-found": "Skladba sa nenašla alebo patrí inému účtu",
     "sign-in-to-open-song": "Prihláste sa, ak chcete otvoriť túto skladbu",
+    "update-required": "Aktualizujte signal",
+    "update-required-description":
+      "Táto verzia čoskoro prestane fungovať s cloudom. Aktualizujte signal v obchode, aby ste mohli ďalej otvárať a ukladať skladby.",
     initializing: "Inicializácia...",
     profile: "Profil",
     "publish-notice":

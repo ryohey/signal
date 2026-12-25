@@ -19,6 +19,7 @@ import { ThemeProvider } from "../../theme/ThemeProvider"
 import { RootView } from "../RootView/RootView"
 import { GlobalCSS } from "../Theme/GlobalCSS"
 import { Toast } from "../ui/Toast"
+import { DesktopUpdateNotice } from "./DesktopUpdateNotice"
 import { ElectronCallbackHandler } from "./ElectronCallbackHandler"
 import { LocalizationProvider } from "./LocalizationProvider"
 
@@ -41,7 +42,10 @@ export function App() {
                                 <TempoEditorProvider>
                                   <GlobalCSS />
                                   {isRunningInElectron() && (
-                                    <ElectronCallbackHandler />
+                                    <>
+                                      <ElectronCallbackHandler />
+                                      <DesktopUpdateNotice />
+                                    </>
                                   )}
                                   <RootView />
                                 </TempoEditorProvider>
