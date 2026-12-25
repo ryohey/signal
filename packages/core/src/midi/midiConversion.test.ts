@@ -1,5 +1,5 @@
 import * as fs from "fs"
-import type { AnyEvent } from "midifile-ts"
+import type { AnyEvent, SequenceNumberEvent } from "midifile-ts"
 import * as path from "path"
 import { describe, expect, it } from "vitest"
 import {
@@ -8,6 +8,7 @@ import {
   type NoteEvent,
   Song,
   type Track,
+  type TrackEventOf,
 } from "../entities"
 import {
   noteOffMidiEvent,
@@ -31,6 +32,22 @@ const reassignIDs = (track: Track) => {
 }
 
 describe("SongFile", () => {
+  it("opens a song with a sequence number again after saving", () => {
+    const song = emptySong()
+    song.tracks[1].addEvent({
+      type: "meta",
+      subtype: "sequenceNumber",
+      tick: 0,
+      number: 0,
+    } as Omit<TrackEventOf<SequenceNumberEvent>, "id">)
+
+    const loaded = songFromMidi(songToMidi(song))
+
+    expect(loaded.tracks[1].events).toContainEqual(
+      expect.objectContaining({ subtype: "sequenceNumber", number: 0 }),
+    )
+  })
+
   it("write and read", () => {
     const song = emptySong()
     song.tracks[1].addEvent<NoteEvent>({

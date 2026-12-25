@@ -58,7 +58,7 @@ catalog:
   jsdom: 28.1.0
   lodash-es: 4.17.23
   mdi-react: 9.4.0
-  midifile-ts: 1.5.3
+  midifile-ts: 1.5.4
   playwright: 1.63.0
   react-dom: 19.2.4
   react-number-format: 5.4.4

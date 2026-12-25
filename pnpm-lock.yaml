@@ -169,8 +169,8 @@ catalogs:
       specifier: 9.4.0
       version: 9.4.0
     midifile-ts:
-      specifier: 1.5.3
-      version: 1.5.3
+      specifier: 1.5.4
+      version: 1.5.4
     playwright:
       specifier: 1.63.0
       version: 1.63.0
@@ -403,7 +403,7 @@ importers:
         version: 9.4.0(react@19.2.4)
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       react:
         specifier: 'catalog:'
         version: 19.2.4
@@ -527,7 +527,7 @@ importers:
         version: 25.6.0
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -558,7 +558,7 @@ importers:
         version: link:../observable
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -586,7 +586,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -620,7 +620,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       web-ble-midi:
         specifier: 'catalog:'
         version: 0.1.1
@@ -676,7 +676,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
     devDependencies:
       '@types/lodash-es':
         specifier: 'catalog:'
@@ -695,7 +695,7 @@ importers:
     dependencies:
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       playwright:
         specifier: 'catalog:'
         version: 1.63.0
@@ -778,7 +778,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -806,7 +806,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       spessasynth_core:
         specifier: 'catalog:'
         version: 4.4.12
@@ -837,7 +837,7 @@ importers:
         version: link:../observable
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -862,7 +862,7 @@ importers:
         version: 4.17.23
       midifile-ts:
         specifier: 'catalog:'
-        version: 1.5.3
+        version: 1.5.4
       zod:
         specifier: 'catalog:'
         version: 4.3.6
@@ -4707,8 +4707,8 @@ packages:
     resolution: {integrity: sha512-MWikgl9n9M3w+bpsY3He8L+w9eF9338xRl8IAO5viDizwSzziFEyUzo2xrrloB64ADbTf8uA8vRqqttDTOmccg==}
     engines: {node: '>=0.10.0'}
 
-  midifile-ts@1.5.3:
-    resolution: {integrity: sha512-NuFusCl5XY8Jm7oyWmwyrIbLBI4lTtHxXOaUWhrV/pVHhwIUSVmOtol+YQdxXaHhmrrs5he3wp6qv2SAeKK9lQ==}
+  midifile-ts@1.5.4:
+    resolution: {integrity: sha512-dUnjpHflRhjrunuwNjx1K0LUGXiQl9AB43PigGG1XSAgll+Rkg/wXhFaSYnFLJlqQgG6DqWqayHZiQbIZ8XrFQ==}
 
   min-indent@1.0.1:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
@@ -9964,7 +9964,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  midifile-ts@1.5.3: {}
+  midifile-ts@1.5.4: {}
 
   min-indent@1.0.1: {}
 
