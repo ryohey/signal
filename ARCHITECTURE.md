@@ -10,9 +10,8 @@ Turbo monorepo:
 - `packages`: Shared packages for app, community, and runtime.
 - `feature-map`: What the app can do, in words, operation logs, and fast tests.
 - `electron`: Desktop shell.
-- `functions`: Firebase Cloud Functions.
 
-The static website lives in a separate repository.
+The static website lives in a separate repository, and so does everything that is deployed to Firebase ([signal-backend](https://github.com/ryohey/signal-backend)).
 
 ## 2. Runtime Topology
 
