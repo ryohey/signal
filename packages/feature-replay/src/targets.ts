@@ -110,7 +110,6 @@ export const buildTarget = (
 // the pages of the site and the files they are in, as in vercel.json
 const PAGES = [
   { path: /^\/edit$/, file: "edit.html" },
-  { path: /^\/(home|profile|(users|songs)\/[^/]+)$/, file: "community.html" },
 ]
 
 const CONTENT_TYPES: Record<string, string> = {

@@ -45,9 +45,6 @@ describe("steps", () => {
     expect(
       needsCloud([open, parseStep('{"do":"account","name":"Alice"}')]),
     ).toBe(true)
-    expect(needsCloud([open, parseStep('{"do":"visit","page":"/home"}')])).toBe(
-      true,
-    )
   })
 
   it("names the line that cannot be read", () => {

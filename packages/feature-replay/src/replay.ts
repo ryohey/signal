@@ -698,14 +698,6 @@ export class Replayer {
     })
   }
 
-  private async visit(path: string) {
-    this.pageErrors.push(...(await this.takeErrors()))
-    await this.page.goto(new URL(path, this.options.url).href)
-    if (path === "/edit") {
-      await this.waitForStart()
-    }
-  }
-
   private async reload() {
     this.pageErrors.push(...(await this.takeErrors()))
     await this.page.reload()
@@ -773,8 +765,6 @@ export class Replayer {
           (name) => window.__cloud.chooseAccount(name),
           step.name,
         )
-      case "visit":
-        return this.visit(step.page)
       case "reload":
         return this.reload()
       case "midiKey":

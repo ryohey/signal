@@ -87,15 +87,11 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`cloud/sign-in`](cloud/sign-in/feature.md) | Sign in and out | Tab at the top right |
 | [`cloud/save-song`](cloud/save-song/feature.md) | Save, rename and copy a song in the cloud | File menu while signed in |
 | [`cloud/open-song`](cloud/open-song/feature.md) | Open a song from the cloud | File menu while signed in |
-| [`cloud/open-from-address`](cloud/open-from-address/feature.md) | Open a cloud song from its address | Address bar, Edit on the pages of the community |
+| [`cloud/open-from-address`](cloud/open-from-address/feature.md) | Open a cloud song from its address | Address bar |
 | [`cloud/delete-song`](cloud/delete-song/feature.md) | Delete a song from the cloud | Dialog of cloud files |
 | [`cloud/import-and-export`](cloud/import-and-export/feature.md) | Import and export MIDI files while signed in | File menu while signed in |
 | [`cloud/publish-song`](cloud/publish-song/feature.md) | Publish a song | File menu while signed in |
 | [`cloud/delete-account`](cloud/delete-account/feature.md) | See the profile and delete the account | User menu |
-| [`community/browse-songs`](community/browse-songs/feature.md) | Find published songs and their authors | Pages of the community |
-| [`community/play-songs`](community/play-songs/feature.md) | Play published songs | Pages of the community |
-| [`community/share-and-download`](community/share-and-download/feature.md) | Share or download a published song | Page of a song |
-| [`community/edit-profile`](community/edit-profile/feature.md) | Edit the profile | Page of the profile |
 | [`settings/change-language`](settings/change-language/feature.md) | Change the language | Settings dialog |
 | [`settings/change-theme`](settings/change-theme/feature.md) | Change the theme | Settings dialog |
 | [`settings/show-note-labels`](settings/show-note-labels/feature.md) | Show note names on notes | Settings dialog |
@@ -121,6 +117,7 @@ These features cannot be replayed yet, so they have no ID.
 | --- | --- |
 | Opening a MIDI file of another site from an address (`/edit?open=…`) | Needs the cloud functions and the network |
 | The dialogs of the operating system for opening and saving files | The scripts for the desktop app stand in for them |
+| The pages with published songs, and the profile | They are in [signal-community](https://github.com/ryohey/signal-community) |
 | Updates of the desktop app | The stores install them |
 | What is heard during playback | Replays only read what is sent to MIDI outputs, and exported files |
 
@@ -153,7 +150,7 @@ They use the keyboard, so leave the computer alone for the minutes they take. On
 
 ### Cloud
 
-Logs with an `account` or a `visit` step need the Firebase emulators for authentication and Firestore on their usual ports. Start them in another terminal with `pnpm run firebase`, which needs a clone of [signal-backend](https://github.com/ryohey/signal-backend) next to this repository. Without them, `check` skips these logs and says so. The builds stay the same: the replay sends what they ask Firebase to the emulators.
+Logs with an `account` step need the Firebase emulators for authentication and Firestore on their usual ports. Start them in another terminal with `pnpm run firebase`, which needs a clone of [signal-backend](https://github.com/ryohey/signal-backend) next to this repository. Without them, `check` skips these logs and says so. The builds stay the same: the replay sends what they ask Firebase to the emulators.
 
 See [vocabulary.md](vocabulary.md) for how to write logs, and [packages/feature-replay](../packages/feature-replay/README.md) for how they are replayed.
 

@@ -13,6 +13,4 @@
 {"see":"visible","text":"Publishing your song makes it available for other users to listen to.","is":true}
 {"see":"visible","text":"Unpublish","is":false}
 {"do":"click","on":"text","at":{"name":"Close"}}
-{"do":"visit","page":"/home"}
-{"see":"visible","text":"No songs","is":true}
-{"see":"visible","text":"one-track","is":false}
+{"see":"dialog","is":null}

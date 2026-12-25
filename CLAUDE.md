@@ -43,6 +43,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Backend
 
 - Firestore rules, indexes, and Cloud Functions live in [signal-backend](https://github.com/ryohey/signal-backend), the only repository that deploys to Firebase
+- The pages with published songs (`/home`, `/songs`, `/users`, `/profile`) live in [signal-community](https://github.com/ryohey/signal-community). `vercel.json` forwards to them in production; `pnpm dev` redirects to their dev server on port 5173
 - `pnpm run firebase` - Start the Firebase emulators from a clone of signal-backend next to this repository
 
 ### Docker
@@ -87,7 +88,6 @@ Representative core modules:
 
 - `@signal-app/player` - Audio playback engine with SoundFont synthesis
 - `@signal-app/api` - Firebase/Cloud integration for song storage
-- `@signal-app/community` - Community features and song sharing
 - `@signal-app/pianoroll-editor` - Editor facade for piano roll note editing
 - `@signal-app/arrange-editor` - Editor facade for multi-track arrange editing
 - `@signal-app/control-editor` - Editor facade for pitchBend/controller automation lanes
