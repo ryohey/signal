@@ -52,15 +52,16 @@ jobs:
   mac:
     runs-on: macos-15-intel
     timeout-minutes: 45
-    env:
-      SKIP_SIGNING: "true"
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: ./.github/actions/build-electron
       - run: node electron/scripts/download-mac-electron.mjs
-      - run: npx electron-forge package --arch=universal --platform=mas
+      - run: ./electron/scripts/make-test-certificates.sh
+        timeout-minutes: 5
+      - run: ./electron/scripts/install-mac-certificates.sh
+      - run: npx electron-forge make --arch=universal --platform=mas
         working-directory: electron
       - name: Check the app bundle
         working-directory: electron
@@ -68,6 +69,11 @@ jobs:
           app=out/signal-mas-universal/signal.app
           lipo -archs "$app/Contents/MacOS/signal"
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist")" = jp.codingcafe.signal
+          # the App Store refuses the app if one of these is not in the sandbox
+          find "$app" -path "*.app/Contents/MacOS/*" -type f | while IFS= read -r program; do
+            codesign --display --entitlements - --xml "$program" | grep -q com.apple.security.app-sandbox ||
+              { echo "not in the sandbox: $program"; exit 1; }
+          done
       - run: ./electron/scripts/check-mac-store-app.sh "$PWD/electron/out/signal-mas-universal/signal.app"
         timeout-minutes: 5
       - uses: ruby/setup-ruby@v1

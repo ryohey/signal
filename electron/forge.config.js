@@ -56,6 +56,8 @@ switch (platform) {
     packagerConfig.osxSign = {
       platform: "darwin",
       identity: process.env.APPLE_DEVELOPER_CERTIFICATE_NAME,
+      // otherwise a failure is ignored, and an unsigned app is packaged
+      continueOnError: false,
       preEmbedProvisioningProfile: true,
       provisioningProfile: process.env.APPLE_PROVISIONING_PROFILE,
       optionsForFile: (filePath) => {
@@ -75,6 +77,8 @@ switch (platform) {
     packagerConfig.osxSign = {
       platform: "mas",
       identity: process.env.APPLE_DISTRIBUTION_CERTIFICATE_NAME,
+      // otherwise a failure is ignored, and an unsigned app is packaged
+      continueOnError: false,
       preEmbedProvisioningProfile: true,
       provisioningProfile: process.env.APPLE_PROVISIONING_PROFILE,
       optionsForFile: (filePath) => {
