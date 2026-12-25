@@ -34,6 +34,7 @@ export type ElectronAPI = {
   ) => Unsubscribe
   // tell to main process that the renderer process is ready
   ready: () => void
+  getVersion: () => Promise<string>
   // returns the index of the button clicked
   showMessageBox: (options: {
     message: string

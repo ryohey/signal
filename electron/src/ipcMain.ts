@@ -31,6 +31,7 @@ const api = ({
   ready: () => {
     onReady()
   },
+  getVersion: async () => app.getVersion(),
   showMessageBox: async (
     _e: IpcMainInvokeEvent,
     {

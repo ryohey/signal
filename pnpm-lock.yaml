@@ -79,8 +79,8 @@ catalogs:
       specifier: 10.39.0
       version: 10.39.0
     '@signal-app/api':
-      specifier: 0.3.0
-      version: 0.3.0
+      specifier: 0.4.0
+      version: 0.4.0
     '@svgr/plugin-svgo':
       specifier: 8.1.0
       version: 8.1.0
@@ -325,7 +325,7 @@ importers:
         version: 10.39.0(react@19.2.4)
       '@signal-app/api':
         specifier: 'catalog:'
-        version: 0.3.0(@types/react@19.2.14)(react@19.2.4)
+        version: 0.4.0(@types/react@19.2.14)(react@19.2.4)
       '@signal-app/arrange-editor':
         specifier: workspace:*
         version: link:../packages/arrange-editor
@@ -3214,8 +3214,8 @@ packages:
     peerDependencies:
       react: ^16.14.0 || 17.x || 18.x || 19.x
 
-  '@signal-app/api@0.3.0':
-    resolution: {integrity: sha512-2loPccZic0Z5gAJOOiCejt8zi0cVvLTmQUU/Vf7PaoOBQGtQWNzJzd6Pe1nvZD2gIL6LIzoDclaLTVOcUfFdaA==}
+  '@signal-app/api@0.4.0':
+    resolution: {integrity: sha512-QKWUSn+j40vaIVzN/eFwy4K7tvQgKIPRJ+pWFez7zqmIbsm6vLKTVdNFYqvURL5EIdcshtWdZ8xXTT7wxOx6hA==}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -8384,7 +8384,7 @@ snapshots:
       '@sentry/core': 10.39.0
       react: 19.2.4
 
-  '@signal-app/api@0.3.0(@types/react@19.2.14)(react@19.2.4)':
+  '@signal-app/api@0.4.0(@types/react@19.2.14)(react@19.2.4)':
     dependencies:
       firebase: 13.5.1(@types/react@19.2.14)(react@19.2.4)
     transitivePeerDependencies:

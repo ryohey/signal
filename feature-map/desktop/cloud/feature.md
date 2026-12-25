@@ -33,6 +33,7 @@ In the desktop app a person signs in with their browser. While signed in, the it
 - [observed] Needs a decision: with unsaved changes, answering No and then closing the file dialog still stores the current song in the cloud. `cancel-import`
 - [observed] Import right after New stores the picked file under its own name, without asking for one. `import-after-new`
 - [observed] Sign In opens a window of the app with signalmidi.app. Closing it changes nothing and shows no message. `sign-in-window`
+- [observed] While somebody is signed in, a version older than signal-backend supports shows "Please update signal" at every start. Close or Escape dismisses it, and the person stays signed in. [unrecorded: the emulators support every version]
 
 ## Pitfalls
 
