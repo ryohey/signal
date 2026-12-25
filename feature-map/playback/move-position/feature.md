@@ -20,6 +20,7 @@ Puts the playback position at a chosen place in the song.
 - [observed] Clicking a time signature flag moves the position to that time signature. `time-signature-flag`
 - [observed] A right click on the ruler opens a menu and does not move the position. `time-signature-flag`
 - [observed] Clicking a row in the arrange view, or in the piano roll or control pane with the selection tool, moves the position to the grid near the click. `arrange-click`, `selection-tool-click`
+- [observed] Moving the position while stopped sets the instrument, volume and pitch bend to what they are at that place in the song, also when they were set earlier. Playback from there also has the tempo of that place. `state-at-position`
 
 ## Pitfalls
 
