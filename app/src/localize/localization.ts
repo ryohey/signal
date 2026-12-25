@@ -386,6 +386,7 @@ export default {
     scale: "Scale",
     "show-scale": "Show Scale",
     "hide-scale": "Hide Scale",
+    "select-notes-of-pitch": "Select Notes of This Pitch",
     /* Scale */
     "scale-major": "Major",
     "scale-minor": "Minor",
@@ -803,6 +804,7 @@ export default {
     scale: "Échelle",
     "show-scale": "Montrer l'Échelle",
     "hide-scale": "Masquer l'Échelle",
+    "select-notes-of-pitch": "Sélectionner les notes de cette hauteur",
     /* Scale */
     "scale-major": "Majeur",
     "scale-minor": "Mineur",
@@ -1213,6 +1215,7 @@ export default {
     scale: "スケール",
     "show-scale": "スケールを表示",
     "hide-scale": "スケールを隠す",
+    "select-notes-of-pitch": "この音程のノートを選択",
     /* Scale */
     "scale-major": "メジャー",
     "scale-minor": "マイナー",
@@ -1617,6 +1620,7 @@ export default {
     scale: "音阶",
     "show-scale": "显示音阶",
     "hide-scale": "隐藏音阶",
+    "select-notes-of-pitch": "选择此音高的音符",
     /* Scale */
     "scale-major": "大调",
     "scale-minor": "小调",
@@ -2021,6 +2025,7 @@ export default {
     scale: "音階",
     "show-scale": "顯示音階",
     "hide-scale": "隱藏音階",
+    "select-notes-of-pitch": "選擇此音高的音符",
     /* Scale */
     "scale-major": "大調",
     "scale-minor": "小調",
@@ -2433,6 +2438,7 @@ export default {
     scale: "Stupnica",
     "show-scale": "Zobraziť stupnicu",
     "hide-scale": "Skryť stupnicu",
+    "select-notes-of-pitch": "Vybrať noty tejto výšky",
     /* Scale */
     "scale-major": "Dur",
     "scale-minor": "Mol",

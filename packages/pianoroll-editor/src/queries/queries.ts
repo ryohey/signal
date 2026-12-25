@@ -29,6 +29,14 @@ export const getAllNoteIds =
   (): PianoRollEditorQuery<readonly number[]> => (editor) =>
     editor.getAllNotes().map(toId)
 
+export const getNoteIdsOfPitch =
+  (noteNumber: number): PianoRollEditorQuery<readonly number[]> =>
+  (editor) =>
+    editor
+      .getAllNotes()
+      .filter((note) => note.noteNumber === noteNumber)
+      .map(toId)
+
 const getNotesInSelection =
   (selection: NoteSelection): PianoRollEditorQuery<readonly NoteEvent[]> =>
   (editor) =>

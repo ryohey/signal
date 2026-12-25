@@ -14,6 +14,7 @@ import {
   getAllNoteIds,
   getNeighborNote,
   getNoteIdsInSelection,
+  getNoteIdsOfPitch,
   getNotesByIds,
   getNotesClipboardData,
 } from "./queries"
@@ -47,6 +48,7 @@ export const createPianoRollEditor = (track: Track) => {
     getDraggablePosition: bindQuery(getDraggablePosition),
     getNeighborNote: bindQuery(getNeighborNote),
     getNoteIdsInSelection: bindQuery(getNoteIdsInSelection),
+    getNoteIdsOfPitch: bindQuery(getNoteIdsOfPitch),
     getNotesByIds: bindQuery(getNotesByIds),
     getNotesClipboardData: bindQuery(getNotesClipboardData),
 
