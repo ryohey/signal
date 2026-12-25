@@ -10,4 +10,4 @@
 {"do":"key","keys":"Mod+Z"}
 {"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}
 {"do":"click","on":"pianoKeys","at":{"pitch":60},"button":"right"}
-{"see":"menu","is":["Show Scale","Hide Scale"]}
+{"see":"menu","is":["Select Notes of This Pitch","Show Scale","Hide Scale"]}
