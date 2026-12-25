@@ -74,6 +74,7 @@
     "react-number-format": "catalog:",
     "react-share": "catalog:",
     "react-window": "catalog:",
+    "translation-resilience": "catalog:",
     "use-l10n": "catalog:",
     "wav-encoder": "catalog:",
     "web-ble-midi": "catalog:",
