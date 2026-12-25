@@ -14,6 +14,7 @@ import {
   isTrackNameEvent,
   isVolumeEvent,
 } from "./identify"
+import { getRetainedControllers } from "./retainedControllers"
 import {
   isSignalTrackColorEvent,
   type SignalTrackColorEvent,
@@ -72,36 +73,18 @@ export const getColorEvent = (
   return events.filter(isSignalTrackColorEvent)[0]
 }
 
-// collect events which will be retained in the synthesizer
+// Collect events which will be retained in the synthesizer. The events must be
+// ordered by tick, and the last one of the same tick counts.
 export const getStatusEvents =
   (tick: number) => (events: readonly TrackEvent[]) => {
-    const controlEvents = events
-      .filter(isControllerEvent)
-      .filter(isTickBefore(tick))
-    // remove duplicated control types
-    const recentControlEvents = [
-      ...new Set(controlEvents.map((e) => e.controllerType)),
-    ]
-      .map((type) =>
-        getLast(controlEvents.filter(isControllerEventWithType(type))),
-      )
-      .filter(isNotUndefined)
+    const pastEvents = events.filter(isTickBefore(tick))
 
-    const setTempo = getLast(
-      events.filter(isSetTempoEvent).filter(isTickBefore(tick)),
-    )
-
-    const programChange = getLast(
-      events.filter(isProgramChangeEvent).filter(isTickBefore(tick)),
-    )
-
-    const pitchBend = getLast(
-      events.filter(isPitchBendEvent).filter(isTickBefore(tick)),
-    )
-
-    return [...recentControlEvents, setTempo, programChange, pitchBend].filter(
-      isNotUndefined,
-    )
+    return [
+      ...getRetainedControllers(pastEvents.filter(isControllerEvent)),
+      pastEvents.findLast(isSetTempoEvent),
+      pastEvents.findLast(isProgramChangeEvent),
+      pastEvents.findLast(isPitchBendEvent),
+    ].filter(isNotUndefined)
   }
 
 export const getMaxTick = (events: readonly TrackEvent[]) => {

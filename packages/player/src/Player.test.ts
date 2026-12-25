@@ -411,6 +411,52 @@ describe("Player", () => {
     })
   })
 
+  describe("state at the start position", () => {
+    it("restores the state when the position is set while stopped", () => {
+      const player = createPlayer([], {
+        getCurrentStateEvents: (tick) => [programChange(tick, 48)],
+      })
+      player.position = 1000
+      expect(output.take()).toEqual([call(0, 0, programChange(1000, 48))])
+    })
+
+    it("restores the state before the first note", () => {
+      const notes = notesEvery100Ticks(30)
+      let program = 1
+      const player = createPlayer(notes, {
+        getCurrentStateEvents: (tick) => [programChange(tick, program)],
+      })
+      player.position = 1000
+      output.take()
+
+      // changed after the position was set
+      program = 2
+      player.play()
+      timer.advance(50)
+      expect(output.take()).toEqual([
+        call(0, 0, programChange(1000, 2)),
+        call(50, 0, notes[10], 0),
+      ])
+    })
+
+    it("plays with the tempo at the position", () => {
+      const notes = notesEvery100Ticks(30)
+      const player = createPlayer(notes, {
+        getCurrentStateEvents: () => [setTempo(0, 240)],
+      })
+      player.position = 1000
+      expect(player.currentTempo).toBeCloseTo(240)
+
+      player.play()
+      timer.advance(100)
+      expect(output.take()).toEqual([
+        call(50, 0, notes[10], 0),
+        call(50, 0.05, notes[11], 0),
+        call(100, 0.05, notes[12], 0),
+      ])
+    })
+  })
+
   describe("seek while playing", () => {
     it("jumps to the new position seamlessly", () => {
       const notes = notesEvery100Ticks(30)
@@ -630,6 +676,7 @@ describe("Player", () => {
 
       timer.advance(350)
       expect(output.take()).toEqual([
+        call(0, 0, programChange(0, 1)),
         call(50, 0, notes[0], 0),
         call(100, 0.05, notes[1], 0),
         call(200, 0.05, notes[2], 0),
