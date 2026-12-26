@@ -1,7 +1,7 @@
 {"do":"open","song":"one-track"}
 {"do":"click","on":"ruler","at":{"tick":1920}}
 {"do":"click","on":"toolbar.instrument"}
-{"do":"click","on":"text","at":{"name":"🎻 Strings"}}
+{"do":"click","on":"text","at":{"name":"Strings"}}
 {"do":"click","on":"dialog.dropdown"}
 {"do":"click","on":"text","at":{"name":"Insert"}}
 {"do":"click","on":"pianoRoll.instrument","at":{"tick":1920},"times":2}
