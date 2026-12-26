@@ -1,3 +1,3 @@
-import { createConfig } from "./vite.config.mts"
+import { defineAppConfig } from "./vite.shared.mts"
 
-export default createConfig("electron")
+export default defineAppConfig({ base: "./" })

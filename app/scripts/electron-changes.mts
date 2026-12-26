@@ -39,7 +39,7 @@ const ignoredFiles = [
 const packagingFiles = [
   "electron",
   "app/vite-electron.config.mts",
-  "app/vite.config.mts",
+  "app/vite.shared.mts",
   ".nvmrc",
   ".github/actions/build-electron",
   ".github/workflows/electron-build.yml",

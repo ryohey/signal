@@ -16,7 +16,8 @@ import {
 } from "./electron-changes.mts"
 
 const files = {
-  "app/vite.config.mts": `export default { base: "./" }`,
+  "app/vite.config.mts": `export default { base: "/" }`,
+  "app/vite.shared.mts": `export default { base: "./" }`,
   "package.json": `{ "scripts": { "build:electron": "build", "dev": "dev" } }`,
   "app/package.json": `{ "scripts": { "build:electron": "vite build" } }`,
   "app/src/index.tsx": `
@@ -84,7 +85,7 @@ afterEach(() => {
 
 describe("electron-changes", { timeout: 30_000 }, () => {
   it.each([
-    ["app/vite.config.mts", "./", "/"],
+    ["app/vite.shared.mts", "./", "/"],
     ["app/src/index.tsx", ".ready()", ".notReady()"],
     ["app/src/index.tsx", "<ElectronOnly />", "<ElectronOnly isNew />"],
     ["app/src/ElectronOnly.tsx", "desktop", "changed"],
@@ -100,6 +101,7 @@ describe("electron-changes", { timeout: 30_000 }, () => {
   )
 
   it.each([
+    ["app/vite.config.mts", "/", "/web/"],
     ["app/src/index.tsx", `"web"`, `"changed"`],
     ["app/src/index.tsx", "  return", "  console.log(1)\n  return"],
     ["app/src/Shared.tsx", "div>{", "div>shared{"],
