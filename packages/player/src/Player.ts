@@ -31,6 +31,15 @@ export interface SeekEvent {
   tick: number
 }
 
+// Calls back repeatedly until the returned function is called. The interval is
+// in milliseconds.
+export type StartTimer = (callback: () => void, interval: number) => () => void
+
+const startIntervalTimer: StartTimer = (callback, interval) => {
+  const id = setInterval(callback, interval)
+  return () => clearInterval(id)
+}
+
 const isPedalEvent = (e: DistributiveOmit<PlayerEvent, "tick">) =>
   e.type === "channel" &&
   e.subtype === "controller" &&
@@ -38,7 +47,7 @@ const isPedalEvent = (e: DistributiveOmit<PlayerEvent, "tick">) =>
 
 export class Player {
   private scheduler: EventScheduler<PlayerEvent> | null = null
-  private interval: ReturnType<typeof setInterval> | null = null
+  private stopTimer: (() => void) | null = null
 
   private readonly _currentTempo = new ObservableValue(DEFAULT_TEMPO)
   private readonly _currentTick = new ObservableValue(0)
@@ -57,6 +66,7 @@ export class Player {
   constructor(
     private readonly output: SynthOutput,
     private readonly eventSource: IEventSource,
+    private readonly startTimer: StartTimer = startIntervalTimer,
   ) {
     this.onPositionChanged = this._currentTick.onChanged
     this.onIsPlayingChanged = this._isPlaying.onChanged
@@ -82,7 +92,7 @@ export class Player {
     // The song may have changed since the position was set. The scheduler sends
     // the events at the position itself.
     this.sendCurrentStateEvents(this._currentTick.value - 1)
-    this.interval = setInterval(() => this._onTimer(), TIMER_INTERVAL)
+    this.stopTimer = this.startTimer(() => this._onTimer(), TIMER_INTERVAL)
     this.output.activate()
   }
 
@@ -238,10 +248,8 @@ export class Player {
     this.scheduler = null
     this._isPlaying.set(false)
 
-    if (this.interval !== null) {
-      clearInterval(this.interval)
-      this.interval = null
-    }
+    this.stopTimer?.()
+    this.stopTimer = null
   }
 
   reset = () => {

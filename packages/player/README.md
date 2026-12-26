@@ -16,6 +16,7 @@ Provides MIDI event scheduling and playback components for Signal.
   - Core playback controller with `play`, `stop`, `reset`, `position`, loop controls, and channel-wide panic helpers (`allSoundsOff`).
   - `stopAt(tick)` stops and stays at the tick. Unlike setting `position`, it does not notify `onSeek`.
   - Emits subscribe-style observables (`onPositionChanged`, `onIsPlayingChanged`, `onLoopChanged`) through reactive adapters.
+  - Takes the timer that drives playback (`StartTimer`), by default `setInterval`. The app passes one that runs in a worker, because browsers slow down the timers of a hidden page.
 - `EventScheduler<E>`
   - Look-ahead scheduler converting tick windows to timestamped events.
   - Supports loop boundary stitching and loop-end cleanup event injection.

@@ -11,6 +11,7 @@ import { createAudioContext } from "./audioContext"
 import { GroupOutput } from "./GroupOutput"
 import { MIDIMonitor } from "./MIDIMonitor"
 import { MIDIRecorder } from "./MIDIRecorder"
+import { createPlaybackTimer } from "./playbackTimer"
 import { loadSynthesizerParameters } from "./synthesizerSettings"
 
 // App-wide service instances. Classes keep taking their dependencies through
@@ -29,7 +30,11 @@ export const metronomeSynth = new SoundFontSynth(audioContext)
 export const synthGroup = new GroupOutput(metronomeSynth)
 synthGroup.outputs.push({ synth, isEnabled: true })
 
-export const player = new Player(synthGroup, new EventSource(songStore))
+export const player = new Player(
+  synthGroup,
+  new EventSource(songStore),
+  createPlaybackTimer(),
+)
 
 export const midiDeviceStore = new MIDIDeviceStore()
 

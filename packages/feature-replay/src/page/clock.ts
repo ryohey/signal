@@ -104,6 +104,9 @@ export const installClock = () => {
     requestAnimationFrame: (callback: FrameRequestCallback) =>
       addTimer(() => callback(now), FRAME, false),
     cancelAnimationFrame: removeTimer,
+    // The timers in a worker follow real time. Without workers, the app uses
+    // the timers above.
+    Worker: undefined,
   })
   performance.now = () => now
   window.Date = class extends RealDate {
