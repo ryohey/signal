@@ -64,6 +64,13 @@ By setting these constraints, signal aims to offer a streamlined and distraction
    ```
 2. The application should now be running on [http://localhost:3000](http://localhost:3000).
 
+### Checking changes
+
+Run `pnpm verify` for lint, type checking and tests in affected packages.
+Turbo compares against `main` by default. Set `TURBO_SCM_BASE=origin/main` if your local main is behind.
+Use `pnpm verify:all` for the whole workspace. For a quick test while editing the app,
+run `pnpm --dir app exec vitest run --changed origin/main`.
+
 ### Running via Docker
 
 > [!NOTE]
