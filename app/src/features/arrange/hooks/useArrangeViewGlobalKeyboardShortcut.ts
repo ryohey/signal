@@ -21,7 +21,11 @@ export function useArrangeViewGlobalKeyboardShortcut() {
   const arrangeQuantizeSelection = useArrangeQuantizeSelection()
   const arrangeTransposeSelection = useArrangeTransposeSelection()
   const arrangeSelectAll = useArrangeSelectAll()
-  const { setOpenTransposeDialog, setOpenVelocityDialog } = useArrangeView()
+  const {
+    setOpenTransposeDialog,
+    setOpenVelocityDialog,
+    setOpenHumanizeDialog,
+  } = useArrangeView()
 
   const onCut = () => {
     if (path !== "/arrange") {
@@ -59,6 +63,7 @@ export function useArrangeViewGlobalKeyboardShortcut() {
     onTransposeUpOctave: () => arrangeTransposeSelection(12),
     onTransposeDownOctave: () => arrangeTransposeSelection(-12),
     onTranspose: () => setOpenTransposeDialog(true),
+    onHumanize: () => setOpenHumanizeDialog(true),
     onVelocity: () => setOpenVelocityDialog(true),
   })
 }

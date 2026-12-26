@@ -4,6 +4,7 @@ import {
   addNotes,
   cloneNotes,
   duplicateNotes,
+  humanizeNotes,
   quantizeNotes,
   removeNotes,
   transposeNotes,
@@ -152,5 +153,26 @@ describe("mutations", () => {
     quantizeNotes([note.id], (tick) => Math.floor(tick / 10) * 10)(editor)
 
     expect(editor.getNoteById(note.id)?.tick).toBe(10)
+  })
+
+  it("humanizeNotes changes the given notes only", () => {
+    const editor = createTrackNoteMapper()
+    const [first, second] = [480, 960].map((tick) =>
+      editor.addNote({ tick, duration: 100, noteNumber: 60, velocity: 100 }),
+    )
+
+    humanizeNotes(
+      [first.id],
+      { tick: 10, velocity: 10, duration: 10 },
+      () => 0,
+    )(editor)
+
+    expect(editor.getNoteById(first.id)).toMatchObject({
+      tick: 470,
+      duration: 90,
+      noteNumber: 60,
+      velocity: 90,
+    })
+    expect(editor.getNoteById(second.id)).toStrictEqual(second)
   })
 })

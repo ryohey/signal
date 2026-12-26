@@ -1,0 +1,12 @@
+{"do":"open","song":"one-track","with":["desktop"]}
+{"do":"desktopMenu","name":"Select All"}
+{"do":"desktopMenu","name":"Humanize"}
+{"see":"dialog","is":"Humanize"}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":969,"pitch":60,"duration":476,"velocity":94},{"tick":1911,"pitch":64,"duration":474,"velocity":100}]}
+{"do":"screen","name":"arrange"}
+{"do":"desktopMenu","name":"Select All"}
+{"do":"desktopMenu","name":"Humanize"}
+{"see":"dialog","is":"Humanize"}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":962,"pitch":60,"duration":479,"velocity":90},{"tick":1915,"pitch":64,"duration":476,"velocity":99}]}

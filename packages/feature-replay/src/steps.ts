@@ -297,6 +297,7 @@ export const DESKTOP_MENU = [
   "Octave Down",
   "Transpose",
   "Quantize",
+  "Humanize",
   "Velocity",
   "Help",
 ] as const
@@ -356,12 +357,7 @@ const simpleSchemas = [
 
 export type SimpleStep = z.infer<(typeof simpleSchemas)[number]>
 export type DoStep =
-  | SimpleStep
-  | ClickStep
-  | DragStep
-  | WheelStep
-  | PinchStep
-  | InputStep
+  SimpleStep | ClickStep | DragStep | WheelStep | PinchStep | InputStep
 export type PointerStep = Extract<
   ClickStep | DragStep | WheelStep | PinchStep,
   { on: PointTarget["on"] }
@@ -522,9 +518,7 @@ export type SeeColorStep = (PointTarget | ElementTarget) & {
 }
 
 export type SeeStep =
-  | z.infer<(typeof seeSchemas)[number]>
-  | SeeValueStep
-  | SeeColorStep
+  z.infer<(typeof seeSchemas)[number]> | SeeValueStep | SeeColorStep
 export type SeeKind = SeeStep["see"]
 export type Step = DoStep | SeeStep
 

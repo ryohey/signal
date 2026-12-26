@@ -83,6 +83,7 @@ export const ElectronCallbackHandler: FC = () => {
       onTransposeDownOctave={() => {}}
       onTranspose={() => {}}
       onQuantize={() => {}}
+      onHumanize={() => {}}
       onVelocity={() => {}}
       onOpenSetting={() => {
         setOpenSettingDialog(true)

@@ -158,7 +158,7 @@ Replays run without the sounds of the app unless the song is opened with `"with"
 
 With `"with":["desktop"]`, the page runs as it does in the desktop app: without the File and Edit menus, and with files that are read and written by the app. The replay stands in for the rest of the desktop app, so its own code is not tested.
 
-- `desktopMenu` knows `New`, `Open`, `Save`, `Save As`, `Rename`, `Import`, `Export WAV`, `Export MP3`, `Settings`, `Undo`, `Redo`, `Cut`, `Copy`, `Paste`, `Duplicate`, `Delete`, `Select All`, `Select Next Note`, `Select Previous Note`, `Octave Up`, `Octave Down`, `Transpose`, `Quantize`, `Velocity`, and `Help`. `Rename` and `Import` are only there while somebody is signed in
+- `desktopMenu` knows `New`, `Open`, `Save`, `Save As`, `Rename`, `Import`, `Export WAV`, `Export MP3`, `Settings`, `Undo`, `Redo`, `Cut`, `Copy`, `Paste`, `Duplicate`, `Delete`, `Select All`, `Select Next Note`, `Select Previous Note`, `Octave Up`, `Octave Down`, `Transpose`, `Quantize`, `Humanize`, `Velocity`, and `Help`. `Rename` and `Import` are only there while somebody is signed in
 - The keys that the desktop app has for these items do nothing in a replay. Choose the item instead
 - `chooseFile`, `cancelFileDialog`, `answer`, and the check `files` work as in a browser. A song saved for the first time is named `untitled.mid`
 - After `account`, a click on Sign In signs in at once, because the rest happens in the browser of the user

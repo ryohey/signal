@@ -3,6 +3,7 @@ import {
   type ArrangeEditorMutator,
   batchUpdateSelectionVelocity,
   duplicateSelection,
+  humanizeSelection,
   moveEvents,
   pasteEventsAt,
   quantizeSelection,
@@ -56,6 +57,7 @@ export const createArrangeEditor = (song: Song) => {
     removeSelection: bindMutation(removeSelection),
     transposeSelection: bindMutation(transposeSelection),
     quantizeSelection: bindMutation(quantizeSelection),
+    humanizeSelection: bindMutation(humanizeSelection),
     batchUpdateSelectionVelocity: bindMutation(batchUpdateSelectionVelocity),
     pasteEventsAt: bindMutation(pasteEventsAt),
   }

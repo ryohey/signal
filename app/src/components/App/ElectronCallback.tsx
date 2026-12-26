@@ -32,6 +32,7 @@ export interface ElectronCallbackProps {
   onTransposeDownOctave: () => void
   onTranspose: () => void
   onQuantize: () => void
+  onHumanize: () => void
   onVelocity: () => void
   onOpenSetting: () => void
   onOpenHelp: () => void
@@ -62,6 +63,7 @@ export const ElectronCallback: FC<ElectronCallbackProps> = ({
   onTransposeDownOctave,
   onTranspose,
   onQuantize,
+  onHumanize,
   onVelocity,
   onOpenSetting,
   onOpenHelp,
@@ -105,6 +107,7 @@ export const ElectronCallback: FC<ElectronCallbackProps> = ({
   )
   useEffect(() => window.electronAPI.onTranspose(onTranspose), [onTranspose])
   useEffect(() => window.electronAPI.onQuantize(onQuantize), [onQuantize])
+  useEffect(() => window.electronAPI.onHumanize(onHumanize), [onHumanize])
   useEffect(() => window.electronAPI.onVelocity(onVelocity), [onVelocity])
   useEffect(
     () => window.electronAPI.onOpenSetting(onOpenSetting),

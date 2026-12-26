@@ -18,7 +18,8 @@ import { usePianoRoll } from "../../hooks/usePianoRoll"
 import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
 
 export const PianoRollEditMenu: FC = () => {
-  const { selectedNoteIds, setOpenTransposeDialog } = usePianoRoll()
+  const { selectedNoteIds, setOpenTransposeDialog, setOpenHumanizeDialog } =
+    usePianoRoll()
   const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
   const copySelection = useCopySelection()
   const pasteSelection = usePasteSelection()
@@ -78,6 +79,10 @@ export const PianoRollEditMenu: FC = () => {
 
   const onClickTranspose = () => {
     setOpenTransposeDialog(true)
+  }
+
+  const onClickHumanize = () => {
+    setOpenHumanizeDialog(true)
   }
 
   const onClickVelocity = () => {
@@ -161,6 +166,10 @@ export const PianoRollEditMenu: FC = () => {
       >
         <Localized name="quantize" />
         <HotKey>Q</HotKey>
+      </MenuItem>
+
+      <MenuItem onClick={onClickHumanize} disabled={!anySelectedNotes}>
+        <Localized name="humanize" />
       </MenuItem>
 
       <MenuItem onClick={onClickVelocity} disabled={!anySelectedNotes}>

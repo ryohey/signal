@@ -11,6 +11,7 @@ const menuItems = [
   "onTransposeDownOctave",
   "onTranspose",
   "onQuantize",
+  "onHumanize",
   "onVelocity",
 ] as const
 

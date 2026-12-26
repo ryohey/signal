@@ -19,7 +19,11 @@ import { useArrangeHasSelectedEvents } from "../hooks/useArrangeHasSelectedEvent
 import { useArrangeView } from "../hooks/useArrangeView"
 
 export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
-  const { setOpenVelocityDialog, setOpenTransposeDialog } = useArrangeView()
+  const {
+    setOpenVelocityDialog,
+    setOpenTransposeDialog,
+    setOpenHumanizeDialog,
+  } = useArrangeView()
 
   const arrangeCopySelection = useArrangeCopySelection()
   const arrangeDeleteSelection = useArrangeDeleteSelection()
@@ -112,6 +116,15 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
       >
         <Localized name="transpose" />
         <HotKey>T</HotKey>
+      </MenuItem>
+      <MenuItem
+        onClick={(e) => {
+          e.stopPropagation()
+          setOpenHumanizeDialog(true)
+        }}
+        disabled={!hasSelectedEvents}
+      >
+        <Localized name="humanize" />
       </MenuItem>
       <MenuItem onClick={onClickVelocity} disabled={!hasSelectedEvents}>
         <Localized name="velocity" />

@@ -24,6 +24,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`piano-roll/duplicate-notes`](piano-roll/duplicate-notes/feature.md) | Duplicate notes | Piano roll |
 | [`piano-roll/transpose-notes`](piano-roll/transpose-notes/feature.md) | Transpose notes | Piano roll |
 | [`piano-roll/quantize-notes`](piano-roll/quantize-notes/feature.md) | Quantize notes | Piano roll |
+| [`piano-roll/humanize-notes`](piano-roll/humanize-notes/feature.md) | Humanize notes | Piano roll |
 | [`piano-roll/set-note-velocity`](piano-roll/set-note-velocity/feature.md) | Change the velocity of selected notes in a dialog | Piano roll |
 | [`piano-roll/preview-pitch`](piano-roll/preview-pitch/feature.md) | Hear a pitch with the piano keys | Piano roll |
 | [`piano-roll/show-scale`](piano-roll/show-scale/feature.md) | Show the notes of a scale | Piano roll |
@@ -59,6 +60,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`arrange/delete-selection`](arrange/delete-selection/feature.md) | Delete a selection | Arrange view |
 | [`arrange/transpose-selection`](arrange/transpose-selection/feature.md) | Transpose a selection | Arrange view |
 | [`arrange/quantize-selection`](arrange/quantize-selection/feature.md) | Quantize a selection | Arrange view |
+| [`arrange/humanize-selection`](arrange/humanize-selection/feature.md) | Humanize a selection | Arrange view |
 | [`arrange/set-selection-velocity`](arrange/set-selection-velocity/feature.md) | Change the velocity of a selection | Arrange view |
 | [`arrange/manage-tracks`](arrange/manage-tracks/feature.md) | Add, duplicate and delete tracks from the arrange view | Arrange view |
 | [`arrange/open-track`](arrange/open-track/feature.md) | Open a track in the piano roll | Arrange view |

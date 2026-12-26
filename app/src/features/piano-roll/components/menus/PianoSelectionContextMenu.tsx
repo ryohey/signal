@@ -20,7 +20,8 @@ import { usePianoRoll } from "../../hooks/usePianoRoll"
 import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
 
 export const PianoSelectionContextMenu: FC<ContextMenuProps> = (props) => {
-  const { selectedNoteIds, setOpenTransposeDialog } = usePianoRoll()
+  const { selectedNoteIds, setOpenTransposeDialog, setOpenHumanizeDialog } =
+    usePianoRoll()
   const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
   const isNoteSelected = selectedNoteIds.length > 0
 
@@ -68,6 +69,10 @@ export const PianoSelectionContextMenu: FC<ContextMenuProps> = (props) => {
     setOpenTransposeDialog(true)
   }
 
+  const onClickHumanize = () => {
+    setOpenHumanizeDialog(true)
+  }
+
   const onClickVelocity = () => {
     setOpenVelocityDialog(true)
   }
@@ -111,6 +116,9 @@ export const PianoSelectionContextMenu: FC<ContextMenuProps> = (props) => {
       <MenuItem onClick={onClickQuantize} disabled={!isNoteSelected}>
         <Localized name="quantize" />
         <HotKey>Q</HotKey>
+      </MenuItem>
+      <MenuItem onClick={onClickHumanize} disabled={!isNoteSelected}>
+        <Localized name="humanize" />
       </MenuItem>
       <MenuItem onClick={onClickVelocity} disabled={!isNoteSelected}>
         <Localized name="velocity" />

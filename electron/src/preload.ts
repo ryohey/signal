@@ -84,6 +84,7 @@ const api: ElectronAPI = {
   onTransposeDownOctave: register("onTransposeDownOctave"),
   onTranspose: register("onTranspose"),
   onQuantize: register("onQuantize"),
+  onHumanize: register("onHumanize"),
   onVelocity: register("onVelocity"),
   onOpenSetting: register("onOpenSetting"),
   onOpenHelp: register("onOpenHelp"),

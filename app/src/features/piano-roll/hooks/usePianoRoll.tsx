@@ -101,6 +101,7 @@ const state = {
   newNoteVelocity: atom(100),
   keySignature: atom<KeySignature | null>(null),
   openTransposeDialog: atom(false),
+  openHumanizeDialog: atom(false),
   previewingNoteNumbers: atom<ReadonlySet<number>>(new Set<number>()),
   // the pane that has DOM focus; only this pane keeps a selection
   activePane: atom<"notes" | "control" | null>(null),
