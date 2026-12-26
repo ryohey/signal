@@ -26,7 +26,8 @@ const capturedNames = (source: string) => {
   return findCallbackCaptures(program).map((r: { name: string }) => r.name)
 }
 
-describe("findCallbackCaptures", () => {
+// Each fixture starts a TypeScript compiler process.
+describe("findCallbackCaptures", { timeout: 30_000 }, () => {
   it("allows the song, arguments, module scope, and globals", () => {
     expect(
       capturedNames(`

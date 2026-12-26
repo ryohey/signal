@@ -8,8 +8,12 @@ import {
 } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { afterEach, describe, expect, it } from "vitest"
-import { changedNames, getFingerprint } from "./electron-changes.mts"
+import { afterEach, beforeAll, describe, expect, it } from "vitest"
+import {
+  changedNames,
+  type Fingerprint,
+  getFingerprint,
+} from "./electron-changes.mts"
 
 const files = {
   "app/vite.config.mts": `export default { base: "./" }`,
@@ -56,6 +60,12 @@ const fingerprint = (changes: Partial<typeof files> = {}) => {
   return getFingerprint(root)
 }
 
+// Only the changed fixture needs to be bundled for each case.
+let baseline: Fingerprint
+beforeAll(async () => {
+  baseline = await fingerprint()
+}, 30_000)
+
 const changedBy = async (
   file: keyof typeof files,
   before: string,
@@ -63,10 +73,7 @@ const changedBy = async (
 ) => {
   const content = files[file].replace(before, after)
   expect(content).not.toBe(files[file])
-  return changedNames(
-    await fingerprint(),
-    await fingerprint({ [file]: content }),
-  )
+  return changedNames(baseline, await fingerprint({ [file]: content }))
 }
 
 afterEach(() => {
@@ -75,7 +82,7 @@ afterEach(() => {
   }
 })
 
-describe("electron-changes", () => {
+describe("electron-changes", { timeout: 30_000 }, () => {
   it.each([
     ["app/vite.config.mts", "./", "/"],
     ["app/src/index.tsx", ".ready()", ".notReady()"],
@@ -85,9 +92,12 @@ describe("electron-changes", () => {
     ["electron/forge.config.js", "{}", "{ a: 1 }"],
     ["electron/package.json", "rollup", "rollup -c"],
     ["package.json", `"build"`, `"build2"`],
-  ] as const)("finds a change of the desktop app in %s (%s)", async (file, before, after) => {
-    expect(await changedBy(file, before, after)).toEqual([file])
-  })
+  ] as const)(
+    "finds a change of the desktop app in %s (%s)",
+    async (file, before, after) => {
+      expect(await changedBy(file, before, after)).toEqual([file])
+    },
+  )
 
   it.each([
     ["app/src/index.tsx", `"web"`, `"changed"`],
@@ -97,7 +107,10 @@ describe("electron-changes", () => {
     ["electron/src/index.ts", "app.", "// a comment\napp."],
     ["electron/package.json", `"dev": "dev"`, `"dev": "changed"`],
     ["package.json", `"dev": "dev"`, `"dev": "changed"`],
-  ] as const)("ignores other changes in %s (%s)", async (file, before, after) => {
-    expect(await changedBy(file, before, after)).toEqual([])
-  })
+  ] as const)(
+    "ignores other changes in %s (%s)",
+    async (file, before, after) => {
+      expect(await changedBy(file, before, after)).toEqual([])
+    },
+  )
 })
