@@ -1,3 +1,4 @@
+import type { SendableEvent } from "@signal-app/player"
 import type {
   ControllerEvent,
   EndOfTrackEvent,
@@ -217,17 +218,27 @@ export function sequencerSpecificEvent(
   }
 }
 
-// Bank select followed by the program change that applies it. It always
-// includes the bank, because the synth may still hold another one.
+// Bank select followed by the program change that applies it, and the sf1
+// instrument that replaces it. It always includes the bank, because the synth
+// may still hold another one.
 export function patchMidiEvents(
   deltaTime: number,
   channel: number,
   patch: Patch,
-) {
+): SendableEvent[] {
   return [
     controllerMidiEvent(deltaTime, channel, 0, patch.bankMSB),
     controllerMidiEvent(0, channel, 32, patch.bankLSB),
     programChangeMidiEvent(0, channel, patch.programNumber),
+    ...(patch.sf1 === undefined
+      ? []
+      : [
+          {
+            type: "sf1Instrument" as const,
+            channel,
+            sha256: patch.sf1.sha256,
+          },
+        ]),
   ]
 }
 

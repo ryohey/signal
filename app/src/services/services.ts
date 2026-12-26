@@ -4,7 +4,8 @@ import {
   MIDIInput,
   SongStore,
 } from "@signal-app/core"
-import { Player, SoundFontSynth } from "@signal-app/player"
+import { InstrumentPreviewer, Player, SoundFontSynth } from "@signal-app/player"
+import { SF1Client } from "@signal-app/sf1"
 import { EventSource } from "../player/EventSource"
 import { AutoSaveService } from "./AutoSaveService"
 import { createAudioContext } from "./audioContext"
@@ -12,6 +13,7 @@ import { GroupOutput } from "./GroupOutput"
 import { MIDIMonitor } from "./MIDIMonitor"
 import { MIDIRecorder } from "./MIDIRecorder"
 import { createPlaybackTimer } from "./playbackTimer"
+import { SF1InstrumentLoader } from "./SF1InstrumentLoader"
 import { loadSynthesizerParameters } from "./synthesizerSettings"
 
 // App-wide service instances. Classes keep taking their dependencies through
@@ -53,5 +55,19 @@ export const midiMonitor = new MIDIMonitor(player, midiDeviceStore)
 midiInput.on("midiMessage", (e) => {
   midiMonitor.onMessage(e)
 })
+
+export const sf1Client = new SF1Client()
+
+export const sf1InstrumentLoader = new SF1InstrumentLoader(
+  songStore,
+  sf1Client,
+  synth,
+  player,
+)
+
+export const instrumentPreviewer = new InstrumentPreviewer(
+  audioContext,
+  () => synth.systemParameters,
+)
 
 export const autoSaveService = new AutoSaveService(songStore)

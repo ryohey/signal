@@ -48,26 +48,26 @@ export const InstrumentMark: FC<{
     selectedTrackId,
     (track, eventId: number) => track.removeProgramChange(eventId),
   )
-  const getBankSelectIds = useTrackCallback(
+  const getPatchPartIds = useTrackCallback(
     selectedTrackId,
-    (track, eventId: number) => track.getBankSelectIds(eventId),
+    (track, eventId: number) => track.getPatchPartIds(eventId),
   )
   const dragProgramChange = useTrackCallback(
     selectedTrackId,
-    (track, eventId: number, bankSelectIds: readonly number[], tick: number) =>
-      track.dragProgramChange(eventId, bankSelectIds, tick),
+    (track, eventId: number, patchPartIds: readonly number[], tick: number) =>
+      track.dragProgramChange(eventId, patchPartIds, tick),
   )
   const moveProgramChange = useTrackCallback(
     selectedTrackId,
     (
       track,
       eventId: number,
-      bankSelectIds: readonly number[],
+      patchPartIds: readonly number[],
       fromTick: number,
       toTick: number,
-    ) => track.moveProgramChange(eventId, bankSelectIds, fromTick, toTick),
+    ) => track.moveProgramChange(eventId, patchPartIds, fromTick, toTick),
   )
-  const { bankMSB, bankLSB } = useTrackPatchAt(selectedTrackId, event.tick)
+  const { bankMSB, bankLSB, sf1 } = useTrackPatchAt(selectedTrackId, event.tick)
   const { pushHistory } = useHistory()
   const { quantizeRound } = useQuantizer()
 
@@ -90,7 +90,7 @@ export const InstrumentMark: FC<{
     const startTick = event.tick
     // Taken once, so the drag does not pick up another program change's
     // bank select on a tick it passes
-    const bankSelectIds = getBankSelectIds(event.id) ?? []
+    const patchPartIds = getPatchPartIds(event.id) ?? []
     let currentTick = startTick
     let isChanged = false
 
@@ -105,14 +105,14 @@ export const InstrumentMark: FC<{
           isChanged = true
           pushHistory()
         }
-        if (dragProgramChange(event.id, bankSelectIds, newTick)) {
+        if (dragProgramChange(event.id, patchPartIds, newTick)) {
           currentTick = newTick
         }
       },
       // The bank of the mark and its neighbors is settled once here
       onMouseUp: () => {
         if (isChanged) {
-          moveProgramChange(event.id, bankSelectIds, startTick, currentTick)
+          moveProgramChange(event.id, patchPartIds, startTick, currentTick)
         }
       },
     })
@@ -137,6 +137,7 @@ export const InstrumentMark: FC<{
           programNumber={event.value}
           bankMSB={bankMSB}
           bankLSB={bankLSB}
+          sf1={sf1}
           isRhythmTrack={isRhythmTrack}
         />
       </Container>

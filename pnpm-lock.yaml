@@ -362,6 +362,9 @@ importers:
       '@signal-app/ruler-editor':
         specifier: workspace:*
         version: link:../packages/ruler-editor
+      '@signal-app/sf1':
+        specifier: workspace:*
+        version: link:../packages/sf1
       '@signal-app/tempo-editor':
         specifier: workspace:*
         version: link:../packages/tempo-editor
@@ -602,6 +605,9 @@ importers:
       '@signal-app/player':
         specifier: workspace:*
         version: link:../player
+      '@signal-app/sf1':
+        specifier: workspace:*
+        version: link:../sf1
       gl-matrix:
         specifier: 'catalog:'
         version: 3.4.4
@@ -828,6 +834,22 @@ importers:
       midifile-ts:
         specifier: 'catalog:'
         version: 1.5.5
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+
+  packages/sf1:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

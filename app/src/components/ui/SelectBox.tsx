@@ -1,9 +1,16 @@
 import styled from "@emotion/styled"
-import type { FC, PropsWithChildren, ReactNode } from "react"
+import {
+  type FC,
+  type PropsWithChildren,
+  type ReactNode,
+  useEffect,
+  useRef,
+} from "react"
 
 export interface SelectBoxProps<T> {
   items: { label: ReactNode; value: T }[]
-  selectedValue: T
+  // Nothing is selected if it is undefined, or not in the list
+  selectedValue: T | undefined
   onChange: (value: T) => void
 }
 
@@ -40,8 +47,16 @@ const _Option = styled.div`
 const Option: FC<
   PropsWithChildren<{ checked: boolean; onClick: () => void }>
 > = ({ checked, onClick, children }) => {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (checked) {
+      ref.current?.scrollIntoView?.({ block: "nearest" })
+    }
+  }, [checked])
+
   return (
-    <_Option className={checked ? "checked" : ""} onClick={onClick}>
+    <_Option ref={ref} className={checked ? "checked" : ""} onClick={onClick}>
       {children}
     </_Option>
   )
@@ -74,7 +89,7 @@ export const SelectBox = <T,>({
   }
 
   return (
-    <Select onKeyDown={onKeyDown} tabIndex={0}>
+    <Select data-testid="select-box" onKeyDown={onKeyDown} tabIndex={0}>
       {items.map((item) => (
         <Option
           key={String(item.value)}

@@ -1,3 +1,4 @@
+import { getInstrumentName, type InstrumentReference } from "@signal-app/sf1"
 import { type FC, useMemo } from "react"
 import {
   Localized,
@@ -298,7 +299,7 @@ const RhythmInstrumentName: FC<{ programNumber: number | undefined }> = ({
   }
 }
 
-// Shows the name of the preset the loaded SoundFont plays for this patch.
+// Shows the name of the sf1 instrument, or of the preset the loaded SoundFont plays for this patch.
 // The General MIDI name is used until a SoundFont is loaded, and for a patch
 // the SoundFont lacks, so the name stays the one the song asks for.
 export const InstrumentName: FC<{
@@ -306,6 +307,7 @@ export const InstrumentName: FC<{
   programNumber: number
   bankMSB?: number
   bankLSB?: number
+  sf1?: InstrumentReference | undefined
   // false shows the name stored in the SoundFont
   localized?: boolean
 }> = ({
@@ -313,6 +315,7 @@ export const InstrumentName: FC<{
   programNumber,
   bankMSB = 0,
   bankLSB = 0,
+  sf1,
   localized = true,
 }) => {
   const soundFont = useLoadedSoundFont()
@@ -342,6 +345,9 @@ export const InstrumentName: FC<{
     localized,
   ])
 
+  if (sf1 !== undefined) {
+    return <span>{getInstrumentName(sf1)}</span>
+  }
   if (presetName !== undefined) {
     return <span>{presetName}</span>
   }

@@ -5,15 +5,20 @@ import {
   isNoteEvent,
 } from "../../event/identify"
 import { getRetainedControllers } from "../../event/retainedControllers"
+import { isSF1ReferenceEvent } from "../../event/sf1Reference"
 import type { TrackEvent, TrackEventOf } from "../../event/TrackEvent"
 import type { Range } from "../../geometry/Range"
 import { getAll } from "../queries"
 import { addEvents, removeEvents, updateEvents } from "./composed"
 import type { TrackEventsMutator } from "./type"
 
+// A reference to an sf1 instrument is a text, but acts like a program change
+const SF1_REFERENCE = "sf1Reference"
+
 // Only the last one of each has an effect on what follows
 const STATE_SUBTYPES: readonly string[] = [
   "programChange",
+  SF1_REFERENCE,
   "pitchBend",
   "channelAftertouch",
   "setTempo",
@@ -30,7 +35,12 @@ const MOMENT_SUBTYPES: readonly string[] = [
   "cuePoint",
 ]
 
-const subtypeOf = (e: TrackEvent) => ("subtype" in e ? e.subtype : "")
+const subtypeOf = (e: TrackEvent) => {
+  if (isSF1ReferenceEvent(e)) {
+    return SF1_REFERENCE
+  }
+  return "subtype" in e ? e.subtype : ""
+}
 
 /**
  * Moves everything from `tick` on later by `duration`. A note that is still

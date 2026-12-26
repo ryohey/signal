@@ -14,13 +14,15 @@ import {
   VisuallyHidden,
 } from "@signal-app/ui"
 import type { ProgramChangeEvent } from "midifile-ts"
-import type { FC } from "react"
+import { type FC, useState } from "react"
+import { SelectBox } from "../../../components/ui/SelectBox"
 import { Localized } from "../../../localize/useLocalization"
+import { SF1Browser } from "../../sf1/components/SF1Browser"
 import { useInstrumentBrowser } from "../hooks/useInstrumentBrowser"
 import { useShowBank } from "../hooks/useShowBank"
 import { DrumKitCategoryName, FancyCategoryName } from "./CategoryName"
 import { InstrumentLabel } from "./InstrumentLabel"
-import { SelectBox } from "./SelectBox"
+import { type InstrumentSource, SourceTabs } from "./SourceTabs"
 
 const Finder = styled.div`
   display: flex;
@@ -85,6 +87,17 @@ export interface InstrumentBrowserProps {
 
 const dialogStyle = { maxWidth: "calc(100vw - 2rem)" }
 
+// The arrow keys change the instrument right away
+const focusList = (e: Event) => {
+  const list = (e.currentTarget as HTMLElement).querySelector<HTMLElement>(
+    `[data-testid="select-box"]`,
+  )
+  if (list !== null) {
+    e.preventDefault()
+    list.focus()
+  }
+}
+
 export const InstrumentBrowser: FC<InstrumentBrowserProps> = ({
   isOpen,
   onOpenChange,
@@ -96,6 +109,7 @@ export const InstrumentBrowser: FC<InstrumentBrowserProps> = ({
     aria-describedby={undefined}
     // The bank lists make the dialog wider than the default max width
     style={dialogStyle}
+    onOpenAutoFocus={focusList}
   >
     {isOpen && (
       <InstrumentBrowserContent
@@ -125,12 +139,16 @@ const InstrumentBrowserContent: FC<
     selectInstrument,
     selectBankMSB,
     selectBankLSB,
+    selectSF1Instrument,
     changeRhythmTrack,
     applyInstrument,
     insertInstrumentAtCurrentPosition,
     deleteTargetEvent,
   } = useInstrumentBrowser(trackId, targetEvent)
   const [showBank, setShowBank] = useShowBank()
+  const [source, setSource] = useState<InstrumentSource>(
+    patch.sf1 ? "sf1" : "soundfont",
+  )
 
   const handleChangeRhythmTrack = (state: CheckedState) =>
     changeRhythmTrack(state === true)
@@ -201,68 +219,78 @@ const InstrumentBrowserContent: FC<
         </DialogTitle>
       </VisuallyHidden>
       <DialogContent className="InstrumentBrowser">
-        <Finder>
-          <Left>
-            <Header>
-              <Label>
-                <Localized name="categories" />
-              </Label>
-            </Header>
-            <SelectBox
-              items={categoryOptions}
-              selectedValue={selectedCategoryIndex}
-              onChange={selectCategory}
-            />
-          </Left>
-          <Right>
-            <Header>
-              <Label>
-                <Localized name="instruments" />
-              </Label>
-              {!showBank && (
-                <TextButton type="button" onClick={() => setShowBank(true)}>
-                  <Localized name="show-bank-msb" />
-                </TextButton>
-              )}
-            </Header>
-            <SelectBox
-              items={instrumentOptions}
-              selectedValue={patch.programNumber}
-              onChange={selectInstrument}
-            />
-          </Right>
-          {showBank && (
-            <Bank>
+        <SourceTabs source={source} onChange={setSource} />
+        {source === "sf1" ? (
+          <SF1Browser
+            selectedReference={patch.sf1}
+            isRhythmTrack={isRhythmTrack}
+            onSelect={selectSF1Instrument}
+          />
+        ) : (
+          <Finder>
+            <Left>
               <Header>
                 <Label>
-                  <Localized name="bank-msb" />
-                </Label>
-                <TextButton type="button" onClick={() => setShowBank(false)}>
-                  <Localized name="hide" />
-                </TextButton>
-              </Header>
-              <SelectBox
-                items={bankMSBOptions}
-                selectedValue={patch.bankMSB}
-                onChange={selectBankMSB}
-              />
-            </Bank>
-          )}
-          {showBank && bankLSBOptions.length > 0 && (
-            <Bank>
-              <Header>
-                <Label>
-                  <Localized name="bank-lsb" />
+                  <Localized name="categories" />
                 </Label>
               </Header>
               <SelectBox
-                items={bankLSBOptions}
-                selectedValue={patch.bankLSB}
-                onChange={selectBankLSB}
+                items={categoryOptions}
+                selectedValue={selectedCategoryIndex}
+                onChange={selectCategory}
               />
-            </Bank>
-          )}
-        </Finder>
+            </Left>
+            <Right>
+              <Header>
+                <Label>
+                  <Localized name="instruments" />
+                </Label>
+                {!showBank && (
+                  <TextButton type="button" onClick={() => setShowBank(true)}>
+                    <Localized name="show-bank-msb" />
+                  </TextButton>
+                )}
+              </Header>
+              <SelectBox
+                items={instrumentOptions}
+                // With an sf1 instrument, the program is only for other players
+                selectedValue={patch.sf1 ? undefined : patch.programNumber}
+                onChange={selectInstrument}
+              />
+            </Right>
+            {showBank && (
+              <Bank>
+                <Header>
+                  <Label>
+                    <Localized name="bank-msb" />
+                  </Label>
+                  <TextButton type="button" onClick={() => setShowBank(false)}>
+                    <Localized name="hide" />
+                  </TextButton>
+                </Header>
+                <SelectBox
+                  items={bankMSBOptions}
+                  selectedValue={patch.sf1 ? undefined : patch.bankMSB}
+                  onChange={selectBankMSB}
+                />
+              </Bank>
+            )}
+            {showBank && bankLSBOptions.length > 0 && (
+              <Bank>
+                <Header>
+                  <Label>
+                    <Localized name="bank-lsb" />
+                  </Label>
+                </Header>
+                <SelectBox
+                  items={bankLSBOptions}
+                  selectedValue={patch.sf1 ? undefined : patch.bankLSB}
+                  onChange={selectBankLSB}
+                />
+              </Bank>
+            )}
+          </Finder>
+        )}
         <Footer>
           <Checkbox
             checked={isRhythmTrack}

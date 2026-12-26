@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { TickOrderedArray } from "../../../data/OrdererdArray/TickOrderedArray"
 import { isProgramChangeEvent } from "../../event/identify"
 import type { TrackEvent, TrackEventOf } from "../../event/TrackEvent"
-import { getBankSelectIds, getPatchAt } from "../queries/program"
+import { getPatchAt, getPatchPartIds } from "../queries/program"
 import { addEvent } from "./primitives"
 import {
   dragProgramChange,
@@ -133,7 +133,7 @@ describe("track mutations/program", () => {
     const moved = addProgramChange(events, 0, 5)
     addProgramChange(events, 0, 10)
 
-    const ids = getBankSelectIds(moved.id)(events)
+    const ids = getPatchPartIds(moved.id)(events)
     dragProgramChange(moved.id, ids, 960)(events)
     moveProgramChange(moved.id, ids, 0, 960)(events)
 
@@ -202,7 +202,7 @@ describe("track mutations/program", () => {
     path: number[],
   ) => {
     const from = events.get(eventId)?.tick ?? 0
-    const ids = getBankSelectIds(eventId)(events)
+    const ids = getPatchPartIds(eventId)(events)
     let current = from
     for (const tick of path) {
       if (dragProgramChange(eventId, ids, tick)(events)) {

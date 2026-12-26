@@ -67,19 +67,18 @@ function addEvent(midi: MIDIBuilder, track: number, e: PlayerEvent) {
   }
 }
 
+// Sorted by tick
 export function playerEventsToMIDI(
   events: readonly PlayerEvent[],
   timeDivision: number,
 ): MIDIBuilder {
-  // No toSorted??
-  const sorted = [...events].sort((a, b) => a.tick - b.tick)
   const midi = new MIDIBuilder({
     name: "Exported Signal Song",
     timeDivision,
     initialTempo: 120,
     format: 0,
   })
-  for (const e of sorted) {
+  for (const e of events) {
     if (e.type === "meta" && e.subtype === "setTempo") {
       const bpm = (60 * 1_000_000) / e.microsecondsPerBeat
       midi.setTempo(e.tick, bpm)

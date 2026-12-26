@@ -28,10 +28,13 @@ Provides MIDI event scheduling and playback components for Signal.
   - `SynthOutput` implementation backed by `WorkletSynthesizer`.
   - Handles channel events plus SysEx buffering and dispatch.
   - `setSystemParameters` stores spessasynth global system parameters and applies them once the synth exists.
+  - `loadInstrument(key, data)` adds the SoundFont file of a single instrument, which an `sf1Instrument` event then selects for a channel. A program change goes back to the loaded SoundFont.
+- `InstrumentPreviewer`
+  - Plays a few notes with the SoundFont file of a single instrument, on a synth of its own.
 - `renderAudio(...)`
   - Offline rendering pipeline using `OfflineAudioContext` and SpessaSynth worklet.
   - Reports progress and supports cancellation.
-  - Accepts optional `systemParameters` to render with the same settings as playback.
+  - Accepts optional `systemParameters` and `instruments` to render with the same settings and single instruments as playback.
 - `SoundFont`
   - Loads/parses SF2/SF3 data and exposes drum-kit preset/sample metadata.
 
@@ -50,6 +53,8 @@ Provides MIDI event scheduling and playback components for Signal.
 - Uses event-source abstraction (`IEventSource`) so timeline/event retrieval is provided by consumers.
 - Uses `SynthOutput` abstraction so output backend can vary (realtime synth, offline render target, etc.).
 - Relies on millisecond tick conversion and throttled position sync to balance precision and UI update cost.
+
+- Single instruments play on a second synth, which exists only once one is loaded. Adding a file to a synth resets it, and bank select is not reliable after a GM reset. `InstrumentRouter` sends the notes of a channel to one of the two synths and all other events to both. Both `SoundFontSynth` and `renderAudio` use it.
 
 ## Libraries and External Factors
 

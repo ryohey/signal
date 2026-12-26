@@ -23,5 +23,6 @@ Chooses which instrument a track plays, in a dialog that lists categories and th
 
 ## Pitfalls
 
+- The tab sf1 (soundfont.one) lists instruments from the internet. No log uses it, because the list changes over time.
 - The arrow next to OK offers Insert, which is a different feature: see piano-roll/insert-instrument-change.
 - A single click on the icon in the track list does not open the dialog.

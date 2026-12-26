@@ -1,0 +1,27 @@
+{
+  "name": "@signal-app/sf1",
+  "version": "0.1.0",
+  "description": "Client for sf1, a registry of SoundFont instruments (soundfont.one)",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "biome lint .",
+    "typecheck": "tsc --noEmit",
+    "lint:fix": "biome check . --write",
+    "format": "biome format . --write"
+  },
+  "exports": {
+    ".": {
+      "default": "./src/index.ts",
+      "types": "./src/index.ts"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  }
+}

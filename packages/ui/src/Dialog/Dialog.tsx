@@ -44,6 +44,8 @@ const StyledOverlay = styled(Overlay)`
 // https://github.com/radix-ui/primitives/discussions/3319#discussioncomment-11844283
 const FocusFixedDialogContent = ({
   ref,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: ComponentProps<typeof Content>) => {
   "use no memo"
@@ -53,10 +55,11 @@ const FocusFixedDialogContent = ({
     <DialogPortal>
       <DialogOverlay />
       <Content
-        onOpenAutoFocus={composeEventHandlers(props.onOpenAutoFocus, () => {
+        onOpenAutoFocus={(e) => {
           previousActiveElement.current = document.activeElement as HTMLElement
-        })}
-        onCloseAutoFocus={composeEventHandlers(props.onCloseAutoFocus, () => {
+          onOpenAutoFocus?.(e)
+        }}
+        onCloseAutoFocus={composeEventHandlers(onCloseAutoFocus, () => {
           // Return focus to the previously active element
           // Radix will immediately follow this callback and attempt to focus the DialogTrigger if it's provided
           previousActiveElement.current?.focus()
@@ -95,14 +98,22 @@ export type DialogProps = Props & {
   style?: React.CSSProperties | undefined
   // Pass `aria-describedby={undefined}` when the dialog has no DialogDescription
   "aria-describedby"?: string | undefined
+  // Prevent the default to focus something else than the first element
+  onOpenAutoFocus?: (event: Event) => void
 }
 
-export const Dialog: FC<DialogProps> = ({ children, style, ...props }) => (
+export const Dialog: FC<DialogProps> = ({
+  children,
+  style,
+  onOpenAutoFocus,
+  ...props
+}) => (
   <Root {...props}>
     <Portal>
       <StyledOverlay />
       <StyledContent
         style={style}
+        {...(onOpenAutoFocus && { onOpenAutoFocus })}
         // Forward only when given, so Radix keeps its default otherwise
         {...("aria-describedby" in props
           ? { "aria-describedby": props["aria-describedby"] }

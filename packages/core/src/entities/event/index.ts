@@ -1,5 +1,6 @@
 export * from "./identify"
 export * from "./outputOrder"
 export * from "./selectors"
+export * from "./sf1Reference"
 export * from "./signalEvents"
 export * from "./TrackEvent"

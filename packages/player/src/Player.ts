@@ -114,6 +114,11 @@ export class Player {
     this._onSeek.emit({ tick })
   }
 
+  // Sends the instrument, volume, etc. again, for an output that lost them
+  restoreState = () => {
+    this.sendCurrentStateEvents(this.position, { withPedal: this.isPlaying })
+  }
+
   // Restores the instrument, volume, tempo, etc. at the tick.
   // Sent without a track, because a muted track can be unmuted later.
   // While stopped the hold pedal is left out: notes that are previewed would
@@ -291,7 +296,8 @@ export class Player {
     if (
       e.type === "channel" ||
       e.type === "sysEx" ||
-      e.type === "dividedSysEx"
+      e.type === "dividedSysEx" ||
+      e.type === "sf1Instrument"
     ) {
       this.sendEvent(e, delayTime, timestampNow, trackId)
     } else {

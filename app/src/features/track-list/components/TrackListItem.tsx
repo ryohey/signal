@@ -188,7 +188,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
   const isRhythmTrack =
     useTrackSelector(trackId, (track) => track.isRhythmTrack) ?? false
   const trackColor = useTrackSelector(trackId, (track) => track.color)
-  const { programNumber, bankMSB, bankLSB } = useTrackPatch(trackId)
+  const { programNumber, bankMSB, bankLSB, sf1 } = useTrackPatch(trackId)
   const { trackMute } = useTrackMute()
   const isMuted = TrackMute.isMuted(trackId)(trackMute)
   const isSolo = TrackMute.isSolo(trackId)(trackMute)
@@ -295,6 +295,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
                 programNumber={programNumber}
                 bankMSB={bankMSB}
                 bankLSB={bankLSB}
+                sf1={sf1}
                 isRhythmTrack={isRhythmTrack}
               />
             </Instrument>
