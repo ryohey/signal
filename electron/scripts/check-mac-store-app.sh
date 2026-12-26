@@ -21,6 +21,7 @@ codesign --force --sign - --entitlements "$entitlements" "$app"
 
 fail() {
   echo "$1" >&2
+  ask 'get entire contents of every window of process "signal"' | cut -c1-3000 >&2 || true
   pgrep -fl "$app/Contents/MacOS" >&2 || echo "the app is not running" >&2
   exit 1
 }
@@ -38,9 +39,12 @@ ask() {
 open -a "$app" "$folder/song.mid"
 
 # The sound output of a CI runner can also record, so macOS asks for the
-# microphone. The window stays empty until that is answered.
+# microphone. The window stays empty until that is answered. It also has no GPU
+# that Electron can use, so the app says in alerts that it cannot draw.
 for _ in $(seq 60); do
   ask 'click button "Allow" of window 1 of process "UserNotificationCenter"' > /dev/null || true
+  ask 'click button "OK" of sheet 1 of window 1 of process "signal"' > /dev/null ||
+    ask 'click button "OK" of window 1 of process "signal"' > /dev/null || true
   title="$(ask 'get name of window 1 of process "signal"' || true)"
   if [[ "$title" == *"song.mid - signal" ]]; then break; fi
   sleep 1

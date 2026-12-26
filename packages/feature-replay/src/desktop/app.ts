@@ -145,9 +145,20 @@ const read = async <T>(ask: () => Promise<T>): Promise<T> => {
   }
 }
 
+// The Macs of CI have no GPU that Electron can use, and the flag below does not
+// help there. So the notes are not drawn, and the app says so in an alert.
+// Anywhere else this alert is a warning like any other.
+const isMissingGpuOfCI = (message: string) =>
+  process.platform === "darwin" &&
+  process.env["CI"] === "true" &&
+  message.startsWith("WebGL can't be initialized")
+
 // never the songs and settings of whoever runs this
 export const startArguments = (userData: string, file?: string) => [
   `--user-data-dir=${userData}`,
+  // Draws the notes on a machine without a GPU, which Electron no longer does
+  // by itself
+  "--enable-unsafe-swiftshader",
   ...(file === undefined ? [] : [file]),
 ]
 
@@ -184,7 +195,11 @@ export const startDesktopApp = async ({
   page.on("dialog", (dialog) => {
     // closing asks the page first, which the app answers by itself
     if (dialog.type() !== "beforeunload") {
-      warnings.push(dialog.message())
+      if (isMissingGpuOfCI(dialog.message())) {
+        console.warn("The notes are not drawn, this Mac has no usable GPU")
+      } else {
+        warnings.push(dialog.message())
+      }
       dialog.accept().catch((e: Error) => {
         warnings.push(`could not be answered: ${e.message}`)
       })
