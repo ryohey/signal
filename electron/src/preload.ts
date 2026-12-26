@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer } from "electron"
+import { contextBridge, ipcRenderer, webUtils } from "electron"
 import type { ElectronAPI } from "./ElectronAPI"
 import type { IpcEvent, ParamsForEvent } from "./ipc"
 import type { IpcMainAPI } from "./ipcMain"
@@ -91,6 +91,7 @@ const api: ElectronAPI = {
   // tell to main process that the renderer process is ready
   ready: invoke("ready"),
   getVersion: invoke("getVersion"),
+  getPathForFile: (file) => webUtils.getPathForFile(file),
   showMessageBox: invoke("showMessageBox"),
   showOpenDialog: invoke("showOpenDialog"),
   showOpenDirectoryDialog: invoke("showOpenDirectoryDialog"),

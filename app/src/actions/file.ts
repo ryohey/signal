@@ -1,4 +1,9 @@
-import { type Song, songFromMidi, songToMidi } from "@signal-app/core"
+import {
+  isRunningInElectron,
+  type Song,
+  songFromMidi,
+  songToMidi,
+} from "@signal-app/core"
 import { basename } from "../helpers/path"
 import { writeFile } from "../services/fs-helper"
 import { useSetSong } from "./song"
@@ -47,7 +52,8 @@ export const useOpenFile = () => {
 export const songFromFile = async (file: File) =>
   songFromArrayBuffer(
     await file.arrayBuffer(),
-    "path" in file ? (file.path as string) : undefined,
+    (isRunningInElectron() && window.electronAPI.getPathForFile(file)) ||
+      undefined,
     file.name,
   )
 

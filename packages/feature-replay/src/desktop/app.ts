@@ -288,6 +288,28 @@ export const startDesktopApp = async ({
         await sleep(400)
       }
     },
+    // An input gives the page a file of the computer, as dropping one does
+    drop: async (file: string) => {
+      const input = await page.evaluateHandle(() => {
+        const input = document.createElement("input")
+        input.type = "file"
+        return input
+      })
+      await input.setInputFiles(file)
+      await input.evaluate((input) => {
+        const dataTransfer = new DataTransfer()
+        for (const file of input.files ?? []) {
+          dataTransfer.items.add(file)
+        }
+        document.querySelector("canvas")?.dispatchEvent(
+          new DragEvent("drop", {
+            bubbles: true,
+            cancelable: true,
+            dataTransfer,
+          }),
+        )
+      })
+    },
     // clicks the middle of the piano roll, which draws a note there
     drawNote: async () => {
       const middle = await page.evaluate(() => {

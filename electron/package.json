@@ -28,7 +28,7 @@
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^15.2.3",
     "@rollup/plugin-typescript": "^11.1.6",
-    "electron": "^31.4.0",
+    "electron": "^32.3.3",
     "rollup": "^4.20.0",
     "tslib": "^2.6.2",
     "typescript": "6.0.3"

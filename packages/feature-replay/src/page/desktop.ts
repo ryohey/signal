@@ -60,6 +60,7 @@ export const installDesktop = () => {
   const methods: Record<string, (...args: never[]) => unknown> = {
     ready: () => {},
     getVersion: async () => "1.0.0",
+    getPathForFile: () => "",
     showMessageBox: async ({ message }: { message: string }) =>
       window.confirm(message) ? 0 : 1,
     showOpenDialog: async () => {
