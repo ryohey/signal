@@ -1,6 +1,4 @@
-import * as fs from "fs"
 import { type AnyEvent, type LyricsEvent, read, write } from "midifile-ts"
-import * as path from "path"
 import { describe, expect, it } from "vitest"
 import { emptySong, type TrackEventOf } from "../entities"
 import { songFromMidi, songToMidi } from "./midiConversion"
@@ -26,9 +24,6 @@ const getTexts = (tracks: AnyEvent[][]) =>
 const fileWithBytes = (...texts: string[]) => write([textEvents(texts)], 480)
 
 const readTexts = (data: Uint8Array) => getTexts(readMidiFile(data).tracks)
-
-const openTestFile = (name: string) =>
-  fs.readFileSync(path.join(__dirname, "../../testdata", name))
 
 describe("text in MIDI files", () => {
   it("keeps Japanese track names and lyrics", () => {
@@ -90,26 +85,5 @@ describe("text in MIDI files", () => {
       480,
     )
     expect(getTexts(read(saved).tracks)).toEqual(texts)
-  })
-})
-
-describe("writeMidiFile", () => {
-  it("keeps content that is longer than 127 bytes", () => {
-    const text = "あ".repeat(100)
-    const data = [...Array(20000).fill(1), 0xf7]
-    const events: AnyEvent[] = [
-      { deltaTime: 0, type: "sysEx", data },
-      { deltaTime: 10, type: "meta", subtype: "sequencerSpecific", data },
-      ...textEvents([text]),
-    ]
-    expect(readMidiFile(writeMidiFile([events], 480)).tracks).toEqual([events])
-  })
-
-  it("writes the same bytes as midifile-ts for events without text", () => {
-    const { tracks, header } = read(openTestFile("tracks.mid"))
-    const withoutText = tracks.map((t) => t.filter((e) => !("text" in e)))
-    expect(writeMidiFile(withoutText, header.ticksPerBeat)).toEqual(
-      write(withoutText, header.ticksPerBeat),
-    )
   })
 })

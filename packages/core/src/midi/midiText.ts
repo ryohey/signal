@@ -62,10 +62,12 @@ export const createTextDecoder = (
  * character keeps those bytes, so that saving a file does not change text in
  * Latin-1 or in an encoding that was not recognized.
  */
-export const encodeText = (text: string): number[] => {
+export const encodeText = (text: string): string => {
   const isByteString = Array.from(text).every((c) => c.charCodeAt(0) <= 0xff)
   if (isByteString && createTextDecoder([text])(text) === text) {
-    return Array.from(toBytes(text))
+    return text
   }
-  return Array.from(utf8Encoder.encode(text))
+  return Array.from(utf8Encoder.encode(text), (b) =>
+    String.fromCharCode(b),
+  ).join("")
 }
