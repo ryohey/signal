@@ -1,6 +1,6 @@
 {"do":"open","song":"one-track"}
 {"do":"click","on":"toolbar.instrument"}
-{"do":"click","on":"text","at":{"name":"🎻 Strings"}}
+{"do":"click","on":"text","at":{"name":"Strings"}}
 {"do":"click","on":"text","at":{"name":"Cello"}}
 {"do":"click","on":"text","at":{"name":"OK"}}
 {"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":42}]}

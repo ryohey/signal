@@ -1,0 +1,9 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"click","on":"eventList","at":{"row":5,"column":"Event"}}
+{"do":"click","on":"eventList.add"}
+{"see":"menu","is":["Note","Control Change","Program Change","Pitch Bend"]}
+{"do":"click","on":"text","at":{"name":"Note","index":2}}
+{"do":"input","value":"G4","on":"eventList","at":{"row":6,"column":"Number"}}
+{"see":"eventList","is":[["0","Track Name","","strings"],["0","Program Change","","48"],["0","Volume","","100"],["0","Note","1920","80"],["480","Expression","","40"],["480","Note","240","100"],["960","Pitch Bend","","12288"],["960","Volume","","60"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1920","Volume","","90"],["1920","Note","1920","100"]]}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":60,"duration":1920,"velocity":80},{"tick":480,"pitch":67,"duration":240,"velocity":100},{"tick":1920,"pitch":64,"duration":1920,"velocity":100}]}

@@ -25,7 +25,8 @@
   "dependencies": {
     "@signal-app/core": "workspace:*",
     "@signal-app/observable": "workspace:*",
-    "lodash-es": "catalog:"
+    "lodash-es": "catalog:",
+    "zod": "catalog:"
   },
   "peerDependencies": {
     "midifile-ts": "catalog:"

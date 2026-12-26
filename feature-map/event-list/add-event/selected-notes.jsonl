@@ -1,0 +1,11 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"pianoRoll.note","at":{"tick":960,"pitch":60,"part":"center"}}
+{"do":"click","on":"toolbar.eventList"}
+{"see":"eventList","is":[["960","Note","480","100"]]}
+{"do":"click","on":"eventList","at":{"row":1,"column":"Event"}}
+{"do":"click","on":"eventList.add"}
+{"do":"click","on":"text","at":{"name":"Program Change"}}
+{"see":"eventList","is":[["0","Track Name","","piano"],["0","Program Change","","0"],["960","Note","480","100"],["960","Program Change","","0"],["1920","Note","480","100"]]}
+{"do":"click","on":"eventList","at":{"row":1,"column":"Event"}}
+{"do":"key","keys":"Mod+Z"}
+{"see":"eventList","is":[["960","Note","480","100"]]}

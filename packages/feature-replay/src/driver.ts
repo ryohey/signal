@@ -376,8 +376,14 @@ const locate = (
           path: ends(step).map((p) => ({ x: tickToX(p.tick), y: ruler.y + 8 })),
           bounds: ruler,
         }
-      case "ruler.timeSignature":
-        return { path: [locateTimeSignature(step.at)], bounds: ruler }
+      case "ruler.timeSignature": {
+        if (step.do === "click") {
+          return { path: [locateTimeSignature(step.at)], bounds: ruler }
+        }
+        const from = locateTimeSignature(step.from)
+        const moved = (step.to.tick - step.from.tick) * pixelsPerTick
+        return { path: [from, { x: from.x + moved, y: from.y }], bounds: ruler }
+      }
       case "velocity":
       case "velocity.note":
         return {

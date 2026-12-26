@@ -13,10 +13,10 @@ Editor facade for the event list panel. Inspects and edits the events of a track
 - Choose which events to show: a selection or the whole track. Keep the list current as events change.
 - Define how each event type is displayed and edited.
 - Validate user input and convert it to event changes.
-- Update and remove events.
+- Add, copy, paste, update, and remove events.
 
 ## Design Notes
 
-- This editor handles many event types side by side. It has no single item shape and no batch operations. Each operation is one direct edit.
+- This editor handles many event types side by side. It has no single item shape. Each operation is one direct edit.
 - Callers never see raw events. Items carry their own display and edit behavior.
 - An editor subscribes to its track. Dispose it when done.

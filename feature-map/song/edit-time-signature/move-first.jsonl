@@ -1,0 +1,5 @@
+{"do":"open","song":"time-signatures"}
+{"do":"drag","on":"ruler.timeSignature","from":{"tick":0},"to":{"tick":1920}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":3840,"beats":"3/4"}]}
+{"do":"drag","on":"ruler.timeSignature","from":{"tick":3840},"to":{"tick":0}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"3/4"}]}

@@ -165,7 +165,12 @@ export interface PianoRulerProps {
   incompleteMeasures: readonly RulerIncompleteMeasure[]
   timeSignatures: RulerTimeSignature[]
   loop: LoopSetting | null
+  // Not called for a press on a time signature that can be moved
   onPointerDown?: React.PointerEventHandler<HTMLCanvasElement> | undefined
+  onPointerDownTimeSignature: (
+    e: React.PointerEvent<HTMLCanvasElement>,
+    timeSignature: RulerTimeSignature,
+  ) => void
   onClickTimeSignature: (
     e: React.MouseEvent<HTMLCanvasElement>,
     timeSignature: RulerTimeSignature,
@@ -189,6 +194,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   timeSignatures,
   loop,
   onPointerDown,
+  onPointerDownTimeSignature,
   onClickTimeSignature,
   onClickRuler,
   onRightClick,
@@ -209,6 +215,15 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
     return timeSignatures.findLast(
       (e) => e.x < x && e.x + TIME_SIGNATURE_HIT_WIDTH >= x,
     )
+  }
+
+  const _onPointerDown: React.PointerEventHandler<HTMLCanvasElement> = (e) => {
+    const timeSignature = timeSignatureHitTest(e.nativeEvent.offsetX)
+    if (e.button === 0 && timeSignature?.isMovable) {
+      onPointerDownTimeSignature(e, timeSignature)
+    } else {
+      onPointerDown?.(e)
+    }
   }
 
   const onMouseDown: React.MouseEventHandler<HTMLCanvasElement> = (e) => {
@@ -245,7 +260,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
       draw={draw}
       width={width}
       height={height}
-      onPointerDown={onPointerDown}
+      onPointerDown={_onPointerDown}
       onMouseDown={onMouseDown}
       onContextMenu={(e) => e.preventDefault()}
       style={style}

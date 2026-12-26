@@ -52,7 +52,9 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`tracks/solo-and-mute`](tracks/solo-and-mute/feature.md) | Solo and mute tracks | Track list |
 | [`tracks/ghost-tracks`](tracks/ghost-tracks/feature.md) | Show the notes of other tracks | Track list |
 | [`event-list/edit-event`](event-list/edit-event/feature.md) | Edit an event as numbers | Event list |
-| [`event-list/delete-event`](event-list/delete-event/feature.md) | Delete an event from the list | Event list |
+| [`event-list/add-event`](event-list/add-event/feature.md) | Add an event to the list | Event list |
+| [`event-list/copy-and-paste-event`](event-list/copy-and-paste-event/feature.md) | Cut, copy and paste events in the list | Event list |
+| [`event-list/delete-event`](event-list/delete-event/feature.md) | Delete events from the list | Event list |
 | [`arrange/select-range`](arrange/select-range/feature.md) | Select a range of the song | Arrange view |
 | [`arrange/move-selection`](arrange/move-selection/feature.md) | Move a selection | Arrange view |
 | [`arrange/copy-and-paste-selection`](arrange/copy-and-paste-selection/feature.md) | Cut, copy and paste a selection | Arrange view |
@@ -80,7 +82,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`playback/auto-scroll`](playback/auto-scroll/feature.md) | Follow the playback position | Toolbar |
 | [`playback/record`](playback/record/feature.md) | Record from a MIDI keyboard | Transport bar |
 | [`playback/vertical-view`](playback/vertical-view/feature.md) | Watch the notes fall on a keyboard | Vertical view |
-| [`song/edit-time-signature`](song/edit-time-signature/feature.md) | Add, change and remove time signatures | Ruler |
+| [`song/edit-time-signature`](song/edit-time-signature/feature.md) | Add, change, move and remove time signatures | Ruler |
 | [`song/undo-and-redo`](song/undo-and-redo/feature.md) | Undo and redo | Edit menu |
 | [`file/new-song`](file/new-song/feature.md) | Start a new song | File menu |
 | [`file/open-song`](file/open-song/feature.md) | Open a MIDI file | File menu, drag and drop |

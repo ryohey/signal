@@ -70,6 +70,71 @@ describe("createRulerEditor", () => {
     expect(editor.getTimeSignatures()).toStrictEqual([])
   })
 
+  describe("moveTimeSignature", () => {
+    // 4/4 in measure 1 and 3/4 in measure 3
+    const setup = () => {
+      const song = newSong()
+      const editor = editorFor(song)
+      const beat = song.timebase
+      const first = editor.addTimeSignature(0, 4, 4)
+      const second = editor.addTimeSignature(beat * 8, 3, 4)
+      if (first === null || second === null) {
+        throw new Error("not added")
+      }
+      return {
+        editor,
+        beat,
+        first,
+        second,
+        move: (from: number, to: number) =>
+          editor.moveTimeSignature(second.id, to * beat, from * beat),
+        signatures: () => editor.getTimeSignatures().map((e) => e.tick / beat),
+      }
+    }
+
+    it("snaps to the closest measure of the time signatures around it", () => {
+      const { move, signatures } = setup()
+      move(8, 13)
+      expect(signatures()).toEqual([0, 12])
+      move(8, 14.5)
+      expect(signatures()).toEqual([0, 16])
+      move(8, 5)
+      expect(signatures()).toEqual([0, 4])
+    })
+
+    it("does not land on another time signature", () => {
+      const { move, signatures } = setup()
+      move(8, -3)
+      expect(signatures()).toEqual([0, 4])
+    })
+
+    it("passes another time signature and follows its measures", () => {
+      const { editor, beat, move, signatures } = setup()
+      editor.addTimeSignature(beat * 14, 2, 4)
+      move(8, 18.2)
+      expect(signatures()).toEqual([0, 14, 18])
+      expect(editor.getTimeSignatures()[1]).toMatchObject({ numerator: 2 })
+    })
+
+    it("does not move the one at the start", () => {
+      const { editor, beat, first, signatures } = setup()
+      editor.moveTimeSignature(first.id, beat * 4, 0)
+      expect(signatures()).toEqual([0, 8])
+    })
+
+    it("can go back to the middle of a measure", () => {
+      const { editor, beat, first, move, signatures } = setup()
+      editor.updateTimeSignature(first.id, 5, 4)
+      move(8, 8.1)
+      expect(signatures()).toEqual([0, 8])
+      move(8, 14)
+      expect(signatures()).toEqual([0, 15])
+      move(8, 8.1)
+      expect(signatures()).toEqual([0, 8])
+      expect(editor.getIncompleteMeasureAt(beat * 6)).toBeDefined()
+    })
+  })
+
   it("observeTimeSignatures notifies on changes until unsubscribed", () => {
     const song = newSong()
     const editor = editorFor(song)

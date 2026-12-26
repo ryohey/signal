@@ -39,6 +39,9 @@ export interface ContextMenuProps {
   isOpen: boolean
   position: { x: number; y: number }
   handleClose: () => void
+  // Called when the menu gives the focus back. Prevent the default to move the
+  // focus somewhere else.
+  onCloseAutoFocus?: (e: Event) => void
   children?: ReactNode
 }
 
@@ -48,6 +51,7 @@ export const ContextMenu: FC<ContextMenuProps> = ({
   isOpen,
   handleClose,
   position,
+  onCloseAutoFocus,
   children,
 }) => {
   const [menuHeight, setMenuHeight] = useState(0)
@@ -94,7 +98,7 @@ export const ContextMenu: FC<ContextMenuProps> = ({
 
   return createPortal(
     <Wrapper onClick={handleClose}>
-      <FocusScope>
+      <FocusScope onUnmountAutoFocus={(e) => onCloseAutoFocus?.(e)}>
         <Content style={{ left: fixedX, top: fixedY }} onClick={onClickContent}>
           <MenuContextProvider value={contextValue}>
             <List ref={listRef}>{children}</List>

@@ -1,6 +1,7 @@
 import { useElectronMenu } from "../../../hooks/useElectronMenu"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
+import { isEventListFocused } from "../../event-list/helpers/focus"
 import { isControlPaneFocused } from "../helpers/isControlPaneFocused"
 import {
   useCopyControlSelection,
@@ -21,7 +22,7 @@ export function useControlPaneGlobalKeyboardShortcut() {
   const selectAllControlEvents = useSelectAllControlEvents()
 
   const onCopy = () => {
-    if (path !== "/track") {
+    if (path !== "/track" || isEventListFocused()) {
       return
     }
     if (controlSelectedEventIds.length > 0) {
@@ -30,7 +31,7 @@ export function useControlPaneGlobalKeyboardShortcut() {
   }
 
   const onCut = () => {
-    if (path !== "/track") {
+    if (path !== "/track" || isEventListFocused()) {
       return
     }
     if (controlSelectedEventIds.length > 0) {

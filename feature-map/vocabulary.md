@@ -15,7 +15,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 | `{"do":"drag","on":…,"from":…,"to":…}` | Drag |
 | `{"do":"wheel","on":…,"at":…,"direction":"up"}` | Turn the mouse wheel: `up`, `down`, `left`, `right`. `"notches":3` turns it further |
 | `{"do":"pinch","on":…,"at":…,"direction":"horizontal","scale":2}` | Move two fingers apart, or together with a `scale` below 1. `direction` is `horizontal` or `vertical` |
-| `{"do":"key","keys":"Mod+Shift+Z"}` | Press keys. Letters are capital (`R`). `Mod` is Ctrl or ⌘. Others are `ArrowUp`, `Delete`, `Backspace`, `Escape`, `Enter`, `Space`, `,`, `?` |
+| `{"do":"key","keys":"Mod+Shift+Z"}` | Press keys. Letters are capital (`R`). `Mod` is Ctrl or ⌘. Others are `ArrowUp`, `Delete`, `Insert`, `Backspace`, `Escape`, `Enter`, `Space`, `,`, `?` |
 | `{"do":"input","on":…,"value":95}` | Put a value into a field, a list of choices, or a slider |
 | `{"do":"wait","seconds":2}` | Let time pass, for example while playing. It takes no real time |
 | `{"do":"midiKey","pitch":64,"seconds":0.5}` | Hold a key of the connected MIDI keyboard. `velocity` and `channel` are optional |
@@ -77,7 +77,7 @@ These are drawn on a canvas and are given as positions in the song.
 | --- | --- | --- |
 | `text` | `{"name":"File"}` | Anything that shows exactly this text: tabs, menus and their items, buttons, items of a list, check boxes. If it is there more than once, add `"index":2` |
 | `field` | `{"name":"Channel"}` | The field with this label in the open dialog. Without `name`, the `index`-th field of the dialog |
-| `eventList` | `{"row":1,"column":"Value"}` | A cell of the event list: `Tick`, `Event`, `Duration`, `Value`. Rows count from 1 and include all events of the track, not only notes |
+| `eventList` | `{"row":1,"column":"Value"}` | A cell of the event list: `Tick`, `Event`, `Number`, `Duration`, `Value`. Rows count from 1 and include all events of the track, not only notes |
 | `cloudFile.menu` | `{"name":"My Song"}` | The button with three dots next to a song in the dialog of cloud files |
 | `shareButton` | `{"service":"X"}` | A button for sharing: `X`, `Facebook`, `WhatsApp`, `VK`, `Weibo`, `Email` |
 | `settings.remove` | `{"name":"Drums.sf2"}` | The button that removes this SoundFont or folder in the settings |
@@ -89,6 +89,7 @@ The rest needs no `at`:
 
 - `transport.` with `rewind`, `stop`, `play`, `record`, `fastForward`, `loop`, `metronome`, `tempo`, `position`. `record` is only there while a MIDI input is enabled, `loop` only after a loop has been set
 - `toolbar.` with `trackList`, `trackName`, `eventList`, `instrument`, `volume`, `pan`, `pencil`, `selection`, `quantize`, `quantizeValue`, `autoScroll`
+- `eventList.add`, the button with a plus above the event list
 - `quantize.up` and `quantize.down` in the popup of `toolbar.quantizeValue`
 - `control.` with `pencil`, `line`, `curve`, `curveMenu`, `settings`
 - `scrollbar.horizontal.` and `scrollbar.vertical.` with `back`, `forward`, `zoomIn`, `zoomOut`, `resetZoom`
@@ -114,7 +115,7 @@ The rest needs no `at`:
 | `dialog` | The title of the open dialog, or null |
 | `menu` | The items of the open menu that can be chosen |
 | `visible`, with `text` | Whether this text is on the screen |
-| `eventList` | The visible rows of the event list |
+| `eventList` | The visible rows of the event list: tick, event, duration, and value. For the number, check the `value` of the cell |
 | `played.notes` | The notes that were sent to the MIDI output. `at` is in seconds from the first one, `seconds` is the length or null if it still sounds |
 | `played.controls` | Everything else that was sent there |
 | `messages` | Confirmations and warnings of the browser |

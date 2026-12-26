@@ -1,7 +1,7 @@
 {"do":"open","song":"one-track"}
 {"do":"click","on":"ruler","at":{"tick":1920},"fingers":1}
 {"do":"click","on":"toolbar.instrument","fingers":1}
-{"do":"click","on":"text","at":{"name":"🎻 Strings"},"fingers":1}
+{"do":"click","on":"text","at":{"name":"Strings"},"fingers":1}
 {"do":"click","on":"dialog.dropdown","fingers":1}
 {"do":"click","on":"text","at":{"name":"Insert"},"fingers":1}
 {"do":"drag","on":"pianoRoll.instrument","from":{"tick":1920},"to":{"tick":2900},"fingers":1}
