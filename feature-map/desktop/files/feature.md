@@ -7,7 +7,7 @@ In the desktop app the File menu of the menu bar starts a new song, opens and sa
 ## Ways in
 
 - Choose New in the menu bar: `new`
-- Choose Open, then pick a file: `open`
+- Choose Open, then pick a file: `open`, `dialog-folder`
 - Open a MIDI file with the app from outside, as with a double click on it: `open-from-outside`
 - Drop a MIDI file on the window: `drop-file`
 - Choose Save: `save`, `real-files`
@@ -25,6 +25,7 @@ In the desktop app the File menu of the menu bar starts a new song, opens and sa
 - [observed] Opening a file from outside replaces the song, with the same warning when there are unsaved changes. Save then writes back to that file. `open-from-outside`
 - [observed] Save on a song without a file asks where to save it. Later saves write to the same file without asking. `save`
 - [observed] Dropping a file replaces the song. Save then writes back to that file. `drop-file`
+- [observed] The file dialogs start in the folder that was used last, also after a restart. The first one starts in Downloads. `dialog-folder`
 - [observed] After saving, the window closes without asking. `save`, `save-as`
 - [observed] Save As writes a new file, and later saves write to that file. `save-as`
 - [observed] Cancelling the dialog of Save or Save As writes nothing and shows no message. The song still counts as unsaved. `save-cancel`

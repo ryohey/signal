@@ -15,6 +15,7 @@ type StandIns = {
   save: string[]
   answers: number[]
   questions: string[]
+  folders: (string | null)[]
   links: string[]
 }
 
@@ -79,18 +80,21 @@ const installStandIns = (electron: ElectronApplication) =>
       save: [],
       answers: [],
       questions: [],
+      folders: [],
       links: [],
     }
     const standIns = globalThis.__standIns
     Object.assign(dialog, {
-      showOpenDialog: async () => {
+      showOpenDialog: async ({ defaultPath }: { defaultPath?: string }) => {
+        standIns.folders.push(defaultPath ?? null)
         const file = standIns.open.shift()
         return {
           canceled: file === undefined,
           filePaths: file === undefined ? [] : [file],
         }
       },
-      showSaveDialog: async () => {
+      showSaveDialog: async ({ defaultPath }: { defaultPath?: string }) => {
+        standIns.folders.push(defaultPath ?? null)
         const file = standIns.save.shift()
         return { canceled: file === undefined, filePath: file ?? "" }
       },
@@ -233,6 +237,8 @@ export const startDesktopApp = async ({
       })
       return questions[0]
     },
+    // that the file dialogs started in, null when the app did not name one
+    dialogFolders: () => electron.evaluate(() => globalThis.__standIns.folders),
     openedLinks: () => electron.evaluate(() => globalThis.__standIns.links),
     openNext: (file: string) =>
       electron.evaluate((_, file) => {

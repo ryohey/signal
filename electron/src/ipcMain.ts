@@ -7,9 +7,10 @@ import {
 } from "electron"
 import log from "electron-log"
 import { readdir, readFile, writeFile } from "fs/promises"
-import { isAbsolute, join } from "path"
+import { dirname, isAbsolute, join } from "path"
 import { getArgument } from "./arguments"
 import { signInWithBrowser } from "./auth"
+import { loadDialogFolder, saveDialogFolder } from "./dialogFolder"
 import type { FirebaseCredential } from "./FirebaseCredential"
 import type { TextFieldCommand } from "./preload"
 
@@ -53,6 +54,7 @@ const api = ({
   },
   showOpenDialog: async () => {
     const fileObj = await dialog.showOpenDialog({
+      defaultPath: loadDialogFolder(),
       properties: ["openFile"],
       filters: [{ name: "MIDI File", extensions: ["mid", "midi"] }],
     })
@@ -60,17 +62,20 @@ const api = ({
       return null
     }
     const path = fileObj.filePaths[0]
+    saveDialogFolder(dirname(path))
     const content = await readFile(path)
     return { path, content: content.buffer }
   },
   showOpenDirectoryDialog: async () => {
     const fileObj = await dialog.showOpenDialog({
+      defaultPath: loadDialogFolder(),
       properties: ["openDirectory"],
     })
     if (fileObj.canceled) {
       return null
     }
     const path = fileObj.filePaths[0]
+    saveDialogFolder(path)
     return path
   },
   saveFile: async (_e: IpcMainInvokeEvent, path: string, data: ArrayBuffer) => {
@@ -85,10 +90,11 @@ const api = ({
     const files = await readdir(path, { withFileTypes: true })
     return files
       .filter((f) => f.isFile() && f.name.endsWith(".sf2"))
-      .map((f) => join(f.path, f.name))
+      .map((f) => join(f.parentPath, f.name))
   },
   showSaveDialog: async () => {
     const fileObj = await dialog.showSaveDialog({
+      defaultPath: loadDialogFolder(),
       filters: [{ name: "MIDI File", extensions: ["mid", "midi"] }],
     })
     if (fileObj.canceled) {
@@ -98,6 +104,7 @@ const api = ({
     if (!path) {
       return null
     }
+    saveDialogFolder(dirname(path))
     return { path }
   },
   addRecentDocument: (_e: IpcMainInvokeEvent, path: string) => {
