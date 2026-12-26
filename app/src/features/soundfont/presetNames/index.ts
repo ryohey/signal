@@ -1,5 +1,7 @@
 import type { SoundFontPreset } from "@signal-app/player"
+import localization from "../../../localize/localization"
 import type { Language } from "../../../localize/useLocalization"
+import { gmProgramNames } from "../../../midi/GM"
 import A320U from "./A320U.json"
 
 type LocalizedName = Record<Language, string>
@@ -27,6 +29,17 @@ export function getPresetName(
   language: Language,
 ): string {
   const definition = definitions.find((d) => d.soundFontName === soundFontName)
+  // A320U uses the GM names in bank zero and lacks Blown Bottle (76).
+  if (
+    definition === A320U &&
+    !preset.isDrum &&
+    preset.bankMSB === 0 &&
+    preset.bankLSB === 0 &&
+    preset.programNumber !== 76
+  ) {
+    const name = gmProgramNames[preset.programNumber]
+    return name === undefined ? preset.name : localization[language][name]
+  }
   const names = preset.isDrum ? definition?.drum : definition?.melodic
   const key = `${preset.bankMSB}:${preset.bankLSB}:${preset.programNumber}`
   return names?.[key]?.[language] ?? preset.name

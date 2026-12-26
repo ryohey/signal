@@ -3,6 +3,7 @@ import { readFileSync } from "fs"
 import path from "path"
 import { beforeAll, describe, expect, it } from "vitest"
 import localization from "../../../localize/localization"
+import { gmProgramNames } from "../../../midi/GM"
 import A320U from "./A320U.json"
 import { getPresetName } from "./index"
 
@@ -39,7 +40,12 @@ describe("A320U preset names", () => {
         .sort()
 
     expect(A320U.soundFontName).toBe(soundFont.name)
-    expect(Object.keys(A320U.melodic).sort()).toEqual(keys(false))
+    const gmKeys = Object.keys(gmProgramNames)
+      .filter((program) => program !== "76")
+      .map((program) => `0:0:${program}`)
+    expect([...gmKeys, ...Object.keys(A320U.melodic)].sort()).toEqual(
+      keys(false),
+    )
     expect(Object.keys(A320U.drum).sort()).toEqual(keys(true))
 
     const languages = Object.keys(localization).sort()
@@ -50,6 +56,20 @@ describe("A320U preset names", () => {
       expect(Object.keys(names).sort()).toEqual(languages)
       expect(Object.values(names).every((n) => n.trim() !== "")).toBe(true)
     }
+  })
+
+  it("shares GM translations only for the melodic presets in bank zero", () => {
+    const piano = { ...ukulele, ...melodic(0) }
+    expect(getPresetName(soundFont.name, piano, "ja")).toBe(
+      localization.ja["Acoustic Grand Piano"],
+    )
+    expect(getPresetName("Other", piano, "ja")).toBe(piano.name)
+    expect(
+      getPresetName(soundFont.name, { ...piano, programNumber: 76 }, "ja"),
+    ).toBe(piano.name)
+    expect(
+      getPresetName(soundFont.name, { ...piano, isDrum: true }, "ja"),
+    ).toBe("スタンダードドラムキット")
   })
 
   it("localizes bank variations", () => {
