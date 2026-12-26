@@ -281,6 +281,7 @@ export class Replayer {
   private readonly options: ReplayOptions
   private readonly driver: Driver
   private song: SongState = emptySongState
+  private actionCount = 0
   private trackNames: string[] = []
   // the song may have changed since it was last read
   private isStale = false
@@ -952,6 +953,13 @@ export class Replayer {
 
   // Performs a step and waits until the app has nothing left to do.
   async act(step: DoStep): Promise<SongState> {
+    // Seeded again for every step, so that a version that needs more random
+    // numbers in one step still gets the same ones in the next.
+    this.actionCount++
+    await this.page.evaluate(
+      (seed) => window.__environment.seedRandom(seed),
+      this.actionCount,
+    )
     await this.perform(step)
     // lets the app do what it has put off
     if (this.usesCloud) {

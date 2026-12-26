@@ -1,0 +1,13 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"ruler","at":{"tick":2880},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Add Time Signature"}}
+{"do":"input","value":3,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"ruler","at":{"tick":3600},"button":"right"}
+{"see":"menu","is":["Set Loop Start","Set Loop End","Add Time Signature","Fill Up Incomplete Bar","Delete Incomplete Bar"]}
+{"do":"click","on":"text","at":{"name":"Fill Up Incomplete Bar"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"3/4"},{"tick":4800,"beats":"3/4"}]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":4800,"pitch":64,"duration":480},{"tick":6240,"pitch":67,"duration":480}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"},{"tick":1920,"beats":"3/4"},{"tick":3840,"beats":"3/4"}]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":3840,"pitch":64,"duration":480},{"tick":5280,"pitch":67,"duration":480}]}

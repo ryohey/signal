@@ -84,4 +84,62 @@ describe("createRulerEditor", () => {
     editor.addTimeSignature(song.timebase * 4 * 4, 5, 4)
     expect(listener).not.toHaveBeenCalled()
   })
+
+  describe("with a measure cut short", () => {
+    // 4/4 in measure 1, 3/4 in measure 2, and 4/4 a beat after measure 2
+    const setup = () => {
+      const song = newSong()
+      const track = new Track()
+      song.addTrack(track)
+      const editor = editorFor(song)
+      const beat = song.timebase
+      editor.addTimeSignature(0, 4, 4)
+      editor.addTimeSignature(beat * 8, 4, 4)
+      editor.addTimeSignature(beat * 4, 3, 4)
+      track.addEvents(
+        [4, 7, 8].map((b) => ({
+          type: "channel" as const,
+          subtype: "note" as const,
+          tick: b * beat,
+          duration: beat,
+          noteNumber: 60,
+          velocity: 100,
+        })),
+      )
+      const beatsOf = (events: readonly { tick: number }[]) =>
+        events.map((e) => e.tick / beat)
+      return {
+        editor,
+        beat,
+        signatures: () => beatsOf(editor.getTimeSignatures()),
+        notes: () => beatsOf(track.events),
+      }
+    }
+
+    it("finds it", () => {
+      const { editor, beat } = setup()
+      expect(editor.getIncompleteMeasureAt(beat * 7)).toEqual({
+        tick: beat * 7,
+        endTick: beat * 8,
+        fullDuration: beat * 3,
+      })
+      expect(editor.getIncompleteMeasureAt(beat * 6)).toBeUndefined()
+      expect(editor.getIncompleteMeasureAt(beat * 8)).toBeUndefined()
+    })
+
+    it("completes it in every track", () => {
+      const { editor, beat, signatures, notes } = setup()
+      editor.completeMeasureAt(beat * 7)
+      expect(signatures()).toEqual([0, 4, 10])
+      expect(notes()).toEqual([4, 7, 10])
+      expect(editor.getIncompleteMeasureAt(beat * 7)).toBeUndefined()
+    })
+
+    it("deletes it from every track", () => {
+      const { editor, beat, signatures, notes } = setup()
+      editor.deleteIncompleteMeasureAt(beat * 7)
+      expect(signatures()).toEqual([0, 4, 7])
+      expect(notes()).toEqual([4, 7])
+    })
+  })
 })

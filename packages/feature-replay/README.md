@@ -32,6 +32,7 @@ The package also exports the song helpers and `lintFeatureMap`, which the fast t
 - `save` replays a draft three times, then once more without each of its operations. An operation nobody would miss is reported.
 - Events are dispatched inside the page and WebGL draw calls are skipped, which keeps a replay well below a second. `look` and logs that check a color draw normally.
 - The page has a clock of its own that only moves when a step says so (`page/clock.ts`). That makes playback fast and gives the same result every time.
+- The page gets the same random numbers in every replay, so what is random in the app, such as humanizing notes, can be checked and compared.
 - Playing is observed through a MIDI output, which is an official interface of the browser, so it does not depend on the synthesizer of a version.
 - The ruler tells the driver how far the song is scrolled and zoomed. It is drawn on a canvas, so the page listens to what is written there.
 - Events made by a script do not move the focus or trigger the clipboard. `page/input.ts` adds what a browser would do.

@@ -67,7 +67,7 @@ function useElectronShortcuts() {
   const selectPreviousNote = useSelectPreviousNote()
   const quantizeSelectedNotes = useQuantizeSelectedNotes()
   const transposeSelection = useTransposeSelection()
-  const { setOpenTransposeDialog } = usePianoRoll()
+  const { setOpenTransposeDialog, setOpenHumanizeDialog } = usePianoRoll()
   const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
 
   // the control pane and the event list handle these while they have the focus
@@ -87,6 +87,7 @@ function useElectronShortcuts() {
     onTransposeUpOctave: () => transposeSelection(12),
     onTransposeDownOctave: () => transposeSelection(-12),
     onTranspose: () => setOpenTransposeDialog(true),
+    onHumanize: () => setOpenHumanizeDialog(true),
     onVelocity: () => setOpenVelocityDialog(true),
   })
 }

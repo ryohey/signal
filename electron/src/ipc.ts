@@ -24,6 +24,7 @@ export type IpcEvent =
   | { name: "onTransposeDownOctave" }
   | { name: "onTranspose" }
   | { name: "onQuantize" }
+  | { name: "onHumanize" }
   | { name: "onVelocity" }
   | { name: "onOpenSetting" }
   | { name: "onOpenHelp" }

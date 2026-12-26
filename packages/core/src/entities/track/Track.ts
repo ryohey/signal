@@ -329,6 +329,8 @@ export class Track implements TrackEventStore {
   removeEvent = this.bindMutation((id: number) => Mutations.removeEvents([id]))
   removeEvents = this.bindMutation(Mutations.removeEvents)
   createOrUpdate = this.bindMutation(Mutations.createOrUpdate)
+  insertTime = this.bindMutation(Mutations.insertTime)
+  deleteTime = this.bindMutation(Mutations.deleteTime)
   setColor = this.bindMutation(Mutations.setColor)
   setName = this.bindMutation(Mutations.setName)
   public setPatchAt = this.bindMutation(Mutations.setPatchAt)

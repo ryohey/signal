@@ -28,6 +28,7 @@ export interface MenuTemplateProps {
   onClickTransposeDownOctave: () => void
   onClickTranspose: ClickHandler
   onClickQuantize: ClickHandler
+  onClickHumanize: () => void
   onClickVelocity: () => void
   onClickSetting: () => void
   onClickHelp: () => void
@@ -58,6 +59,7 @@ export const menuTemplate = ({
   onClickTransposeDownOctave,
   onClickTranspose,
   onClickQuantize,
+  onClickHumanize,
   onClickVelocity,
   onClickSetting,
   onClickHelp,
@@ -150,6 +152,7 @@ export const menuTemplate = ({
       { label: "Transpose", accelerator: "T", click: onClickTranspose },
       { type: "separator" },
       { label: "Quantize", accelerator: "Q", click: onClickQuantize },
+      { label: "Humanize", click: onClickHumanize },
       { label: "Velocity", click: onClickVelocity },
     ],
   },

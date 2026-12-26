@@ -121,6 +121,7 @@ const state = {
   selectedTrackIndex: atom(0),
   openTransposeDialog: atom(false),
   openVelocityDialog: atom(false),
+  openHumanizeDialog: atom(false),
 }
 
 const arrangeViewSlice = atomSlice({

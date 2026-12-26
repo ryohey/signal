@@ -1,0 +1,14 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":100,"track":"piano"},"to":{"tick":1800,"track":"bass"}}
+{"do":"click","on":"arrange","at":{"tick":1000,"track":"piano"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Humanize"}}
+{"see":"dialog","is":"Humanize"}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":1,"pitch":60,"duration":470,"velocity":103},{"tick":954,"pitch":64,"duration":481,"velocity":91},{"tick":1920,"pitch":67,"duration":480,"velocity":100}]}
+{"see":"song.notes","track":"bass","is":[{"tick":470,"pitch":36,"duration":969,"velocity":110}]}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"programChange","value":0},{"tick":960,"kind":"controller 11","value":90}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Undo"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480,"velocity":100},{"tick":960,"pitch":64,"duration":480,"velocity":100},{"tick":1920,"pitch":67,"duration":480,"velocity":100}]}
+{"see":"song.notes","track":"bass","is":[{"tick":480,"pitch":36,"duration":960,"velocity":100}]}

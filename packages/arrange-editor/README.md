@@ -10,7 +10,7 @@ Editor facade for the arrange view. Edits selections that span multiple tracks o
 
 ## Responsibilities
 
-- Move, duplicate, delete, transpose, and batch-edit velocity of a selection.
+- Move, duplicate, delete, transpose, quantize, humanize, and batch-edit velocity of a selection.
 - Copy a selection to the clipboard and paste it.
 - Note data for drawing the arrange view.
 - Track count, and notifications on track and event changes.

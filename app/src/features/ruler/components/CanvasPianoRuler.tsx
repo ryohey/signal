@@ -8,6 +8,7 @@ import type { TickTransform } from "../../../entities/transform/TickTransform"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import type { Theme } from "../../../theme/Theme"
+import type { RulerIncompleteMeasure } from "../hooks/useIncompleteMeasures"
 import type { RulerBeat } from "../hooks/useRulerBeats"
 import type { RulerTimeSignature } from "../hooks/useTimeSignatures"
 
@@ -42,6 +43,32 @@ function drawRuler(
 
   ctx.closePath()
   ctx.stroke()
+}
+
+// Hatched, so that it does not look like a mistake in the measure numbers
+function drawIncompleteMeasures(
+  ctx: CanvasRenderingContext2D,
+  height: number,
+  measures: readonly RulerIncompleteMeasure[],
+  theme: Theme,
+) {
+  const gap = 6
+  ctx.strokeStyle = theme.tertiaryTextColor
+  ctx.lineWidth = 1
+
+  measures.forEach(({ x, width }) => {
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(x, 0, width, height)
+    ctx.clip()
+    ctx.beginPath()
+    for (let offset = 0; offset < width + height; offset += gap) {
+      ctx.moveTo(x + offset, 0)
+      ctx.lineTo(x + offset - height, height)
+    }
+    ctx.stroke()
+    ctx.restore()
+  })
 }
 
 function drawLoopPoints(
@@ -135,6 +162,7 @@ function drawTimeSignatures(
 
 export interface PianoRulerProps {
   rulerBeats: RulerBeat[]
+  incompleteMeasures: readonly RulerIncompleteMeasure[]
   timeSignatures: RulerTimeSignature[]
   loop: LoopSetting | null
   onPointerDown?: React.PointerEventHandler<HTMLCanvasElement> | undefined
@@ -142,15 +170,22 @@ export interface PianoRulerProps {
     e: React.MouseEvent<HTMLCanvasElement>,
     timeSignature: RulerTimeSignature,
     tick: number,
+    exactTick: number,
   ) => void
   onClickRuler: (e: React.MouseEvent<HTMLCanvasElement>, tick: number) => void
-  onRightClick: (e: React.MouseEvent<HTMLCanvasElement>, tick: number) => void
+  // `tick` is on the grid, `exactTick` is where the pointer is
+  onRightClick: (
+    e: React.MouseEvent<HTMLCanvasElement>,
+    tick: number,
+    exactTick: number,
+  ) => void
   style?: React.CSSProperties | undefined
   className?: string | undefined
 }
 
 export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   rulerBeats,
+  incompleteMeasures,
   timeSignatures,
   loop,
   onPointerDown,
@@ -179,12 +214,13 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   const onMouseDown: React.MouseEventHandler<HTMLCanvasElement> = (e) => {
     const timeSignature = timeSignatureHitTest(e.nativeEvent.offsetX)
     const tick = getQuantizedTick(e.nativeEvent.offsetX)
+    const exactTick = getTick(e.nativeEvent.offsetX)
 
     if (timeSignature !== undefined) {
-      onClickTimeSignature(e, timeSignature, tick)
+      onClickTimeSignature(e, timeSignature, tick, exactTick)
     } else {
       if (e.button === 2) {
-        onRightClick(e, tick)
+        onRightClick(e, tick, exactTick)
       } else {
         onClickRuler(e, tick)
       }
@@ -195,6 +231,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
     ctx.clearRect(0, 0, width, height)
     ctx.save()
     ctx.translate(-scrollLeft + 0.5, 0)
+    drawIncompleteMeasures(ctx, height, incompleteMeasures, theme)
     drawRuler(ctx, height, rulerBeats, theme)
     if (loop !== null) {
       drawLoopPoints(ctx, loop, height, transform, theme)

@@ -11,7 +11,7 @@ Editor facade for piano roll note editing. Scoped to one track.
 ## Responsibilities
 
 - Add, update, and remove notes.
-- Transpose, quantize, duplicate, clone, and drag notes.
+- Transpose, quantize, humanize, duplicate, clone, and drag notes.
 - Select notes by area. Move to neighboring notes.
 - Copy notes to the clipboard and paste them.
 

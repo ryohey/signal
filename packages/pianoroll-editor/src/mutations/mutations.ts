@@ -1,4 +1,10 @@
-import { isNotUndefined, map, transposeNote } from "@signal-app/core"
+import {
+  type HumanizeRange,
+  humanizeNotes as humanize,
+  isNotUndefined,
+  map,
+  transposeNote,
+} from "@signal-app/core"
 import { flow } from "lodash-es"
 import {
   duplicatedNotes,
@@ -66,3 +72,12 @@ export const quantizeNotes =
       map(quantizeNote(quantizeRound)),
       updateNotes(editor),
     )(editor)
+
+export const humanizeNotes =
+  (
+    noteIds: readonly number[],
+    range: HumanizeRange,
+    random?: () => number,
+  ): PianoRollEditorMutator<readonly NoteEvent[]> =>
+  (editor) =>
+    updateNotes(editor)(humanize(editor.getAllNotes(), noteIds, range, random))

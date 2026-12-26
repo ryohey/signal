@@ -1,5 +1,5 @@
 import { ArrangeEventsClipboardDataSchema } from "@signal-app/arrange-editor"
-import type { BatchUpdateOperation } from "@signal-app/core"
+import type { BatchUpdateOperation, HumanizeRange } from "@signal-app/core"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
@@ -93,6 +93,20 @@ export const useArrangeQuantizeSelection = () => {
     }
     pushHistory()
     arrangeEditor.quantizeSelection(selection, forceQuantizeRound)
+  }
+}
+
+export const useArrangeHumanizeSelection = () => {
+  const { pushHistory } = useHistory()
+  const { selection } = useArrangeView()
+  const arrangeEditor = useArrangeEditor()
+
+  return (range: HumanizeRange) => {
+    if (selection === null) {
+      return
+    }
+    pushHistory()
+    arrangeEditor.humanizeSelection(selection, range)
   }
 }
 
