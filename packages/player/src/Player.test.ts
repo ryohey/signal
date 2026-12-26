@@ -197,6 +197,34 @@ describe("Player", () => {
     options?: Parameters<typeof createEventSource>[1],
   ) => new Player(output, createEventSource(events, options))
 
+  it("is driven by the timer it is given", () => {
+    const notes = notesEvery100Ticks(30)
+    const callbacks = new Set<() => void>()
+    const tick = () => callbacks.forEach((callback) => callback())
+    const player = new Player(
+      output,
+      createEventSource(notes),
+      (callback, interval) => {
+        expect(interval).toBe(50)
+        callbacks.add(callback)
+        return () => callbacks.delete(callback)
+      },
+    )
+    expect(callbacks.size).toBe(0)
+
+    player.play()
+    timer.advance(500)
+    expect(output.take()).toEqual([])
+
+    tick()
+    expect(output.take()).toEqual([call(500, 0, notes[0], 0)])
+
+    player.stop()
+    tick()
+    expect(callbacks.size).toBe(0)
+    expect(player.isPlaying).toBe(false)
+  })
+
   // The player polls the scheduler every 50 ms and looks 100 ms ahead.
   // The first poll happens 50 ms after play(), so an event at tick T
   // (played from tick 0) is played at T + 50 ms.
