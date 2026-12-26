@@ -1,16 +1,33 @@
 import { isEqual, omit } from "lodash-es"
 import { isDevelopment } from "../../../helpers/isDevelopment"
+import { isLyricsEvent, isNoteEvent } from "../../event/identify"
 import type { TrackEvent } from "../../event/TrackEvent"
 import { validateMidiEvent } from "../../event/validate"
-import { getEventById } from "../queries"
-import type { TrackEventsMutator } from "./type"
+import { getEventById, getLinkedLyrics } from "../queries"
+import type { TrackEventsMutator, TrackEventsMutatorContext } from "./type"
 
+// Removes the lyric of a note together with the note
 export const removeEvent =
   (id: number): TrackEventsMutator =>
   (events) => {
+    getLinkedLyrics(id)(events).forEach((lyric) => {
+      events.remove(lyric.id)
+    })
     events.remove(id)
   }
 
+// A lyric that is put on another tick than its note is on its own from then on
+const unlinkMovedLyric =
+  <T extends TrackEvent>(event: T) =>
+  (events: TrackEventsMutatorContext): T => {
+    if (!isLyricsEvent(event) || event.noteId === undefined) {
+      return event
+    }
+    const note = getEventById(event.noteId)(events)
+    return note?.tick === event.tick ? event : { ...event, noteId: undefined }
+  }
+
+// Moves the lyric of a note together with the note
 export const updateEvent =
   <T extends TrackEvent>(
     id: number,
@@ -23,11 +40,21 @@ export const updateEvent =
       return null
     }
     // Left out as in addEvent, so writing the same values is no change
-    const newObj = { ...anObj, ...omit(obj, ["deltaTime", "channel"]) }
+    const newObj = unlinkMovedLyric({
+      ...anObj,
+      ...omit(obj, ["deltaTime", "channel"]),
+    })(events)
     if (isEqual(newObj, anObj)) {
       return null
     }
+    const lyrics =
+      isNoteEvent(anObj) && anObj.tick !== newObj.tick
+        ? getLinkedLyrics(id)(events)
+        : []
     events.update(id, newObj)
+    lyrics.forEach((lyric) => {
+      events.update(lyric.id, { tick: newObj.tick })
+    })
 
     if (isDevelopment()) {
       validateMidiEvent(newObj)

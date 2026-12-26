@@ -1,4 +1,4 @@
-import { groupBy, partition } from "lodash-es"
+import { groupBy, maxBy, partition } from "lodash-es"
 import type {
   AnyEvent,
   EndOfTrackEvent,
@@ -23,15 +23,54 @@ const trackFromMidiEvents = (events: AnyEvent[]): Track => {
     track.channel = channel
   }
   track.addEvents(toTrackEvents(events))
+  track.linkLyrics()
 
   return track
 }
 
+type TickedEvent = ReturnType<typeof addTick<AnyEvent>>[number]
+
+// Lyrics have no channel, so in a file with a single track they belong to the
+// channel that has notes at their ticks. Of equal ones, the channel with fewer
+// other notes fits better.
+const findLyricsChannel = (
+  events: readonly TickedEvent[],
+): number | undefined => {
+  const lyricTicks = new Set(
+    events
+      .filter((e) => e.type === "meta" && e.subtype === "lyrics")
+      .map((e) => e.tick),
+  )
+  const noteTicks = new Map<number, Set<number>>()
+  for (const e of events) {
+    if (e.type === "channel" && e.subtype === "noteOn" && e.velocity > 0) {
+      const ticks = noteTicks.get(e.channel) ?? new Set()
+      noteTicks.set(e.channel, ticks.add(e.tick))
+    }
+  }
+  const candidates = [...noteTicks]
+    .map(([channel, ticks]) => {
+      const matches = [...ticks].filter((tick) => lyricTicks.has(tick)).length
+      return { channel, matches, others: ticks.size - matches }
+    })
+    .filter(({ matches }) => matches > 0)
+  return maxBy(candidates, ({ matches, others }) => matches + 1 / (others + 2))
+    ?.channel
+}
+
 const tracksFromFormat0Events = (events: AnyEvent[]): Track[] => {
   const tickedEvents = addTick(events)
+  const lyricsChannel = findLyricsChannel(tickedEvents)
   const eventsPerChannel = groupBy(tickedEvents, (e) => {
     if ("channel" in e) {
       return e.channel + 1
+    }
+    if (
+      e.type === "meta" &&
+      e.subtype === "lyrics" &&
+      lyricsChannel !== undefined
+    ) {
+      return lyricsChannel + 1
     }
     return 0 // conductor track
   })
@@ -41,12 +80,14 @@ const tracksFromFormat0Events = (events: AnyEvent[]): Track[] => {
     const ch = parseInt(channel, 10)
     while (tracks.length <= ch) {
       const track = new Track()
-      track.channel = ch > 0 ? ch - 1 : undefined
+      // the first one is the conductor track, even if it stays empty
+      track.channel = tracks.length > 0 ? tracks.length - 1 : undefined
       tracks.push(track)
     }
     const track = tracks[ch]
     const trackEvents = tickedEventsToTrackEvents(events)
     track.addEvents(trackEvents)
+    track.linkLyrics()
   }
   return tracks
 }

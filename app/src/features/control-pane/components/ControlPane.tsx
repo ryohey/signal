@@ -2,6 +2,7 @@ import type { ValueEventType } from "@signal-app/control-editor"
 import type { FC } from "react"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { ControlEditorProvider } from "../context/ControlEditorProvider"
+import { LyricsEditorProvider } from "../context/LyricsEditorProvider"
 import { VelocityEditorProvider } from "../context/VelocityEditorProvider"
 import { useControlPane } from "../hooks/useControlPane"
 import { useControlPaneGlobalKeyboardShortcut } from "../hooks/useControlPaneGlobalKeyboardShortcut"
@@ -9,6 +10,7 @@ import { useControlPaneKeyboardShortcut } from "../hooks/useControlPaneKeyboardS
 import { ControlLayout } from "./ControlLayout"
 import { ControlEventValueDialog } from "./dialogs/ControlEventValueDialog"
 import { ValueEventGraph } from "./Graph/ValueEventGraph"
+import { LyricsControl } from "./LyricsControl/LyricsControl"
 import { PencilModeSelector } from "./PencilModeSelector"
 import PianoVelocityControl from "./VelocityControl/VelocityControl"
 
@@ -28,17 +30,27 @@ const VelocityGraph: FC<ControlPaneProps> = ({ axisWidth }) => {
   )
 }
 
+const LyricsLane: FC<ControlPaneProps> = ({ axisWidth }) => {
+  return (
+    <LyricsEditorProvider>
+      <ControlLayout
+        axisWidth={axisWidth}
+        pane="notes"
+        content={(props) => <LyricsControl {...props} />}
+      />
+    </LyricsEditorProvider>
+  )
+}
+
 const ControllerGraph: FC<ControlPaneProps & { type: ValueEventType }> = ({
   axisWidth,
   type,
 }) => {
   const { mouseMode } = usePianoRoll()
-  const { controlMode: mode } = useControlPane()
   const keyboardShortcutProps = useControlPaneKeyboardShortcut()
   useControlPaneGlobalKeyboardShortcut()
 
-  const showPencilModeSelector =
-    mouseMode === "pencil" && mode.type !== "velocity"
+  const showPencilModeSelector = mouseMode === "pencil"
 
   return (
     <ControlLayout
@@ -57,6 +69,8 @@ const ControlPaneWrapper: FC<ControlPaneProps> = (props) => {
   switch (mode.type) {
     case "velocity":
       return <VelocityGraph {...props} />
+    case "lyrics":
+      return <LyricsLane {...props} />
     default:
       return (
         <ControlEditorProvider type={mode}>

@@ -52,6 +52,7 @@
     "@signal-app/core": "workspace:*",
     "@signal-app/event-list-editor": "workspace:*",
     "@signal-app/geometry": "workspace:*",
+    "@signal-app/lyrics-editor": "workspace:*",
     "@signal-app/observable": "workspace:*",
     "@signal-app/pianoroll-editor": "workspace:*",
     "@signal-app/player": "workspace:*",

@@ -1,4 +1,4 @@
-import type { AnyEvent } from "midifile-ts"
+import type { AnyEvent, LyricsEvent } from "midifile-ts"
 import type { DistributiveOmit } from "../../types"
 import type { AnySignalEvent } from "./signalEvents"
 
@@ -30,6 +30,13 @@ type NoteEventContent = {
 }
 
 export type NoteEvent = TrackEventOf<NoteEventContent>
+
+// A lyric with a noteId belongs to that note of the same track. The two are
+// always on the same tick. The id is not written to MIDI files.
+export type LyricsTrackEvent = TrackEventOf<LyricsEvent> & {
+  noteId?: number | undefined
+}
+
 export type TrackEvent =
   | TrackEventOf<AnyEvent | NoteEventContent>
   | AnySignalEvent

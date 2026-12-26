@@ -2,7 +2,7 @@ import type { NoteEvent } from "./NoteEvent"
 
 export const moveEvent =
   (deltaTick: number) =>
-  (event: NoteEvent): NoteEvent => ({
+  <T extends { tick: number }>(event: T): T => ({
     ...event,
     tick: event.tick + deltaTick,
   })

@@ -94,6 +94,7 @@ Representative core modules:
 - `@signal-app/arrange-editor` - Editor facade for multi-track arrange editing
 - `@signal-app/control-editor` - Editor facade for pitchBend/controller automation lanes
 - `@signal-app/velocity-editor` - Editor facade for the note velocity lane
+- `@signal-app/lyrics-editor` - Editor facade for the lyrics lane
 - `@signal-app/tempo-editor` - Editor facade for tempo automation
 - `@signal-app/ruler-editor` - Editor facade for the timeline ruler's time signatures
 - `@signal-app/event-list-editor` - Editor facade for the event list panel
