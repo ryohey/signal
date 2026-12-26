@@ -2,6 +2,7 @@ import styled from "@emotion/styled"
 import type { TrackEventOf } from "@signal-app/core"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { type FC, useState } from "react"
+import { InstrumentIcon } from "../../../components/InstrumentIcon"
 import type { TickTransform } from "../../../entities/transform/TickTransform"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -10,10 +11,7 @@ import { useTrackCallback } from "../../../hooks/useTrackCallback"
 import { useTrackPatchAt } from "../../../hooks/useTrackPatch"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { InstrumentBrowser } from "../../instrument-browser"
-import {
-  InstrumentEmoji,
-  InstrumentName,
-} from "../../track-list/components/InstrumentName"
+import { InstrumentName } from "../../track-list/components/InstrumentName"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 
 const Container = styled.div`
@@ -130,7 +128,11 @@ export const InstrumentMark: FC<{
         onDoubleClick={handleDoubleClick}
         onContextMenu={handleContextMenu}
       >
-        <InstrumentEmoji programNumber={event.value} isRhythmTrack={false} />{" "}
+        <InstrumentIcon
+          size={14}
+          programNumber={event.value}
+          isRhythmTrack={isRhythmTrack}
+        />{" "}
         <InstrumentName
           programNumber={event.value}
           bankMSB={bankMSB}

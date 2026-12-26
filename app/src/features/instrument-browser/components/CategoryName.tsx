@@ -1,6 +1,7 @@
 import type { FC } from "react"
+import { InstrumentIcon } from "../../../components/InstrumentIcon"
 import { Localized } from "../../../localize/useLocalization"
-import { categoryEmojis, getCategoryIndex } from "../../../midi/GM"
+import { getCategoryIndex } from "../../../midi/GM"
 
 const CategoryName: FC<{ programNumber: number }> = ({ programNumber }) => {
   switch (getCategoryIndex(programNumber)) {
@@ -43,10 +44,10 @@ const CategoryName: FC<{ programNumber: number }> = ({ programNumber }) => {
 export const FancyCategoryName: FC<{ programNumber: number }> = ({
   programNumber,
 }) => {
-  const emoji = categoryEmojis[getCategoryIndex(programNumber)]
   return (
     <>
-      <span>{emoji}</span> <CategoryName programNumber={programNumber} />
+      <InstrumentIcon programNumber={programNumber} />{" "}
+      <CategoryName programNumber={programNumber} />
     </>
   )
 }
@@ -54,7 +55,7 @@ export const FancyCategoryName: FC<{ programNumber: number }> = ({
 export const DrumKitCategoryName: FC = () => {
   return (
     <>
-      <span>🥁</span> <Localized name="Drum Kits" />
+      <InstrumentIcon isRhythmTrack /> <Localized name="Drum Kits" />
     </>
   )
 }
