@@ -1,9 +1,6 @@
 import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import {
-  DrumKitCategoryName,
-  FancyCategoryName,
-} from "../features/instrument-browser/components/CategoryName"
+import { CategoryName } from "../features/instrument-browser/components/CategoryName"
 import { Localized } from "./useLocalization"
 
 // What the page translation of browsers does: every text node is replaced by
@@ -40,29 +37,18 @@ describe("page translated by the browser", () => {
   })
 
   it("can update a translated text", () => {
-    const { container, rerender } = render(
-      <FancyCategoryName programNumber={0} />,
-    )
+    const { container, rerender } = render(<CategoryName programNumber={0} />)
     translatePage()
 
-    rerender(<FancyCategoryName programNumber={24} />)
+    rerender(<CategoryName programNumber={24} />)
     expect(container.textContent?.trim()).toBe("Guitar")
   })
 
   it("can switch the instrument browser to drum kits", () => {
-    const Example = ({ isRhythmTrack }: { isRhythmTrack: boolean }) => (
-      <div>
-        {isRhythmTrack ? (
-          <DrumKitCategoryName />
-        ) : (
-          <FancyCategoryName programNumber={0} />
-        )}
-      </div>
-    )
-    const { container, rerender } = render(<Example isRhythmTrack={false} />)
+    const { container, rerender } = render(<CategoryName programNumber={0} />)
     translatePage()
 
-    rerender(<Example isRhythmTrack={true} />)
+    rerender(<CategoryName programNumber={0} isRhythmTrack />)
     expect(container.textContent?.trim()).toBe("Drum Kits")
   })
 })
