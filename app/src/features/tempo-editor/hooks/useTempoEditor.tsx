@@ -40,7 +40,8 @@ export function useTempoEditorService() {
 
 type TempoEditorMouseMode = "pencil" | "selection"
 
-// Without subscribe, choosing a tool does not change it in other open tabs
+// atomWithStorage follows changes made in other browser tabs. Without subscribe,
+// choosing a tool in one browser tab does not switch the tool in another.
 const { subscribe: _, ...mouseModeStorage } =
   createJSONStorage<TempoEditorMouseMode>()
 
