@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
+import { parseSync, traverse } from "@babel/core"
+import babel from "@rolldown/plugin-babel"
+import { reactCompilerPreset } from "@vitejs/plugin-react"
 import type { PluginOptions } from "babel-plugin-react-compiler"
-import ts from "typescript"
 
 // Source directories compiled by React Compiler, including workspace packages
 // bundled into the app from their source.
@@ -14,34 +16,28 @@ export const sourceDirs = [
 // The compiler reports errors even for functions with the "use no memo"
 // directive, so check the source to keep those quiet.
 export const hasOptOutDirective = (filename: string, fnEnd: number) => {
-  const sourceFile = ts.createSourceFile(
+  const ast = parseSync(readFileSync(filename, "utf8"), {
     filename,
-    readFileSync(filename, "utf8"),
-    ts.ScriptTarget.Latest,
-    true,
-  )
+    babelrc: false,
+    configFile: false,
+    parserOpts: {
+      plugins: filename.endsWith("x") ? ["typescript", "jsx"] : ["typescript"],
+    },
+  })
   let found = false
-  const visit = (node: ts.Node) => {
-    if (
-      ts.isFunctionLike(node) &&
-      node.end === fnEnd &&
-      "body" in node &&
-      node.body !== undefined &&
-      ts.isBlock(node.body)
-    ) {
-      const first = node.body.statements[0]
-      if (
-        first !== undefined &&
-        ts.isExpressionStatement(first) &&
-        ts.isStringLiteral(first.expression) &&
-        first.expression.text === "use no memo"
-      ) {
-        found = true
-      }
-    }
-    ts.forEachChild(node, visit)
+  if (ast !== null) {
+    traverse(ast, {
+      Function({ node }) {
+        if (
+          node.end === fnEnd &&
+          node.body.type === "BlockStatement" &&
+          node.body.directives.some(({ value }) => value.value === "use no memo")
+        ) {
+          found = true
+        }
+      },
+    })
   }
-  visit(sourceFile)
   return found
 }
 
@@ -84,8 +80,5 @@ const options: Partial<PluginOptions> = {
   },
 }
 
-export const reactCompilerOptions = options
-
-export const reactCompilerBabelConfig = {
-  plugins: [["babel-plugin-react-compiler", options]],
-}
+export const reactCompiler = () =>
+  babel({ presets: [reactCompilerPreset(options)] })

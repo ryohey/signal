@@ -4,7 +4,7 @@
 // Usage: node app/scripts/electron-changes.mts <base commit> [head commit]
 //
 // Works like a C preprocessor with ELECTRON defined as 1 and as 0: the app is
-// bundled twice, with `isRunningInElectron()` fixed to true and to false, and
+// bundled twice, with `isRunningInElectron()` replaced by true and by false, and
 // tree shaking removes the other side of each branch. The lines that only the
 // first bundle has are the code of the desktop app. That code, and the files
 // the packages are made from, are compared between the two commits.
@@ -108,15 +108,16 @@ const bundle = async (root: string, entry: string[], isElectron?: boolean) => {
       return { id, external: true }
     },
     transform(code) {
-      const definition = /export function isRunningInElectron\(\)[^{]*\{/
-      if (isElectron === undefined || !definition.test(code)) {
+      if (isElectron === undefined) {
         return null
       }
-      isReplaced = true
+      // The calls, but not the definition
       return code.replace(
-        definition,
-        `export function isRunningInElectron() { return ${isElectron} }
-        function original() {`,
+        /(?<!function )\bisRunningInElectron\(\)/g,
+        () => {
+          isReplaced = true
+          return String(isElectron)
+        },
       )
     },
   }
@@ -127,13 +128,15 @@ const bundle = async (root: string, entry: string[], isElectron?: boolean) => {
     publicDir: false,
     logLevel: "error",
     plugins: [plugin],
-    esbuild: { jsx: "automatic", jsxDev: false },
+    oxc: { jsx: { runtime: "automatic", development: false } },
     build: {
       write: false,
       minify: false,
       target: "esnext",
       modulePreload: false,
-      rollupOptions: {
+      rolldownOptions: {
+        // The output names modules relative to this directory
+        cwd: root,
         input: entry.map((file) => path.join(root, file)),
         preserveEntrySignatures: "strict",
         // Drop the modules that only the other side imports
@@ -143,7 +146,7 @@ const bundle = async (root: string, entry: string[], isElectron?: boolean) => {
     },
   })
   if (isElectron !== undefined && !isReplaced) {
-    throw new Error("The definition of isRunningInElectron was not found")
+    throw new Error("No call of isRunningInElectron was found")
   }
   const outputs = Array.isArray(result) ? result : [result]
   return new Map(

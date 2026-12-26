@@ -4,8 +4,7 @@ import {
   type TrackRemovedEvent,
   UNASSIGNED_TRACK_ID,
 } from "@signal-app/core"
-import { atom, useStore } from "jotai"
-import type { Store } from "jotai/vanilla/store"
+import { atom, type Store, useStore } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use, useEffect } from "react"
 import type { KeySignature } from "../../../entities/scale/KeySignature"

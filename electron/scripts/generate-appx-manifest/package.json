@@ -10,7 +10,7 @@
   "license": "MIT",
   "description": "",
   "dependencies": {
-    "dotenv": "^16.4.5",
+    "dotenv": "^18.0.10",
     "xml2js": "^0.6.2"
   }
 }

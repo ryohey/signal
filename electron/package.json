@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "start": "npm run build && electron .",
-    "build": "rollup -c --bundleConfigAsCjs",
+    "build": "tsc && rolldown -c",
     "package": "npm run build && electron-forge package",
     "package:darwin": "npm run build && electron-forge package --platform=darwin",
     "bump": "node ./scripts/bumpBuildVersion.js",
@@ -24,18 +24,14 @@
     "@electron-forge/cli": "^8.1.2",
     "@electron-forge/maker-msix": "^8.1.2",
     "@electron-forge/maker-pkg": "^8.1.2",
-    "@rollup/plugin-commonjs": "^26.0.1",
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-node-resolve": "^15.2.3",
-    "@rollup/plugin-typescript": "^11.1.6",
+    "@types/node": "^26.6.12",
     "electron": "^45.8.2",
-    "rollup": "^4.20.0",
-    "tslib": "^2.6.2",
-    "typescript": "6.0.3"
+    "rolldown": "^1.6.0",
+    "typescript": "7.1.2"
   },
   "dependencies": {
-    "dotenv": "^16.4.5",
-    "electron-log": "^5.1.7",
+    "dotenv": "^18.0.10",
+    "electron-log": "^5.4.4",
     "electron-window-state": "^5.0.3"
   }
 }

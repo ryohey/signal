@@ -1,6 +1,5 @@
 import type { TempoEditor } from "@signal-app/tempo-editor"
-import { atom } from "jotai"
-import type { Store } from "jotai/vanilla/store"
+import { atom, type Store } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"

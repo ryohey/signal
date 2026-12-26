@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom"
+import "@testing-library/jest-dom/vitest"
 import { beforeAll } from "vitest"
 
 // jsdom has no Web Audio. services.ts creates an AudioContext on import.

@@ -1,6 +1,6 @@
 import react from "@vitejs/plugin-react"
 import path from "path"
-import { reactCompilerBabelConfig } from "./reactCompiler.mts"
+import { reactCompiler } from "./reactCompiler.mts"
 import { defineConfig, loadEnv } from "vite"
 import checker from "vite-plugin-checker"
 import svgr from "vite-plugin-svgr"
@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
       checker({
         typescript: true,
       }),
-      react({ babel: reactCompilerBabelConfig }),
+      react(), reactCompiler(),
       svgr({
         include: "**/*.svg",
         svgrOptions: {
@@ -46,10 +46,10 @@ export default defineConfig(({ mode }) => {
       },
     ],
     build: {
-      rollupOptions: {
+      rolldownOptions: {
         input: {
-          main: path.resolve(__dirname, "edit.html"),
-          auth: path.resolve(__dirname, "auth.html"),
+          main: path.resolve(import.meta.dirname, "edit.html"),
+          auth: path.resolve(import.meta.dirname, "auth.html"),
         },
       },
       minify: false,
@@ -61,7 +61,7 @@ export default defineConfig(({ mode }) => {
     },
     resolve: {
       alias: {
-        react: path.resolve(__dirname, "node_modules/react"),
+        react: path.resolve(import.meta.dirname, "node_modules/react"),
       },
       dedupe: ["react", "react-dom"],
     },
