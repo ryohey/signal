@@ -145,6 +145,7 @@ const MIDIActivityDot = styled.div`
 `
 
 const IconInner = styled.div`
+  display: flex;
   opacity: 0.5;
 
   &[data-selected="true"] {

@@ -1,7 +1,20 @@
+import styled from "@emotion/styled"
 import type { FC } from "react"
 import { InstrumentIcon } from "../../../components/InstrumentIcon"
 import { Localized } from "../../../localize/useLocalization"
 import { getCategoryIndex } from "../../../midi/GM"
+
+const Label = styled.span`
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 0.5rem;
+`
+
+const Name = styled.span`
+  overflow: hidden;
+  text-overflow: ellipsis;
+`
 
 const CategoryName: FC<{ programNumber: number }> = ({ programNumber }) => {
   switch (getCategoryIndex(programNumber)) {
@@ -45,17 +58,22 @@ export const FancyCategoryName: FC<{ programNumber: number }> = ({
   programNumber,
 }) => {
   return (
-    <>
-      <InstrumentIcon programNumber={programNumber} />{" "}
-      <CategoryName programNumber={programNumber} />
-    </>
+    <Label>
+      <InstrumentIcon programNumber={programNumber} />
+      <Name>
+        <CategoryName programNumber={programNumber} />
+      </Name>
+    </Label>
   )
 }
 
 export const DrumKitCategoryName: FC = () => {
   return (
-    <>
-      <InstrumentIcon isRhythmTrack /> <Localized name="Drum Kits" />
-    </>
+    <Label>
+      <InstrumentIcon isRhythmTrack />
+      <Name>
+        <Localized name="Drum Kits" />
+      </Name>
+    </Label>
   )
 }
