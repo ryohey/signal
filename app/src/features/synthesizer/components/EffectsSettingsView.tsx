@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import { Button, DialogContent, DialogSectionTitle } from "@signal-app/ui"
-import { type FC, useCallback, useState } from "react"
+import { type FC, useState } from "react"
 import {
   type LocalizationKey,
   Localized,
@@ -41,13 +41,12 @@ const LinkButton = styled(Button)`
 
 const AdvancedSettingsLink: FC = () => {
   const [open, setOpen] = useState(false)
-  const onClose = useCallback(() => setOpen(false), [])
   return (
     <>
       <LinkButton type="button" onClick={() => setOpen(true)}>
         <Localized name="synthesizer-advanced-settings" />
       </LinkButton>
-      <SynthesizerSettingsDialog open={open} onClose={onClose} />
+      <SynthesizerSettingsDialog open={open} onClose={() => setOpen(false)} />
     </>
   )
 }

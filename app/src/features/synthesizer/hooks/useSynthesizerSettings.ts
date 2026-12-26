@@ -1,7 +1,7 @@
 import { useDialog } from "dialog-hooks"
 import { atom, useAtomValue, useSetAtom } from "jotai"
 import { selectAtom } from "jotai/utils"
-import { useCallback, useMemo } from "react"
+import { useMemo } from "react"
 import { reloadPage } from "../../../helpers/reloadPage"
 import { useLocalization } from "../../../localize/useLocalization"
 import { chosenSampleRate, synth } from "../../../services/services"
@@ -27,17 +27,11 @@ export function useSynthesizerParameter<K extends keyof SynthesizerParameters>(
   return {
     value,
     // Applies right away without saving, for values that change continuously
-    preview: useCallback(
-      (value: SynthesizerParameters[K]) =>
-        applyParameters({ [key]: value }, false),
-      [applyParameters, key],
-    ),
-    save: useCallback(() => applyParameters({}, true), [applyParameters]),
-    set: useCallback(
-      (value: SynthesizerParameters[K]) =>
-        applyParameters({ [key]: value }, true),
-      [applyParameters, key],
-    ),
+    preview: (value: SynthesizerParameters[K]) =>
+      applyParameters({ [key]: value }, false),
+    save: () => applyParameters({}, true),
+    set: (value: SynthesizerParameters[K]) =>
+      applyParameters({ [key]: value }, true),
   }
 }
 
@@ -52,42 +46,37 @@ export function useSynthesizerSettings() {
       chosen: chosenSampleRate,
       current: synth.sampleRate,
     },
-    setSampleRate: useCallback(
-      async (sampleRate: number | null) => {
-        const res = await dialog.show({
-          title: localized["sample-rate-reload-title"],
-          message: localized["sample-rate-reload-notice"],
-          actions: [
-            { title: localized["reload"], key: "reload" },
-            { title: localized["cancel"], key: "cancel" },
-          ],
+    setSampleRate: async (sampleRate: number | null) => {
+      const res = await dialog.show({
+        title: localized["sample-rate-reload-title"],
+        message: localized["sample-rate-reload-notice"],
+        actions: [
+          { title: localized["reload"], key: "reload" },
+          { title: localized["cancel"], key: "cancel" },
+        ],
+      })
+      if (res !== "reload") {
+        return
+      }
+      if (!saveSampleRate(sampleRate)) {
+        // Reloading would just come back with the old rate
+        await dialog.show({
+          title: localized["sample-rate"],
+          message: localized["sample-rate-save-failed"],
+          actions: [{ title: localized["ok"], key: "ok" }],
         })
-        if (res !== "reload") {
-          return
-        }
-        if (!saveSampleRate(sampleRate)) {
-          // Reloading would just come back with the old rate
-          await dialog.show({
-            title: localized["sample-rate"],
-            message: localized["sample-rate-save-failed"],
-            actions: [{ title: localized["ok"], key: "ok" }],
-          })
-          return
-        }
-        // This closes the open song. A running AudioContext can't
-        // change its rate and the synth state can't be moved to a new one, so
-        // the warning above lists what gets lost instead. The usual autosave
-        // restore may still offer a copy up to 10 seconds old afterwards, the
-        // same as after any reload, and the warning describes the worst case.
-        reloadPage()
-      },
-      [dialog, localized],
-    ),
+        return
+      }
+      // This closes the open song. A running AudioContext can't
+      // change its rate and the synth state can't be moved to a new one, so
+      // the warning above lists what gets lost instead. The usual autosave
+      // restore may still offer a copy up to 10 seconds old afterwards, the
+      // same as after any reload, and the warning describes the worst case.
+      reloadPage()
+    },
     // The effect levels are on another screen, so they are left alone
-    resetAdvancedParameters: useCallback(
-      () => applyParameters(defaultAdvancedParameters, true),
-      [applyParameters],
-    ),
+    resetAdvancedParameters: () =>
+      applyParameters(defaultAdvancedParameters, true),
   }
 }
 

@@ -2,7 +2,6 @@ import { Measure } from "@signal-app/core"
 import { atom, type Store, useAtomValue, useSetAtom, useStore } from "jotai"
 import { useHydrateAtoms } from "jotai/utils"
 import { createScope, ScopeProvider } from "jotai-scope"
-import { useMemo } from "react"
 import { useSongSelector } from "./useSongSelector"
 
 export function QuantizerProvider({
@@ -48,7 +47,7 @@ export function useQuantizer(store = useStore()) {
     get quantizeUnit() {
       const timebase = useSongSelector((song) => song.timebase)
       const quantize = useAtomValue(quantizeAtom, { store })
-      return useMemo(() => (timebase * 4) / quantize, [timebase, quantize])
+      return (timebase * 4) / quantize
     },
     get isQuantizeEnabled() {
       return useAtomValue(isEnabledAtom, { store })
