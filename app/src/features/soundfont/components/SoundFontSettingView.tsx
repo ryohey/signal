@@ -45,10 +45,8 @@ export const SoundFontSettingsView: FC = () => {
         <SoundFontList />
         {!isRunningInElectron() && (
           <>
-            <FileInput
-              onChange={onOpenSoundFont}
-              accept=".sf2,.sf3,.sf4,.dls,.sfogg"
-            >
+            {/* No accept: Safari on iOS does not let the user pick .sf2 files with it */}
+            <FileInput onChange={onOpenSoundFont}>
               <OpenFileButton as="div">
                 <Localized name="add" />
               </OpenFileButton>
