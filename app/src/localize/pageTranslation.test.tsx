@@ -46,7 +46,7 @@ describe("page translated by the browser", () => {
     translatePage()
 
     rerender(<FancyCategoryName programNumber={24} />)
-    expect(container.textContent).toBe("🎸 Guitar")
+    expect(container.textContent?.trim()).toBe("Guitar")
   })
 
   it("can switch the instrument browser to drum kits", () => {
@@ -63,6 +63,6 @@ describe("page translated by the browser", () => {
     translatePage()
 
     rerender(<Example isRhythmTrack={true} />)
-    expect(container.textContent).toBe("🥁 Drum Kits")
+    expect(container.textContent?.trim()).toBe("Drum Kits")
   })
 })

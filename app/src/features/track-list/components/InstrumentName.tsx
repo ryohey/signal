@@ -3,11 +3,7 @@ import {
   Localized,
   useCurrentLanguage,
 } from "../../../localize/useLocalization"
-import {
-  categoryEmojis,
-  drumKitProgramNumbers,
-  getCategoryIndex,
-} from "../../../midi/GM"
+import { drumKitProgramNumbers } from "../../../midi/GM"
 import { useLoadedSoundFont } from "../../soundfont/hooks/useSoundFont"
 import { getPresetName } from "../../soundfont/presetNames"
 
@@ -353,18 +349,4 @@ export const InstrumentName: FC<{
     return <RhythmInstrumentName programNumber={programNumber} />
   }
   return <NormalInstrumentName programNumber={programNumber} />
-}
-
-export const InstrumentEmoji: FC<{
-  isRhythmTrack: boolean
-  programNumber: number
-}> = ({ isRhythmTrack, programNumber }) => {
-  "use memo"
-  return (
-    <span>
-      {isRhythmTrack
-        ? "🥁"
-        : categoryEmojis[getCategoryIndex(programNumber ?? 0)]}
-    </span>
-  )
 }

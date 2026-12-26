@@ -7,6 +7,7 @@ import VolumeUp from "mdi-react/VolumeHighIcon"
 import VolumeOff from "mdi-react/VolumeOffIcon"
 import React, { type FC, type MouseEventHandler, useRef, useState } from "react"
 import { useSelectTrack } from "../../../actions"
+import { InstrumentIcon } from "../../../components/InstrumentIcon"
 import { useContextMenu } from "../../../hooks/useContextMenu"
 import { useRouter } from "../../../hooks/useRouter"
 import { useToggleGhostTrack } from "../../../hooks/useToggleGhostTrack"
@@ -22,7 +23,7 @@ import { InstrumentBrowser } from "../../instrument-browser"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { useMIDIActivity } from "../hooks/useMIDIActivity"
 import { useToggleAllGhostTracks } from "../hooks/useToggleAllGhostTracks"
-import { InstrumentEmoji, InstrumentName } from "./InstrumentName"
+import { InstrumentName } from "./InstrumentName"
 import { TrackDialog } from "./TrackDialog"
 import { TrackListContextMenu } from "./TrackListContextMenu"
 import { TrackName } from "./TrackName"
@@ -144,6 +145,7 @@ const MIDIActivityDot = styled.div`
 `
 
 const IconInner = styled.div`
+  display: flex;
   opacity: 0.5;
 
   &[data-selected="true"] {
@@ -276,7 +278,8 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
           onDoubleClick={onDoubleClickIcon}
         >
           <IconInner data-selected={selected}>
-            <InstrumentEmoji
+            <InstrumentIcon
+              size={20}
               isRhythmTrack={isRhythmTrack}
               programNumber={programNumber}
             />

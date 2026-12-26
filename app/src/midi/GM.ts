@@ -5,22 +5,3 @@ export const getCategoryIndex = (programNumber: number) =>
 export const drumKitProgramNumbers: readonly number[] = [
   0, 8, 16, 24, 25, 32, 40, 48, 56,
 ]
-
-export const categoryEmojis = [
-  "🎹",
-  "🔔",
-  "🎹",
-  "🎸",
-  "🎸",
-  "🎻",
-  "🧑‍🤝‍🧑",
-  "🎺",
-  "🎷",
-  "🍾",
-  "🕹️",
-  "🔮",
-  "⚡",
-  "🍛",
-  "🥁",
-  "🚁",
-]
