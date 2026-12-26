@@ -3,9 +3,9 @@ import { useDialog, useProgress, usePrompt, useToast } from "dialog-hooks"
 import { atom } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { orderBy } from "lodash-es"
-import type { ChangeEvent } from "react"
 import { useOpenSong, useSetSong } from "../../../actions"
 import { exportFile, hasFSAccess, useOpenFile } from "../../../actions/file"
+import { pickFile } from "../../../helpers/pickFile"
 import { useAutoSave } from "../../../hooks/useAutoSave"
 import { useRootView } from "../../../hooks/useRootView"
 import { useSongCallback } from "../../../hooks/useSongCallback"
@@ -154,9 +154,13 @@ export const useCloudFile = () => {
         await openFile()
         await saveOrCreateSong()
       }),
-    importSongLegacy: (e: ChangeEvent<HTMLInputElement>) =>
+    importSongLegacy: () =>
       withErrorToast(async () => {
-        await openSong(e.currentTarget)
+        const file = await pickFile()
+        if (file === null) {
+          return
+        }
+        await openSong(file)
         await saveOrCreateSong()
       }),
     // Only makes a copy: the changes are still not in the cloud

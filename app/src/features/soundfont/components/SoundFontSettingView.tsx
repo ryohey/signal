@@ -7,7 +7,7 @@ import {
   DialogSectionTitle,
 } from "@signal-app/ui"
 import type { ChangeEvent, FC } from "react"
-import { FileInput } from "../../../components/Navigation/LegacyFileMenu"
+import { FileInput } from "../../../components/FileInput"
 import { isIOS } from "../../../helpers/platform"
 import { Localized } from "../../../localize/useLocalization"
 import { useSoundFont } from "../hooks/useSoundFont"

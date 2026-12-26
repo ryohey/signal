@@ -1,8 +1,8 @@
 import { useToast } from "dialog-hooks"
-import type { ChangeEvent } from "react"
 import { useCreateSong, useOpenSong } from "../actions"
 import { saveFile, saveFileAs, useOpenFile } from "../actions/file"
 import { saveSong } from "../actions/saveSong"
+import { pickFile } from "../helpers/pickFile"
 import { useLocalization } from "../localize/useLocalization"
 import { autoSaveService, songStore } from "../services/services"
 import { useAutoSave } from "./useAutoSave"
@@ -39,12 +39,13 @@ export const useSongFile = () => {
         toast.error((e as Error).message)
       }
     },
-    openSongLegacy: async (e: ChangeEvent<HTMLInputElement>) => {
-      if (!confirmDiscard(localized["confirm-new"])) {
+    openSongLegacy: async () => {
+      const file = await pickFile(".mid,audio/midi")
+      if (file === null || !confirmDiscard(localized["confirm-open"])) {
         return
       }
       try {
-        await openSong(e.currentTarget)
+        await openSong(file)
       } catch (e) {
         toast.error((e as Error).message)
       }
