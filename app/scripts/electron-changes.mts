@@ -21,7 +21,7 @@ import {
 } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { build, type Plugin } from "vite"
+import { build, normalizePath, type Plugin } from "vite"
 
 // Files of electron/ that the workflow does not use. The source and package.json
 // are compared in another way, so that comments, types and other scripts do not
@@ -39,6 +39,7 @@ const ignoredFiles = [
 const packagingFiles = [
   "electron",
   "app/vite-electron.config.mts",
+  "app/vite.config.mts",
   ".nvmrc",
   ".github/actions/build-electron",
   ".github/workflows/electron-build.yml",
@@ -154,7 +155,7 @@ const bundle = async (root: string, entry: string[], isElectron?: boolean) => {
       .flatMap((r) => ("output" in r ? r.output : []))
       .flatMap((chunk) =>
         chunk.type === "chunk" && chunk.facadeModuleId !== null
-          ? [[path.relative(root, chunk.facadeModuleId), chunk.code] as const]
+          ? [[normalizePath(path.relative(root, chunk.facadeModuleId)), chunk.code] as const]
           : [],
       ),
   )
@@ -218,7 +219,7 @@ const getPackagingFiles = (root: string): Fingerprint =>
               .map((entry) => path.join(entry.parentPath, entry.name))
           : [file],
       )
-      .map((file) => [path.relative(root, file), file] as const)
+      .map((file) => [normalizePath(path.relative(root, file)), file] as const)
       .filter(([name]) => !ignoredFiles.some((pattern) => pattern.test(name)))
       .map(([name, file]) => [
         name,

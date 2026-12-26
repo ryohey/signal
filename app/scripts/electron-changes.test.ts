@@ -12,6 +12,7 @@ import { afterEach, describe, expect, it } from "vitest"
 import { changedNames, getFingerprint } from "./electron-changes.mts"
 
 const files = {
+  "app/vite.config.mts": `export default { base: "./" }`,
   "package.json": `{ "scripts": { "build:electron": "build", "dev": "dev" } }`,
   "app/package.json": `{ "scripts": { "build:electron": "vite build" } }`,
   "app/src/index.tsx": `
@@ -76,6 +77,7 @@ afterEach(() => {
 
 describe("electron-changes", () => {
   it.each([
+    ["app/vite.config.mts", "./", "/"],
     ["app/src/index.tsx", ".ready()", ".notReady()"],
     ["app/src/index.tsx", "<ElectronOnly />", "<ElectronOnly isNew />"],
     ["app/src/ElectronOnly.tsx", "desktop", "changed"],
