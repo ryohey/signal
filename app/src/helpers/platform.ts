@@ -10,3 +10,11 @@ export function getPlatform() {
 
   return os
 }
+
+export function isIOS(): boolean {
+  // Safari on iPad says that it is a Mac, but no Mac has a touch screen
+  return (
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1)
+  )
+}

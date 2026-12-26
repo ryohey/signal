@@ -8,10 +8,14 @@ import {
 } from "@signal-app/ui"
 import type { ChangeEvent, FC } from "react"
 import { FileInput } from "../../../components/Navigation/LegacyFileMenu"
+import { isIOS } from "../../../helpers/platform"
 import { Localized } from "../../../localize/useLocalization"
 import { useSoundFont } from "../hooks/useSoundFont"
 import { SoundFontList } from "./SoundFontList"
 import { SoundFontScanPathList } from "./SoundFontScanPathList"
+
+// Not used on iOS, where these keep .sf2 files from being picked
+const SOUND_FONT_EXTENSIONS = ".sf2,.sf3,.sf4,.dls,.sfogg"
 
 const OpenFileButton = styled(Button)`
   display: inline-flex;
@@ -47,7 +51,7 @@ export const SoundFontSettingsView: FC = () => {
           <>
             <FileInput
               onChange={onOpenSoundFont}
-              accept=".sf2,.sf3,.sf4,.dls,.sfogg"
+              {...(isIOS() ? {} : { accept: SOUND_FONT_EXTENSIONS })}
             >
               <OpenFileButton as="div">
                 <Localized name="add" />
