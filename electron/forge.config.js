@@ -3,7 +3,8 @@ const path = require("node:path")
 
 require("dotenv").config()
 
-const platform = process.argv[process.argv.indexOf("--platform") + 1]
+// from "--platform mas" or "--platform=mas"
+const platform = process.argv.join("=").match(/--platform=(\w+)/)?.[1]
 
 const packagerConfig = {
   appCategoryType: "public.app-category.music",
