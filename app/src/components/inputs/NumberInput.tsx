@@ -1,5 +1,5 @@
 import type { FC } from "react"
-import { NumericFormat } from "react-number-format"
+import { type InputAttributes, NumericFormat } from "react-number-format"
 
 export interface NumberInputProps {
   value: number
@@ -27,8 +27,7 @@ export const NumberInput: FC<NumberInputProps> = ({
   className,
 }) => {
   return (
-    <NumericFormat
-      // @ts-expect-error - React 19 type compatibility issue with react-number-format
+    <NumericFormat<InputAttributes>
       value={value}
       onValueChange={({ floatValue }, { source }) => {
         // It also notifies when the value prop changes, which is no input

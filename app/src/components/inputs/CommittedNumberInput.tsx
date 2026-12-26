@@ -1,6 +1,6 @@
 import { clamp } from "lodash-es"
 import { type FC, useRef, useState } from "react"
-import { NumericFormat } from "react-number-format"
+import { type InputAttributes, NumericFormat } from "react-number-format"
 
 export interface CommittedNumberInputProps {
   value: number
@@ -35,8 +35,7 @@ export const CommittedNumberInput: FC<CommittedNumberInputProps> = ({
   }
 
   return (
-    <NumericFormat
-      // @ts-expect-error - React 19 type compatibility issue with react-number-format
+    <NumericFormat<InputAttributes>
       value={draft === null ? value : (draft ?? "")}
       onValueChange={({ floatValue }, { source }) => {
         // It also notifies when the value prop changes, which is no input
