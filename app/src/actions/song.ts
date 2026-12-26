@@ -8,15 +8,6 @@ import { useTrackMute } from "../hooks/useTrackMute"
 import { songStore } from "../services/services"
 import { songFromFile } from "./file"
 
-const openSongFile = async (input: HTMLInputElement): Promise<Song | null> => {
-  if (input.files === null || input.files.length === 0) {
-    return Promise.resolve(null)
-  }
-
-  const file = input.files[0]
-  return await songFromFile(file)
-}
-
 export const useSetSong = () => {
   const { clear: clearHistory } = useHistory()
   const { reset: resetTrackMute } = useTrackMute()
@@ -48,11 +39,8 @@ export const useOpenSong = () => {
   const setSong = useSetSong()
   const { onUserExplicitAction } = useAutoSave()
 
-  return async (input: HTMLInputElement) => {
-    const song = await openSongFile(input)
-    if (song === null) {
-      return
-    }
+  return async (file: File) => {
+    const song = await songFromFile(file)
     onUserExplicitAction()
     setSong(song)
   }

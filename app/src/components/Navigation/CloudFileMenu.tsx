@@ -4,7 +4,6 @@ import { hasFSAccess } from "../../actions/file"
 import { useCloudFile } from "../../features/cloud-file/hooks/useCloudFile"
 import { useSongSelector } from "../../hooks/useSongSelector"
 import { Localized } from "../../localize/useLocalization"
-import { FileInput } from "./LegacyFileMenu"
 
 export const CloudFileMenu: FC = () => {
   const isSaved = useSongSelector((song) => song.isSaved)
@@ -47,19 +46,9 @@ export const CloudFileMenu: FC = () => {
 
       <MenuDivider />
 
-      {!hasFSAccess && (
-        <FileInput onChange={importSongLegacy}>
-          <MenuItem>
-            <Localized name="import-midi" />
-          </MenuItem>
-        </FileInput>
-      )}
-
-      {hasFSAccess && (
-        <MenuItem onClick={importSong}>
-          <Localized name="import-midi" />
-        </MenuItem>
-      )}
+      <MenuItem onClick={hasFSAccess ? importSong : importSongLegacy}>
+        <Localized name="import-midi" />
+      </MenuItem>
 
       <MenuItem onClick={exportSong}>
         <Localized name="export-midi" />

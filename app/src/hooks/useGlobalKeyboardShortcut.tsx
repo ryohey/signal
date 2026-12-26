@@ -2,9 +2,7 @@ import { isRunningInElectron } from "@signal-app/core"
 import { fastForwardOneBar, rewindOneBar, stop } from "../actions"
 import { hasFSAccess } from "../actions/file"
 import { toggleRecording } from "../actions/toggleRecording"
-import { fileInputID } from "../components/Navigation/LegacyFileMenu"
 import { useCloudFile } from "../features/cloud-file/hooks/useCloudFile"
-import { useLocalization } from "../localize/useLocalization"
 import { midiRecorder, player, songStore } from "../services/services"
 import { useAuth } from "./useAuth"
 import { useElectronSongFile } from "./useElectronSongFile"
@@ -13,7 +11,6 @@ import { useKeyboardShortcut } from "./useKeyboardShortcut"
 import { usePlayer } from "./usePlayer"
 import { useRootView } from "./useRootView"
 import { useRouter } from "./useRouter"
-import { useSongCallback } from "./useSongCallback"
 import { useSongFile } from "./useSongFile"
 
 export const useGlobalKeyboardShortcut = () => {
@@ -21,23 +18,21 @@ export const useGlobalKeyboardShortcut = () => {
   const { setOpenHelpDialog } = useRootView()
   const { setPath } = useRouter()
   const { playOrPause } = usePlayer()
-  const isSaved = useSongCallback((song) => song.isSaved)
   const { undo, redo, pushHistory } = useHistory()
-  const { createNewSong, openSong, saveSong, saveAsSong, downloadSong } =
-    useSongFile()
+  const {
+    createNewSong,
+    openSong,
+    openSongLegacy,
+    saveSong,
+    saveAsSong,
+    downloadSong,
+  } = useSongFile()
   const {
     openSong: openCloudSong,
     saveSong: saveCloudSong,
     saveAsSong: saveCloudAsSong,
   } = useCloudFile()
   const electronSongFile = useElectronSongFile()
-  const localized = useLocalization()
-
-  const openLegacy = async () => {
-    if (isSaved() || window.confirm(localized["confirm-open"])) {
-      document.getElementById(fileInputID)?.click()
-    }
-  }
 
   const handleOpen = async () => {
     if (isLoggedIn) {
@@ -47,7 +42,7 @@ export const useGlobalKeyboardShortcut = () => {
     } else if (hasFSAccess) {
       await openSong()
     } else {
-      await openLegacy()
+      await openSongLegacy()
     }
   }
 
