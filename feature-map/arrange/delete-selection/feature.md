@@ -9,6 +9,7 @@ Removes everything in a selected range of the arrange view: the notes, and chang
 - Select a range and press Delete: `delete-key`
 - Press Backspace: `backspace-key`
 - Right-click in the track rows and choose Delete: `context-menu`
+- Choose Delete in the Edit menu at the top: `edit-menu`
 
 ## Rules
 

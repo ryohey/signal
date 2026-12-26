@@ -8,6 +8,7 @@ Copies what is in a selected range of the arrange view and places the copy direc
 
 - Select a range and press Mod+D: `keys-repeat-and-undo`
 - Right-click in the track rows and choose Duplicate: `context-menu`
+- Choose Duplicate in the Edit menu at the top: `edit-menu`
 
 ## Rules
 

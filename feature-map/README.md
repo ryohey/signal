@@ -58,6 +58,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`arrange/duplicate-selection`](arrange/duplicate-selection/feature.md) | Duplicate a selection | Arrange view |
 | [`arrange/delete-selection`](arrange/delete-selection/feature.md) | Delete a selection | Arrange view |
 | [`arrange/transpose-selection`](arrange/transpose-selection/feature.md) | Transpose a selection | Arrange view |
+| [`arrange/quantize-selection`](arrange/quantize-selection/feature.md) | Quantize a selection | Arrange view |
 | [`arrange/set-selection-velocity`](arrange/set-selection-velocity/feature.md) | Change the velocity of a selection | Arrange view |
 | [`arrange/manage-tracks`](arrange/manage-tracks/feature.md) | Add, duplicate and delete tracks from the arrange view | Arrange view |
 | [`arrange/open-track`](arrange/open-track/feature.md) | Open a track in the piano roll | Arrange view |

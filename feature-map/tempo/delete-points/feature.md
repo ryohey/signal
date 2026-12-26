@@ -9,6 +9,7 @@ Removes the selected points of the tempo graph. The tempo before them then lasts
 - Select with the selection tool and press Delete: `delete-key`
 - Select and press Backspace: `backspace`
 - Press Mod+A and Delete: `select-all`
+- Choose Select All and Delete in the Edit menu at the top: `edit-menu`
 - The Delete of the desktop app menu [unrecorded: replays run in a browser]
 
 ## Rules

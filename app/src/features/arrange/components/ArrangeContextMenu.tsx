@@ -15,22 +15,18 @@ import {
   useArrangePasteSelection,
   useArrangeTransposeSelection,
 } from "../hooks/arrangeView"
-import { useArrangeEditor } from "../hooks/useArrangeEditor"
+import { useArrangeHasSelectedEvents } from "../hooks/useArrangeHasSelectedEvents"
 import { useArrangeView } from "../hooks/useArrangeView"
 
 export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
-  const { selection, setOpenVelocityDialog, setOpenTransposeDialog } =
-    useArrangeView()
-  const arrangeEditor = useArrangeEditor()
+  const { setOpenVelocityDialog, setOpenTransposeDialog } = useArrangeView()
 
   const arrangeCopySelection = useArrangeCopySelection()
   const arrangeDeleteSelection = useArrangeDeleteSelection()
   const arrangePasteSelection = useArrangePasteSelection()
   const arrangeDuplicateSelection = useArrangeDuplicateSelection()
   const arrangeTransposeSelection = useArrangeTransposeSelection()
-
-  const isNoteSelected =
-    selection !== null && arrangeEditor.hasEventsInSelection(selection)
+  const hasSelectedEvents = useArrangeHasSelectedEvents()
 
   const onClickVelocity = () => {
     setOpenVelocityDialog(true)
@@ -44,7 +40,7 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
           arrangeCopySelection()
           arrangeDeleteSelection()
         }}
-        disabled={!isNoteSelected}
+        disabled={!hasSelectedEvents}
       >
         <Localized name="cut" />
         <HotKey>{envString.cmdOrCtrl}+X</HotKey>
@@ -54,7 +50,7 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
           e.stopPropagation()
           arrangeCopySelection()
         }}
-        disabled={!isNoteSelected}
+        disabled={!hasSelectedEvents}
       >
         <Localized name="copy" />
         <HotKey>{envString.cmdOrCtrl}+C</HotKey>
@@ -73,7 +69,7 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
           e.stopPropagation()
           arrangeDuplicateSelection()
         }}
-        disabled={!isNoteSelected}
+        disabled={!hasSelectedEvents}
       >
         <Localized name="duplicate" />
         <HotKey>{envString.cmdOrCtrl}+D</HotKey>
@@ -83,7 +79,7 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
           e.stopPropagation()
           arrangeDeleteSelection()
         }}
-        disabled={!isNoteSelected}
+        disabled={!hasSelectedEvents}
       >
         <Localized name="delete" />
         <HotKey>Del</HotKey>
@@ -94,7 +90,7 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
           e.stopPropagation()
           arrangeTransposeSelection(12)
         }}
-        disabled={!isNoteSelected}
+        disabled={!hasSelectedEvents}
       >
         <Localized name="one-octave-up" />
       </MenuItem>
@@ -103,7 +99,7 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
           e.stopPropagation()
           arrangeTransposeSelection(-12)
         }}
-        disabled={!isNoteSelected}
+        disabled={!hasSelectedEvents}
       >
         <Localized name="one-octave-down" />
       </MenuItem>
@@ -112,12 +108,12 @@ export const ArrangeContextMenu: FC<ContextMenuProps> = (props) => {
           e.stopPropagation()
           setOpenTransposeDialog(true)
         }}
-        disabled={!isNoteSelected}
+        disabled={!hasSelectedEvents}
       >
         <Localized name="transpose" />
         <HotKey>T</HotKey>
       </MenuItem>
-      <MenuItem onClick={onClickVelocity} disabled={!isNoteSelected}>
+      <MenuItem onClick={onClickVelocity} disabled={!hasSelectedEvents}>
         <Localized name="velocity" />
       </MenuItem>
     </ContextMenu>

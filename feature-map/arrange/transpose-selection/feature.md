@@ -9,6 +9,7 @@ Moves the notes in a selected range of the arrange view up or down in pitch by a
 - Right-click in the track rows and choose +1 Oct or -1 Oct: `menu-octave`
 - Press T and type a number of semitones: `key-dialog`
 - Right-click and choose Transpose: `menu-dialog-and-undo`
+- Choose +1 Oct, -1 Oct or Transpose in the Edit menu at the top: `edit-menu`
 
 ## Rules
 

@@ -5,6 +5,7 @@ import { ArrangeEditorProvider } from "../context/ArrangeEditorProvider"
 import { ArrangeViewScope } from "../hooks/useArrangeView"
 import { useArrangeViewGlobalKeyboardShortcut } from "../hooks/useArrangeViewGlobalKeyboardShortcut"
 import { useArrangeViewKeyboardShortcut } from "../hooks/useArrangeViewKeyboardShortcut"
+import { ArrangeEditMenu } from "./ArrangeEditMenu"
 import { ArrangeToolbar } from "./ArrangeToolbar"
 import { ArrangeTransposeDialog } from "./ArrangeTransposeDialog"
 import { ArrangeVelocityDialog } from "./ArrangeVelocityDialog"
@@ -27,6 +28,7 @@ const Content: FC = () => {
 
   return (
     <>
+      <ArrangeEditMenu />
       <Container {...keyboardShortcutProps} tabIndex={0} ref={ref}>
         <ArrangeToolbar />
         <ArrangeView />

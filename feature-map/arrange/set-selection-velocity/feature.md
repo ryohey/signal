@@ -7,6 +7,7 @@ Changes how hard the notes in a selected range of the arrange view are played, b
 ## Ways in
 
 - Drag to select a range, right-click and choose Velocity: `context-menu`
+- Drag to select a range and choose Velocity in the Edit menu at the top: `edit-menu`
 
 ## Rules
 
