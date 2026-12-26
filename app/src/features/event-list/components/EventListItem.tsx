@@ -16,6 +16,7 @@ interface EventListItemProps {
   initialFocus?: EventListColumn | undefined
   onInitialFocus?: () => void
   onDuplicate?: (id: number) => void
+  onContextMenu?: (e: React.MouseEvent, id: number) => void
 }
 
 const equalEventListItemProps = (
@@ -27,10 +28,19 @@ const equalEventListItemProps = (
   a.onClick === b.onClick &&
   a.initialFocus === b.initialFocus &&
   a.onInitialFocus === b.onInitialFocus &&
-  a.onDuplicate === b.onDuplicate
+  a.onDuplicate === b.onDuplicate &&
+  a.onContextMenu === b.onContextMenu
 
 export const EventListItem: FC<EventListItemProps> = React.memo(
-  ({ item, style, onClick, initialFocus, onInitialFocus, onDuplicate }) => {
+  ({
+    item,
+    style,
+    onClick,
+    initialFocus,
+    onInitialFocus,
+    onDuplicate,
+    onContextMenu,
+  }) => {
     const editor = useEventListEditor()
     const { pushHistory } = useHistory()
     const { controller } = item
@@ -86,6 +96,7 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
       <Row
         style={style}
         onClick={(e: React.MouseEvent) => onClick?.(e, item)}
+        onContextMenu={(e: React.MouseEvent) => onContextMenu?.(e, item.id)}
         {...{ [EVENT_ID_ATTRIBUTE]: item.id }}
         onKeyDown={(e: React.KeyboardEvent) => {
           if (e.key === "Insert") {

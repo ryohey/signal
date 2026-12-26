@@ -1,19 +1,12 @@
 import styled from "@emotion/styled"
 import type { NewEventKind } from "@signal-app/event-list-editor"
-import {
-  IconButton,
-  Menu,
-  MenuDivider,
-  MenuHotKey,
-  MenuItem,
-} from "@signal-app/ui"
+import { IconButton, Menu, MenuItem } from "@signal-app/ui"
 import AddIcon from "mdi-react/AddIcon"
 import { type FC, useRef, useState } from "react"
 import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import type { LocalizationKey } from "../../../localize/useLocalization"
 import { Localized, useLocalization } from "../../../localize/useLocalization"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
-import { useEventListEditor } from "../hooks/useEventListEditor"
 
 const AddButton = styled(IconButton)`
   width: 1.5rem;
@@ -47,9 +40,7 @@ const getFocusedEventId = (): number | null => {
 
 export const AddEventMenu: FC<{
   addEvent: (kind: NewEventKind, atEventId: number | null) => void
-  duplicateEvent: (id: number) => void
-}> = ({ addEvent, duplicateEvent }) => {
-  const editor = useEventListEditor()
+}> = ({ addEvent }) => {
   const localized = useLocalization()
   const { selectedTrackId } = usePianoRoll()
   const isConductorTrack = useTrackSelector(
@@ -58,15 +49,12 @@ export const AddEventMenu: FC<{
   )
   // The menu takes the focus, so remember which row had it
   const [focusedEventId, setFocusedEventId] = useState<number | null>(null)
-  const [canDuplicate, setCanDuplicate] = useState(false)
   const isAdded = useRef(false)
 
   const onOpenChange = (open: boolean) => {
     if (open) {
       isAdded.current = false
-      const id = getFocusedEventId()
-      setFocusedEventId(id)
-      setCanDuplicate(id !== null && editor.canDuplicateEvent(id))
+      setFocusedEventId(getFocusedEventId())
     }
   }
 
@@ -101,19 +89,6 @@ export const AddEventMenu: FC<{
           </MenuItem>
         ),
       )}
-      <MenuDivider />
-      <MenuItem
-        disabled={!canDuplicate}
-        onClick={() => {
-          if (focusedEventId !== null) {
-            isAdded.current = true
-            duplicateEvent(focusedEventId)
-          }
-        }}
-      >
-        <Localized name="duplicate-event" />
-        <MenuHotKey>Ins</MenuHotKey>
-      </MenuItem>
     </Menu>
   )
 }

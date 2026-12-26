@@ -1,12 +1,15 @@
 import styled from "@emotion/styled"
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
-import { type FC, useEffect } from "react"
+import { type FC, useEffect, useState } from "react"
 import { List, type RowComponentProps, useListRef } from "react-window"
+import { useContextMenu } from "../../../hooks/useContextMenu"
 import { Localized } from "../../../localize/useLocalization"
 import { EventListProvider } from "../context/EventListProvider"
 import { useAddEvent } from "../hooks/useAddEvent"
+import { useEventListEditor } from "../hooks/useEventListEditor"
 import { useEventListItems } from "../hooks/useEventListItems"
 import { AddEventMenu } from "./AddEventMenu"
+import { EventListContextMenu } from "./EventListContextMenu"
 import { EventListItem } from "./EventListItem"
 
 const Container = styled.div`
@@ -58,6 +61,12 @@ const EventList: FC = () => {
 const EventListContent: FC = () => {
   const items = useEventListItems()
   const { newEvent, clearNewEvent, addEvent, duplicateEvent } = useAddEvent()
+  const editor = useEventListEditor()
+  const { onContextMenu, menuProps } = useContextMenu()
+  const [menuTarget, setMenuTarget] = useState<{
+    id: number
+    canDuplicate: boolean
+  } | null>(null)
   const listRef = useListRef(null)
   const newEventIndex =
     newEvent === null ? -1 : items.findIndex((i) => i.id === newEvent.id)
@@ -69,6 +78,11 @@ const EventListContent: FC = () => {
     }
   }, [listRef, newEventIndex])
 
+  const onContextMenuItem = (e: React.MouseEvent, id: number) => {
+    setMenuTarget({ id, canDuplicate: editor.canDuplicateEvent(id) })
+    onContextMenu(e)
+  }
+
   return (
     <Container>
       <Header>
@@ -78,7 +92,7 @@ const EventListContent: FC = () => {
           </Cell>
           <EventHeaderCell>
             <Localized name="event" />
-            <AddEventMenu addEvent={addEvent} duplicateEvent={duplicateEvent} />
+            <AddEventMenu addEvent={addEvent} />
           </EventHeaderCell>
           <Cell>
             <Localized name="event-number" />
@@ -96,7 +110,22 @@ const EventListContent: FC = () => {
         rowComponent={ItemRenderer}
         rowCount={items.length}
         rowHeight={35}
-        rowProps={{ items, newEvent, clearNewEvent, duplicateEvent }}
+        rowProps={{
+          items,
+          newEvent,
+          clearNewEvent,
+          duplicateEvent,
+          onContextMenuItem,
+        }}
+      />
+      <EventListContextMenu
+        {...menuProps}
+        canDuplicate={menuTarget?.canDuplicate ?? false}
+        onDuplicate={() => {
+          if (menuTarget !== null) {
+            duplicateEvent(menuTarget.id)
+          }
+        }}
       />
     </Container>
   )
@@ -105,7 +134,10 @@ const EventListContent: FC = () => {
 type ItemRendererProps = Pick<
   ReturnType<typeof useAddEvent>,
   "newEvent" | "clearNewEvent" | "duplicateEvent"
-> & { items: readonly EventListItemData[] }
+> & {
+  items: readonly EventListItemData[]
+  onContextMenuItem: (e: React.MouseEvent, id: number) => void
+}
 
 const ItemRenderer = ({
   index,
@@ -114,6 +146,7 @@ const ItemRenderer = ({
   newEvent,
   clearNewEvent,
   duplicateEvent,
+  onContextMenuItem,
 }: RowComponentProps<ItemRendererProps>) => {
   const item = items[index]
   return (
@@ -124,6 +157,7 @@ const ItemRenderer = ({
       initialFocus={newEvent?.id === item.id ? newEvent.focus : undefined}
       onInitialFocus={clearNewEvent}
       onDuplicate={duplicateEvent}
+      onContextMenu={onContextMenuItem}
     />
   )
 }
