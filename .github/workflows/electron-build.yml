@@ -1,5 +1,6 @@
 # Checks that the store packages can still be built, and start. Uses no secrets
-# and uploads nothing.
+# and uploads nothing. Runs for a pull request only if it changes code or files of
+# the desktop app; what it shares with the web app is left to the nightly check.
 name: Electron build
 
 on:
@@ -7,11 +8,13 @@ on:
     branches: [main]
     paths:
       - "electron/**"
-      - "app/vite-electron.config.mts"
+      - "app/**"
+      - "packages/**"
       - "package.json"
+      - ".nvmrc"
       - ".github/actions/build-electron/**"
       - ".github/workflows/electron-build.yml"
-      - ".github/workflows/store-release.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,7 +33,31 @@ env:
   FIREBASE_APP_ID: replay
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      # The merge of the pull request, whose first parent is the base branch
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter signal
+      - id: compare
+        run: node app/scripts/electron-changes.mts HEAD^1
+
   windows:
+    needs: changes
+    # Also runs when started by hand, which skips the comparison
+    if: ${{ !failure() && !cancelled() && needs.changes.outputs.changed != 'false' }}
     runs-on: windows-latest
     timeout-minutes: 45
     env:
@@ -50,6 +77,8 @@ jobs:
         shell: pwsh
 
   mac:
+    needs: changes
+    if: ${{ !failure() && !cancelled() && needs.changes.outputs.changed != 'false' }}
     runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
