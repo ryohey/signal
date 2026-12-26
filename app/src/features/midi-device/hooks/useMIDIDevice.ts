@@ -152,10 +152,13 @@ const requestMIDIAccessAtom = atom(null, async (_get, set) => {
       sysex: true,
     })
 
-    midiAccess.onstatechange = () => {
+    const updateDevices = () => {
       set(inputsAtom, Array.from(midiAccess.inputs.values()))
       set(outputsAtom, Array.from(midiAccess.outputs.values()))
     }
+    // The devices that are already connected do not cause an event
+    updateDevices()
+    midiAccess.onstatechange = updateDevices
 
     midiInput.connect(midiAccess)
   } catch (error) {
