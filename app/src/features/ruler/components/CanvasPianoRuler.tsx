@@ -1,7 +1,7 @@
 import { useTheme } from "@emotion/react"
 import type { LoopSetting } from "@signal-app/player"
 import type React from "react"
-import type { FC } from "react"
+import { type FC, useState } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import type { TickTransform } from "../../../entities/transform/TickTransform"
@@ -165,7 +165,12 @@ export interface PianoRulerProps {
   incompleteMeasures: readonly RulerIncompleteMeasure[]
   timeSignatures: RulerTimeSignature[]
   loop: LoopSetting | null
+  // Not called for a press on a time signature that can be moved
   onPointerDown?: React.PointerEventHandler<HTMLCanvasElement> | undefined
+  onPointerDownTimeSignature: (
+    e: React.PointerEvent<HTMLCanvasElement>,
+    timeSignature: RulerTimeSignature,
+  ) => void
   onClickTimeSignature: (
     e: React.MouseEvent<HTMLCanvasElement>,
     timeSignature: RulerTimeSignature,
@@ -189,6 +194,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   timeSignatures,
   loop,
   onPointerDown,
+  onPointerDownTimeSignature,
   onClickTimeSignature,
   onClickRuler,
   onRightClick,
@@ -198,6 +204,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   const theme = useTheme()
   const { canvasWidth: width, scrollLeft, transform } = useTickScroll()
   const { quantizeRound } = useQuantizer()
+  const [isOverMovable, setIsOverMovable] = useState(false)
   const height = Layout.rulerHeight
 
   const getTick = (offsetX: number) => transform.getTick(offsetX + scrollLeft)
@@ -209,6 +216,24 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
     return timeSignatures.findLast(
       (e) => e.x < x && e.x + TIME_SIGNATURE_HIT_WIDTH >= x,
     )
+  }
+
+  const _onPointerDown: React.PointerEventHandler<HTMLCanvasElement> = (e) => {
+    const timeSignature = timeSignatureHitTest(e.nativeEvent.offsetX)
+    if (e.button === 0 && timeSignature?.isMovable) {
+      onPointerDownTimeSignature(e, timeSignature)
+    } else {
+      onPointerDown?.(e)
+    }
+  }
+
+  const onPointerMove: React.PointerEventHandler<HTMLCanvasElement> = (e) => {
+    // Keeps the cursor while a button is held, whatever is below it
+    if (e.buttons === 0) {
+      setIsOverMovable(
+        timeSignatureHitTest(e.nativeEvent.offsetX)?.isMovable ?? false,
+      )
+    }
   }
 
   const onMouseDown: React.MouseEventHandler<HTMLCanvasElement> = (e) => {
@@ -245,10 +270,11 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
       draw={draw}
       width={width}
       height={height}
-      onPointerDown={onPointerDown}
+      onPointerDown={_onPointerDown}
+      onPointerMove={onPointerMove}
       onMouseDown={onMouseDown}
       onContextMenu={(e) => e.preventDefault()}
-      style={style}
+      style={{ ...style, cursor: isOverMovable ? "ew-resize" : undefined }}
       className={className}
     />
   )

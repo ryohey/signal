@@ -4,6 +4,7 @@ import { useContextMenu } from "../../../hooks/useContextMenu"
 import { usePlayer, usePlayerLoop } from "../../../hooks/usePlayer"
 import { RulerEditorProvider } from "../context/RulerEditorProvider"
 import { useIncompleteMeasures } from "../hooks/useIncompleteMeasures"
+import { useMoveTimeSignatureGesture } from "../hooks/useMoveTimeSignatureGesture"
 import { useRuler } from "../hooks/useRuler"
 import { useRulerBeats } from "../hooks/useRulerBeats"
 import {
@@ -48,6 +49,9 @@ const RulerContent: FC<PianoRulerProps> = ({
     clearSelectedTimeSignature,
   } = useRuler()
   const timeSignatures = useTimeSignatures({ selectedTimeSignatureEventIds })
+  const moveTimeSignatureGesture = useMoveTimeSignatureGesture({
+    selectTimeSignature,
+  })
 
   const onClickTimeSignature = (
     e: React.MouseEvent,
@@ -113,6 +117,7 @@ const RulerContent: FC<PianoRulerProps> = ({
         incompleteMeasures={incompleteMeasures}
         timeSignatures={timeSignatures}
         onPointerDown={onPointerDown}
+        onPointerDownTimeSignature={moveTimeSignatureGesture}
         onClickTimeSignature={onClickTimeSignature}
         onClickRuler={onClickRuler}
         onRightClick={onRightClick}
