@@ -38,8 +38,7 @@ export type LyricsTrackEvent = TrackEventOf<LyricsEvent> & {
 }
 
 export type TrackEvent =
-  | TrackEventOf<AnyEvent | NoteEventContent>
-  | AnySignalEvent
+  TrackEventOf<AnyEvent | NoteEventContent> | AnySignalEvent
 
 export type FeatureOf<T> = DistributiveOmit<T, "deltaTime" | "tick" | "id">
 export type AnyEventFeature = FeatureOf<AnyEvent>

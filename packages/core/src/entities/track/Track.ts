@@ -5,6 +5,7 @@ import {
   ObservableValue,
   type Unsubscribe,
 } from "@signal-app/observable"
+import type { InstrumentReference } from "@signal-app/sf1"
 import { flow } from "lodash-es"
 import type { TimeSignatureEvent } from "midifile-ts"
 import {
@@ -29,6 +30,7 @@ import {
   isTimeSignatureEvent,
   isTrackNameEvent,
 } from "../event/identify"
+import { getSF1Reference, isSF1ReferenceEvent } from "../event/sf1Reference"
 import {
   isSignalTrackColorEvent,
   type SignalTrackColorEvent,
@@ -45,7 +47,10 @@ export type TrackId = Branded<number, "TrackId">
 export const UNASSIGNED_TRACK_ID = -1 as TrackId
 
 const isPatchEvent = (event: TrackEvent) =>
-  isProgramChangeEvent(event) || isBankMSBEvent(event) || isBankLSBEvent(event)
+  isProgramChangeEvent(event) ||
+  isBankMSBEvent(event) ||
+  isBankLSBEvent(event) ||
+  isSF1ReferenceEvent(event)
 
 type TrackEventPredicate = (event: TrackEvent) => boolean
 
@@ -71,7 +76,7 @@ export class Track implements TrackEventStore {
   private readonly _timeSignatureEvents = new ObservableValue<
     TrackEventOf<TimeSignatureEvent>[]
   >([])
-  // program changes and bank selects, which make up the patches of the track
+  // program changes, bank selects and sf1 references, which make up the patches of the track
   private readonly _patchEvents = new ObservableValue<readonly TrackEvent[]>([])
   private readonly _endOfTrack = new ObservableValue<number>(0)
   private readonly _channel = new ObservableValue<number | undefined>(undefined)
@@ -228,6 +233,11 @@ export class Track implements TrackEventStore {
   getPatch = (tick: number): Patch =>
     Queries.findPatchAtOrBefore(tick)(this._patchEvents.value)
 
+  // Instruments of sf1 that the track plays, in the order of their ticks
+  get sf1References(): InstrumentReference[] {
+    return this._patchEvents.value.flatMap((e) => getSF1Reference(e) ?? [])
+  }
+
   get timeSignatureEvents() {
     return this._timeSignatureEvents.value
   }
@@ -336,7 +346,7 @@ export class Track implements TrackEventStore {
   public setPatchAt = this.bindMutation(Mutations.setPatchAt)
   public insertPatchAt = this.bindMutation(Mutations.insertPatchAt)
   public setPatchById = this.bindMutation(Mutations.setPatchById)
-  public getBankSelectIds = this.bindQuery(Queries.getBankSelectIds)
+  public getPatchPartIds = this.bindQuery(Queries.getPatchPartIds)
   public dragProgramChange = this.bindMutation(Mutations.dragProgramChange)
   public moveProgramChange = this.bindMutation(Mutations.moveProgramChange)
   public removeProgramChange = this.bindMutation(Mutations.removeProgramChange)

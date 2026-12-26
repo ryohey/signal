@@ -25,6 +25,7 @@
   "dependencies": {
     "@signal-app/observable": "workspace:*",
     "@signal-app/player": "workspace:*",
+    "@signal-app/sf1": "workspace:*",
     "gl-matrix": "catalog:",
     "lodash-es": "catalog:",
     "web-ble-midi": "catalog:"

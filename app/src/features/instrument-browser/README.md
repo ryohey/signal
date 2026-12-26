@@ -16,6 +16,7 @@ Choose a track's instrument.
 
 ## Design Notes
 
+- The tabs choose between the loaded SoundFont and the sf1 registry (see `features/sf1`). An sf1 instrument is a part of the draft patch (`patch.sf1`), and its program number is only for players without sf1. Picking something from the loaded SoundFont removes it.
 - Instrument changes are track edits, so they are part of undo and redo.
 - The dialog content mounts only while open. `useInstrumentBrowser` reads the track on mount, so no effect is needed to sync state. The only effect sends the track's patch back on close after a preview.
 - Names belong to the preset the synth picks from the loaded SoundFont. `soundfont/presetNames` has localized names for some SoundFonts, and other SoundFonts show the names stored in the file. General MIDI names are shown until a SoundFont is loaded and for instruments it lacks.

@@ -3,8 +3,14 @@ import { Button } from "@signal-app/ui"
 import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 
-export type SettingRoute = "general" | "midi" | "soundfont" | "effects"
-const routes: SettingRoute[] = ["general", "midi", "soundfont", "effects"]
+export type SettingRoute = "general" | "midi" | "soundfont" | "sf1" | "effects"
+const routes: SettingRoute[] = [
+  "general",
+  "midi",
+  "soundfont",
+  "sf1",
+  "effects",
+]
 
 const RouteItem = styled(Button)`
   display: flex;
@@ -32,6 +38,8 @@ const RouteName: FC<{ route: SettingRoute }> = ({ route }) => {
       return <Localized name="midi" />
     case "soundfont":
       return <Localized name="soundfont" />
+    case "sf1":
+      return "sf1"
     case "effects":
       return <Localized name="effects" />
   }

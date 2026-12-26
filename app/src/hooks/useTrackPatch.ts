@@ -3,22 +3,18 @@ import { combineSubscription, switchSubscription } from "@signal-app/observable"
 import { useSyncExternalStore } from "react"
 import { player, songStore } from "../services/services"
 
-// Snapshots are compared by identity, so the patch is packed into one number
-// (each value is 7 bits) instead of a new object.
+// Snapshots are compared by identity, so the patch is packed into a string
+// instead of a new object.
 const packPatch = (track: Track | undefined, tick: number) => {
-  const { programNumber, bankMSB, bankLSB } = track?.getPatch(tick) ?? {
+  const patch: Patch = track?.getPatch(tick) ?? {
     programNumber: 0,
     bankMSB: 0,
     bankLSB: 0,
   }
-  return programNumber | (bankMSB << 7) | (bankLSB << 14)
+  return JSON.stringify(patch)
 }
 
-const unpackPatch = (packed: number): Patch => ({
-  programNumber: packed & 0x7f,
-  bankMSB: (packed >> 7) & 0x7f,
-  bankLSB: (packed >> 14) & 0x7f,
-})
+const unpackPatch = (packed: string): Patch => JSON.parse(packed)
 
 const subscribePatchEvents = (trackId: TrackId) =>
   combineSubscription([

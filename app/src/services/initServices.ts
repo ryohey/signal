@@ -5,6 +5,7 @@ import {
   autoSaveService,
   bluetoothMIDIDeviceStore,
   metronomeSynth,
+  sf1InstrumentLoader,
   synth,
 } from "./services"
 
@@ -13,6 +14,7 @@ export async function initServices() {
   registerReactions()
   await synth.setup()
   setupMetronomeSynth()
+  sf1InstrumentLoader.start()
   autoSaveService.startAutoSave()
   bluetoothMIDIDeviceStore.autoConnect()
 }

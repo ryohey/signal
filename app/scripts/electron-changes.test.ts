@@ -83,9 +83,12 @@ describe("electron-changes", () => {
     ["electron/forge.config.js", "{}", "{ a: 1 }"],
     ["electron/package.json", "rollup", "rollup -c"],
     ["package.json", `"build"`, `"build2"`],
-  ] as const)("finds a change of the desktop app in %s (%s)", async (file, before, after) => {
-    expect(await changedBy(file, before, after)).toEqual([file])
-  })
+  ] as const)(
+    "finds a change of the desktop app in %s (%s)",
+    async (file, before, after) => {
+      expect(await changedBy(file, before, after)).toEqual([file])
+    },
+  )
 
   it.each([
     ["app/src/index.tsx", `"web"`, `"changed"`],
@@ -95,7 +98,10 @@ describe("electron-changes", () => {
     ["electron/src/index.ts", "app.", "// a comment\napp."],
     ["electron/package.json", `"dev": "dev"`, `"dev": "changed"`],
     ["package.json", `"dev": "dev"`, `"dev": "changed"`],
-  ] as const)("ignores other changes in %s (%s)", async (file, before, after) => {
-    expect(await changedBy(file, before, after)).toEqual([])
-  })
+  ] as const)(
+    "ignores other changes in %s (%s)",
+    async (file, before, after) => {
+      expect(await changedBy(file, before, after)).toEqual([])
+    },
+  )
 })

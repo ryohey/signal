@@ -10,7 +10,8 @@ import { usePianoRoll } from "../../hooks/usePianoRoll"
 export const InstrumentButton: FC = () => {
   const { selectedTrackId } = usePianoRoll()
   const isRhythmTrack = useIsRhythmTrack()
-  const { programNumber, bankMSB, bankLSB } = useTrackPatch(selectedTrackId)
+  const { programNumber, bankMSB, bankLSB, sf1 } =
+    useTrackPatch(selectedTrackId)
   const [isOpen, setOpen] = useState(false)
 
   return (
@@ -32,6 +33,7 @@ export const InstrumentButton: FC = () => {
             programNumber={programNumber}
             bankMSB={bankMSB}
             bankLSB={bankLSB}
+            sf1={sf1}
             isRhythmTrack={isRhythmTrack}
           />
         </span>

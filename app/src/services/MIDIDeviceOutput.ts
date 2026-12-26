@@ -17,6 +17,10 @@ export default class MIDIDeviceOutput implements SynthOutput {
     delayTime: number,
     timestampNow: number,
   ): void {
+    // Devices play the program change that comes with it
+    if (event.type === "sf1Instrument") {
+      return
+    }
     const msg = serialize({ ...event, deltaTime: 0 }, false)
     const timestamp = delayTime * 1000 + timestampNow
 

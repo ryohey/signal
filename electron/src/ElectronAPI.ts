@@ -1,4 +1,5 @@
 import type { FirebaseCredential } from "./FirebaseCredential"
+import type { CachedInstrument, InstrumentInfo } from "./InstrumentCacheFolder"
 
 export type Unsubscribe = () => void
 
@@ -50,6 +51,15 @@ export type ElectronAPI = {
   saveFile: (path: string, data: ArrayBuffer) => Promise<void>
   readFile: (path: string) => Promise<ArrayBuffer>
   searchSoundFonts: (path: string) => Promise<string[]>
+  listCachedInstruments: () => Promise<CachedInstrument[]>
+  readCachedInstrument: (sha256: string) => Promise<ArrayBuffer | null>
+  saveCachedInstrument: (
+    info: InstrumentInfo,
+    data: ArrayBuffer,
+  ) => Promise<void>
+  deleteCachedInstruments: (hashes: readonly string[]) => Promise<void>
+  // selects the file, or opens the folder without a hash
+  showCachedInstrument: (sha256?: string) => Promise<void>
   addRecentDocument: (path: string) => void
   getArgument: () => Promise<string | null>
   openAuthWindow: () => Promise<void>

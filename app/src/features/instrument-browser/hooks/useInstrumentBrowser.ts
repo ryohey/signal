@@ -5,6 +5,7 @@ import {
   type TrackId,
 } from "@signal-app/core"
 import type { PatchTree } from "@signal-app/player"
+import type { InstrumentReference } from "@signal-app/sf1"
 import { difference, range, sortBy, uniq } from "lodash-es"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { useEffect, useEffectEvent, useRef, useState } from "react"
@@ -185,14 +186,27 @@ export function useInstrumentBrowser(
   const selectBankMSB = (bankMSB: number) =>
     selectPatch(
       bankMSB === patch.bankMSB
-        ? patch
+        ? { ...patch, sf1: undefined }
         : choosePatch(patch.programNumber, bankMSB),
     )
 
-  const selectBankLSB = (bankLSB: number) => selectPatch({ ...patch, bankLSB })
+  const selectBankLSB = (bankLSB: number) =>
+    selectPatch({ ...patch, bankLSB, sf1: undefined })
 
   const selectInstrument = (programNumber: number) =>
     selectPatch(choosePatch(programNumber))
+
+  // It has a preview of its own, since the synth of the song only gets it with OK
+  const selectSF1Instrument = (
+    sf1: InstrumentReference,
+    programNumber: number | undefined,
+  ) =>
+    setPatch({
+      programNumber: programNumber ?? patch.programNumber,
+      bankMSB: 0,
+      bankLSB: 0,
+      sf1,
+    })
 
   // Choose the first instrument of the category
   const selectCategory = (categoryIndex: number) => {
@@ -274,6 +288,7 @@ export function useInstrumentBrowser(
     selectInstrument,
     selectBankMSB,
     selectBankLSB,
+    selectSF1Instrument,
     changeRhythmTrack,
     applyInstrument,
     insertInstrumentAtCurrentPosition,

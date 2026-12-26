@@ -57,6 +57,7 @@
     "@signal-app/pianoroll-editor": "workspace:*",
     "@signal-app/player": "workspace:*",
     "@signal-app/ruler-editor": "workspace:*",
+    "@signal-app/sf1": "workspace:*",
     "@signal-app/tempo-editor": "workspace:*",
     "@signal-app/ui": "workspace:*",
     "@signal-app/velocity-editor": "workspace:*",

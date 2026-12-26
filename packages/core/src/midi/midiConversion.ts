@@ -9,6 +9,11 @@ import { type AnyEventFeature, emptyTrack, Song, Track } from "../entities"
 import { isNotNull } from "../helpers/array"
 import { extractLoop, loopToMarkers } from "./loopMarkers"
 import { readMidiFile, writeMidiFile } from "./midiFile"
+import {
+  getSF1ReferenceChannel,
+  moveSF1References,
+  setSF1ReferenceChannel,
+} from "./sf1References"
 import { addDeltaTime, toRawEvents } from "./toRawEvents"
 import {
   addTick,
@@ -72,6 +77,10 @@ const tracksFromFormat0Events = (events: AnyEvent[]): Track[] => {
       lyricsChannel !== undefined
     ) {
       return lyricsChannel + 1
+    }
+    const sf1Channel = getSF1ReferenceChannel(e)
+    if (sf1Channel !== undefined) {
+      return sf1Channel + 1
     }
     return 0 // conductor track
   })
@@ -145,7 +154,9 @@ const getTracks = (midi: MidiFile): Track[] => {
     case 0:
       return tracksFromFormat0Events(midi.tracks[0])
     case 1:
-      return createConductorTrackIfNeeded(midi.tracks).map(trackFromMidiEvents)
+      return createConductorTrackIfNeeded(moveSF1References(midi.tracks)).map(
+        trackFromMidiEvents,
+      )
     default:
       throw new Error(`Unsupported midi format ${midi.header.formatType}`)
   }
@@ -184,7 +195,7 @@ const setChannel =
     if (e.type === "channel") {
       return { ...e, channel }
     }
-    return e
+    return setSF1ReferenceChannel(e, channel)
   }
 
 export function songToMidiEvents(song: Song): AnyEvent[][] {

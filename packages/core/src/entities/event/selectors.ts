@@ -15,6 +15,7 @@ import {
   isVolumeEvent,
 } from "./identify"
 import { getRetainedControllers } from "./retainedControllers"
+import { isSF1ReferenceEvent } from "./sf1Reference"
 import {
   isSignalTrackColorEvent,
   type SignalTrackColorEvent,
@@ -78,11 +79,18 @@ export const getColorEvent = (
 export const getStatusEvents =
   (tick: number) => (events: readonly TrackEvent[]) => {
     const pastEvents = events.filter(isTickBefore(tick))
+    const programChange = pastEvents.findLast(isProgramChangeEvent)
+    const sf1Reference = pastEvents.findLast(isSF1ReferenceEvent)
+    // A later program change ends it
+    const isSF1InEffect =
+      sf1Reference !== undefined &&
+      sf1Reference.tick >= (programChange?.tick ?? 0)
 
     return [
       ...getRetainedControllers(pastEvents.filter(isControllerEvent)),
       pastEvents.findLast(isSetTempoEvent),
-      pastEvents.findLast(isProgramChangeEvent),
+      programChange,
+      isSF1InEffect ? sf1Reference : undefined,
       pastEvents.findLast(isPitchBendEvent),
     ].filter(isNotUndefined)
   }

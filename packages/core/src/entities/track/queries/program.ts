@@ -5,8 +5,11 @@ import {
   isBankLSBEvent,
   isBankMSBEvent,
   isProgramChangeEvent,
+  isSF1ReferenceEvent,
 } from "../../event"
+import { getSF1Reference } from "../../event/sf1Reference"
 import type { TrackEvent, TrackEventOf } from "../../event/TrackEvent"
+import type { Patch } from "../Patch"
 import { getAll, getEventById } from "./primitives"
 import type { TrackEventsQuery, TrackEventsQueryContext } from "./type"
 
@@ -42,6 +45,18 @@ export const hasProgramChangeEventAfter = (
     some((event) => isProgramChangeEvent(event) && event.tick > tick),
   )
 
+// The last one of the program change that plays at the tick. It can also come
+// later than the program change.
+const findSF1ReferenceAtOrBefore =
+  (tick: number, programChangeTick: number) =>
+  (events: readonly TrackEvent[]) => {
+    const event = events.findLast(
+      (e) =>
+        e.tick <= tick && e.tick >= programChangeTick && isSF1ReferenceEvent(e),
+    )
+    return event && getSF1Reference(event)
+  }
+
 /**
  * The patch of the last program change at or before the tick. The bank is the
  * one latched when that program change plays: the last bank select at or
@@ -49,12 +64,18 @@ export const hasProgramChangeEventAfter = (
  * sortForOutput).
  */
 export const findPatchAtOrBefore =
-  (tick: number) => (events: readonly TrackEvent[]) => {
+  (tick: number) =>
+  (events: readonly TrackEvent[]): Patch => {
     const programChange = findProgramChangeEventAtOrBefore(tick)(events)
-    const patch = {
+    const sf1 = findSF1ReferenceAtOrBefore(
+      tick,
+      programChange?.tick ?? 0,
+    )(events)
+    const patch: Patch = {
       programNumber: programChange?.value ?? 0,
       bankMSB: 0,
       bankLSB: 0,
+      ...(sf1 && { sf1 }),
     }
     if (programChange === undefined) {
       return patch
@@ -84,15 +105,15 @@ export const getPatchAt = (tick: number) =>
   flow(getAll(), findPatchAtOrBefore(tick))
 
 /**
- * The ids of the bank select events on the program change's tick, which
- * belong to it.
+ * The ids of the bank select events and references to sf1 instruments on the
+ * program change's tick, which belong to it.
  */
 // When two program changes share a tick (imported files), both own these, so
 // deleting or moving one also takes the other's bank. We keep that because
 // only one of them plays there anyway, and the editor never creates that
 // layout (insert updates the program change already on the tick, and a drag
 // skips ticks that have one).
-export const getBankSelectIds =
+export const getPatchPartIds =
   (eventId: number) => (events: TrackEventsQueryContext) => {
     const programChange = getEventById(eventId)(events)
     if (programChange === undefined) {
@@ -103,7 +124,7 @@ export const getBankSelectIds =
       .filter(
         (e) =>
           e.tick === programChange.tick &&
-          (isBankMSBEvent(e) || isBankLSBEvent(e)),
+          (isBankMSBEvent(e) || isBankLSBEvent(e) || isSF1ReferenceEvent(e)),
       )
       .map((e) => e.id)
   }

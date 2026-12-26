@@ -7,7 +7,11 @@ import { downloadBlob } from "../../../helpers/Downloader"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useLocalization } from "../../../localize/useLocalization"
-import { chosenSampleRate, synth } from "../../../services/services"
+import {
+  chosenSampleRate,
+  sf1InstrumentLoader,
+  synth,
+} from "../../../services/services"
 import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
 
 // private: read by the running export to stop rendering
@@ -65,6 +69,7 @@ export const useExportSong = () => {
     setProgress(0)
 
     try {
+      await sf1InstrumentLoader.whenLoaded()
       const audioBuffer = await renderAudio(
         soundFontData,
         getAllEvents(),
@@ -79,6 +84,7 @@ export const useExportSong = () => {
           // MP3 encoding normalizes to the peak, so master
           // volume only changes the level of WAV exports.
           systemParameters: synth.systemParameters,
+          instruments: synth.instruments,
         },
       )
 

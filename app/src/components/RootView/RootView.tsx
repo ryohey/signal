@@ -6,6 +6,7 @@ import { ControlSettingDialog } from "../../features/control-pane/components/dia
 import { ExportProgressDialog } from "../../features/export/components/ExportProgressDialog"
 import { PianoRollEditor } from "../../features/piano-roll/components/PianoRollEditor"
 import { SettingDialog } from "../../features/setting/components/SettingDialog"
+import { SF1LoadFailureToast } from "../../features/sf1/components/SF1LoadFailureToast"
 import { TempoEditor } from "../../features/tempo-editor/components/TempoEditor"
 import { TransportPanel } from "../../features/transport-panel/components/TransportPanel"
 import { VerticalView } from "../../features/vertical-view/components/VerticalView"
@@ -82,6 +83,7 @@ export const RootView: FC = () => {
       <CloudFileDialog />
       <SettingDialog />
       <ControlSettingDialog />
+      <SF1LoadFailureToast />
       <OnInit />
       <OnBeforeUnload />
       <PublishDialog />

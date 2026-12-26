@@ -4,16 +4,47 @@ import {
   isNoteEvent,
   isProgramChangeEvent,
 } from "./identify"
+import { isSF1ReferenceEvent } from "./sf1Reference"
 import type { TrackEvent } from "./TrackEvent"
+
+// A reference to an sf1 instrument wins over a program change on the same tick,
+// so it goes after the last one there, and before the notes that it plays
+const placeSF1References = <T extends TrackEvent>(events: readonly T[]) => {
+  const references = events.filter(isSF1ReferenceEvent)
+  if (references.length === 0) {
+    return events
+  }
+  const sorted = events.filter((e) => !isSF1ReferenceEvent(e))
+  for (const reference of references) {
+    const isSameTick = (e: TrackEvent) => e.tick === reference.tick
+    const programChangeIndex = sorted.findLastIndex(
+      (e) =>
+        isSameTick(e) && (isProgramChangeEvent(e) || isSF1ReferenceEvent(e)),
+    )
+    const nextIndex = sorted.findIndex(
+      (e) => e.tick > reference.tick || (isSameTick(e) && isNoteEvent(e)),
+    )
+    const index =
+      programChangeIndex >= 0
+        ? programChangeIndex + 1
+        : nextIndex >= 0
+          ? nextIndex
+          : sorted.length
+    sorted.splice(index, 0, reference as TrackEvent as T)
+  }
+  return sorted
+}
 
 /**
  * Puts the events on the same tick in the order that they need to be sent:
- * the bank selects, the program change they belong to, and the notes that are
- * played with it. Nothing else moves, and nothing moves past a system
+ * the bank selects, the program change they belong to, the sf1 instrument that
+ * replaces it, and the notes that are played with it. Nothing else moves, and nothing moves past a system
  * exclusive (such as a reset). The events must already be ordered by tick,
  * like a track's events are.
  */
-export const sortForOutput = <T extends TrackEvent>(events: readonly T[]) => {
+export const sortForOutput = <T extends TrackEvent>(
+  events: readonly T[],
+): readonly T[] => {
   // Events are stored in the order they were added, so a bank select added to
   // an existing program change would otherwise come after it, and a program
   // change added to existing notes would come after them and miss them. An
@@ -50,5 +81,5 @@ export const sortForOutput = <T extends TrackEvent>(events: readonly T[]) => {
     }
     sorted.push(e)
   }
-  return sorted
+  return placeSF1References(sorted)
 }
