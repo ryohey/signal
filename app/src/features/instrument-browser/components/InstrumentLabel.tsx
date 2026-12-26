@@ -2,7 +2,7 @@ import styled from "@emotion/styled"
 import type { Patch } from "@signal-app/core"
 import { Tooltip } from "@signal-app/ui"
 import AlertIcon from "mdi-react/AlertIcon"
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useLoadedSoundFont } from "../../soundfont/hooks/useSoundFont"
 import { InstrumentName } from "../../track-list/components/InstrumentName"
@@ -52,26 +52,22 @@ export interface InstrumentLabelProps {
  * SoundFont lacks it and another preset plays.
  */
 export const InstrumentLabel: FC<InstrumentLabelProps> = ({
-  patch: { programNumber, bankMSB, bankLSB },
+  patch,
   isRhythmTrack,
   bankNumber,
 }) => {
   const soundFont = useLoadedSoundFont()
-  const substitute = useMemo(() => {
-    const patch = { programNumber, bankMSB, bankLSB }
-    return soundFont === null || soundFont.hasPreset(patch, isRhythmTrack)
+  const substitute =
+    soundFont === null || soundFont.hasPreset(patch, isRhythmTrack)
       ? undefined
       : soundFont.selectPreset(patch, isRhythmTrack)
-  }, [soundFont, programNumber, bankMSB, bankLSB, isRhythmTrack])
 
   return (
     <Container>
       {bankNumber !== undefined && <BankNumber>{bankNumber}</BankNumber>}
       <Name>
         <InstrumentName
-          programNumber={programNumber}
-          bankMSB={bankMSB}
-          bankLSB={bankLSB}
+          {...patch}
           isRhythmTrack={isRhythmTrack}
           localized={bankNumber === undefined}
         />
