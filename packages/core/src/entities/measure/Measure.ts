@@ -55,7 +55,9 @@ export namespace Measure {
         if (i > 0) {
           const lastEvent = events[i - 1]
           const ticksPerBeat = (timebase * 4) / lastEvent.denominator
-          const measureDelta = Math.floor(
+          // A time signature always starts a new measure, so a measure that it
+          // cuts short still counts as one
+          const measureDelta = Math.ceil(
             (e.tick - lastEvent.tick) / ticksPerBeat / lastEvent.numerator,
           )
           measure = lastMeasure + measureDelta
@@ -179,7 +181,10 @@ export namespace Measure {
     timebase: number,
   ): number {
     const measureStart = getMeasureStart(measures, position, timebase)
-    return measureStart.tick + measureStart.duration
+    const end = measureStart.tick + measureStart.duration
+    // The next time signature can cut the measure short
+    const next = measures.find((m) => m.tick > position)
+    return next === undefined ? end : Math.min(end, next.tick)
   }
 }
 
