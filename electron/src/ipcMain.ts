@@ -17,6 +17,7 @@ interface Callbacks {
   getMainWindow: () => BrowserWindow | null
   onReady: () => void
   onAuthStateChanged: (isLoggedIn: boolean) => void
+  onWindowBackgroundChanged: (color: string) => void
   onMainWindowClose: () => void
   onAuthCallback: (credential: FirebaseCredential) => void
 }
@@ -25,6 +26,7 @@ const api = ({
   getMainWindow,
   onReady,
   onAuthStateChanged,
+  onWindowBackgroundChanged,
   onMainWindowClose,
   onAuthCallback,
 }: Callbacks) => ({
@@ -114,6 +116,9 @@ const api = ({
   },
   authStateChanged: (_e: IpcMainInvokeEvent, isLoggedIn: boolean) => {
     onAuthStateChanged(isLoggedIn)
+  },
+  setWindowBackground: (_e: IpcMainInvokeEvent, color: string) => {
+    onWindowBackgroundChanged(color)
   },
   editTextField: (
     { sender }: IpcMainInvokeEvent,

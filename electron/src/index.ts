@@ -13,6 +13,7 @@ import { defaultMenuTemplate } from "./defaultMenu"
 import { Ipc, type IpcEvent } from "./ipc"
 import { registerIpcMain } from "./ipcMain"
 import { menuTemplate } from "./menu"
+import { loadWindowBackground, saveWindowBackground } from "./windowBackground"
 
 const isMas = process.mas === true
 
@@ -152,6 +153,10 @@ registerIpcMain({
   onAuthStateChanged(isLoggedIn) {
     updateMainMenu(isLoggedIn)
   },
+  onWindowBackgroundChanged(color) {
+    mainWindow?.setBackgroundColor(color)
+    saveWindowBackground(color)
+  },
   onMainWindowClose() {
     mainWindow?.destroy()
     // asking about unsaved changes has stopped the app from quitting
@@ -178,6 +183,7 @@ const createWindow = (): void => {
     y: mainWindowState.y,
     width: mainWindowState.width,
     height: mainWindowState.height,
+    backgroundColor: loadWindowBackground(),
     title: `signal v${app.getVersion()}`,
     titleBarStyle: isMas ? "hidden" : "default",
     trafficLightPosition: { x: 10, y: 17 },
