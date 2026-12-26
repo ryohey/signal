@@ -1,4 +1,4 @@
-ARG NODE_VERSION=lts-alpine
+ARG NODE_VERSION=24.24.0-bookworm-slim
 
 FROM node:${NODE_VERSION} AS builder
 
