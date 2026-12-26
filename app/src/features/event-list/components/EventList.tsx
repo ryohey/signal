@@ -1,10 +1,12 @@
 import styled from "@emotion/styled"
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
-import type { FC } from "react"
-import { List, type RowComponentProps } from "react-window"
+import { type FC, useEffect } from "react"
+import { List, type RowComponentProps, useListRef } from "react-window"
 import { Localized } from "../../../localize/useLocalization"
 import { EventListProvider } from "../context/EventListProvider"
+import { useAddEvent } from "../hooks/useAddEvent"
 import { useEventListItems } from "../hooks/useEventListItems"
+import { AddEventMenu } from "./AddEventMenu"
 import { EventListItem } from "./EventListItem"
 
 const Container = styled.div`
@@ -24,11 +26,17 @@ const Header = styled.div`
 export const Row = styled.div`
   display: grid;
   outline: none;
-  grid-template-columns: 5em 1fr 5em 5em;
+  grid-template-columns: 5em 1fr 5em 5em 5em;
 
   &:focus {
     background: var(--color-highlight);
   }
+`
+
+const EventHeaderCell = styled.div`
+  display: flex;
+  align-items: center;
+  padding-left: 0.5rem;
 `
 
 export const Cell = styled.div`
@@ -49,6 +57,17 @@ const EventList: FC = () => {
 
 const EventListContent: FC = () => {
   const items = useEventListItems()
+  const { newEvent, clearNewEvent, addEvent, duplicateEvent } = useAddEvent()
+  const listRef = useListRef(null)
+  const newEventIndex =
+    newEvent === null ? -1 : items.findIndex((i) => i.id === newEvent.id)
+
+  // The row of a new event only exists, and can take the focus, on the screen
+  useEffect(() => {
+    if (newEventIndex >= 0) {
+      listRef.current?.scrollToRow({ index: newEventIndex })
+    }
+  }, [listRef, newEventIndex])
 
   return (
     <Container>
@@ -57,8 +76,12 @@ const EventListContent: FC = () => {
           <Cell>
             <Localized name="tick" />
           </Cell>
-          <Cell>
+          <EventHeaderCell>
             <Localized name="event" />
+            <AddEventMenu addEvent={addEvent} duplicateEvent={duplicateEvent} />
+          </EventHeaderCell>
+          <Cell>
+            <Localized name="event-number" />
           </Cell>
           <Cell>
             <Localized name="duration" />
@@ -69,22 +92,40 @@ const EventListContent: FC = () => {
         </Row>
       </Header>
       <List
+        listRef={listRef}
         rowComponent={ItemRenderer}
         rowCount={items.length}
         rowHeight={35}
-        rowProps={{ items }}
+        rowProps={{ items, newEvent, clearNewEvent, duplicateEvent }}
       />
     </Container>
   )
 }
 
+type ItemRendererProps = Pick<
+  ReturnType<typeof useAddEvent>,
+  "newEvent" | "clearNewEvent" | "duplicateEvent"
+> & { items: readonly EventListItemData[] }
+
 const ItemRenderer = ({
   index,
   style,
   items,
-}: RowComponentProps<{ items: readonly EventListItemData[] }>) => {
+  newEvent,
+  clearNewEvent,
+  duplicateEvent,
+}: RowComponentProps<ItemRendererProps>) => {
   const item = items[index]
-  return <EventListItem style={style} item={item} key={item.id} />
+  return (
+    <EventListItem
+      style={style}
+      item={item}
+      key={item.id}
+      initialFocus={newEvent?.id === item.id ? newEvent.focus : undefined}
+      onInitialFocus={clearNewEvent}
+      onDuplicate={duplicateEvent}
+    />
+  )
 }
 
 export default EventList

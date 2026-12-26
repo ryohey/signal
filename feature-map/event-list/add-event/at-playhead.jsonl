@@ -1,0 +1,11 @@
+{"do":"open","song":"controllers"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"click","on":"ruler","at":{"tick":1440}}
+{"do":"click","on":"eventList.add"}
+{"do":"click","on":"text","at":{"name":"Program Change"}}
+{"see":"eventList","is":[["0","Track Name","","strings"],["0","Program Change","","48"],["0","Volume","","100"],["0","Note","1920","80"],["480","Expression","","40"],["960","Pitch Bend","","12288"],["960","Volume","","60"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1440","Program Change","","48"],["1920","Volume","","90"],["1920","Note","1920","100"]]}
+{"do":"click","on":"eventList.add"}
+{"do":"click","on":"text","at":{"name":"Control Change"}}
+{"see":"eventList","is":[["0","Track Name","","strings"],["0","Program Change","","48"],["0","Volume","","100"],["0","Note","1920","80"],["480","Expression","","40"],["960","Pitch Bend","","12288"],["960","Volume","","60"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1440","Program Change","","48"],["1440","Modulation","","0"],["1920","Volume","","90"],["1920","Note","1920","100"]]}
+{"see":"value","on":"eventList","at":{"row":10,"column":"Number"},"is":""}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":48},{"tick":480,"kind":"controller 11","value":40},{"tick":960,"kind":"controller 7","value":60},{"tick":960,"kind":"pitchBend","value":12288},{"tick":1440,"kind":"controller 1","value":0},{"tick":1440,"kind":"controller 11","value":110},{"tick":1440,"kind":"pitchBend","value":8192},{"tick":1440,"kind":"programChange","value":48},{"tick":1920,"kind":"controller 7","value":90}]}

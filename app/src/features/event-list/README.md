@@ -11,9 +11,10 @@ A panel that lists events of the selected track or notes, for precise inspection
 ## Responsibilities
 
 - Show events with their time and editable fields.
-- Edit and delete events in the list.
+- Add, edit, and delete events in the list.
 - Follow the piano roll's track and note selection.
 
 ## Design Notes
 
 - All reads and edits use the event list editor package. The package also defines how each event type is shown and edited. The feature only renders.
+- `useAddEvent` remembers a new event until its row is on the screen and has taken the focus, because the list only renders visible rows.

@@ -1,8 +1,17 @@
 import type { Track, TrackEvent } from "@signal-app/core"
 import { ObservableValue, type Unsubscribe } from "@signal-app/observable"
+import {
+  createNewEvent,
+  type NewEventKind,
+  type NewNoteAttributes,
+} from "./entities/createNewEvent"
 import { getEventController } from "./entities/EventController"
 import type { EventListItem } from "./entities/EventListItem"
 import { getEventsByIdsOrAll } from "./trackQueries/queries"
+
+const isDuplicatable = (event: TrackEvent) =>
+  event.type === "channel" ||
+  (event.type === "meta" && event.subtype === "setTempo")
 
 // Unlike the other domain editors (tempo/control/pianoroll/arrange), this
 // editor's items are heterogeneous by design - it's a generic inspector over
@@ -55,6 +64,32 @@ export class TrackEventListEditor {
 
   get onItemsChanged() {
     return this._items.onChanged
+  }
+
+  // Returns the id of the new event, or undefined if the track cannot have it.
+  // Later events stay where they are.
+  insertEvent = (
+    kind: NewEventKind,
+    tick: number,
+    noteAttributes: NewNoteAttributes,
+  ): number | undefined => {
+    const event = createNewEvent(kind, tick, noteAttributes)(this.track)
+    return this.track.addEvents([event])[0]?.id
+  }
+
+  // Meta events other than the tempo occur once, or belong to other events.
+  canDuplicateEvent = (id: number): boolean => {
+    const event = this.track.getEventById(id)
+    return event !== undefined && isDuplicatable(event)
+  }
+
+  // Copies the event to the same tick and returns the id of the copy.
+  duplicateEvent = (id: number): number | undefined => {
+    const event = this.track.getEventById(id)
+    if (event === undefined || !isDuplicatable(event)) {
+      return undefined
+    }
+    return this.track.addEvents([event])[0]?.id
   }
 
   removeEvent = (id: number): void => {

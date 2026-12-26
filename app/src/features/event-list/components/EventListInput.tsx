@@ -1,10 +1,12 @@
 import styled from "@emotion/styled"
 import type { EventInputProp } from "@signal-app/event-list-editor"
-import { type FC, useRef, useState } from "react"
+import { type FC, useEffect, useRef, useState } from "react"
 
 type EventListInputProps = EventInputProp & {
   type: "number" | "text"
   onChange: (value: string) => void
+  autoFocus?: boolean
+  onAutoFocus?: (() => void) | undefined
 }
 
 export const StyledInput = styled.input`
@@ -31,10 +33,21 @@ export const EventListInput: FC<EventListInputProps> = ({
   value,
   type,
   onChange,
+  autoFocus = false,
+  onAutoFocus,
 }) => {
+  const ref = useRef<HTMLInputElement>(null)
   const [isFocus, setFocus] = useState(false)
   const [inputValue, setInputValue] = useState("")
   const isCancelled = useRef(false)
+
+  useEffect(() => {
+    if (autoFocus) {
+      ref.current?.focus()
+      ref.current?.select()
+      onAutoFocus?.()
+    }
+  }, [autoFocus, onAutoFocus])
 
   const sendChange = () => {
     if (inputValue !== value) {
@@ -69,6 +82,7 @@ export const EventListInput: FC<EventListInputProps> = ({
 
   return (
     <StyledInput
+      ref={ref}
       type={type}
       value={isFocus ? inputValue : value}
       onFocus={() => {

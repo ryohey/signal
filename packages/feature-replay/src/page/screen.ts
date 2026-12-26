@@ -199,10 +199,14 @@ export const installScreen = () => {
   const readEventRows = (): { header: Element[]; rows: Element[] } | null => {
     for (const cell of withText("Tick")) {
       const header = cell.parentElement
-      if (header?.childElementCount === 4) {
+      // versions without the column Number have 4
+      const columnCount = header?.childElementCount
+      if (header != null && (columnCount === 4 || columnCount === 5)) {
         const list = header.parentElement?.parentElement
         const rows = [...(list?.querySelectorAll("[tabindex='-1']") ?? [])]
-          .filter((row) => row.childElementCount === 4 && isShown(row))
+          .filter(
+            (row) => row.childElementCount === columnCount && isShown(row),
+          )
           .sort((a, b) => toRect(a).y - toRect(b).y)
         return { header: [...header.children], rows }
       }
@@ -296,6 +300,8 @@ export const installScreen = () => {
             return iconsIn("tab")[0]?.closest("button")
         }
         return null
+      case "eventList":
+        return iconsIn("plus", readEventRows()?.header[1])[0]?.closest("button")
       case "quantize": {
         const popup = document.querySelector(".button-up")?.parentElement
         return popup?.querySelector(`.button-${name}`)
@@ -641,11 +647,14 @@ export const installScreen = () => {
         .map((e) => ownText(e)),
     readEventList: () =>
       (readEventRows()?.rows ?? []).map((row) =>
-        [...row.children].map(
-          (cell) =>
-            cell.querySelector("input")?.value ??
-            normalize(cell.textContent ?? ""),
-        ),
+        // The column Number is left out, so that logs fit versions without it
+        [...row.children]
+          .filter((_, i, { length }) => length === 4 || i !== 2)
+          .map(
+            (cell) =>
+              cell.querySelector("input")?.value ??
+              normalize(cell.textContent ?? ""),
+          ),
       ),
     readCloudFiles: () =>
       iconsIn("dots", topDialog() ?? document).map((svg) =>

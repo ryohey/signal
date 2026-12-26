@@ -1,5 +1,7 @@
 import {
   bpmToUSecPerBeat,
+  noteNameToNumber,
+  noteNameWithOctString,
   type TrackEvent,
   uSecPerBeatToBPM,
 } from "@signal-app/core"
@@ -20,6 +22,8 @@ export type EventValueUpdator = {
 // displayed and edited, independent of the event's own subtype union.
 export type EventController = {
   name: string
+  // The pitch of a note, or the number of a controller
+  number?: EventInputProp & EventValueUpdator
   gate?: EventInputProp & EventValueUpdator
   value?: EventInputProp & EventValueUpdator
 }
@@ -34,6 +38,13 @@ export function getEventController<T extends TrackEvent>(
           return {
             name:
               controllerTypeString(e.controllerType) ?? `CC${e.controllerType}`,
+            number: {
+              type: "number",
+              value: e.controllerType.toFixed(0),
+              update: intConverter(0, 127, (controllerType) => ({
+                controllerType,
+              })),
+            },
             value: {
               type: "number",
               value: e.value.toFixed(0),
@@ -43,6 +54,14 @@ export function getEventController<T extends TrackEvent>(
         case "note":
           return {
             name: "Note",
+            number: {
+              type: "text",
+              value: noteNameWithOctString(e.noteNumber),
+              update: flow(
+                parseNoteNumber,
+                optional((noteNumber) => ({ noteNumber })),
+              ),
+            },
             value: {
               type: "number",
               value: e.velocity.toFixed(0),
@@ -92,7 +111,7 @@ export function getEventController<T extends TrackEvent>(
             value: {
               type: "number",
               value: e.value.toFixed(0),
-              update: intConverter(0, 127, (channel) => ({ channel })),
+              update: intConverter(0, 127, (value) => ({ value })),
             },
           }
         case "setTempo":
@@ -124,6 +143,15 @@ export function getEventController<T extends TrackEvent>(
 
 function controllerTypeString(controllerType: number): string {
   return MIDIControlEventNames[controllerType]
+}
+
+// Accepts a note name such as C#4, or a note number
+const parseNoteNumber = (text: string): number | null => {
+  const trimmed = text.trim()
+  const value = /^\d+$/.test(trimmed)
+    ? parseInt(trimmed, 10)
+    : noteNameToNumber(trimmed)
+  return value === null ? null : clamp(value, 0, 127)
 }
 
 const nanToNull = (value: number) => {

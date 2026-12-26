@@ -61,7 +61,7 @@ const PianoRollPanes: FC = () => {
       >
         <PaneLayout
           split="vertical"
-          minSize={240}
+          minSize={360}
           pane1Style={{ display: "flex" }}
           pane2Style={{ display: "flex" }}
           isShow={showEventList}

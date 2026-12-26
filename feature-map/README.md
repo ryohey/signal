@@ -51,6 +51,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`tracks/solo-and-mute`](tracks/solo-and-mute/feature.md) | Solo and mute tracks | Track list |
 | [`tracks/ghost-tracks`](tracks/ghost-tracks/feature.md) | Show the notes of other tracks | Track list |
 | [`event-list/edit-event`](event-list/edit-event/feature.md) | Edit an event as numbers | Event list |
+| [`event-list/add-event`](event-list/add-event/feature.md) | Add an event to the list | Event list |
 | [`event-list/delete-event`](event-list/delete-event/feature.md) | Delete an event from the list | Event list |
 | [`arrange/select-range`](arrange/select-range/feature.md) | Select a range of the song | Arrange view |
 | [`arrange/move-selection`](arrange/move-selection/feature.md) | Move a selection | Arrange view |

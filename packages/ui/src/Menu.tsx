@@ -22,6 +22,9 @@ export type MenuProps = PropsWithChildren<{
   open?: boolean
   onOpenChange?: (open: boolean) => void
   trigger: React.ReactNode
+  // Called when the menu gives the focus back. Prevent the default to move the
+  // focus somewhere else.
+  onCloseAutoFocus?: (e: Event) => void
 }>
 
 export interface MenuContextValue {
@@ -56,6 +59,7 @@ export const Menu: FC<MenuProps> = ({
   children,
   open: controlledOpen,
   onOpenChange,
+  onCloseAutoFocus: onCloseAutoFocusProp,
 }) => {
   // MenuItem closes the menu through MenuContext rather than Radix, so the
   // open state must be held here when the caller does not control it.
@@ -80,6 +84,10 @@ export const Menu: FC<MenuProps> = ({
   const onCloseAutoFocus = (e: Event) => {
     const element = previouslyFocusedRef.current
     previouslyFocusedRef.current = null
+    onCloseAutoFocusProp?.(e)
+    if (e.defaultPrevented) {
+      return
+    }
     if (element?.isConnected && element !== document.body) {
       e.preventDefault()
       element.focus()

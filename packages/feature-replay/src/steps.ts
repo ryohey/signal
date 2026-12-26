@@ -25,7 +25,7 @@ const onlyPitch = z.strictObject({ pitch })
 const onlyTrack = z.strictObject({ track })
 const cell = z.strictObject({
   row: z.int().min(1),
-  column: z.enum(["Tick", "Event", "Duration", "Value"]),
+  column: z.enum(["Tick", "Event", "Number", "Duration", "Value"]),
 })
 const named = z.strictObject({
   name: z.string().min(1),
@@ -58,6 +58,7 @@ export const WIDGETS = [
   "toolbar.quantize",
   "toolbar.quantizeValue",
   "toolbar.autoScroll",
+  "eventList.add",
   "quantize.up",
   "quantize.down",
   "control.pencil",
