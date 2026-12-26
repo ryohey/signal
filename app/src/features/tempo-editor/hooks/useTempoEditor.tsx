@@ -2,6 +2,7 @@ import type { TempoEditor } from "@signal-app/tempo-editor"
 import { atom, type Store } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use } from "react"
+import { mouseModeAtom } from "../../../helpers/mouseModeAtom"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
 import { QuantizerProvider } from "../../../hooks/useQuantizer"
@@ -40,7 +41,7 @@ export function useTempoEditorService() {
 const state = {
   selection: historyAtom(atom<TempoSelection | null>(null)),
   selectedEventIds: historyAtom(atom<readonly number[]>([])),
-  mouseMode: atom<"pencil" | "selection">("pencil"),
+  mouseMode: mouseModeAtom("tempoEditorMouseMode"),
 }
 
 const tempoEditorSlice = atomSlice({

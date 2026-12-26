@@ -8,6 +8,7 @@ import { atom, type Store, useStore } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use, useEffect } from "react"
 import type { KeySignature } from "../../../entities/scale/KeySignature"
+import { mouseModeAtom } from "../../../helpers/mouseModeAtom"
 import { addedSet, deletedSet } from "../../../helpers/set"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
@@ -77,7 +78,7 @@ export function usePianoRollQuantizer() {
 }
 
 const state = {
-  mouseMode: atom<"pencil" | "selection">("pencil"),
+  mouseMode: mouseModeAtom("pianoRollMouseMode"),
   selectedTrackId: historyAtom(atom<TrackId>(UNASSIGNED_TRACK_ID)),
   selection: historyAtom(atom<Selection | null>(null)),
   selectedNoteIds: historyAtom(atom<readonly number[]>([])),

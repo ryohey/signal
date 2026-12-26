@@ -23,6 +23,7 @@ Adds a new note in the piano roll with the pencil tool, at the time and pitch wh
 - [observed] After a velocity has been changed in the velocity tab, new notes get that velocity. `velocity-of-last-edit`
 - [observed] On a rhythm track, a new note is a 32nd note long and starts at the nearest grid line, which may be after the pointer. `drum-track`
 - [observed] The selection tool does not draw. `pencil-tool`
+- [observed] The first time, the pencil is chosen. After that the piano roll and the tempo screen each start with the tool that was used last there. `tool-kept-after-reload`
 - [observed] One undo removes the drawn note, and one redo brings it back. `undo-and-redo`
 
 ## Pitfalls
