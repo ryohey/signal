@@ -77,48 +77,55 @@ export class TrackEventListEditor {
     return this.track.addEvents([event])[0]?.id
   }
 
-  // Meta events other than the tempo occur once, or belong to other events.
-  canCopyEvent = (id: number): boolean => {
-    const event = this.track.getEventById(id)
-    return event !== undefined && isCopyable(event)
+  // Meta events other than the tempo occur once, or belong to other events, so
+  // they cannot be copied. Copying skips them.
+  getCopyableIds = (ids: readonly number[]): readonly number[] =>
+    this.getCopyableEvents(ids).map((e) => e.id)
+
+  // Copies the events to the same ticks and returns the ids of the copies.
+  duplicateEvents = (ids: readonly number[]): readonly number[] =>
+    this.addCopies(this.getCopies(ids))
+
+  getClipboardData = (
+    ids: readonly number[],
+  ): EventListClipboardData | null => {
+    const events = this.getCopies(ids)
+    return events.length > 0
+      ? { type: "event_list_events", events: [...events] }
+      : null
   }
 
-  // Copies the event to the same tick and returns the id of the copy.
-  duplicateEvent = (id: number): number | undefined =>
-    this.canCopyEvent(id)
-      ? this.addCopies(this.getEventWithLyric(id))
-      : undefined
-
-  getEventClipboardData = (id: number): EventListClipboardData | null =>
-    this.canCopyEvent(id)
-      ? {
-          type: "event_list_events",
-          events: this.getEventWithLyric(id),
-        }
-      : null
-
-  // Returns the id of the new event, or undefined if the track cannot have it.
-  pasteEvent = (
+  // Puts the first event on the tick, and the others at their distance to it.
+  // Returns the ids of the new events, or none if the track cannot have them.
+  pasteEvents = (
     data: EventListClipboardData,
     tick: number,
-  ): number | undefined => {
-    const events = data.events.map((e): TrackEvent => ({ ...e, tick }))
-    return events.some(isSetTempoEvent) && !this.track.isConductorTrack
-      ? undefined
-      : this.addCopies(events)
+  ): readonly number[] => {
+    const events: readonly TrackEvent[] = data.events
+    if (events.some(isSetTempoEvent) && !this.track.isConductorTrack) {
+      return []
+    }
+    const offset = tick - Math.min(...events.map((e) => e.tick))
+    return this.addCopies(events.map((e) => ({ ...e, tick: e.tick + offset })))
   }
 
-  private getEventWithLyric = (id: number): TrackEvent[] =>
-    [this.track.getEventById(id), this.track.getNoteLyric(id)].filter(
-      (e) => e !== undefined,
-    )
+  private getCopyableEvents = (ids: readonly number[]): readonly TrackEvent[] =>
+    this.track.getEventsByIds(ids).filter(isCopyable)
+
+  // The lyric of a note is copied along
+  private getCopies = (ids: readonly number[]): readonly TrackEvent[] =>
+    this.getCopyableEvents(ids)
+      .flatMap((e) => [e, this.track.getNoteLyric(e.id)])
+      .filter((e) => e !== undefined)
 
   // The ids of the originals keep the copy of a lyric linked to its note
-  private addCopies = (events: readonly TrackEvent[]): number | undefined =>
-    this.track.addEvents(events)[0]?.id
+  private addCopies = (events: readonly TrackEvent[]): readonly number[] => {
+    const added: readonly TrackEvent[] = this.track.addEvents(events)
+    return added.filter(isCopyable).map((e) => e.id)
+  }
 
-  removeEvent = (id: number): void => {
-    this.track.removeEvents([id])
+  removeEvents = (ids: readonly number[]): void => {
+    this.track.removeEvents(ids)
   }
 
   updateEvent = (id: number, patch: Record<string, unknown>): void => {

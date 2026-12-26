@@ -56,12 +56,12 @@ describe("TrackEventListEditor", () => {
     expect(editor.items).toMatchObject([{ controller: { name: "Tempo" } }])
   })
 
-  it("removeEvent removes the event and notifies", () => {
+  it("removeEvents removes the event and notifies", () => {
     const track = newChannelTrack()
     const event = addControllerEvent(track, 10)
     const editor = new TrackEventListEditor(track)
 
-    editor.removeEvent(event.id)
+    editor.removeEvents([event.id])
 
     expect(editor.items).toStrictEqual([])
   })
@@ -123,43 +123,44 @@ describe("TrackEventListEditor", () => {
     })
   })
 
-  it("duplicateEvent copies the event to the same tick", () => {
+  it("duplicateEvents copies the event to the same tick", () => {
     const track = newChannelTrack()
     const event = addControllerEvent(track, 10, 33)
     const editor = new TrackEventListEditor(track)
 
-    const id = editor.duplicateEvent(event.id)
+    const [id] = editor.duplicateEvents([event.id])
 
     expect(id).not.toBe(event.id)
-    expect(track.getEventById(id as number)).toStrictEqual({ ...event, id })
+    expect(track.getEventById(id)).toStrictEqual({ ...event, id })
   })
 
-  it("duplicateEvent leaves out the track name", () => {
+  it("duplicateEvents leaves out the track name", () => {
     const track = newChannelTrack()
     track.setName("piano")
     const editor = new TrackEventListEditor(track)
 
-    expect(editor.duplicateEvent(editor.items[0].id)).toBeUndefined()
+    expect(editor.duplicateEvents([editor.items[0].id])).toStrictEqual([])
     expect(editor.items).toHaveLength(1)
   })
 
-  it("duplicateEvent copies the lyric of a note", () => {
+  it("duplicateEvents copies the lyric of a note", () => {
     const track = newChannelTrack()
     const editor = new TrackEventListEditor(track)
     const id = editor.insertEvent("note", 0, noteAttributes) as number
     track.setNoteLyric(id, "la")
 
-    const copyId = editor.duplicateEvent(id) as number
+    const [copyId, ...others] = editor.duplicateEvents([id])
 
+    expect(others).toStrictEqual([])
     expect(track.getNoteLyric(copyId)?.text).toBe("la")
     expect(track.getNoteLyric(copyId)?.id).not.toBe(track.getNoteLyric(id)?.id)
   })
 
   describe("clipboard", () => {
     // as it comes back from the clipboard
-    const copy = (editor: TrackEventListEditor, id: number) =>
+    const copy = (editor: TrackEventListEditor, ...ids: number[]) =>
       EventListClipboardDataSchema.parse(
-        JSON.parse(JSON.stringify(editor.getEventClipboardData(id))),
+        JSON.parse(JSON.stringify(editor.getClipboardData(ids))),
       )
 
     it("pastes a note with its lyric into another track", () => {
@@ -170,7 +171,7 @@ describe("TrackEventListEditor", () => {
       const track = newChannelTrack()
       const editor = new TrackEventListEditor(track)
 
-      const pasted = editor.pasteEvent(copy(sourceEditor, id), 960) as number
+      const [pasted] = editor.pasteEvents(copy(sourceEditor, id), 960)
 
       expect(track.getEventById(pasted)).toMatchObject({
         subtype: "note",
@@ -183,6 +184,21 @@ describe("TrackEventListEditor", () => {
       })
     })
 
+    it("keeps the distances between the events", () => {
+      const track = newChannelTrack()
+      const ids = [100, 150, 400].map((tick) => addControllerEvent(track, tick))
+      const editor = new TrackEventListEditor(track)
+
+      const pasted = editor.pasteEvents(
+        copy(editor, ...ids.map((e) => e.id)),
+        960,
+      )
+
+      expect(pasted.map((id) => track.getEventById(id)?.tick)).toStrictEqual([
+        960, 1010, 1260,
+      ])
+    })
+
     it("does not paste between the conductor track and other tracks", () => {
       const conductor = new TrackEventListEditor(new Track())
       const other = new TrackEventListEditor(newChannelTrack())
@@ -192,8 +208,8 @@ describe("TrackEventListEditor", () => {
       const tempoData = copy(conductor, tempo as number)
       const noteData = copy(other, note as number)
 
-      expect(other.pasteEvent(tempoData, 0)).toBeUndefined()
-      expect(conductor.pasteEvent(noteData, 0)).toBeUndefined()
+      expect(other.pasteEvents(tempoData, 0)).toStrictEqual([])
+      expect(conductor.pasteEvents(noteData, 0)).toStrictEqual([])
     })
 
     it("does not copy the track name", () => {
@@ -201,7 +217,7 @@ describe("TrackEventListEditor", () => {
       track.setName("piano")
       const editor = new TrackEventListEditor(track)
 
-      expect(editor.getEventClipboardData(editor.items[0].id)).toBeNull()
+      expect(editor.getClipboardData([editor.items[0].id])).toBeNull()
     })
   })
 

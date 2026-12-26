@@ -203,7 +203,10 @@ export const installScreen = () => {
       const columnCount = header?.childElementCount
       if (header != null && (columnCount === 4 || columnCount === 5)) {
         const list = header.parentElement?.parentElement
-        const rows = [...(list?.querySelectorAll("[tabindex='-1']") ?? [])]
+        // in older versions the rows only had a tabindex
+        const rows = [
+          ...(list?.querySelectorAll("[data-event-id], [tabindex='-1']") ?? []),
+        ]
           .filter(
             (row) => row.childElementCount === columnCount && isShown(row),
           )

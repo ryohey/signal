@@ -31,14 +31,15 @@ const CONDUCTOR_KINDS: readonly KindItem[] = [
 
 export const AddEventMenu: FC<{
   addEvent: (kind: NewEventKind, atEventId: number | null) => void
-}> = ({ addEvent }) => {
+  selectedEventId: number | null
+}> = ({ addEvent, selectedEventId }) => {
   const localized = useLocalization()
   const { selectedTrackId } = usePianoRoll()
   const isConductorTrack = useTrackSelector(
     selectedTrackId,
     (track) => track.isConductorTrack,
   )
-  // The menu takes the focus, so remember which row had it
+  // The menu takes the focus, so remember which cell had it
   const [focusedEventId, setFocusedEventId] = useState<number | null>(null)
   const isAdded = useRef(false)
 
@@ -73,7 +74,7 @@ export const AddEventMenu: FC<{
             key={kind}
             onClick={() => {
               isAdded.current = true
-              addEvent(kind, focusedEventId)
+              addEvent(kind, selectedEventId ?? focusedEventId)
             }}
           >
             <Localized name={name} />
