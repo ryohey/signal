@@ -52,7 +52,6 @@ export default defineConfig(({ mode }) => {
           auth: path.resolve(import.meta.dirname, "auth.html"),
         },
       },
-      minify: false,
       sourcemap: true,
     },
     publicDir: "public",
