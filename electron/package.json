@@ -37,5 +37,8 @@
     "dotenv": "^16.4.5",
     "electron-log": "^5.1.7",
     "electron-window-state": "^5.0.3"
+  },
+  "overrides": {
+    "yauzl": "^3.4.0"
   }
 }
