@@ -27,6 +27,7 @@
     "format": {},
     "dev": {
       "cache": false,
+      "passThroughEnv": ["FIREBASE_USE_PRODUCTION"],
       "persistent": true
     },
     "typecheck": {

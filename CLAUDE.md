@@ -27,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Electron Commands
 
-- `pnpm dev:electron` - Start Electron development (concurrently runs app dev server and electron)
+- `pnpm dev:electron` - Start Electron development (builds and watches `packages/player`, the app dev server, and electron)
 - `pnpm build:electron` - Build the Electron application
 - `pnpm make:electron` - Package Electron app for distribution
 - `pnpm make:darwin` - Package for macOS
@@ -46,6 +46,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - The pages with published songs (`/home`, `/songs`, `/users`, `/profile`) live in [signal-community](https://github.com/ryohey/signal-community). `vercel.json` forwards to them in production; `pnpm dev` redirects to their dev server on port 5173
 - The app reaches the backend only through `app/src/services/cloud.ts`, which uses the npm package `@signal-app/api` from `client/` in signal-backend. Do not import Firebase here
 - `pnpm run firebase` - Start the Firebase emulators from a clone of signal-backend next to this repository
+- `FIREBASE_USE_PRODUCTION=true`, in the shell or `.env`, makes `pnpm dev` and `pnpm dev:electron` use the production backend, with real accounts and songs, instead of the emulators
 
 ### Docker
 

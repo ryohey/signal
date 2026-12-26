@@ -1,5 +1,11 @@
 import { type Client, createClient } from "@signal-app/api"
 
+// During development the emulators stand in for the backend, unless asked
+// otherwise
+const usesEmulators =
+  process.env["NODE_ENV"] !== "production" &&
+  process.env["FIREBASE_USE_PRODUCTION"] !== "true"
+
 const createCloud = (): Client | null => {
   const apiKey = process.env["FIREBASE_API_KEY"]
   const authDomain = process.env["FIREBASE_AUTH_DOMAIN"]
@@ -14,7 +20,7 @@ const createCloud = (): Client | null => {
   }
   return createClient({
     firebaseConfig: { apiKey, authDomain, projectId },
-    ...(process.env["NODE_ENV"] !== "production" && {
+    ...(usesEmulators && {
       emulatorHost: window.location.hostname,
     }),
   })

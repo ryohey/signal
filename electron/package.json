@@ -5,7 +5,7 @@
   "productName": "signal",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "concurrently \"npm run build -- --watch\" \"nodemon\"",
+    "dev": "node scripts/dev.mjs",
     "start": "npm run build && electron .",
     "build": "rollup -c --bundleConfigAsCjs",
     "package": "npm run build && electron-forge package",
@@ -28,10 +28,9 @@
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^15.2.3",
     "@rollup/plugin-typescript": "^11.1.6",
-    "concurrently": "^8.2.2",
     "electron": "^31.4.0",
-    "nodemon": "^3.1.4",
     "rollup": "^4.20.0",
+    "tslib": "^2.6.2",
     "typescript": "6.0.3"
   },
   "dependencies": {
