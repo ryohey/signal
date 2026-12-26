@@ -59,7 +59,6 @@ export const Tab = styled.div`
   &:hover {
     background: var(--color-highlight);
   }
-}
 `
 
 const LinkTab = styled(Tab.withComponent("a"))`
