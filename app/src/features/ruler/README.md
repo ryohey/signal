@@ -13,6 +13,7 @@ The timeline ruler shown above the piano roll, arrange view, and tempo graph.
 - Draw beats, measure numbers, time signatures, and the loop range.
 - Seek playback by clicking. Set the loop start and end with modifier clicks.
 - Add and edit time signatures.
+- Mark measures that a time signature cuts short, and complete or delete them.
 
 ## Design Notes
 

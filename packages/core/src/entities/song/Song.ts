@@ -6,6 +6,7 @@ import {
   switchSubscription,
 } from "@signal-app/observable"
 import type { PlayerEvent } from "@signal-app/player"
+import type { Range } from "../geometry/Range"
 import { Measure } from "../measure/Measure"
 import { Track, type TrackId } from "../track"
 import { emptyTrack } from "../track/TrackFactory"
@@ -354,6 +355,18 @@ export class Song {
   // Notifies after moveTrack moves a track.
   get onTrackMoved(): Observable<TrackMovedEvent> {
     return this._onTrackMoved
+  }
+
+  // Moves everything from `tick` on later, in every track.
+  insertTime(tick: number, duration: number) {
+    this.tracks.forEach((t) => t.insertTime(tick, duration))
+    this.updateEndOfSong()
+  }
+
+  // Cuts the range out of every track. See the mutation for what is kept.
+  deleteTime(range: Range) {
+    this.tracks.forEach((t) => t.deleteTime(range))
+    this.updateEndOfSong()
   }
 
   updateEndOfSong() {

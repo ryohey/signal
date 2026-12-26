@@ -9,12 +9,17 @@ Sets the time signature from the start of any bar. Time signatures are shown as 
 - Right-click the ruler and choose Add Time Signature: `add`
 - Double-click a time signature on the ruler to change it: `change`
 - Right-click a time signature and choose Remove Time Signature: `remove-first`
+- Right-click a bar that a time signature cuts short and choose Fill Up Incomplete Bar: `complete-measure`
+- Right-click it and choose Delete Incomplete Bar: `delete-measure`
 - Do the same on the ruler of the arrange view and the tempo screen: `other-screens`
 
 ## Rules
 
 - [observed] A new time signature goes to the start of the bar that was right-clicked. Remove Time Signature is not offered while none is selected. `add`
 - [observed] The numerator stays between 1 and 32. Cancel changes nothing. `change`
+- [observed] Adding a time signature does not move later time signatures or notes. The last bar before the next time signature can end up shorter than the others. `complete-measure`
+- [observed] Fill Up Incomplete Bar adds the missing time to the end of that bar. Everything after it moves later. One undo takes it back. `complete-measure`
+- [observed] Delete Incomplete Bar takes that bar out. Everything after it moves earlier. One undo takes it back. `delete-measure`
 - [observed] The arrange view and the tempo screen edit the same time signatures. `other-screens`
 - [observed] Delete does not remove the selected time signature. `remove`
 - [observed] One undo takes back adding or changing a time signature, and one redo repeats adding. `undo-and-redo`
@@ -26,5 +31,6 @@ Sets the time signature from the start of any bar. Time signatures are shown as 
 
 ## Pitfalls
 
+- Fill Up Incomplete Bar and Delete Incomplete Bar are only in the menu when the right-click was on such a bar. It is hatched on the ruler.
 - A right-click or a double-click on a flag selects it and also moves the playback position to where you clicked.
 - A new time signature starts at 4/4 in the dialog, whatever is in effect there.

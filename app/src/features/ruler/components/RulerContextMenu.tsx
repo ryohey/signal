@@ -14,17 +14,26 @@ import { useRulerEditor } from "../hooks/useRulerEditor"
 import { TimeSignatureDialog } from "./TimeSignatureDialog"
 
 export interface RulerContextMenuProps extends ContextMenuProps {
+  // On the grid
   tick: number
+  // Where the pointer was, to tell which measure was clicked
+  exactTick: number
   selectedTimeSignatureEventIds: Set<number>
 }
 
 export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   tick,
+  exactTick,
   selectedTimeSignatureEventIds,
   ...props
 }) => {
   const { setLoopBegin, setLoopEnd } = usePlayer()
-  const { removeTimeSignatures } = useRulerEditor()
+  const {
+    removeTimeSignatures,
+    getIncompleteMeasureAt,
+    completeMeasureAt,
+    deleteIncompleteMeasureAt,
+  } = useRulerEditor()
   const { pushHistory } = useHistory()
   const addTimeSignature = useAddTimeSignature()
   const [isOpenTimeSignatureDialog, setOpenTimeSignatureDialog] =
@@ -39,6 +48,18 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   const onClickRemoveTimeSignature = () => {
     pushHistory()
     removeTimeSignatures(Array.from(selectedTimeSignatureEventIds))
+  }
+
+  const isInIncompleteMeasure = getIncompleteMeasureAt(exactTick) !== undefined
+
+  const onClickCompleteMeasure = () => {
+    pushHistory()
+    completeMeasureAt(exactTick)
+  }
+
+  const onClickDeleteIncompleteMeasure = () => {
+    pushHistory()
+    deleteIncompleteMeasureAt(exactTick)
   }
 
   const onClickSetLoopStart = () => {
@@ -83,6 +104,16 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
         >
           <Localized name="remove-time-signature" />
         </MenuItem>
+        {isInIncompleteMeasure && (
+          <>
+            <MenuItem onClick={onClickCompleteMeasure}>
+              <Localized name="complete-measure" />
+            </MenuItem>
+            <MenuItem onClick={onClickDeleteIncompleteMeasure}>
+              <Localized name="delete-incomplete-measure" />
+            </MenuItem>
+          </>
+        )}
       </ContextMenu>
       <TimeSignatureDialog
         open={isOpenTimeSignatureDialog}
