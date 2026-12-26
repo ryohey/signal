@@ -1,7 +1,7 @@
 import { useTheme } from "@emotion/react"
 import type { LoopSetting } from "@signal-app/player"
 import type React from "react"
-import { type FC, useState } from "react"
+import type { FC } from "react"
 import { Layout } from "../../../Constants"
 import DrawCanvas from "../../../components/DrawCanvas"
 import type { TickTransform } from "../../../entities/transform/TickTransform"
@@ -204,7 +204,6 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   const theme = useTheme()
   const { canvasWidth: width, scrollLeft, transform } = useTickScroll()
   const { quantizeRound } = useQuantizer()
-  const [isOverMovable, setIsOverMovable] = useState(false)
   const height = Layout.rulerHeight
 
   const getTick = (offsetX: number) => transform.getTick(offsetX + scrollLeft)
@@ -224,15 +223,6 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
       onPointerDownTimeSignature(e, timeSignature)
     } else {
       onPointerDown?.(e)
-    }
-  }
-
-  const onPointerMove: React.PointerEventHandler<HTMLCanvasElement> = (e) => {
-    // Keeps the cursor while a button is held, whatever is below it
-    if (e.buttons === 0) {
-      setIsOverMovable(
-        timeSignatureHitTest(e.nativeEvent.offsetX)?.isMovable ?? false,
-      )
     }
   }
 
@@ -271,10 +261,9 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
       width={width}
       height={height}
       onPointerDown={_onPointerDown}
-      onPointerMove={onPointerMove}
       onMouseDown={onMouseDown}
       onContextMenu={(e) => e.preventDefault()}
-      style={{ ...style, cursor: isOverMovable ? "ew-resize" : undefined }}
+      style={style}
       className={className}
     />
   )
