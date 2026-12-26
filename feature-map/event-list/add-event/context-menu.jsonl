@@ -1,10 +1,10 @@
 {"do":"open","song":"controllers"}
 {"do":"click","on":"toolbar.eventList"}
 {"do":"click","on":"eventList","at":{"row":1,"column":"Event"},"button":"right"}
-{"see":"menu","is":[]}
+{"see":"menu","is":["Paste","Delete"]}
 {"do":"key","keys":"Escape"}
 {"do":"click","on":"eventList","at":{"row":7,"column":"Event"},"button":"right"}
-{"see":"menu","is":["Duplicate Event"]}
-{"do":"click","on":"text","at":{"name":"Duplicate Event"}}
+{"see":"menu","is":["Cut","Copy","Paste","Duplicate","Delete"]}
+{"do":"click","on":"text","at":{"name":"Duplicate"}}
 {"do":"input","value":"1200","on":"eventList","at":{"row":8,"column":"Tick"}}
 {"see":"eventList","is":[["0","Track Name","","strings"],["0","Program Change","","48"],["0","Volume","","100"],["0","Note","1920","80"],["480","Expression","","40"],["960","Pitch Bend","","12288"],["960","Volume","","60"],["1200","Volume","","60"],["1440","Pitch Bend","","8192"],["1440","Expression","","110"],["1920","Volume","","90"],["1920","Note","1920","100"]]}

@@ -1,0 +1,8 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"key","keys":"Mod+A"}
+{"see":"eventList","is":[["0","Note","480","100"],["960","Note","480","100"],["1920","Note","480","100"]]}
+{"do":"click","on":"eventList","at":{"row":2,"column":"Event"}}
+{"do":"key","keys":"Mod+X"}
+{"see":"eventList","is":[["0","Note","480","100"],["1920","Note","480","100"]]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":1920,"pitch":67,"duration":480}]}
