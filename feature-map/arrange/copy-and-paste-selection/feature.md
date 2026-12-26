@@ -9,6 +9,7 @@ Copies what is in a selected range of the arrange view, notes and changes such a
 - Select a range, then press Mod+C and Mod+V: `keys-paste-at-position`
 - Press Mod+X and Mod+V: `cut-and-paste-to-other-tracks`
 - Right-click in the track rows and choose Cut, Copy or Paste: `context-menu`
+- Choose Cut, Copy or Paste in the Edit menu at the top: `edit-menu`
 
 ## Rules
 
@@ -17,10 +18,10 @@ Copies what is in a selected range of the arrange view, notes and changes such a
 - [observed] Paste from the menu goes where the keys would paste, not where the right click was. `context-menu`
 - [observed] Without a selection, paste goes to the track that was clicked last. `paste-without-selection`
 - [observed] Content that would land below the last track is left out. No track is added. `paste-past-last-track`
+- [observed] With nothing selected, the Edit menu offers only Paste and Select All, besides Undo and Redo. `edit-menu`
 - [observed] Cut and paste are one undo step each. `cut-and-paste-to-other-tracks`
 - [observed] Copying a range that includes the start of the song also copies the instrument setting, but not the name or the color of the track. `first-measure-paste`
 
 ## Pitfalls
 
 - Selecting a range moves the playback position to the start of the range, so pasting right away puts a second copy on top of the first.
-- The Edit menu at the top has only Undo and Redo.

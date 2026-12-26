@@ -1,0 +1,10 @@
+{"do":"open","song":"off-grid"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Select All"}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Quantize"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":500},{"tick":1920,"pitch":62,"duration":100},{"tick":1920,"pitch":64,"duration":700}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Undo"}}
+{"see":"song.notes","track":"piano","is":[{"tick":50,"pitch":60,"duration":500},{"tick":1100,"pitch":62,"duration":100},{"tick":1800,"pitch":64,"duration":700}]}

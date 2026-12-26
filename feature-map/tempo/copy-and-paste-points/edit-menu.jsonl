@@ -1,0 +1,17 @@
+{"do":"open","song":"tempo-changes"}
+{"do":"screen","name":"tempo"}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"see":"menu","is":["Paste","Select All"]}
+{"do":"key","keys":"Escape"}
+{"do":"click","on":"tempo","at":{"tick":960,"bpm":90}}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"tempo","from":{"tick":600,"bpm":40},"to":{"tick":2200,"bpm":45}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Copy"}}
+{"do":"click","on":"ruler","at":{"tick":3840}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Paste"}}
+{"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":960,"bpm":90.15},{"tick":1920,"bpm":160},{"tick":3840,"bpm":90.15},{"tick":4800,"bpm":160}],"within":{"bpm":0.6}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Cut"}}
+{"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":3840,"bpm":90.15},{"tick":4800,"bpm":160}],"within":{"bpm":0.6}}

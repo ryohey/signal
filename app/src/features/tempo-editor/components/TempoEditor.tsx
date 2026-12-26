@@ -4,6 +4,7 @@ import { useAutoFocus } from "../../../hooks/useAutoFocus"
 import { TempoEditorScope } from "../hooks/useTempoEditor"
 import { useTempoEditorGlobalKeyboardShortcut } from "../hooks/useTempoEditorGlobalKeyboardShortcut"
 import { useTempoEditorKeyboardShortcut } from "../hooks/useTempoEditorKeyboardShortcut"
+import { TempoEditMenu } from "./TempoEditMenu"
 import { TempoGraph } from "./TempoGraph"
 import { TempoGraphToolbar } from "./toolbar/TempoGraphToolbar"
 
@@ -22,10 +23,13 @@ const Content: FC = () => {
   useTempoEditorGlobalKeyboardShortcut()
 
   return (
-    <Container {...keyboardShortcutProps} tabIndex={0} ref={ref}>
-      <TempoGraphToolbar />
-      <TempoGraph />
-    </Container>
+    <>
+      <TempoEditMenu />
+      <Container {...keyboardShortcutProps} tabIndex={0} ref={ref}>
+        <TempoGraphToolbar />
+        <TempoGraph />
+      </Container>
+    </>
   )
 }
 
