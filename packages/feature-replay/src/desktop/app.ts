@@ -29,6 +29,7 @@ type ElectronWindow = {
   getTitle: () => string
   getBounds: () => Bounds
   getBackgroundColor: () => string
+  isVisible: () => boolean
   setBounds: (bounds: Bounds) => void
   focus: () => void
   close: () => void
@@ -197,6 +198,7 @@ export const startDesktopApp = async ({
           url: window.webContents.getURL(),
           bounds: window.getBounds(),
           background: window.getBackgroundColor(),
+          isVisible: window.isVisible(),
         })),
       ),
     )

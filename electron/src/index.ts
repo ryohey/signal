@@ -65,6 +65,14 @@ let mainMenu: Electron.Menu
 let isPageReady = false
 let waiting: (() => void)[] = []
 
+// The main window is hidden until its page is drawn
+let isWindowHidden = false
+let revealMainWindow = () => {}
+
+// When the page takes longer than this, as without a working connection, the
+// window shows without it
+const MAX_HIDDEN_TIME = 5000
+
 // Whether the main window is closing because the app is asked to quit
 let isQuitRequested = false
 let isClosingToQuit = false
@@ -88,6 +96,10 @@ function openFile(filePath: string) {
 }
 
 function showMainWindow() {
+  // it is still starting, and shows when it is ready
+  if (isWindowHidden) {
+    return
+  }
   if (mainWindow?.isMinimized()) {
     mainWindow.restore()
   }
@@ -153,6 +165,9 @@ registerIpcMain({
   onAuthStateChanged(isLoggedIn) {
     updateMainMenu(isLoggedIn)
   },
+  onShowWindow() {
+    revealMainWindow()
+  },
   onWindowBackgroundChanged(color) {
     mainWindow?.setBackgroundColor(color)
     saveWindowBackground(color)
@@ -183,6 +198,7 @@ const createWindow = (): void => {
     y: mainWindowState.y,
     width: mainWindowState.width,
     height: mainWindowState.height,
+    show: false,
     backgroundColor: loadWindowBackground(),
     title: `signal v${app.getVersion()}`,
     titleBarStyle: isMas ? "hidden" : "default",
@@ -198,7 +214,19 @@ const createWindow = (): void => {
   mainWindow = window
   ipc.webContents = window.webContents
 
-  mainWindowState.manage(window)
+  isWindowHidden = true
+  const reveal = () => {
+    clearTimeout(timer)
+    if (!isWindowHidden || mainWindow !== window) {
+      return
+    }
+    isWindowHidden = false
+    // shows the window by itself if it was maximized
+    mainWindowState.manage(window)
+    window.show()
+  }
+  const timer = setTimeout(reveal, MAX_HIDDEN_TIME)
+  revealMainWindow = reveal
 
   window.on("close", () => {
     isClosingToQuit = isQuitRequested

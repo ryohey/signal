@@ -18,7 +18,7 @@ The desktop app has one window. It asks before unsaved changes are lost, and ope
 - [observed] Quitting with unsaved changes and answering Close ends the app. `quit`
 - [observed] On macOS, while there is no window, New and Open in the menu bar open one. Items that need a song do nothing. `without-window`
 - [observed] The menu bar has no Reload, which would drop the song. It is only there while developing. [unrecorded: the script of the menu bar checks it, see desktop/edit-menu]
-- [observed] While the app starts, the window has the background color of the theme that was used last, not white. `background`
+- [observed] The window appears once its page is drawn, or after 5 seconds. Until the page is drawn it has the background color of the theme that was used last, not white. `background`
 - [observed] The window opens with the size and at the position it had when it was closed. `size-and-position`
 
 ## Pitfalls

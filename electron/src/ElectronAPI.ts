@@ -51,6 +51,8 @@ export type ElectronAPI = {
   getArgument: () => Promise<string | null>
   openAuthWindow: () => Promise<void>
   authStateChanged: (isLoggedIn: boolean) => void
+  // shows the window, which is hidden until the page is drawn
+  showWindow: () => void
   // the color of the window until the page is drawn
   setWindowBackground: (color: string) => void
   closeMainWindow: () => void
