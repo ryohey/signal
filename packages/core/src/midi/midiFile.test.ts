@@ -58,6 +58,11 @@ describe("text in MIDI files", () => {
     expect(readTexts(writeMidiFile([textEvents([text])], 480))).toEqual([text])
   })
 
+  it("keeps text that is longer than 127 bytes", () => {
+    const text = "あ".repeat(100)
+    expect(readTexts(writeMidiFile([textEvents([text])], 480))).toEqual([text])
+  })
+
   it("writes UTF-8", () => {
     const file = writeMidiFile([textEvents(["あ"])], 480)
     expect(getTexts(read(file).tracks)).toEqual([fromHex("e3 81 82")])
