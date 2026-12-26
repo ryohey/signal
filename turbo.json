@@ -20,7 +20,8 @@
       ]
     },
     "test": {
-      "inputs": ["src/**/*.tsx", "src/**/*.ts", "test/**/*.ts", "test/**/*.tsx"]
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/electron/assets/soundfonts/A320U.sf2"]
     },
     "lint": {},
     "lint:fix": {},

@@ -8,6 +8,8 @@
     "build:app": "turbo build && cpx \"app/dist/**/*\" dist",
     "serve": "pnpm dlx http-server dist",
     "test": "turbo test",
+    "verify": "turbo run lint typecheck test --affected",
+    "verify:all": "turbo run lint typecheck test",
     "lint": "turbo lint",
     "lint:fix": "turbo lint:fix",
     "format": "turbo format",
