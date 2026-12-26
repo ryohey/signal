@@ -1,6 +1,5 @@
 import { Beat } from "@signal-app/core"
-import { atom, useAtomValue, useSetAtom } from "jotai"
-import type { Store } from "jotai/vanilla/store"
+import { atom, type Store, useAtomValue, useSetAtom } from "jotai"
 import { createScope, ScopeProvider } from "jotai-scope"
 import { useEffect } from "react"
 import { useSongSelector } from "./useSongSelector"

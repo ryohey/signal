@@ -1,6 +1,5 @@
-import { atom, useSetAtom } from "jotai"
+import { atom, type Store, useSetAtom } from "jotai"
 import { useHydrateAtoms } from "jotai/utils"
-import type { Store } from "jotai/vanilla/store"
 import { createScope, ScopeProvider } from "jotai-scope"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { clamp } from "lodash-es"

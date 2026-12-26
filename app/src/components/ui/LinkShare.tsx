@@ -2,18 +2,18 @@ import styled from "@emotion/styled"
 
 import type { FC } from "react"
 import {
-  EmailIcon,
+  EmailLegacyIcon,
   EmailShareButton,
-  FacebookIcon,
+  FacebookLegacyIcon,
   FacebookShareButton,
-  TwitterShareButton,
-  VKIcon,
+  VKLegacyIcon,
   VKShareButton,
-  WeiboIcon,
+  WeiboLegacyIcon,
   WeiboShareButton,
-  WhatsappIcon,
+  WhatsappLegacyIcon,
   WhatsappShareButton,
-  XIcon,
+  XLegacyIcon,
+  XShareButton,
 } from "react-share"
 import { CopyTextForm } from "./CopyTextForm"
 
@@ -38,23 +38,23 @@ export const LinkShare: FC<LinkShareProps> = ({ url, text }) => {
     <>
       <CopyTextForm text={url} />
       <Buttons>
-        <TwitterShareButton url={url} title={text}>
-          <XIcon size={32} round />
-        </TwitterShareButton>
+        <XShareButton url={url} text={text}>
+          <XLegacyIcon size={32} round />
+        </XShareButton>
         <FacebookShareButton url={url}>
-          <FacebookIcon size={32} round />
+          <FacebookLegacyIcon size={32} round />
         </FacebookShareButton>
-        <WhatsappShareButton url={url} title={text}>
-          <WhatsappIcon size={32} round />
+        <WhatsappShareButton url={url} message={text}>
+          <WhatsappLegacyIcon size={32} round />
         </WhatsappShareButton>
-        <VKShareButton url={url} title={text}>
-          <VKIcon size={32} round />
+        <VKShareButton url={url} shareTitle={text}>
+          <VKLegacyIcon size={32} round />
         </VKShareButton>
-        <WeiboShareButton url={url} title={text}>
-          <WeiboIcon size={32} round />
+        <WeiboShareButton url={url} shareTitle={text}>
+          <WeiboLegacyIcon size={32} round />
         </WeiboShareButton>
         <EmailShareButton url={url} subject="Check out this song on signal">
-          <EmailIcon size={32} round />
+          <EmailLegacyIcon size={32} round />
         </EmailShareButton>
       </Buttons>
     </>

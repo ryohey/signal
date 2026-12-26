@@ -367,6 +367,7 @@ export class Replayer {
       this.page.evaluate((texts) => {
         const isStarted =
           document.querySelector("canvas") !== null &&
+          // biome-ignore lint/performance/useDomNodeTextContent: only the visible text counts
           !texts.some((text) => document.body.innerText.includes(text))
         return isStarted ? true : null
       }, INITIALIZING),

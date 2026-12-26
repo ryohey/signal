@@ -2,11 +2,10 @@
 // capture variables from the enclosing component or hook. Such callbacks must
 // depend only on the object they receive and their own arguments; compose other
 // values outside the callback instead.
-import { createRequire } from "node:module"
+import path from "node:path"
 import { pathToFileURL } from "node:url"
-
-const require = createRequire(import.meta.url)
-const ts = require("typescript")
+import * as ts from "typescript/ast"
+import { API } from "typescript/sync"
 
 // Hook name -> index of its callback argument
 export const CALLBACK_HOOKS = {
@@ -19,27 +18,28 @@ export const CALLBACK_HOOKS = {
 }
 
 export function findCallbackCaptures(program, hookNames = CALLBACK_HOOKS) {
-  const checker = program.getTypeChecker()
+  const checker = program.getProject().checker
   const hooks = new Map(Object.entries(hookNames))
   const results = []
 
-  for (const sourceFile of program.getSourceFiles()) {
-    if (
-      sourceFile.isDeclarationFile ||
-      sourceFile.fileName.includes("/node_modules/")
-    ) {
+  for (const fileName of program.getSourceFileNames()) {
+    if (/\.d\.[cm]?ts$/.test(fileName) || fileName.includes("/node_modules/")) {
       continue
     }
+    const sourceFile = program.getSourceFile(fileName)
 
     // Declared in this file, outside `container`, and not at module scope
     const isRenderScoped = (identifier, container) => {
       const symbol = ts.isShorthandPropertyAssignment(identifier.parent)
         ? checker.getShorthandAssignmentValueSymbol(identifier.parent)
         : checker.getSymbolAtLocation(identifier)
-      const declaration = symbol?.valueDeclaration ?? symbol?.declarations?.[0]
+      const handle = symbol?.valueDeclaration ?? symbol?.declarations[0]
+      if (handle?.path !== sourceFile.path) {
+        return false
+      }
+      const declaration = handle.resolve()
       return (
         declaration !== undefined &&
-        declaration.getSourceFile() === sourceFile &&
         !(declaration.pos >= container.pos && declaration.end <= container.end) &&
         !ts.isSourceFile(getScope(declaration))
       )
@@ -87,12 +87,12 @@ export function findCallbackCaptures(program, hookNames = CALLBACK_HOOKS) {
               reported.add(n.text)
               report(hook, n)
             }
-            ts.forEachChild(n, check)
+            n.forEachChild(check)
           }
           check(callback.body)
         }
       }
-      ts.forEachChild(node, visit)
+      node.forEachChild(visit)
     }
     visit(sourceFile)
   }
@@ -118,16 +118,14 @@ function isPropertyName(identifier) {
   )
 }
 
-function createProgramFromTsconfig(dir) {
-  const configPath = ts.findConfigFile(dir, ts.sys.fileExists, "tsconfig.json")
-  const { config } = ts.readConfigFile(configPath, ts.sys.readFile)
-  const parsed = ts.parseJsonConfigFileContent(config, ts.sys, dir)
-  return ts.createProgram(parsed.fileNames, parsed.options)
-}
-
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cwd = process.cwd()
-  const results = findCallbackCaptures(createProgramFromTsconfig(cwd))
+  using api = new API()
+  const { fileNames, options } = api.parseConfigFile(
+    path.join(cwd, "tsconfig.json"),
+  )
+  using program = api.createProgram(fileNames, options)
+  const results = findCallbackCaptures(program)
   for (const r of results) {
     const file = r.fileName.replace(`${cwd}/`, "")
     console.error(

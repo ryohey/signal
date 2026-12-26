@@ -1,10 +1,10 @@
 import { defineConfig } from "vitest/config"
 import react from "@vitejs/plugin-react"
 import path from "path"
-import { reactCompilerBabelConfig } from "./reactCompiler.mts"
+import { reactCompiler } from "./reactCompiler.mts"
 
 export default defineConfig({
-  plugins: [react({ babel: reactCompilerBabelConfig })],
+  plugins: [react(), reactCompiler()],
   test: {
     globals: true,
     environment: "jsdom",
@@ -13,7 +13,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 })

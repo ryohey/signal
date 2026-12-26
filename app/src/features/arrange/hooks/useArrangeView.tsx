@@ -1,7 +1,6 @@
 import type { ArrangeSelection } from "@signal-app/arrange-editor"
 import type { TrackInsertedEvent, TrackMovedEvent } from "@signal-app/core"
-import { atom, useStore } from "jotai"
-import type { Store } from "jotai/vanilla/store"
+import { atom, type Store, useStore } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use, useEffect } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"

@@ -69,13 +69,14 @@ export const installScreen = () => {
   }
 
   // the background of the logos
-  const SHARE_COLORS: Record<string, string> = {
-    X: "#000000",
-    Facebook: "#0965FE",
-    WhatsApp: "#25D366",
-    VK: "#4C75A3",
-    Weibo: "#DF2029",
-    Email: "#7f7f7f",
+  // Some brands changed their color between versions of the icons
+  const SHARE_COLORS: Record<string, string[]> = {
+    X: ["#000000"],
+    Facebook: ["#0866FF", "#0965FE"],
+    WhatsApp: ["#25D366"],
+    VK: ["#0077FF", "#4C75A3"],
+    Weibo: ["#E6162D", "#DF2029"],
+    Email: ["#7f7f7f"],
   }
 
   const toRect = (element: Element): Rect => {
@@ -410,7 +411,9 @@ export const installScreen = () => {
         case "shareButton":
           return document
             .querySelector(
-              `button svg [fill="${SHARE_COLORS[query.at.service]}"]`,
+              (SHARE_COLORS[query.at.service] ?? [])
+                .map((color) => `button svg [fill="${color}"]`)
+                .join(),
             )
             ?.closest("button")
         case "colorPicker":

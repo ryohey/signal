@@ -7,6 +7,8 @@ Sentry.init({
   environment: process.env["VERCEL_ENV"],
   integrations: [Sentry.browserTracingIntegration()],
   tracesSampleRate: 1.0,
+  // Do not send personal data. These are on by default.
+  dataCollection: { userInfo: false, cookies: false, httpBodies: [] },
 })
 
 const rootElement = document.querySelector("#root")

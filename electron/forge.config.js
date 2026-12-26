@@ -19,7 +19,7 @@ const packagerConfig = {
     "^/node_modules",
     "^/scripts",
     "^/out",
-    "^/rollup.config.js",
+    "^/rolldown.config.mjs",
     "^/forge.config.js",
     "^/entitlements.plist",
     "^/entitlements.child.plist",

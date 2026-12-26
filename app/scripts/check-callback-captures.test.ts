@@ -1,7 +1,7 @@
 import { mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import ts from "typescript"
+import { API } from "typescript/sync"
 import { describe, expect, it } from "vitest"
 import { findCallbackCaptures } from "./check-callback-captures.mjs"
 
@@ -21,7 +21,8 @@ const capturedNames = (source: string) => {
   const dir = mkdtempSync(path.join(tmpdir(), "check-callback-captures-"))
   const file = path.join(dir, "fixture.ts")
   writeFileSync(file, header + source)
-  const program = ts.createProgram([file], { strict: true, noEmit: true })
+  using api = new API()
+  using program = api.createProgram([file], { strict: true, noEmit: true })
   return findCallbackCaptures(program).map((r: { name: string }) => r.name)
 }
 

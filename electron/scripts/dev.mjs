@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process"
 import { setTimeout as sleep } from "node:timers/promises"
 import electronPath from "electron"
-import { watch } from "rollup"
-import { loadConfigFile } from "rollup/loadConfigFile"
+import { watch } from "rolldown"
+import options from "../rolldown.config.mjs"
 
 // Runs the app from source. The window opens once the main process, the
 // preload script and the dev server of the app are all ready, and opens again
@@ -57,10 +57,6 @@ const restart = async () => {
   start()
 }
 
-const { options, warnings } = await loadConfigFile("rollup.config.js", {
-  bundleConfigAsCjs: true,
-})
-
 let hasFailed = false
 let lastRestart = Promise.resolve()
 
@@ -71,7 +67,6 @@ watcher.on("event", (event) => {
       hasFailed = false
       break
     case "BUNDLE_END":
-      warnings.flush()
       console.log(`Built ${event.output.join(", ")} in ${event.duration} ms`)
       event.result.close()
       break

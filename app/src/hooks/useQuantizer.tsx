@@ -1,7 +1,6 @@
 import { Measure } from "@signal-app/core"
-import { atom, useAtomValue, useSetAtom, useStore } from "jotai"
+import { atom, type Store, useAtomValue, useSetAtom, useStore } from "jotai"
 import { useHydrateAtoms } from "jotai/utils"
-import type { Store } from "jotai/vanilla/store"
 import { createScope, ScopeProvider } from "jotai-scope"
 import { useMemo } from "react"
 import { useSongSelector } from "./useSongSelector"

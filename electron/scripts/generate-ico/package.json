@@ -11,6 +11,6 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "png-to-ico": "^2.1.8"
+    "png-to-ico": "^3.0.2"
   }
 }
