@@ -1,21 +1,27 @@
 import { atom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
-import { focusAtom } from "jotai-optics"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { historyAtom } from "../../../hooks/historyAtom"
-import { type ControlMode, defaultControlModes } from "../entities/ControlMode"
+import {
+  type ControlMode,
+  defaultControlModes,
+  restoreControlModes,
+  storeControlModes,
+} from "../entities/ControlMode"
 
-const storageAtom = atomWithStorage<{ controlModes: ControlMode[] }>(
+const storageAtom = atomWithStorage(
   "ControlStore",
-  {
-    controlModes: defaultControlModes,
-  },
+  storeControlModes(defaultControlModes),
 )
 
 const state = {
   controlMode: atom<ControlMode>({ type: "velocity" }),
   controlModes: historyAtom(
-    focusAtom(storageAtom, (optic) => optic.prop("controlModes")),
+    atom(
+      (get) => restoreControlModes(get(storageAtom)),
+      (_get, set, controlModes: ControlMode[]) =>
+        set(storageAtom, storeControlModes(controlModes)),
+    ),
   ),
   controlPencilMode: atom<"pencil" | "line" | "curve">("pencil"),
   controlCurveType: atom<"linear" | "easeIn" | "easeOut">("easeIn"),

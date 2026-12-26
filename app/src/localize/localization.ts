@@ -386,6 +386,7 @@ export default {
     /* */
     velocity: "Velocity",
     "pitch-bend": "Pitch Bend",
+    lyrics: "Lyrics",
     volume: "Volume",
     panpot: "Panpot",
     expression: "Expression",
@@ -817,6 +818,7 @@ export default {
     /* */
     velocity: "Velocité",
     "pitch-bend": "Modulateur de Hauteur",
+    lyrics: "Paroles",
     volume: "Volume",
     panpot: "Panoramique",
     expression: "Expression",
@@ -1241,6 +1243,7 @@ export default {
     /* */
     velocity: "ベロシティ",
     "pitch-bend": "ピッチベンド",
+    lyrics: "歌詞",
     volume: "ボリューム",
     panpot: "パン",
     expression: "エクスプレッション",
@@ -1657,6 +1660,7 @@ export default {
     /* */
     velocity: "力度控制",
     "pitch-bend": "弯音控制",
+    lyrics: "歌词",
     volume: "音量控制",
     panpot: "声像控制",
     expression: "情绪控制",
@@ -2073,6 +2077,7 @@ export default {
     /* */
     velocity: "力度控制",
     "pitch-bend": "滑音控制",
+    lyrics: "歌詞",
     volume: "音量控制",
     panpot: "相位控制",
     expression: "表情控制",
@@ -2499,6 +2504,7 @@ export default {
     /* */
     velocity: "Rýchlosť",
     "pitch-bend": "Ohyb výšky tónu",
+    lyrics: "Text piesne",
     volume: "Hlasitosť",
     panpot: "Panoráma",
     expression: "Výraz",

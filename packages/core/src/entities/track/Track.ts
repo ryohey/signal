@@ -271,15 +271,20 @@ export class Track implements TrackEventStore {
     }
   }
 
-  addEvents = <T extends TrackEvent>(events: Omit<T, "id">[]): T[] => {
-    const result = this.transaction(() => {
-      const dontMoveChannelEvent = this.isConductorTrack
+  // Pass copied events with the ids of the originals to keep the lyrics linked
+  // to their notes. The added events always get new ids.
+  addEvents = <T extends TrackEvent>(
+    events: readonly (Omit<T, "id"> & { id?: number })[],
+  ): T[] => {
+    const dontMoveChannelEvent = this.isConductorTrack
 
-      return events
-        .filter((e) => (dontMoveChannelEvent ? e.type !== "channel" : true))
-        .map((e) => this.addEvent(e))
-    })
-    return result
+    return this.mutate(
+      Mutations.addCopiedEvents<T>(
+        events.filter((e) =>
+          dontMoveChannelEvent ? e.type !== "channel" : true,
+        ),
+      ),
+    )
   }
 
   transaction = <T>(func: (track: Track) => T) => {
@@ -305,6 +310,8 @@ export class Track implements TrackEventStore {
   hasProgramChangeEventAfter = this.bindQuery(
     Queries.hasProgramChangeEventAfter,
   )
+  getEventsAtTick = this.bindQuery(Queries.getEventsAtTick)
+  getNoteLyric = this.bindQuery(Queries.getNoteLyric)
   getProgramChangeEvent = (tick: number) =>
     getProgramChangeEvent(tick)(this.events)
   getVolume = (tick: number) => getVolume(tick)(this.events)
@@ -331,6 +338,9 @@ export class Track implements TrackEventStore {
   public dragProgramChange = this.bindMutation(Mutations.dragProgramChange)
   public moveProgramChange = this.bindMutation(Mutations.moveProgramChange)
   public removeProgramChange = this.bindMutation(Mutations.removeProgramChange)
+  setNoteLyric = this.bindMutation(Mutations.setNoteLyric)
+  linkLyric = this.bindMutation(Mutations.linkLyric)
+  linkLyrics = this.bindMutation(Mutations.linkLyrics)
   setPan = this.bindMutation(Mutations.setPan)
   setVolume = this.bindMutation(Mutations.setVolume)
   batchUpdateNotesVelocity = Mutations.batchUpdateNotesVelocity(this)

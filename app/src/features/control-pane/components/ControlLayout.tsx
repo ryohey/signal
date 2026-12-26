@@ -141,7 +141,7 @@ export type ControlLayoutProps = Omit<
   axisWidth: number
   content: (props: ControlContentProps) => React.ReactNode
   toolbarTrailing?: React.ReactNode
-  // the velocity lane edits the selected notes, so it activates the notes pane
+  // the velocity and lyrics lanes edit notes, so they activate the notes pane
   pane: "notes" | "control"
 }
 

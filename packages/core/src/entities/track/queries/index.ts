@@ -1,4 +1,5 @@
 export * from "./composed"
+export * from "./lyrics"
 export * from "./primitives"
 export * from "./program"
 export * from "./type"

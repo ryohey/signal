@@ -40,13 +40,13 @@ export const toNotesClipboardData =
 
 export const toId = <T extends { id: number }>(item: T) => item.id
 
-export const duplicatedNotes = (
-  selectedNotes: readonly NoteEvent[],
+export const duplicatedNotes = <T extends NoteEvent>(
+  selectedNotes: readonly T[],
   initialDeltaTick: number,
 ) => {
   const deltaTick =
     initialDeltaTick === 0 ? getNotesDuration(selectedNotes) : initialDeltaTick
-  const notes = selectedNotes.map(moveEvent(deltaTick))
+  const notes = selectedNotes.map((note) => moveEvent(deltaTick)(note))
 
   return {
     notes,

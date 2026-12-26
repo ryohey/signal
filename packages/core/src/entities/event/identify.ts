@@ -8,10 +8,18 @@ import type {
   TimeSignatureEvent,
   TrackNameEvent,
 } from "midifile-ts"
-import type { NoteEvent, TrackEvent, TrackEventOf } from "./TrackEvent"
+import type {
+  LyricsTrackEvent,
+  NoteEvent,
+  TrackEvent,
+  TrackEventOf,
+} from "./TrackEvent"
 
 export const isNoteEvent = (e: TrackEvent): e is NoteEvent =>
   "subtype" in e && e.subtype === "note"
+
+export const isLyricsEvent = (e: TrackEvent): e is LyricsTrackEvent =>
+  "subtype" in e && e.subtype === "lyrics"
 
 export const isTrackNameEvent = (
   e: TrackEvent,
