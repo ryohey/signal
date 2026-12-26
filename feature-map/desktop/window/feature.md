@@ -8,7 +8,7 @@ The desktop app has one window. It asks before unsaved changes are lost, and ope
 
 - Close the window with its button, or with Close in the menu bar: `close`
 - Quit the app from the menu bar or the Dock: `quit`
-- Start the app again: `size-and-position`
+- Start the app again: `size-and-position`, `appear`
 - On macOS, click the icon in the Dock, or choose New or Open, after closing the window: `without-window`
 
 ## Rules
@@ -18,6 +18,7 @@ The desktop app has one window. It asks before unsaved changes are lost, and ope
 - [observed] Quitting with unsaved changes and answering Close ends the app. `quit`
 - [observed] On macOS, while there is no window, New and Open in the menu bar open one. Items that need a song do nothing. `without-window`
 - [observed] The menu bar has no Reload, which would drop the song. It is only there while developing. [unrecorded: the script of the menu bar checks it, see desktop/edit-menu]
+- [observed] The window appears once its page is drawn, or after 5 seconds. `appear`
 - [observed] The window opens with the size and at the position it had when it was closed. `size-and-position`
 
 ## Pitfalls

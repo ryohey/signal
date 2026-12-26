@@ -1,4 +1,4 @@
-import { type FC, useEffect, useState } from "react"
+import { type FC, useEffect } from "react"
 import type { ElectronAPI } from "../../../../electron/src/ElectronAPI"
 import type { FirebaseCredential } from "../../../../electron/src/FirebaseCredential"
 
@@ -67,8 +67,6 @@ export const ElectronCallback: FC<ElectronCallbackProps> = ({
   onOpenHelp,
   onBrowserSignInCompleted,
 }) => {
-  const [isInitialized, setIsInitialized] = useState(false)
-
   useEffect(() => window.electronAPI.onNewFile(onNewFile), [onNewFile])
   useEffect(
     () => window.electronAPI.onClickOpenFile(onClickOpenFile),
@@ -118,12 +116,16 @@ export const ElectronCallback: FC<ElectronCallbackProps> = ({
     [onBrowserSignInCompleted],
   )
 
+  // The window stays hidden until this. The first callback runs before the user
+  // interface is drawn, the second one after.
   useEffect(() => {
-    if (!isInitialized) {
-      setIsInitialized(true)
-      window.electronAPI.ready()
-    }
-  }, [isInitialized])
+    let request = requestAnimationFrame(() => {
+      request = requestAnimationFrame(() => {
+        window.electronAPI.ready()
+      })
+    })
+    return () => cancelAnimationFrame(request)
+  }, [])
 
   return <></>
 }
