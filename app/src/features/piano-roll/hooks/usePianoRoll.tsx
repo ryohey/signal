@@ -5,6 +5,7 @@ import {
   UNASSIGNED_TRACK_ID,
 } from "@signal-app/core"
 import { atom, type Store, useStore } from "jotai"
+import { atomWithStorage, createJSONStorage } from "jotai/utils"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use, useEffect } from "react"
 import type { KeySignature } from "../../../entities/scale/KeySignature"
@@ -76,8 +77,22 @@ export function usePianoRollQuantizer() {
   return useQuantizer(quantizerScope)
 }
 
+type PianoRollMouseMode = "pencil" | "selection"
+
+// atomWithStorage follows changes made in other browser tabs. Without subscribe,
+// choosing a tool in one browser tab does not switch the tool in another.
+const { subscribe: _, ...mouseModeStorage } =
+  createJSONStorage<PianoRollMouseMode>()
+
+const mouseModeAtom = atomWithStorage<PianoRollMouseMode>(
+  "pianoRollMouseMode",
+  "pencil",
+  mouseModeStorage,
+  { getOnInit: true },
+)
+
 const state = {
-  mouseMode: atom<"pencil" | "selection">("pencil"),
+  mouseMode: mouseModeAtom,
   selectedTrackId: historyAtom(atom<TrackId>(UNASSIGNED_TRACK_ID)),
   selection: historyAtom(atom<Selection | null>(null)),
   selectedNoteIds: historyAtom(atom<readonly number[]>([])),

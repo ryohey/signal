@@ -1,5 +1,6 @@
 import type { TempoEditor } from "@signal-app/tempo-editor"
 import { atom, type Store } from "jotai"
+import { atomWithStorage, createJSONStorage } from "jotai/utils"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
@@ -37,10 +38,24 @@ export function useTempoEditorService() {
   return use(TempoEditorContext)
 }
 
+type TempoEditorMouseMode = "pencil" | "selection"
+
+// atomWithStorage follows changes made in other browser tabs. Without subscribe,
+// choosing a tool in one browser tab does not switch the tool in another.
+const { subscribe: _, ...mouseModeStorage } =
+  createJSONStorage<TempoEditorMouseMode>()
+
+const mouseModeAtom = atomWithStorage<TempoEditorMouseMode>(
+  "tempoEditorMouseMode",
+  "pencil",
+  mouseModeStorage,
+  { getOnInit: true },
+)
+
 const state = {
   selection: historyAtom(atom<TempoSelection | null>(null)),
   selectedEventIds: historyAtom(atom<readonly number[]>([])),
-  mouseMode: atom<"pencil" | "selection">("pencil"),
+  mouseMode: mouseModeAtom,
 }
 
 const tempoEditorSlice = atomSlice({
