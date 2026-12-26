@@ -20,24 +20,31 @@ import synthPad from "../assets/instruments/synth-pad.png"
 import { getCategoryIndex } from "../midi/GM"
 
 // General MIDI program families, in groups of eight programs.
-const categoryIcons = [
-  piano,
-  chromaticPercussion,
-  organ,
-  guitar,
-  bass,
-  strings,
-  ensemble,
-  brass,
-  reed,
-  pipe,
-  synthLead,
-  synthPad,
-  synthEffects,
-  ethnic,
-  percussive,
-  soundEffects,
-]
+const categories = [
+  { name: "Piano", icon: piano },
+  { name: "Chromatic Percussion", icon: chromaticPercussion },
+  { name: "Organ", icon: organ },
+  { name: "Guitar", icon: guitar },
+  { name: "Bass", icon: bass },
+  { name: "Strings", icon: strings },
+  { name: "Ensemble", icon: ensemble },
+  { name: "Brass", icon: brass },
+  { name: "Reed", icon: reed },
+  { name: "Pipe", icon: pipe },
+  { name: "Synth Lead", icon: synthLead },
+  { name: "Synth Pad", icon: synthPad },
+  { name: "Synth Effects", icon: synthEffects },
+  { name: "Ethnic", icon: ethnic },
+  { name: "Percussive", icon: percussive },
+  { name: "Sound Effects", icon: soundEffects },
+] as const
+
+const drums = { name: "Drum Kits", icon: drumKit } as const
+
+export const getInstrumentCategory = (
+  programNumber: number,
+  isRhythmTrack: boolean,
+) => (isRhythmTrack ? drums : categories[getCategoryIndex(programNumber)])
 
 const Icon = styled.img`
   vertical-align: middle;
@@ -50,9 +57,7 @@ export const InstrumentIcon: FC<{
   size?: number
 }> = ({ programNumber = 0, isRhythmTrack = false, size = 18 }) => (
   <Icon
-    src={
-      isRhythmTrack ? drumKit : categoryIcons[getCategoryIndex(programNumber)]
-    }
+    src={getInstrumentCategory(programNumber, isRhythmTrack)?.icon}
     width={size}
     height={size}
     alt=""

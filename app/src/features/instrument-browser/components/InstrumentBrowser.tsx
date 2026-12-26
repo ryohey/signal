@@ -18,7 +18,7 @@ import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useInstrumentBrowser } from "../hooks/useInstrumentBrowser"
 import { useShowBank } from "../hooks/useShowBank"
-import { DrumKitCategoryName, FancyCategoryName } from "./CategoryName"
+import { CategoryName } from "./CategoryName"
 import { InstrumentLabel } from "./InstrumentLabel"
 import { SelectBox } from "./SelectBox"
 
@@ -137,11 +137,7 @@ const InstrumentBrowserContent: FC<
 
   const categoryOptions = categoryIndices.map((i) => ({
     value: i,
-    label: isRhythmTrack ? (
-      <DrumKitCategoryName />
-    ) : (
-      <FancyCategoryName programNumber={i * 8} />
-    ),
+    label: <CategoryName programNumber={i * 8} isRhythmTrack={isRhythmTrack} />,
   }))
 
   // The instrument list names the program whatever bank is chosen for it
