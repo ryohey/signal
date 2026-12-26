@@ -30,6 +30,9 @@ const nonControllerControlModes: ControlMode[] = [
   {
     type: "pitchBend",
   },
+  {
+    type: "lyrics",
+  },
 ]
 
 const getAllControlModes = (): ControlMode[] =>

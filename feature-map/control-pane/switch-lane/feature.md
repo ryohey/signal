@@ -2,7 +2,7 @@
 
 ## What it does
 
-The control pane below the piano roll shows one graph at a time: velocity, pitch bend, or a controller. A row of tabs chooses which one, and a settings dialog chooses which tabs there are.
+The control pane below the piano roll shows one lane at a time: velocity, pitch bend, a controller, or lyrics. A row of tabs chooses which one, and a settings dialog chooses which tabs there are.
 
 ## Ways in
 

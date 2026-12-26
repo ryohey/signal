@@ -29,14 +29,16 @@ export const moveEvents =
     if (delta.trackIndex === 0) {
       for (const trackIndexStr in eventIdForTrackIndex) {
         const trackIndex = parseInt(trackIndexStr, 10)
-        eventIdForTrackIndex[trackIndex]
-          .map((id) => editor.getEventById(trackIndex, id))
-          .filter(isNotUndefined)
-          .forEach((event) =>
-            editor.updateEvent(trackIndex, event.id, {
+        editor.updateEvents(
+          trackIndex,
+          eventIdForTrackIndex[trackIndex]
+            .map((id) => editor.getEventById(trackIndex, id))
+            .filter(isNotUndefined)
+            .map((event) => ({
+              id: event.id,
               tick: event.tick + delta.tick,
-            }),
-          )
+            })),
+        )
       }
       return eventIdForTrackIndex
     }
@@ -57,9 +59,8 @@ export const moveEvents =
     for (const { sourceTrackIndex, events } of moved) {
       const destTrackIndex = sourceTrackIndex + delta.trackIndex
       events.forEach((event) => editor.removeEvent(sourceTrackIndex, event.id))
-      ids[destTrackIndex] = events
-        .map((event) => editor.addEvent(destTrackIndex, event))
-        .filter(isNotUndefined)
+      ids[destTrackIndex] = editor
+        .addEvents(destTrackIndex, events)
         .map((event) => event.id)
     }
     return ids
@@ -73,11 +74,12 @@ export const duplicateSelection =
 
     for (const trackIndexStr in eventsByTrackIndex) {
       const trackIndex = parseInt(trackIndexStr, 10)
-      eventsByTrackIndex[trackIndex].forEach((event) =>
-        editor.addEvent(trackIndex, {
+      editor.addEvents(
+        trackIndex,
+        eventsByTrackIndex[trackIndex].map((event) => ({
           ...event,
           tick: event.tick + deltaTick,
-        }),
+        })),
       )
     }
 
@@ -181,11 +183,9 @@ export const pasteEventsAt =
         continue
       }
       const events = data.events[trackIndexStr] as readonly TrackEvent[]
-      events.forEach((event) =>
-        editor.addEvent(destTrackIndex, {
-          ...event,
-          tick: event.tick + position,
-        }),
+      editor.addEvents(
+        destTrackIndex,
+        events.map((event) => ({ ...event, tick: event.tick + position })),
       )
     }
   }

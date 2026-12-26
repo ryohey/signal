@@ -51,15 +51,13 @@ export class SongArrangeEditor {
 
   // mutations
 
-  addEvent = (
+  // Events carried over from another track (or the clipboard) still have their
+  // old ids. Track assigns fresh ones, and uses the old ones to keep each lyric
+  // with its note, so add all events of a track at once.
+  addEvents = (
     trackIndex: number,
-    event: Omit<TrackEvent, "id">,
-  ): TrackEvent | undefined => {
-    // an event carried over from another track (or the clipboard) still has
-    // its old id; Track assigns a fresh one on add.
-    const { id: _, ...rest } = event as TrackEvent
-    return this.tracks[trackIndex]?.addEvents([rest])[0]
-  }
+    events: readonly TrackEvent[],
+  ): readonly TrackEvent[] => this.tracks[trackIndex]?.addEvents(events) ?? []
 
   removeEvent = (trackIndex: number, id: number): void => {
     this.tracks[trackIndex]?.removeEvent(id)
@@ -71,6 +69,13 @@ export class SongArrangeEditor {
     update: Partial<TrackEvent>,
   ): void => {
     this.tracks[trackIndex]?.updateEvent(id, update)
+  }
+
+  updateEvents = (
+    trackIndex: number,
+    updates: readonly Partial<TrackEvent>[],
+  ): void => {
+    this.tracks[trackIndex]?.updateEvents(updates)
   }
 
   // Track-list changes only. observeItems also fires on every event change,

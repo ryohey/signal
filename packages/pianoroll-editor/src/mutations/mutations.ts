@@ -2,11 +2,12 @@ import { isNotUndefined, map, transposeNote } from "@signal-app/core"
 import { flow } from "lodash-es"
 import {
   duplicatedNotes,
+  type NoteCopy,
   type NoteEvent,
   quantizeNote,
   toId,
 } from "../entities"
-import { getNotesByIds } from "../queries"
+import { getNotesByIds, getNotesWithLyrics } from "../queries"
 import type { PianoRollEditorMutator, PianoRollMutationContext } from "./type"
 
 export const updateNotes =
@@ -15,7 +16,7 @@ export const updateNotes =
 
 export const addNotes =
   (editor: PianoRollMutationContext) =>
-  (notes: readonly Omit<NoteEvent, "id">[]): readonly NoteEvent[] =>
+  (notes: readonly NoteCopy[]): readonly NoteEvent[] =>
     notes.map(editor.addNote).filter(isNotUndefined)
 
 export const transposeNotes =
@@ -30,7 +31,7 @@ export const transposeNotes =
 export const cloneNotes =
   (noteIds: readonly number[]): PianoRollEditorMutator<readonly number[]> =>
   (editor) =>
-    flow(getNotesByIds(noteIds), map(editor.addNote), map(toId))(editor)
+    flow(getNotesWithLyrics(noteIds), addNotes(editor), map(toId))(editor)
 
 // duplicate notes with an optional deltaTick
 // if deltaTick is 0, duplicate to the right of the selected notes
@@ -39,7 +40,7 @@ export const duplicateNotes = (
   initialDeltaTick: number,
 ): PianoRollEditorMutator<{ addedNoteIds: number[]; deltaTick: number }> => {
   return (editor) => {
-    const selectedNotes = getNotesByIds(noteIds)(editor)
+    const selectedNotes = getNotesWithLyrics(noteIds)(editor)
     const { notes, deltaTick } = duplicatedNotes(
       selectedNotes,
       initialDeltaTick,

@@ -3,6 +3,7 @@ import { flow } from "lodash-es"
 import {
   filterNotesInSelection,
   findNeighborNote,
+  type NoteCopy,
   type NoteEvent,
   type NoteSelection,
   toId,
@@ -13,6 +14,17 @@ export const getNotesByIds =
   (ids: readonly number[]): PianoRollEditorQuery<readonly NoteEvent[]> =>
   (editor) =>
     ids.map(editor.getNoteById).filter(isNotUndefined)
+
+// For copies, which are not linked to the lyrics of the original notes
+export const getNotesWithLyrics =
+  (
+    ids: readonly number[],
+  ): PianoRollEditorQuery<readonly (NoteEvent & NoteCopy)[]> =>
+  (editor) =>
+    getNotesByIds(ids)(editor).map((note) => {
+      const lyric = editor.getNoteLyric(note.id)
+      return lyric === undefined ? note : { ...note, lyric }
+    })
 
 export const getNeighborNote =
   (

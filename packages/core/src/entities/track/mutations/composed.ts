@@ -1,20 +1,27 @@
-import { flow } from "lodash-es"
+import { flow, partition } from "lodash-es"
 import { isNotUndefined } from "../../../helpers"
+import { isLyricsEvent } from "../../event/identify"
 import { getRedundantEvents } from "../../event/selectors"
 import type { TrackEvent } from "../../event/TrackEvent"
-import { getAll } from "../queries"
+import { getAll, getEventById } from "../queries"
 import { combineMutators } from "./higherOrder"
 import { addEvent, removeEvent, updateEvent } from "./primitives"
 import type { TrackEventsMutator } from "./type"
 
-export const updateEvents = (
-  updates: readonly Partial<TrackEvent>[],
-): TrackEventsMutator =>
-  combineMutators(
-    ...updates.flatMap((update) =>
-      update.id !== undefined ? [updateEvent(update.id, update)] : [],
-    ),
-  )
+export const updateEvents =
+  (updates: readonly Partial<TrackEvent>[]): TrackEventsMutator =>
+  (events) => {
+    // Lyrics come last, so one that moves along with its note stays linked
+    const [lyrics, others] = partition(updates, ({ id }) => {
+      const event = id !== undefined ? getEventById(id)(events) : undefined
+      return event !== undefined && isLyricsEvent(event)
+    })
+    combineMutators(
+      ...[...others, ...lyrics].flatMap((update) =>
+        update.id !== undefined ? [updateEvent(update.id, update)] : [],
+      ),
+    )(events)
+  }
 
 export const addEvents = <T extends TrackEvent>(
   newEvents: readonly Omit<T, "id">[],

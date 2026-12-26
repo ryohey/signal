@@ -1,7 +1,6 @@
-import { map } from "@signal-app/core"
-import { flow } from "lodash-es"
 import {
   moveEvent,
+  type NoteCopy,
   type NoteEvent,
   type PianoNotesClipboardData,
 } from "../entities"
@@ -14,4 +13,4 @@ export const addClipboardNotes =
     tick: number,
   ): PianoRollEditorMutator<readonly NoteEvent[]> =>
   (editor) =>
-    flow(map(moveEvent(tick)), addNotes(editor))(data.notes)
+    addNotes(editor)(data.notes.map((note: NoteCopy) => moveEvent(tick)(note)))
