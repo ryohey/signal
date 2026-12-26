@@ -3,8 +3,10 @@ import type { AnyEvent, SequenceNumberEvent } from "midifile-ts"
 import * as path from "path"
 import { describe, expect, it } from "vitest"
 import {
+  collectAllEvents,
   conductorTrack,
   emptySong,
+  isProgramChangeEvent,
   type NoteEvent,
   Song,
   type Track,
@@ -45,6 +47,40 @@ describe("SongFile", () => {
 
     expect(loaded.tracks[1].events).toContainEqual(
       expect.objectContaining({ subtype: "sequenceNumber", number: 0 }),
+    )
+  })
+
+  it("plays the first notes with an instrument that is chosen later", () => {
+    const notesAndProgramChanges = (events: readonly object[]) =>
+      events
+        .map((e) => ("subtype" in e ? e.subtype : undefined))
+        .filter((type) => type === "noteOn" || type === "programChange")
+    const song = emptySong()
+    const track = song.tracks[1]
+    track.removeEvents(
+      track.events.filter(isProgramChangeEvent).map((e) => e.id),
+    )
+    for (const [noteNumber, tick] of [
+      [60, 0],
+      [64, 0],
+      [67, 480],
+    ]) {
+      track.addEvent<NoteEvent>({
+        type: "channel",
+        subtype: "note",
+        noteNumber,
+        tick,
+        velocity: 100,
+        duration: 240,
+      })
+    }
+
+    track.setPatchAt(0, { programNumber: 48, bankMSB: 0, bankLSB: 0 })
+
+    const expected = ["programChange", "noteOn", "noteOn", "noteOn"]
+    expect(notesAndProgramChanges(songToMidiEvents(song)[1])).toEqual(expected)
+    expect(notesAndProgramChanges(collectAllEvents(song.tracks))).toEqual(
+      expected,
     )
   })
 
