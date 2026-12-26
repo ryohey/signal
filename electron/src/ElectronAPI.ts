@@ -35,6 +35,8 @@ export type ElectronAPI = {
   // tell to main process that the renderer process is ready and has drawn the page
   ready: () => void
   getVersion: () => Promise<string>
+  // returns an empty string for a file that is not on the disk
+  getPathForFile: (file: File) => string
   // returns the index of the button clicked
   showMessageBox: (options: {
     message: string

@@ -21,14 +21,14 @@
   },
   "author": "ryohey",
   "devDependencies": {
-    "@electron-forge/cli": "7.4.0",
-    "@electron-forge/maker-appx": "^7.4.0",
-    "@electron-forge/maker-pkg": "^7.4.0",
+    "@electron-forge/cli": "^8.1.2",
+    "@electron-forge/maker-msix": "^8.1.2",
+    "@electron-forge/maker-pkg": "^8.1.2",
     "@rollup/plugin-commonjs": "^26.0.1",
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^15.2.3",
     "@rollup/plugin-typescript": "^11.1.6",
-    "electron": "^31.4.0",
+    "electron": "^45.8.2",
     "rollup": "^4.20.0",
     "tslib": "^2.6.2",
     "typescript": "6.0.3"

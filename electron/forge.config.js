@@ -1,6 +1,10 @@
+const { existsSync, readdirSync } = require("node:fs")
+const path = require("node:path")
+
 require("dotenv").config()
 
-const platform = process.argv[process.argv.indexOf("--platform") + 1]
+// from "--platform mas" or "--platform=mas"
+const platform = process.argv.join("=").match(/--platform=(\w+)/)?.[1]
 
 const packagerConfig = {
   appCategoryType: "public.app-category.music",
@@ -98,6 +102,23 @@ if (process.env.SKIP_SIGNING === "true") {
   delete packagerConfig.osxSign
 }
 
+// The tools of the newest Windows SDK. Without a path the maker looks only for
+// the SDK of the MinVersion in the manifest.
+const findWindowsKit = () => {
+  const root = path.join(
+    process.env["ProgramFiles(x86)"] ?? "",
+    "Windows Kits/10/bin",
+  )
+  if (process.platform !== "win32" || !existsSync(root)) {
+    return undefined
+  }
+  return readdirSync(root)
+    .filter((name) => name.startsWith("10."))
+    .sort((a, b) => b.localeCompare(a, "en", { numeric: true }))
+    .map((name) => path.join(root, name, "x64"))
+    .find((dir) => existsSync(path.join(dir, "makeappx.exe")))
+}
+
 module.exports = {
   packagerConfig: {
     ...packagerConfig,
@@ -116,19 +137,18 @@ module.exports = {
       },
     },
     {
-      name: "@electron-forge/maker-appx",
+      name: "@electron-forge/maker-msix",
       config: {
-        publisher: process.env.WINDOWS_PUBLISHER,
-        devCert: process.env.WINDOWS_CERTIFICATE_NAME,
-        certPass: process.env.WINDOWS_CERTIFICATE_PASSWORD,
-        publisherDisplayName: "codingcafe.jp",
-        packageDescription: "MIDI Editor",
-        manifest: "./appxmanifest.xml",
-        assets: "./appx_assets",
-        ...(process.env.WINDOWS_KIT_PATH && {
-          windowsKit: process.env.WINDOWS_KIT_PATH,
+        appManifest: "./appxmanifest.xml",
+        packageAssets: "./appx_assets",
+        windowsKitPath: process.env.WINDOWS_KIT_PATH || findWindowsKit(),
+        // without a certificate the maker creates one
+        ...(process.env.WINDOWS_CERTIFICATE_NAME && {
+          windowsSignOptions: {
+            certificateFile: process.env.WINDOWS_CERTIFICATE_NAME,
+            certificatePassword: process.env.WINDOWS_CERTIFICATE_PASSWORD,
+          },
         }),
-        makePri: true, // https://github.com/electron-userland/electron-windows-store/issues/93
       },
     },
   ],

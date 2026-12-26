@@ -15,6 +15,7 @@ type StandIns = {
   save: string[]
   answers: number[]
   questions: string[]
+  folders: (string | null)[]
   links: string[]
 }
 
@@ -80,18 +81,21 @@ const installStandIns = (electron: ElectronApplication) =>
       save: [],
       answers: [],
       questions: [],
+      folders: [],
       links: [],
     }
     const standIns = globalThis.__standIns
     Object.assign(dialog, {
-      showOpenDialog: async () => {
+      showOpenDialog: async ({ defaultPath }: { defaultPath?: string }) => {
+        standIns.folders.push(defaultPath ?? null)
         const file = standIns.open.shift()
         return {
           canceled: file === undefined,
           filePaths: file === undefined ? [] : [file],
         }
       },
-      showSaveDialog: async () => {
+      showSaveDialog: async ({ defaultPath }: { defaultPath?: string }) => {
+        standIns.folders.push(defaultPath ?? null)
         const file = standIns.save.shift()
         return { canceled: file === undefined, filePath: file ?? "" }
       },
@@ -142,9 +146,20 @@ const read = async <T>(ask: () => Promise<T>): Promise<T> => {
   }
 }
 
+// The Macs of CI have no GPU that Electron can use, and the flag below does not
+// help there. So the notes are not drawn, and the app says so in an alert.
+// Anywhere else this alert is a warning like any other.
+const isMissingGpuOfCI = (message: string) =>
+  process.platform === "darwin" &&
+  process.env["CI"] === "true" &&
+  message.startsWith("WebGL can't be initialized")
+
 // never the songs and settings of whoever runs this
 export const startArguments = (userData: string, file?: string) => [
   `--user-data-dir=${userData}`,
+  // Draws the notes on a machine without a GPU, which Electron no longer does
+  // by itself
+  "--enable-unsafe-swiftshader",
   ...(file === undefined ? [] : [file]),
 ]
 
@@ -181,7 +196,11 @@ export const startDesktopApp = async ({
   page.on("dialog", (dialog) => {
     // closing asks the page first, which the app answers by itself
     if (dialog.type() !== "beforeunload") {
-      warnings.push(dialog.message())
+      if (isMissingGpuOfCI(dialog.message())) {
+        console.warn("The notes are not drawn, this Mac has no usable GPU")
+      } else {
+        warnings.push(dialog.message())
+      }
       dialog.accept().catch((e: Error) => {
         warnings.push(`could not be answered: ${e.message}`)
       })
@@ -235,6 +254,8 @@ export const startDesktopApp = async ({
       })
       return questions[0]
     },
+    // that the file dialogs started in, null when the app did not name one
+    dialogFolders: () => electron.evaluate(() => globalThis.__standIns.folders),
     openedLinks: () => electron.evaluate(() => globalThis.__standIns.links),
     openNext: (file: string) =>
       electron.evaluate((_, file) => {
@@ -289,6 +310,28 @@ export const startDesktopApp = async ({
         pressKeys(pid, key)
         await sleep(400)
       }
+    },
+    // An input gives the page a file of the computer, as dropping one does
+    drop: async (file: string) => {
+      const input = await page.evaluateHandle(() => {
+        const input = document.createElement("input")
+        input.type = "file"
+        return input
+      })
+      await input.setInputFiles(file)
+      await input.evaluate((input) => {
+        const dataTransfer = new DataTransfer()
+        for (const file of input.files ?? []) {
+          dataTransfer.items.add(file)
+        }
+        document.querySelector("canvas")?.dispatchEvent(
+          new DragEvent("drop", {
+            bubbles: true,
+            cancelable: true,
+            dataTransfer,
+          }),
+        )
+      })
     },
     // clicks the middle of the piano roll, which draws a note there
     drawNote: async () => {
