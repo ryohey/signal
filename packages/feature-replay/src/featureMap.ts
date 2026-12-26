@@ -93,7 +93,7 @@ const lintFeature = (
   if (!fs.existsSync(file)) {
     return [`${id}: feature.md is missing`]
   }
-  const markdown = fs.readFileSync(file, "utf8")
+  const markdown = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n")
   for (const heading of HEADINGS) {
     if (!markdown.includes(`${heading}\n`)) {
       problems.push(`${id}: the heading "${heading}" is missing`)

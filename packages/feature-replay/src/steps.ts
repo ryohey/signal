@@ -79,7 +79,6 @@ export const WIDGETS = [
   "dialog.dropdown",
   "settings.bluetooth",
 ] as const
-export type Widget = (typeof WIDGETS)[number]
 
 export const TRACK_WIDGETS = [
   "trackList",
