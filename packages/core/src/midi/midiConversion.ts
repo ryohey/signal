@@ -7,6 +7,7 @@ import type {
 } from "midifile-ts"
 import { type AnyEventFeature, emptyTrack, Song, Track } from "../entities"
 import { isNotNull } from "../helpers/array"
+import { extractLoop, loopToMarkers } from "./loopMarkers"
 import { readMidiFile, writeMidiFile } from "./midiFile"
 import { addDeltaTime, toRawEvents } from "./toRawEvents"
 import {
@@ -152,7 +153,9 @@ const getTracks = (midi: MidiFile): Track[] => {
 
 export function songFromMidi(data: StreamSource) {
   const song = new Song()
-  const midi = readMidiFile(data)
+  const file = readMidiFile(data)
+  const { loop, tracks } = extractLoop(file.tracks)
+  const midi = { ...file, tracks }
 
   getTracks(midi).forEach((t) => song.addTrack(t))
 
@@ -170,6 +173,7 @@ export function songFromMidi(data: StreamSource) {
   }
 
   song.timebase = midi.header.ticksPerBeat
+  song.loop = loop
 
   return song
 }
@@ -185,13 +189,16 @@ const setChannel =
 
 export function songToMidiEvents(song: Song): AnyEvent[][] {
   const tracks = song.tracks
+  const loopTrack = song.conductorTrack ?? tracks[0]
   return tracks.map((t) => {
     const endOfTrack: EndOfTrackEvent = {
       deltaTime: 0,
       type: "meta",
       subtype: "endOfTrack",
     }
-    const rawEvents = [...toRawEvents(t.events), endOfTrack]
+    const events =
+      t === loopTrack ? [...t.events, ...loopToMarkers(song.loop)] : t.events
+    const rawEvents = [...toRawEvents(events), endOfTrack]
     if (t.channel !== undefined) {
       return rawEvents.map(setChannel(t.channel))
     }

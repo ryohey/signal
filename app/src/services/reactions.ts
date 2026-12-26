@@ -16,6 +16,18 @@ export const registerReactions = () => {
     }
   })
 
+  // Play the loop of the song. Whether it is turned on is up to the player.
+  combineSubscription([
+    songStore.onSongChanged.subscribe,
+    switchSubscription(
+      songStore.onSongChanged.subscribe,
+      () => songStore.song.onLoopChanged.subscribe,
+    ),
+  ])(() => {
+    const { loop } = songStore.song
+    player.loop = loop && { ...loop, enabled: player.loop?.enabled ?? false }
+  })
+
   // Watch for song changes and set the auto-save flag
   switchSubscription(
     songStore.onSongChanged.subscribe,

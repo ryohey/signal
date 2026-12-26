@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"click","on":"ruler","at":{"tick":960},"hold":["Mod"]}
+{"do":"click","on":"ruler","at":{"tick":2880},"hold":["Alt"]}
+{"do":"click","on":"transport.loop"}
+{"do":"key","keys":"Mod+Z"}
+{"see":"loop","is":{"begin":960,"end":960},"within":{"begin":5,"end":5}}
+{"do":"key","keys":"Mod+Shift+Z"}
+{"see":"loop","is":{"begin":960,"end":2880},"within":{"begin":5,"end":5}}
+{"see":"value","on":"transport.loop","is":true}

@@ -11,6 +11,7 @@ import { Measure } from "../measure/Measure"
 import { Track, type TrackId } from "../track"
 import { emptyTrack } from "../track/TrackFactory"
 import { collectAllEvents } from "./collectAllEvents"
+import { Loop } from "./Loop"
 
 const END_MARGIN = 480 * 30
 const DEFAULT_TIME_BASE = 480
@@ -22,6 +23,7 @@ type SerializedSong = {
   timebase?: number
   lastTrackId?: number
   isSaved?: boolean
+  loop?: Loop | null
 }
 
 export class Song {
@@ -33,6 +35,7 @@ export class Song {
   private readonly _filepath = new ObservableValue<string>("")
   private readonly _timebase = new ObservableValue<number>(DEFAULT_TIME_BASE)
   private readonly _name = new ObservableValue<string>("")
+  private readonly _loop = new ObservableValue<Loop | null>(null)
   fileHandle: FileSystemFileHandle | null = null
   private readonly _cloudSongId = new ObservableValue<string | null>(null)
   private readonly _isSaved = new ObservableValue<boolean>(true)
@@ -52,6 +55,7 @@ export class Song {
     this._filepath.onChanged.subscribe,
     this._timebase.onChanged.subscribe,
     this._name.onChanged.subscribe,
+    this._loop.onChanged.subscribe,
     this._cloudSongId.onChanged.subscribe,
     this._isSaved.onChanged.subscribe,
     this._measures.onChanged.subscribe,
@@ -71,9 +75,10 @@ export class Song {
     this.unsubscribeSubscriptions?.()
 
     const subscriptions = [
-      // when name, tracks, or timebase changes, mark the song as unsaved
+      // when name, loop, tracks, or timebase changes, mark the song as unsaved
       combineSubscription([
         this.onNameChanged.subscribe,
+        this.onLoopChanged.subscribe,
         this.onTracksChanged.subscribe,
         this.onTimebaseChanged.subscribe,
         switchSubscription(this.onTracksChanged.subscribe, () =>
@@ -261,6 +266,31 @@ export class Song {
     return this._name.onChanged
   }
 
+  // The part to repeat. It is saved with the song. Whether playback repeats it
+  // now is up to the player.
+  get loop(): Loop | null {
+    return this._loop.value
+  }
+
+  set loop(value: Loop | null) {
+    if (value?.begin === this.loop?.begin && value?.end === this.loop?.end) {
+      return
+    }
+    this._loop.set(value)
+  }
+
+  get onLoopChanged(): Observable {
+    return this._loop.onChanged
+  }
+
+  setLoopBegin(tick: number) {
+    this.loop = Loop.withBegin(this.loop, tick)
+  }
+
+  setLoopEnd(tick: number) {
+    this.loop = Loop.withEnd(this.loop, tick)
+  }
+
   get timebase(): number {
     return this._timebase.value
   }
@@ -297,7 +327,7 @@ export class Song {
     return this._isSaved.onChanged
   }
 
-  // Notifies when the name, the tracks with their events, or the timebase
+  // Notifies when the name, the loop, the tracks with their events, or the timebase
   // changes: everything that makes the song unsaved. An edit that writes the
   // values already there notifies too.
   get onContentChanged(): Observable {
@@ -357,15 +387,17 @@ export class Song {
     return this._onTrackMoved
   }
 
-  // Moves everything from `tick` on later, in every track.
+  // Moves everything from `tick` on later, in every track, and the loop.
   insertTime(tick: number, duration: number) {
     this.tracks.forEach((t) => t.insertTime(tick, duration))
+    this.loop = this.loop && Loop.insertTime(this.loop, tick, duration)
     this.updateEndOfSong()
   }
 
-  // Cuts the range out of every track. See the mutation for what is kept.
+  // Cuts the range out of every track and the loop. See the mutation for what is kept.
   deleteTime(range: Range) {
     this.tracks.forEach((t) => t.deleteTime(range))
+    this.loop = this.loop && Loop.deleteTime(this.loop, range)
     this.updateEndOfSong()
   }
 
@@ -390,6 +422,7 @@ export class Song {
       timebase: this.timebase,
       lastTrackId: this.lastTrackId,
       isSaved: this.isSaved,
+      loop: this.loop,
     }
   }
 
@@ -402,6 +435,7 @@ export class Song {
     song.name = serialized.name ?? ""
     song.filepath = serialized.filepath ?? ""
     song.timebase = serialized.timebase ?? DEFAULT_TIME_BASE
+    song.loop = serialized.loop ?? null
     song.lastTrackId = serialized.lastTrackId ?? 0
     song.isSaved = serialized.isSaved ?? true
     song.afterDeserialize()

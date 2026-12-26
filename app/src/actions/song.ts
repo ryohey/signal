@@ -14,13 +14,14 @@ export const useSetSong = () => {
   const { stop, reset, setPosition, setLoop } = usePlayer()
 
   return (newSong: Song) => {
+    // The loop of the new song starts turned off
+    setLoop(null)
     songStore.load(newSong)
     resetTrackMute()
     clearHistory()
 
     stop()
     reset()
-    setLoop(null)
     setPosition(0)
   }
 }

@@ -349,22 +349,6 @@ export class Player {
     }
   }
 
-  setLoopBegin = (tick: number) => {
-    this.loop = {
-      end: Math.max(tick, this.loop?.end ?? tick),
-      enabled: this.loop?.enabled ?? false,
-      begin: tick,
-    }
-  }
-
-  setLoopEnd = (tick: number) => {
-    this.loop = {
-      begin: Math.min(tick, this.loop?.begin ?? tick),
-      enabled: this.loop?.enabled ?? false,
-      end: tick,
-    }
-  }
-
   toggleEnableLoop = () => {
     if (this.loop === null) {
       return

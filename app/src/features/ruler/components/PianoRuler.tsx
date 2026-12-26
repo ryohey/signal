@@ -7,6 +7,7 @@ import { useIncompleteMeasures } from "../hooks/useIncompleteMeasures"
 import { useMoveTimeSignatureGesture } from "../hooks/useMoveTimeSignatureGesture"
 import { useRuler } from "../hooks/useRuler"
 import { useRulerBeats } from "../hooks/useRulerBeats"
+import { useSetLoop } from "../hooks/useSetLoop"
 import {
   type RulerTimeSignature,
   useTimeSignatures,
@@ -38,7 +39,8 @@ const RulerContent: FC<PianoRulerProps> = ({
     useState<TimeSignatureDialogState | null>(null)
   const [rightClickTick, setRightClickTick] = useState(0)
   const [rightClickExactTick, setRightClickExactTick] = useState(0)
-  const { setLoopBegin, setLoopEnd, setPosition } = usePlayer()
+  const { setPosition } = usePlayer()
+  const { setLoopBegin, setLoopEnd } = useSetLoop()
   const loop = usePlayerLoop()
   const updateTimeSignature = useUpdateTimeSignature()
   const rulerBeats = useRulerBeats()

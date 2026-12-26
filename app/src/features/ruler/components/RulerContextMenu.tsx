@@ -6,11 +6,11 @@ import {
 } from "@signal-app/ui"
 import { type FC, useState } from "react"
 import { useHistory } from "../../../hooks/useHistory"
-import { usePlayer } from "../../../hooks/usePlayer"
 import { envString } from "../../../localize/envString"
 import { Localized } from "../../../localize/useLocalization"
 import { useAddTimeSignature } from "../hooks/useAddTimeSignature"
 import { useRulerEditor } from "../hooks/useRulerEditor"
+import { useSetLoop } from "../hooks/useSetLoop"
 import { TimeSignatureDialog } from "./TimeSignatureDialog"
 
 export interface RulerContextMenuProps extends ContextMenuProps {
@@ -27,7 +27,7 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   selectedTimeSignatureEventIds,
   ...props
 }) => {
-  const { setLoopBegin, setLoopEnd } = usePlayer()
+  const { setLoopBegin, setLoopEnd } = useSetLoop()
   const {
     removeTimeSignatures,
     getIncompleteMeasureAt,
