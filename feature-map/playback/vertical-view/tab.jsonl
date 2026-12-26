@@ -1,0 +1,6 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"Vertical View"}}
+{"see":"visible","text":"All Tracks","is":true}
+{"do":"click","on":"text","at":{"name":"Piano Roll"}}
+{"see":"visible","text":"All Tracks","is":false}
+{"see":"screen","is":"pianoRoll"}

@@ -13,6 +13,7 @@ import { MIDIDeviceProvider } from "../../features/midi-device/hooks/useMIDIDevi
 import { PianoRollProvider } from "../../features/piano-roll/context/PianoRollProvider"
 import { TempoEditorProvider } from "../../features/tempo-editor/context/TempoEditorProvider"
 import { TrackListProvider } from "../../features/track-list/hooks/useTrackList"
+import { VerticalViewProvider } from "../../features/vertical-view/context/VerticalViewProvider"
 import { AuthProvider } from "../../hooks/useAuth"
 import { TrackMuteProvider } from "../../hooks/useTrackMute"
 import { ThemeProvider } from "../../theme/ThemeProvider"
@@ -40,14 +41,16 @@ export function App() {
                             <ControlSelectionProvider>
                               <ArrangeViewProvider>
                                 <TempoEditorProvider>
-                                  <GlobalCSS />
-                                  {isRunningInElectron() && (
-                                    <>
-                                      <ElectronCallbackHandler />
-                                      <DesktopUpdateNotice />
-                                    </>
-                                  )}
-                                  <RootView />
+                                  <VerticalViewProvider>
+                                    <GlobalCSS />
+                                    {isRunningInElectron() && (
+                                      <>
+                                        <ElectronCallbackHandler />
+                                        <DesktopUpdateNotice />
+                                      </>
+                                    )}
+                                    <RootView />
+                                  </VerticalViewProvider>
                                 </TempoEditorProvider>
                               </ArrangeViewProvider>
                             </ControlSelectionProvider>

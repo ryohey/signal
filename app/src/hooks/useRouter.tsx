@@ -1,7 +1,7 @@
 import { atom } from "jotai"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 
-export type RoutePath = "/track" | "/arrange" | "/tempo"
+export type RoutePath = "/track" | "/arrange" | "/tempo" | "/vertical"
 
 const routerSlice = atomSlice({
   state: {

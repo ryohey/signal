@@ -8,6 +8,7 @@ import { PianoRollEditor } from "../../features/piano-roll/components/PianoRollE
 import { SettingDialog } from "../../features/setting/components/SettingDialog"
 import { TempoEditor } from "../../features/tempo-editor/components/TempoEditor"
 import { TransportPanel } from "../../features/transport-panel/components/TransportPanel"
+import { VerticalView } from "../../features/vertical-view/components/VerticalView"
 import { useKeyboardFocusFallback } from "../../hooks/useAutoFocus"
 import { useDisableBrowserContextMenu } from "../../hooks/useDisableBrowserContextMenu"
 import { useDisableZoom } from "../../hooks/useDisableZoom"
@@ -49,6 +50,7 @@ const Routes: FC = () => {
       {path === "/track" && <PianoRollEditor />}
       {path === "/tempo" && <TempoEditor />}
       {path === "/arrange" && <ArrangeEditor />}
+      {path === "/vertical" && <VerticalView />}
     </>
   )
 }

@@ -1,6 +1,6 @@
 import { getTickAtTime, type LoopSetting } from "@signal-app/player"
 import { useLayoutEffect, useSyncExternalStore } from "react"
-import { playOrPause } from "../actions/player"
+import { pauseForSeek, playOrPause } from "../actions/player"
 import { player } from "../services/services"
 
 // The tick that is heard now. During playback player.position is ahead of it, and
@@ -17,6 +17,7 @@ export function usePlayer() {
       player.position = tick
     },
     playOrPause: () => playOrPause({ player }),
+    pauseForSeek: () => pauseForSeek({ player }),
     play: player.play,
     stop: player.stop,
     reset: player.reset,

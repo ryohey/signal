@@ -84,6 +84,7 @@ Representative core modules:
 - Piano Roll Editor - MIDI note editing with WebGL-accelerated rendering
 - Arrange View - Multi-track timeline view
 - Tempo Graph - Tempo automation editing
+- Vertical View - Read-only view of notes falling on a keyboard
 - Control Pane - Parameter automation (velocity, pan, etc.)
 
 **Packages (`/packages`)**
