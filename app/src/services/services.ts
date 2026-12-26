@@ -1,5 +1,6 @@
 import {
   BluetoothMIDIDeviceStore,
+  isRunningInElectron,
   MIDIDeviceStore,
   MIDIInput,
   SongStore,
@@ -10,10 +11,17 @@ import { EventSource } from "../player/EventSource"
 import { AutoSaveService } from "./AutoSaveService"
 import { createAudioContext } from "./audioContext"
 import { GroupOutput } from "./GroupOutput"
+import {
+  FileInstrumentCache,
+  IndexedDBInstrumentCache,
+  type InstrumentCache,
+} from "./InstrumentCache"
 import { MIDIMonitor } from "./MIDIMonitor"
 import { MIDIRecorder } from "./MIDIRecorder"
 import { createPlaybackTimer } from "./playbackTimer"
+import { SF1InstrumentFiles } from "./SF1InstrumentFiles"
 import { SF1InstrumentLoader } from "./SF1InstrumentLoader"
+import { getSF1Mirrors, loadSF1CDN } from "./sf1Settings"
 import { loadSynthesizerParameters } from "./synthesizerSettings"
 
 // App-wide service instances. Classes keep taking their dependencies through
@@ -56,11 +64,20 @@ midiInput.on("midiMessage", (e) => {
   midiMonitor.onMessage(e)
 })
 
-export const sf1Client = new SF1Client()
+export const sf1Client = new SF1Client({ mirrors: getSF1Mirrors(loadSF1CDN()) })
+
+export const instrumentCache: InstrumentCache = isRunningInElectron()
+  ? new FileInstrumentCache()
+  : new IndexedDBInstrumentCache()
+
+export const sf1InstrumentFiles = new SF1InstrumentFiles(
+  sf1Client,
+  instrumentCache,
+)
 
 export const sf1InstrumentLoader = new SF1InstrumentLoader(
   songStore,
-  sf1Client,
+  sf1InstrumentFiles,
   synth,
   player,
 )

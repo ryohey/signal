@@ -63,6 +63,17 @@ describe("SF1Client", () => {
     ])
   })
 
+  it("reads the index of a mirror that does not have the newest version", async () => {
+    const { client, urls } = createClient(resolved)
+    client.mirrors = ["https://own/"]
+    await expect(client.getInstrumentFile(sha256)).rejects.toThrow()
+    const file = `hashes/${sha256.slice(0, 2)}.json`
+    expect(urls().slice(1)).toEqual([
+      `https://own/@sf1/index@1.2.3/${file}`,
+      `https://own/@sf1/index/${file}`,
+    ])
+  })
+
   it("lists the SoundFonts without the API of jsDelivr", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {})
     const { client } = createClient({

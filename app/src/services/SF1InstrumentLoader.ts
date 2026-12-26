@@ -11,12 +11,9 @@ import {
   type Player,
   type SoundFontSynth,
 } from "@signal-app/player"
-import {
-  type InstrumentReference,
-  type SF1Client,
-  SF1NotFoundError,
-} from "@signal-app/sf1"
+import { type InstrumentReference, SF1NotFoundError } from "@signal-app/sf1"
 import { uniqBy } from "lodash-es"
+import type { SF1InstrumentFiles } from "./SF1InstrumentFiles"
 
 type SongInstrument = InstrumentKey & { reference: InstrumentReference }
 
@@ -49,7 +46,7 @@ const getInstruments = (song: Song): SongInstrument[] =>
  */
 export class SF1InstrumentLoader {
   private readonly loading = new Set<string>()
-  // Not tried again until a song is opened
+  // Not tried again until a song is opened, or retry()
   private readonly failed = new Set<string>()
   private pending: Promise<void> = Promise.resolve()
   private readonly _onFailed = new Emitter<readonly SF1LoadFailure[]>()
@@ -61,7 +58,7 @@ export class SF1InstrumentLoader {
       SongStore,
       "song" | "subscribeTracks" | "subscribeSongLoaded"
     >,
-    private readonly client: Pick<SF1Client, "getInstrumentFile">,
+    private readonly files: Pick<SF1InstrumentFiles, "get">,
     private readonly synth: Pick<
       SoundFontSynth,
       "hasInstrument" | "loadInstrument" | "removeInstrumentsExcept"
@@ -92,6 +89,12 @@ export class SF1InstrumentLoader {
     this.update()
   }
 
+  /** Tries again what has failed, for when the source of the files changes */
+  retry() {
+    this.failed.clear()
+    this.update()
+  }
+
   /** Waits until the instruments of the song are loaded, or have failed. */
   async whenLoaded(): Promise<void> {
     while (this.loading.size > 0) {
@@ -119,7 +122,7 @@ export class SF1InstrumentLoader {
         try {
           await this.synth.loadInstrument(
             instrument,
-            await this.client.getInstrumentFile(instrument.sha256),
+            await this.files.get(instrument.reference),
           )
           return null
         } catch (e) {

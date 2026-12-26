@@ -7,7 +7,7 @@ import { SF1Browser } from "./SF1Browser"
 const mocks = vi.hoisted(() => ({
   getSoundFonts: vi.fn(),
   getInstruments: vi.fn(),
-  getInstrumentFile: vi.fn(),
+  get: vi.fn(),
   play: vi.fn(),
   stop: vi.fn(),
   error: vi.fn(),
@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("../../../services/services", () => ({
   sf1Client: mocks,
+  sf1InstrumentFiles: mocks,
   instrumentPreviewer: mocks,
 }))
 vi.mock("dialog-hooks", () => ({ useToast: () => ({ error: mocks.error }) }))
@@ -83,7 +84,7 @@ beforeEach(() => {
         ]
       : [instrument({ id: "i", name: "Instrument", sha256: "h", file: "f" })],
   )
-  mocks.getInstrumentFile.mockResolvedValue(new ArrayBuffer(0))
+  mocks.get.mockResolvedValue(new ArrayBuffer(0))
   // Plays until it is stopped
   mocks.play.mockReturnValue(new Promise(() => {}))
 })
@@ -130,7 +131,7 @@ describe("SF1Browser", () => {
   })
 
   it("tells when an instrument can't be played", async () => {
-    mocks.getInstrumentFile.mockRejectedValue(new Error())
+    mocks.get.mockRejectedValue(new Error())
     await renderBrowser()
     await act(async () => fireEvent.click(screen.getAllByText("Big Harp")[1]))
     expect(mocks.error).toHaveBeenCalledOnce()

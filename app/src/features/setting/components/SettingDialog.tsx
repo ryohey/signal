@@ -10,6 +10,7 @@ import { type FC, useState } from "react"
 import { useRootView } from "../../../hooks/useRootView"
 import { Localized } from "../../../localize/useLocalization"
 import { MIDIDeviceView } from "../../midi-device/components/MIDIDeviceView"
+import { SF1SettingsView } from "../../sf1/components/SF1SettingsView"
 import { SoundFontSettingsView } from "../../soundfont/components/SoundFontSettingView"
 import { EffectsSettingsView } from "../../synthesizer/components/EffectsSettingsView"
 import { GeneralSettingsView } from "./GeneralSettingsView"
@@ -23,6 +24,8 @@ const RouteContent: FC<{ route: SettingRoute }> = ({ route }) => {
       return <MIDIDeviceView />
     case "soundfont":
       return <SoundFontSettingsView />
+    case "sf1":
+      return <SF1SettingsView />
     case "effects":
       return <EffectsSettingsView />
   }

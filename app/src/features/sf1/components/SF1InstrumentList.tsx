@@ -79,8 +79,9 @@ export const SF1InstrumentList: FC<SF1InstrumentListProps> = ({
       stop()
       return
     }
+    const reference = createReference(instrument, instruments, soundFont)
     onSelect(
-      createReference(instrument, instruments, soundFont),
+      reference,
       getFallbackProgram(
         instrument,
         instruments,
@@ -88,7 +89,7 @@ export const SF1InstrumentList: FC<SF1InstrumentListProps> = ({
         isRhythmTrack,
       ),
     )
-    play(instrument, isRhythmTrack)
+    play(reference, instrument.file, isRhythmTrack)
   }
 
   return (

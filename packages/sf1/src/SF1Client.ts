@@ -57,10 +57,11 @@ export interface SF1ClientOptions {
   fetch?: typeof fetch
 }
 
-const defaultMirrors = [
-  "https://cdn.jsdelivr.net/npm/",
-  "https://unpkg.com/",
-] as const
+/** Public addresses that have all npm packages, and so the registry */
+export const sf1Mirrors = {
+  jsdelivr: "https://cdn.jsdelivr.net/npm/",
+  unpkg: "https://unpkg.com/",
+} as const
 
 const defaultDataApi = "https://data.jsdelivr.com/v1/"
 
@@ -75,13 +76,14 @@ const maxFileSize = 100 * 1024 * 1024
  * files in npm packages.
  */
 export class SF1Client {
-  private readonly mirrors: readonly string[]
+  /** Can be changed at any time, for the requests from then on */
+  mirrors: readonly string[]
   private readonly dataApi: string
   private readonly fetch: typeof fetch
   private indexPath: Promise<string> | null = null
 
   constructor(options: SF1ClientOptions = {}) {
-    this.mirrors = options.mirrors ?? defaultMirrors
+    this.mirrors = options.mirrors ?? Object.values(sf1Mirrors)
     this.dataApi = options.dataApi ?? defaultDataApi
     // Wrapped, since fetch must not be called as a method of this object
     this.fetch = options.fetch ?? ((...args) => fetch(...args))
@@ -89,9 +91,7 @@ export class SF1Client {
 
   async getSoundFonts(signal?: AbortSignal): Promise<SF1SoundFont[]> {
     const [{ fonts }, requests] = await Promise.all([
-      this.getIndexPath().then((path) =>
-        this.getJson(`${path}/index.json`, indexSchema, signal),
-      ),
+      this.getIndexJson("index.json", indexSchema, signal),
       this.getRequests(signal),
     ])
     return fonts.flatMap(({ files, ...font }) => {
@@ -154,12 +154,30 @@ export class SF1Client {
   }
 
   private async findFile(sha256: string, signal?: AbortSignal) {
-    const hashes = await this.getJson(
-      `${await this.getIndexPath()}/hashes/${sha256.slice(0, 2)}.json`,
+    const hashes = await this.getIndexJson(
+      `hashes/${sha256.slice(0, 2)}.json`,
       hashesSchema,
       signal,
     )
     return Object.hasOwn(hashes, sha256) ? hashes[sha256]?.file : undefined
+  }
+
+  private async getIndexJson<T extends z.ZodType>(
+    file: string,
+    schema: T,
+    signal?: AbortSignal,
+  ): Promise<z.infer<T>> {
+    const path = await this.getIndexPath()
+    try {
+      return await this.getJson(`${path}/${file}`, schema, signal)
+    } catch (e) {
+      signal?.throwIfAborted()
+      if (path === indexPackage) {
+        throw e
+      }
+      // A mirror can be behind, or have no versions
+      return await this.getJson(`${indexPackage}/${file}`, schema, signal)
+    }
   }
 
   // A CDN serves the newest version of a package from its cache for days. With

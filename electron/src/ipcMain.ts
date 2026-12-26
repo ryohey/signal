@@ -4,15 +4,23 @@ import {
   dialog,
   type IpcMainInvokeEvent,
   ipcMain,
+  shell,
 } from "electron"
 import log from "electron-log"
-import { readdir, readFile, writeFile } from "fs/promises"
+import { mkdir, readdir, readFile, realpath, writeFile } from "fs/promises"
 import { dirname, isAbsolute, join } from "path"
 import { getArgument } from "./arguments"
 import { signInWithBrowser } from "./auth"
 import { loadDialogFolder, saveDialogFolder } from "./dialogFolder"
 import type { FirebaseCredential } from "./FirebaseCredential"
+import {
+  InstrumentCacheFolder,
+  type InstrumentInfo,
+} from "./InstrumentCacheFolder"
 import type { TextFieldCommand } from "./preload"
+
+const getInstrumentCache = () =>
+  new InstrumentCacheFolder(join(app.getPath("userData"), "sf1-cache"))
 
 interface Callbacks {
   getMainWindow: () => BrowserWindow | null
@@ -91,6 +99,35 @@ const api = ({
     return files
       .filter((f) => f.isFile() && f.name.endsWith(".sf2"))
       .map((f) => join(f.parentPath, f.name))
+  },
+  listCachedInstruments: async () => getInstrumentCache().list(),
+  readCachedInstrument: async (_e: IpcMainInvokeEvent, sha256: string) =>
+    getInstrumentCache().read(sha256),
+  saveCachedInstrument: async (
+    _e: IpcMainInvokeEvent,
+    info: InstrumentInfo,
+    data: ArrayBuffer,
+  ) => getInstrumentCache().save(info, data),
+  deleteCachedInstruments: async (
+    _e: IpcMainInvokeEvent,
+    hashes: readonly string[],
+  ) => getInstrumentCache().delete(hashes),
+  // Selects the file, or opens the folder without one
+  showCachedInstrument: async (_e: IpcMainInvokeEvent, sha256?: string) => {
+    const cache = getInstrumentCache()
+    const filePath =
+      sha256 === undefined ? undefined : await cache.findPath(sha256)
+    await mkdir(cache.directory, { recursive: true })
+    // The app from the Microsoft Store sees its files at another place than
+    // the Explorer. This is the real one.
+    if (filePath !== undefined) {
+      shell.showItemInFolder(await realpath(filePath))
+      return
+    }
+    const error = await shell.openPath(await realpath(cache.directory))
+    if (error !== "") {
+      throw new Error(error)
+    }
   },
   showSaveDialog: async () => {
     const fileObj = await dialog.showSaveDialog({

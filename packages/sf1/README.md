@@ -16,6 +16,8 @@ Client for [sf1](https://soundfont.one), a registry that has one SoundFont file 
   - What to call the instrument of a reference, also when it can't be loaded.
 - `sortSoundFonts`, `searchSoundFonts`, `searchInstruments`, `instrumentsForTrack`
   - Pure functions to show the list.
+- `sf1Mirrors`
+  - The public addresses. `SF1Client.mirrors` can be changed to others that serve npm packages.
 
 ## Boundary Rules
 

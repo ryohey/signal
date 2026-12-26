@@ -1,8 +1,11 @@
-import type { SF1Instrument } from "@signal-app/sf1"
+import type { InstrumentReference } from "@signal-app/sf1"
 import { useToast } from "dialog-hooks"
 import { useEffect, useRef, useState } from "react"
 import { useLocalization } from "../../../localize/useLocalization"
-import { instrumentPreviewer, sf1Client } from "../../../services/services"
+import {
+  instrumentPreviewer,
+  sf1InstrumentFiles,
+} from "../../../services/services"
 
 export interface InstrumentPreview {
   sha256: string
@@ -37,16 +40,18 @@ export const useInstrumentPreview = () => {
   }
 
   const play = async (
-    { sha256, file }: SF1Instrument,
+    reference: InstrumentReference,
+    file: string,
     isRhythmTrack: boolean,
   ) => {
+    const { sha256 } = reference
     abort()
     const controller = new AbortController()
     controllerRef.current = controller
     const { signal } = controller
     setPreview({ sha256, isPlaying: false })
     try {
-      const data = await sf1Client.getInstrumentFile(sha256, { file, signal })
+      const data = await sf1InstrumentFiles.get(reference, { file, signal })
       if (signal.aborted) {
         return
       }

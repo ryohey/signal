@@ -1,4 +1,5 @@
 export * from "./instrumentName"
 export * from "./reference"
 export * from "./SF1Client"
+export * from "./sha256"
 export * from "./soundFontList"

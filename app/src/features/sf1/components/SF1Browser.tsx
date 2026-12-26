@@ -154,10 +154,17 @@ export const SF1Browser: FC<SF1BrowserProps> = ({
   const localized = useLocalization()
   const soundFonts = useSF1SoundFonts()
   const [query, setQuery] = useState("")
-  const [order, setOrder] = useState<SF1SoundFontOrder>("popular")
+  const [chosenOrder, setOrder] = useState<SF1SoundFontOrder>("popular")
   const [selectedId, setSelectedId] = useState(
     selectedReference?.registry?.font,
   )
+
+  // The numbers can be missing when the rest of the registry is there
+  const hasPopularity =
+    soundFonts.status !== "loaded" ||
+    soundFonts.data.some((f) => f.requests !== null)
+  const order =
+    chosenOrder === "popular" && !hasPopularity ? "newest" : chosenOrder
 
   const allFonts =
     soundFonts.status === "loaded" ? sortSoundFonts(soundFonts.data, order) : []
@@ -182,7 +189,11 @@ export const SF1Browser: FC<SF1BrowserProps> = ({
             }
           >
             {orders.map(([value, name]) => (
-              <option key={value} value={value}>
+              <option
+                key={value}
+                value={value}
+                disabled={value === "popular" && !hasPopularity}
+              >
                 {localized[name]}
               </option>
             ))}

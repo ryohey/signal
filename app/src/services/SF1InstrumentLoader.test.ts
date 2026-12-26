@@ -24,7 +24,7 @@ const setup = ({ unknown = "", broken = "" } = {}) => {
   let loaded: string[] = []
   const nameOf = ({ sha256, isDrum }: InstrumentKey) =>
     sha256[0] + (isDrum ? " drum" : "")
-  const getInstrumentFile = vi.fn(async (sha256: string) => {
+  const getFile = vi.fn(async ({ sha256 }: { sha256: string }) => {
     if (sha256[0] === unknown) {
       throw new SF1NotFoundError(sha256)
     }
@@ -45,7 +45,7 @@ const setup = ({ unknown = "", broken = "" } = {}) => {
   const player = { restoreState: vi.fn() }
   const loader = new SF1InstrumentLoader(
     songStore,
-    { getInstrumentFile },
+    { get: getFile },
     synth,
     player,
   )
@@ -57,18 +57,18 @@ const setup = ({ unknown = "", broken = "" } = {}) => {
     loader,
     player,
     failures,
-    getInstrumentFile,
+    getFile,
     getLoaded: () => loaded,
   }
 }
 
 describe("SF1InstrumentLoader", () => {
   it("loads the instruments of an opened song", async () => {
-    const { songStore, loader, player, getLoaded, getInstrumentFile } = setup()
+    const { songStore, loader, player, getLoaded, getFile } = setup()
     songStore.load(songWith("a"))
     await loader.whenLoaded()
     expect(getLoaded()).toEqual(["a"])
-    expect(getInstrumentFile).toHaveBeenCalledTimes(1)
+    expect(getFile).toHaveBeenCalledTimes(1)
     expect(player.restoreState).toHaveBeenCalledTimes(1)
 
     songStore.load(songWith("b"))
@@ -89,7 +89,7 @@ describe("SF1InstrumentLoader", () => {
   })
 
   it("reports what is missing, once for each time a song is opened", async () => {
-    const { songStore, loader, player, failures, getInstrumentFile } = setup({
+    const { songStore, loader, player, failures, getFile } = setup({
       unknown: "a",
     })
     songStore.load(songWith("a"))
@@ -103,7 +103,7 @@ describe("SF1InstrumentLoader", () => {
 
     songStore.load(songWith("a"))
     await loader.whenLoaded()
-    expect(getInstrumentFile).toHaveBeenCalledTimes(2)
+    expect(getFile).toHaveBeenCalledTimes(2)
     expect(failures).toHaveLength(2)
   })
 
@@ -120,5 +120,15 @@ describe("SF1InstrumentLoader", () => {
     songStore.load(emptySong())
     await loader.whenLoaded()
     expect(failures).toEqual([])
+  })
+
+  it("tries again on request", async () => {
+    const { songStore, loader, failures, getFile } = setup({ broken: "a" })
+    songStore.load(songWith("a"))
+    await loader.whenLoaded()
+    loader.retry()
+    await loader.whenLoaded()
+    expect(getFile).toHaveBeenCalledTimes(2)
+    expect(failures).toHaveLength(2)
   })
 })
