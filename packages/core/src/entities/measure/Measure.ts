@@ -11,6 +11,15 @@ export interface Measure extends TimeSignature {
   measure: number
 }
 
+/** A measure that ends early because a time signature starts inside of it */
+export interface IncompleteMeasure {
+  readonly tick: number
+  /** Where the next time signature starts */
+  readonly endTick: number
+  /** Length that the measure would have if it was complete */
+  readonly fullDuration: number
+}
+
 export namespace Measure {
   const defaultValue: Measure = {
     tick: 0,
@@ -71,6 +80,23 @@ export namespace Measure {
         }
       })
     }
+  }
+
+  export function getIncompleteMeasures(
+    measures: readonly Measure[],
+    timebase: number,
+  ): IncompleteMeasure[] {
+    // 4/4 is in effect until the first time signature
+    const all =
+      measures.length > 0 && measures[0].tick > 0
+        ? [defaultValue, ...measures]
+        : measures
+    return all.slice(1).flatMap(({ tick: endTick }, i) => {
+      const { tick, numerator, denominator } = all[i]
+      const fullDuration = ((timebase * 4) / denominator) * numerator
+      const rest = (endTick - tick) % fullDuration
+      return rest > 0 ? [{ tick: endTick - rest, endTick, fullDuration }] : []
+    })
   }
 
   export const getMBTString = (

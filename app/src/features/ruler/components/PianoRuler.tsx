@@ -3,6 +3,7 @@ import { type FC, useState } from "react"
 import { useContextMenu } from "../../../hooks/useContextMenu"
 import { usePlayer, usePlayerLoop } from "../../../hooks/usePlayer"
 import { RulerEditorProvider } from "../context/RulerEditorProvider"
+import { useIncompleteMeasures } from "../hooks/useIncompleteMeasures"
 import { useRuler } from "../hooks/useRuler"
 import { useRulerBeats } from "../hooks/useRulerBeats"
 import {
@@ -35,10 +36,12 @@ const RulerContent: FC<PianoRulerProps> = ({
   const [timeSignatureDialogState, setTimeSignatureDialogState] =
     useState<TimeSignatureDialogState | null>(null)
   const [rightClickTick, setRightClickTick] = useState(0)
+  const [rightClickExactTick, setRightClickExactTick] = useState(0)
   const { setLoopBegin, setLoopEnd, setPosition } = usePlayer()
   const loop = usePlayerLoop()
   const updateTimeSignature = useUpdateTimeSignature()
   const rulerBeats = useRulerBeats()
+  const incompleteMeasures = useIncompleteMeasures()
   const {
     selectedTimeSignatureEventIds,
     selectTimeSignature,
@@ -50,6 +53,7 @@ const RulerContent: FC<PianoRulerProps> = ({
     e: React.MouseEvent,
     timeSignature: RulerTimeSignature,
     tick: number,
+    exactTick: number,
   ) => {
     if (e.detail === 2) {
       setTimeSignatureDialogState(timeSignature)
@@ -58,6 +62,7 @@ const RulerContent: FC<PianoRulerProps> = ({
       setPosition(tick)
       if (e.button === 2) {
         setRightClickTick(tick)
+        setRightClickExactTick(exactTick)
         onContextMenu(e)
       }
     }
@@ -80,8 +85,10 @@ const RulerContent: FC<PianoRulerProps> = ({
   const onRightClick = (
     e: React.MouseEvent<HTMLCanvasElement>,
     tick: number,
+    exactTick: number,
   ) => {
     setRightClickTick(tick)
+    setRightClickExactTick(exactTick)
     onContextMenu(e)
   }
 
@@ -103,6 +110,7 @@ const RulerContent: FC<PianoRulerProps> = ({
       <CanvasPianoRuler
         loop={loop}
         rulerBeats={rulerBeats}
+        incompleteMeasures={incompleteMeasures}
         timeSignatures={timeSignatures}
         onPointerDown={onPointerDown}
         onClickTimeSignature={onClickTimeSignature}
@@ -114,6 +122,7 @@ const RulerContent: FC<PianoRulerProps> = ({
       <RulerContextMenu
         {...menuProps}
         tick={rightClickTick}
+        exactTick={rightClickExactTick}
         selectedTimeSignatureEventIds={selectedTimeSignatureEventIds}
       />
       <TimeSignatureDialog

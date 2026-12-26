@@ -1,0 +1,17 @@
+{"do":"open","song":"time-signatures"}
+{"do":"click","on":"ruler","at":{"tick":2880},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Add Time Signature"}}
+{"do":"input","value":3,"on":"field","at":{"index":1}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0002:01:000"}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0003:01:000"}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0004:01:000"}
+{"do":"click","on":"transport.fastForward"}
+{"see":"value","on":"transport.position","is":"0005:01:000"}
+{"do":"click","on":"transport.rewind"}
+{"see":"value","on":"transport.position","is":"0004:01:000"}
+{"do":"click","on":"ruler","at":{"tick":3840}}
+{"see":"value","on":"transport.position","is":"0004:01:000"}

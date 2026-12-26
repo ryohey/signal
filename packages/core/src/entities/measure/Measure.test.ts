@@ -68,4 +68,21 @@ describe("Measure", () => {
     expect(nextMeasure(measures, 8)).toBe(12)
     expect(previousMeasure(measures, 8)).toBe(4)
   })
+
+  it("finds the measures that are cut short", () => {
+    const find = (measures: Measure[]) =>
+      Measure.getIncompleteMeasures(measures, timebase).map((m) => [
+        m.tick / timebase,
+        m.endTick / timebase,
+        m.fullDuration / timebase,
+      ])
+    expect(find(measuresOf([0, 4, 4], [4, 3, 4], [7, 4, 4]))).toEqual([])
+    expect(find(measuresOf([0, 4, 4], [4, 5, 4], [8, 4, 4]))).toEqual([
+      [4, 8, 5],
+    ])
+    expect(find(measuresOf([0, 4, 4], [4, 3, 4], [8, 4, 4]))).toEqual([
+      [7, 8, 3],
+    ])
+    expect(find(measuresOf([6, 3, 4]))).toEqual([[4, 6, 4]])
+  })
 })
