@@ -32,7 +32,7 @@ export type ElectronAPI = {
   onBrowserSignInCompleted: (
     callback: (params: { credential: FirebaseCredential }) => void,
   ) => Unsubscribe
-  // tell to main process that the renderer process is ready
+  // tell to main process that the renderer process is ready and has drawn the page
   ready: () => void
   getVersion: () => Promise<string>
   // returns an empty string for a file that is not on the disk
