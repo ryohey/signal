@@ -46,7 +46,7 @@ export const GainSlider: FC<{ parameter: GainKey; name: LocalizationKey }> = ({
           max={maxGain * 100}
           step={1}
         />
-        <SliderValue>{percent}%</SliderValue>
+        <SliderValue>{`${percent}%`}</SliderValue>
       </SliderRow>
     </Label>
   )

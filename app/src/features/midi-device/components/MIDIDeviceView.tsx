@@ -33,10 +33,9 @@ const DeviceRow: FC<ListItem> = ({ device, onCheck }) => {
         onCheckedChange={(state) => onCheck(state === true)}
         style={{ marginRight: "0.5rem" }}
         label={
-          <>
-            {device.name}
-            {!device.isConnected && " (disconnected)"}
-          </>
+          <span>
+            {device.isConnected ? device.name : `${device.name} (disconnected)`}
+          </span>
         }
       />
     </Label>

@@ -320,7 +320,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
             </ControlButton>
             {channel !== undefined && (
               <ChannelName onMouseDown={onClickChannel}>
-                CH {channel + 1}
+                {`CH ${channel + 1}`}
               </ChannelName>
             )}
           </Controls>

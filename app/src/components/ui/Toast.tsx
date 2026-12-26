@@ -93,7 +93,7 @@ export const Toast: FC<ToastProps> = ({ message, severity, onExited }) => {
       <Content show={show}>
         <SeverityIcon severity={severity} />
         <div style={{ width: "0.5rem" }} />
-        {message}
+        <span>{message}</span>
       </Content>
     </Root>,
     document.body,

@@ -15,6 +15,7 @@ import type { FC } from "react"
 import {
   type LocalizationKey,
   Localized,
+  useLocalization,
 } from "../../../localize/useLocalization"
 import {
   maxVoiceCap,
@@ -62,6 +63,7 @@ const SectionTitle = styled.div`
 
 const SampleRateSelect: FC = () => {
   const { sampleRate, setSampleRate } = useSynthesizerSettings()
+  const localized = useLocalization()
   return (
     <Label>
       <Localized name="sample-rate" />
@@ -76,12 +78,13 @@ const SampleRateSelect: FC = () => {
       >
         <option value="default">
           {/* The current rate is the device rate only when nothing is chosen */}
-          <Localized name="sample-rate-default" />
-          {sampleRate.chosen === null && ` (${sampleRate.current} Hz)`}
+          {sampleRate.chosen === null
+            ? `${localized["sample-rate-default"]} (${sampleRate.current} Hz)`
+            : localized["sample-rate-default"]}
         </option>
         {sampleRates.map((rate) => (
           <option key={rate} value={rate}>
-            {rate} Hz
+            {`${rate} Hz`}
           </option>
         ))}
       </Select>
@@ -91,6 +94,7 @@ const SampleRateSelect: FC = () => {
 
 const InterpolationSelect: FC = () => {
   const { value, set } = useSynthesizerParameter("interpolationType")
+  const localized = useLocalization()
   return (
     <Label>
       <Localized name="interpolation" />
@@ -101,7 +105,7 @@ const InterpolationSelect: FC = () => {
       >
         {interpolationItems.map((item) => (
           <option key={item.type} value={item.type}>
-            <Localized name={item.name} />
+            {localized[item.name]}
           </option>
         ))}
       </Select>

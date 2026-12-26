@@ -21,7 +21,7 @@ const HotKeyContainer = styled.div`
   align-items: center;
   margin-bottom: 0.5rem;
 
-  span {
+  > span {
     margin: 0 0.3em;
   }
 `

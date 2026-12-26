@@ -66,9 +66,7 @@ export const ControlValueDialog: FC<ControlValueDialogProps> = ({
             onEnter={_onClickOK}
             allowNegative={minValue < 0}
           />
-          <RangeLabel>
-            {minValue} – {maxValue}
-          </RangeLabel>
+          <RangeLabel>{`${minValue} – ${maxValue}`}</RangeLabel>
         </Column>
       </DialogContent>
       <DialogActions>

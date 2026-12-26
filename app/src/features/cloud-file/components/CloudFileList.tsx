@@ -153,7 +153,7 @@ export const CloudFileList = () => {
           }}
           data-selected={selectedColumn === "date"}
         >
-          {sortLabel}
+          <span>{sortLabel}</span>
           <Menu
             trigger={
               <IconButton

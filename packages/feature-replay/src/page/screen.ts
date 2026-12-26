@@ -100,10 +100,17 @@ export const installScreen = () => {
 
   const normalize = (text: string) => text.replace(/\s+/g, " ").trim()
 
+  // A bare span only keeps a text apart from its siblings, see "Text and Page
+  // Translation" in app/README.md. Its text counts as the text of the parent.
+  const isBareSpan = (node: Node) =>
+    node instanceof HTMLSpanElement &&
+    node.attributes.length === 0 &&
+    node.childElementCount === 0
+
   const ownText = (element: Element) =>
     normalize(
       [...element.childNodes]
-        .filter((n) => n.nodeType === Node.TEXT_NODE)
+        .filter((n) => n.nodeType === Node.TEXT_NODE || isBareSpan(n))
         .map((n) => n.textContent ?? "")
         .join(""),
     )
@@ -115,6 +122,7 @@ export const installScreen = () => {
     const matches = [...root.querySelectorAll("*")].filter(
       (e) =>
         !e.matches("script, style, option") &&
+        !isBareSpan(e) &&
         (ownText(e) === text || withoutPicture(ownText(e)) === text) &&
         isShown(e),
     )

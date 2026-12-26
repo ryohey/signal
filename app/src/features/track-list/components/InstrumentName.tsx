@@ -347,7 +347,7 @@ export const InstrumentName: FC<{
   ])
 
   if (presetName !== undefined) {
-    return presetName
+    return <span>{presetName}</span>
   }
   if (isRhythmTrack) {
     return <RhythmInstrumentName programNumber={programNumber} />
@@ -360,7 +360,11 @@ export const InstrumentEmoji: FC<{
   programNumber: number
 }> = ({ isRhythmTrack, programNumber }) => {
   "use memo"
-  return isRhythmTrack
-    ? "🥁"
-    : categoryEmojis[getCategoryIndex(programNumber ?? 0)]
+  return (
+    <span>
+      {isRhythmTrack
+        ? "🥁"
+        : categoryEmojis[getCategoryIndex(programNumber ?? 0)]}
+    </span>
+  )
 }

@@ -21,11 +21,11 @@ export const ControlName: FC<{ mode: ControlMode }> = ({ mode }) => {
           return <Localized name="hold-pedal" />
         default:
           return (
-            <>
+            <span>
               {MIDIControlEventNames[mode.controllerType] === "Undefined"
                 ? `CC${mode.controllerType}`
                 : MIDIControlEventNames[mode.controllerType]}
-            </>
+            </span>
           )
       }
   }
