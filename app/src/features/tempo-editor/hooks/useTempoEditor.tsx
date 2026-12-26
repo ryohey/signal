@@ -1,8 +1,8 @@
 import type { TempoEditor } from "@signal-app/tempo-editor"
 import { atom, type Store } from "jotai"
+import { atomWithStorage, createJSONStorage } from "jotai/utils"
 import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use } from "react"
-import { mouseModeAtom } from "../../../helpers/mouseModeAtom"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
 import { QuantizerProvider } from "../../../hooks/useQuantizer"
@@ -38,10 +38,23 @@ export function useTempoEditorService() {
   return use(TempoEditorContext)
 }
 
+type TempoEditorMouseMode = "pencil" | "selection"
+
+// Without subscribe, choosing a tool does not change it in other open tabs
+const { subscribe: _, ...mouseModeStorage } =
+  createJSONStorage<TempoEditorMouseMode>()
+
+const mouseModeAtom = atomWithStorage<TempoEditorMouseMode>(
+  "tempoEditorMouseMode",
+  "pencil",
+  mouseModeStorage,
+  { getOnInit: true },
+)
+
 const state = {
   selection: historyAtom(atom<TempoSelection | null>(null)),
   selectedEventIds: historyAtom(atom<readonly number[]>([])),
-  mouseMode: mouseModeAtom("tempoEditorMouseMode"),
+  mouseMode: mouseModeAtom,
 }
 
 const tempoEditorSlice = atomSlice({

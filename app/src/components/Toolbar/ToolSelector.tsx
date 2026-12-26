@@ -5,7 +5,6 @@ import {
   Tooltip,
 } from "@signal-app/ui"
 import type { FC } from "react"
-import type { MouseMode } from "../../helpers/mouseModeAtom"
 import PencilIcon from "../../images/icons/pencil.svg"
 import SelectionIcon from "../../images/icons/selection.svg"
 import { Localized } from "../../localize/useLocalization"
@@ -16,8 +15,8 @@ const ButtonGroup = styled(ToolbarButtonGroup)`
 `
 
 export interface ToolSelectorProps {
-  mouseMode: MouseMode
-  onSelect: (mouseMode: MouseMode) => void
+  mouseMode: "pencil" | "selection"
+  onSelect: (mouseMode: "pencil" | "selection") => void
 }
 
 const IconWrapper = styled.div`
