@@ -2,6 +2,8 @@ import type { EventListItem as EventListItemData } from "@signal-app/event-list-
 import { isEqual } from "lodash-es"
 import React, { type FC } from "react"
 import { useHistory } from "../../../hooks/useHistory"
+import { EVENT_ID_ATTRIBUTE } from "../helpers/focus"
+import type { EventListColumn } from "../hooks/useEventListActions"
 import { useEventListEditor } from "../hooks/useEventListEditor"
 import { Cell, Row } from "./EventList"
 import { EventListInput } from "./EventListInput"
@@ -9,7 +11,12 @@ import { EventListInput } from "./EventListInput"
 interface EventListItemProps {
   item: EventListItemData
   style?: React.CSSProperties
-  onClick?: (e: React.MouseEvent, item: EventListItemData) => void
+  isSelected?: boolean
+  // The cell that takes the focus when the row appears
+  initialFocus?: EventListColumn | undefined
+  onInitialFocus?: () => void
+  onMouseDown?: (e: React.MouseEvent, id: number) => void
+  onContextMenu?: (e: React.MouseEvent, id: number) => void
 }
 
 const equalEventListItemProps = (
@@ -18,10 +25,22 @@ const equalEventListItemProps = (
 ) =>
   isEqual(a.item, b.item) &&
   isEqual(a.style, b.style) &&
-  a.onClick === b.onClick
+  a.isSelected === b.isSelected &&
+  a.initialFocus === b.initialFocus &&
+  a.onInitialFocus === b.onInitialFocus &&
+  a.onMouseDown === b.onMouseDown &&
+  a.onContextMenu === b.onContextMenu
 
 export const EventListItem: FC<EventListItemProps> = React.memo(
-  ({ item, style, onClick }) => {
+  ({
+    item,
+    style,
+    isSelected = false,
+    initialFocus,
+    onInitialFocus,
+    onMouseDown,
+    onContextMenu,
+  }) => {
     const editor = useEventListEditor()
     const { pushHistory } = useHistory()
     const { controller } = item
@@ -31,15 +50,20 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
       editor.updateEvent(item.id, update)
     }
 
-    const onDelete = (target: EventListItemData) => {
-      pushHistory()
-      editor.removeEvent(target.id)
-    }
-
     const onChangeTick = (input: string) => {
       const value = parseInt(input, 10)
       if (!Number.isNaN(value)) {
         updateEvent({ tick: Math.max(0, value) })
+      }
+    }
+
+    const onChangeNumber = (value: string) => {
+      if (controller.number === undefined) {
+        return
+      }
+      const obj = controller.number.update(value)
+      if (obj !== null) {
+        updateEvent(obj)
       }
     }
 
@@ -66,23 +90,18 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
     return (
       <Row
         style={style}
-        onClick={(e: React.MouseEvent) => onClick?.(e, item)}
-        onKeyDown={(e: React.KeyboardEvent) => {
-          if (
-            e.target === e.currentTarget &&
-            (e.key === "Delete" || e.key === "Backspace")
-          ) {
-            onDelete(item)
-            e.stopPropagation()
-          }
-        }}
-        tabIndex={-1}
+        data-selected={isSelected}
+        {...{ [EVENT_ID_ATTRIBUTE]: item.id }}
+        onMouseDown={(e: React.MouseEvent) => onMouseDown?.(e, item.id)}
+        onContextMenu={(e: React.MouseEvent) => onContextMenu?.(e, item.id)}
       >
         <Cell>
           <EventListInput
             value={item.tick.toFixed(0)}
             type="number"
             onChange={onChangeTick}
+            autoFocus={initialFocus === "tick"}
+            onAutoFocus={onInitialFocus}
           />
         </Cell>
         <Cell
@@ -95,13 +114,28 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
           {controller.name}
         </Cell>
         <Cell>
+          {controller.number !== undefined && (
+            <EventListInput
+              {...controller.number}
+              onChange={onChangeNumber}
+              autoFocus={initialFocus === "number"}
+              onAutoFocus={onInitialFocus}
+            />
+          )}
+        </Cell>
+        <Cell>
           {controller.gate !== undefined && (
             <EventListInput {...controller.gate} onChange={onChangeGate} />
           )}
         </Cell>
         <Cell>
           {controller.value !== undefined && (
-            <EventListInput {...controller.value} onChange={onChangeValue} />
+            <EventListInput
+              {...controller.value}
+              onChange={onChangeValue}
+              autoFocus={initialFocus === "value"}
+              onAutoFocus={onInitialFocus}
+            />
           )}
         </Cell>
       </Row>

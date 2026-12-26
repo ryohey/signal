@@ -1,0 +1,9 @@
+{"do":"open","song":"one-track"}
+{"do":"screen","name":"arrange"}
+{"do":"click","on":"text","at":{"name":"Conductor Track"},"times":2}
+{"do":"click","on":"toolbar.eventList"}
+{"do":"click","on":"eventList.add"}
+{"see":"menu","is":["Tempo"]}
+{"do":"click","on":"text","at":{"name":"Tempo","index":3}}
+{"see":"eventList","is":[["0","timeSignature","",""],["0","Tempo","","120.000"],["0","Tempo","","120.000"]]}
+{"see":"song.tempo","is":[{"tick":0,"bpm":120},{"tick":0,"bpm":120}]}

@@ -1,5 +1,4 @@
-import { Beat, type Measure } from "@signal-app/core"
-import { noteNameWithOctString } from "../../../helpers/noteNumberString"
+import { Beat, type Measure, noteNameWithOctString } from "@signal-app/core"
 import type { Theme } from "../../../theme/Theme"
 import type { PianoKey } from "../entities/KeyboardLayout"
 import type { VerticalNote } from "../entities/VerticalTrack"

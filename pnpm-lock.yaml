@@ -667,6 +667,9 @@ importers:
       midifile-ts:
         specifier: 'catalog:'
         version: 1.5.5
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@types/lodash-es':
         specifier: 'catalog:'
