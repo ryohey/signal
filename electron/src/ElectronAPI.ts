@@ -32,7 +32,7 @@ export type ElectronAPI = {
   onBrowserSignInCompleted: (
     callback: (params: { credential: FirebaseCredential }) => void,
   ) => Unsubscribe
-  // tell to main process that the renderer process is ready
+  // tell to main process that the renderer process is ready and has drawn the page
   ready: () => void
   getVersion: () => Promise<string>
   // returns the index of the button clicked
@@ -51,7 +51,5 @@ export type ElectronAPI = {
   getArgument: () => Promise<string | null>
   openAuthWindow: () => Promise<void>
   authStateChanged: (isLoggedIn: boolean) => void
-  // shows the window, which is hidden until the page is drawn
-  showWindow: () => void
   closeMainWindow: () => void
 }

@@ -22,7 +22,6 @@ import { Toast } from "../ui/Toast"
 import { DesktopUpdateNotice } from "./DesktopUpdateNotice"
 import { ElectronCallbackHandler } from "./ElectronCallbackHandler"
 import { LocalizationProvider } from "./LocalizationProvider"
-import { ShowDesktopWindow } from "./ShowDesktopWindow"
 
 export function App() {
   return (
@@ -46,7 +45,6 @@ export function App() {
                                     <>
                                       <ElectronCallbackHandler />
                                       <DesktopUpdateNotice />
-                                      <ShowDesktopWindow />
                                     </>
                                   )}
                                   <RootView />

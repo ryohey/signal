@@ -157,15 +157,13 @@ registerIpcMain({
   },
   onReady() {
     isPageReady = true
+    revealMainWindow()
     const callbacks = waiting
     waiting = []
     callbacks.forEach((callback) => callback())
   },
   onAuthStateChanged(isLoggedIn) {
     updateMainMenu(isLoggedIn)
-  },
-  onShowWindow() {
-    revealMainWindow()
   },
   onMainWindowClose() {
     mainWindow?.destroy()
