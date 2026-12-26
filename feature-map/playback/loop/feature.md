@@ -19,6 +19,9 @@ Sets a loop, a part of the song between a start flag and an end flag on the rule
 - [observed] Playback that starts after the end of the loop goes on without jumping back. `start-past-end`
 - [observed] Turning the loop off during playback lets it go on past the end. Stop goes to the start of the song and keeps the flags. `turn-off-and-stop`
 - [observed] A loop whose start and end are at the same place does not repeat, even when turned on. `one-point-only`
+- [observed] Setting a point is a step for undo. Undo and redo do not turn the loop on or off. `undo`
+- [observed] The loop is saved in the MIDI file as the markers "loopStart" and "loopEnd", and opening the file brings it back, turned off. A loop whose start and end are at the same place is not saved. [unrecorded: replays cannot reopen what they saved. Unit tests of the core package cover it]
+- [observed] A file with only one of the two markers repeats from the start or to the end of the song. [unrecorded: the songs of replays have no markers]
 
 ## Pitfalls
 

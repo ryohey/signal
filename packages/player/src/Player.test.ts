@@ -842,30 +842,6 @@ describe("Player", () => {
       expect(listener).toHaveBeenCalledTimes(1)
     })
 
-    it("setLoopBegin / setLoopEnd keep begin <= end", () => {
-      const player = createPlayer([])
-      expect(player.loop).toBeNull()
-
-      player.setLoopBegin(100)
-      expect(player.loop).toEqual({ begin: 100, end: 100, enabled: false })
-
-      player.setLoopEnd(500)
-      expect(player.loop).toEqual({ begin: 100, end: 500, enabled: false })
-
-      // moving begin after end also moves end
-      player.setLoopBegin(800)
-      expect(player.loop).toEqual({ begin: 800, end: 800, enabled: false })
-
-      // moving end before begin also moves begin
-      player.setLoopEnd(50)
-      expect(player.loop).toEqual({ begin: 50, end: 50, enabled: false })
-
-      player.setLoopEnd(300)
-      player.toggleEnableLoop()
-      player.setLoopBegin(100)
-      expect(player.loop).toEqual({ begin: 100, end: 300, enabled: true })
-    })
-
     it("toggleEnableLoop does nothing without a loop", () => {
       const player = createPlayer([])
       player.toggleEnableLoop()

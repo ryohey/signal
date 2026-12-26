@@ -26,8 +26,6 @@ export function usePlayer() {
     },
     sendEvent: player.sendEvent,
     toggleEnableLoop: player.toggleEnableLoop,
-    setLoopBegin: player.setLoopBegin,
-    setLoopEnd: player.setLoopEnd,
     setCurrentTempo: (tempo: number) => {
       player.currentTempo = tempo
     },
