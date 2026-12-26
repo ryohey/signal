@@ -17,7 +17,7 @@
     "replay": "node packages/feature-replay/src/cli.ts",
     "knip": "knip --include files,exports,types",
     "firebase": "node scripts/firebase.mjs",
-    "dev:electron": "concurrently \"pnpm --dir app dev\" \"npm run dev --prefix electron\"",
+    "dev:electron": "pnpm --dir packages/player build && concurrently \"pnpm --dir packages/player dev --preserveWatchOutput\" \"pnpm --dir app dev\" \"npm run dev --prefix electron\"",
     "build:electron": "pnpm --dir app build:electron && rimraf electron/dist_renderer && cpx \"app/dist/**/*\" electron/dist_renderer",
     "package:electron:darwin": "pnpm run build:electron && npm run package:darwin --prefix electron",
     "package:electron": "pnpm run build:electron && npm run package --prefix electron",

@@ -27,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Electron Commands
 
-- `pnpm dev:electron` - Start Electron development (concurrently runs app dev server and electron)
+- `pnpm dev:electron` - Start Electron development (builds and watches `packages/player`, the app dev server, and electron)
 - `pnpm build:electron` - Build the Electron application
 - `pnpm make:electron` - Package Electron app for distribution
 - `pnpm make:darwin` - Package for macOS

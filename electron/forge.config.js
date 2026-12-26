@@ -19,7 +19,6 @@ const packagerConfig = {
     "^/forge.config.js",
     "^/entitlements.plist",
     "^/entitlements.child.plist",
-    "^/nodemon.json",
     "^/icons",
     "^/.env",
     "^/appx_assets",
