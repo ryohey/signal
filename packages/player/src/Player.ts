@@ -20,6 +20,8 @@ export interface LoopSetting {
 
 const TIMER_INTERVAL = 50
 const LOOK_AHEAD_TIME = 50
+// How far ahead events have been sent when playback stops
+const LOOK_AHEAD_SECONDS = (TIMER_INTERVAL + LOOK_AHEAD_TIME) / 1000
 export const DEFAULT_TEMPO = 120
 
 export type IEventSource = EventSchedulerSource<PlayerEvent>
@@ -28,6 +30,11 @@ export interface SeekEvent {
   // Position after the seek, clamped to the song
   tick: number
 }
+
+const isPedalEvent = (e: DistributiveOmit<PlayerEvent, "tick">) =>
+  e.type === "channel" &&
+  e.subtype === "controller" &&
+  e.controllerType === MIDIControlEvents.SUSTAIN
 
 export class Player {
   private scheduler: EventScheduler<PlayerEvent> | null = null
@@ -92,18 +99,22 @@ export class Player {
       // the scheduler also restores the state at the tick
       this.scheduler.scheduleSeek(tick)
     } else {
-      this.sendCurrentStateEvents(tick)
+      this.sendCurrentStateEvents(tick, { withPedal: false })
     }
     this._onSeek.emit({ tick })
   }
 
   // Restores the instrument, volume, tempo, etc. at the tick.
   // Sent without a track, because a muted track can be unmuted later.
-  private sendCurrentStateEvents(tick: number) {
+  // While stopped the hold pedal is left out: notes that are previewed would
+  // never end.
+  private sendCurrentStateEvents(tick: number, { withPedal = true } = {}) {
     const events = this.eventSource.getCurrentStateEvents(
       tick,
     ) as readonly DistributiveOmit<PlayerEvent, "tick">[]
-    events.forEach((e) => this.applyOrSendEvent(e))
+    events
+      .filter((e) => withPedal || !isPedalEvent(e))
+      .forEach((e) => this.applyOrSendEvent(e))
   }
 
   get position() {
@@ -167,6 +178,17 @@ export class Player {
       ...controllerMidiEvent(0, ch, MIDIControlEvents.ALL_SOUNDS_OFF, 0),
       trackId: null, // do not mute
     }))
+  }
+
+  // play() presses the pedals again that are held at the position
+  private releasePedals(delayTime: number, timestampNow: number) {
+    for (const ch of range(0, this.numberOfChannels)) {
+      this.sendEvent(
+        controllerMidiEvent(0, ch, MIDIControlEvents.SUSTAIN, 0),
+        delayTime,
+        timestampNow,
+      )
+    }
   }
 
   private resetControllers() {
@@ -302,6 +324,7 @@ export class Player {
     })
 
     if (shouldStop) {
+      this.releasePedals(LOOK_AHEAD_SECONDS, timestamp)
       this.finalizeStop()
     }
 
