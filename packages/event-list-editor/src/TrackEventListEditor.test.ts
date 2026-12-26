@@ -5,6 +5,7 @@ import {
   Track,
 } from "@signal-app/core"
 import { describe, expect, it } from "vitest"
+import { EventListClipboardDataSchema } from "./entities"
 import { TrackEventListEditor } from "./TrackEventListEditor"
 
 const newChannelTrack = () => {
@@ -23,6 +24,8 @@ const addControllerEvent = (track: Track, tick: number, value: number = 64) => {
   ])
   return event
 }
+
+const noteAttributes = { velocity: 90, duration: 240 }
 
 describe("TrackEventListEditor", () => {
   it("lists every event when no selection is set", () => {
@@ -74,8 +77,6 @@ describe("TrackEventListEditor", () => {
   })
 
   describe("insertEvent", () => {
-    const noteAttributes = { velocity: 90, duration: 240 }
-
     it("adds a note with the given attributes and returns its id", () => {
       const editor = new TrackEventListEditor(newChannelTrack())
 
@@ -140,6 +141,68 @@ describe("TrackEventListEditor", () => {
 
     expect(editor.duplicateEvent(editor.items[0].id)).toBeUndefined()
     expect(editor.items).toHaveLength(1)
+  })
+
+  it("duplicateEvent copies the lyric of a note", () => {
+    const track = newChannelTrack()
+    const editor = new TrackEventListEditor(track)
+    const id = editor.insertEvent("note", 0, noteAttributes) as number
+    track.setNoteLyric(id, "la")
+
+    const copyId = editor.duplicateEvent(id) as number
+
+    expect(track.getNoteLyric(copyId)?.text).toBe("la")
+    expect(track.getNoteLyric(copyId)?.id).not.toBe(track.getNoteLyric(id)?.id)
+  })
+
+  describe("clipboard", () => {
+    // as it comes back from the clipboard
+    const copy = (editor: TrackEventListEditor, id: number) =>
+      EventListClipboardDataSchema.parse(
+        JSON.parse(JSON.stringify(editor.getEventClipboardData(id))),
+      )
+
+    it("pastes a note with its lyric into another track", () => {
+      const source = newChannelTrack()
+      const sourceEditor = new TrackEventListEditor(source)
+      const id = sourceEditor.insertEvent("note", 0, noteAttributes) as number
+      source.setNoteLyric(id, "la")
+      const track = newChannelTrack()
+      const editor = new TrackEventListEditor(track)
+
+      const pasted = editor.pasteEvent(copy(sourceEditor, id), 960) as number
+
+      expect(track.getEventById(pasted)).toMatchObject({
+        subtype: "note",
+        tick: 960,
+        ...noteAttributes,
+      })
+      expect(track.getNoteLyric(pasted)).toMatchObject({
+        text: "la",
+        tick: 960,
+      })
+    })
+
+    it("does not paste between the conductor track and other tracks", () => {
+      const conductor = new TrackEventListEditor(new Track())
+      const other = new TrackEventListEditor(newChannelTrack())
+      const tempo = conductor.insertEvent("setTempo", 0, noteAttributes)
+      const note = other.insertEvent("note", 0, noteAttributes)
+
+      const tempoData = copy(conductor, tempo as number)
+      const noteData = copy(other, note as number)
+
+      expect(other.pasteEvent(tempoData, 0)).toBeUndefined()
+      expect(conductor.pasteEvent(noteData, 0)).toBeUndefined()
+    })
+
+    it("does not copy the track name", () => {
+      const track = newChannelTrack()
+      track.setName("piano")
+      const editor = new TrackEventListEditor(track)
+
+      expect(editor.getEventClipboardData(editor.items[0].id)).toBeNull()
+    })
   })
 
   it("edits the pitch of a note by name or number", () => {

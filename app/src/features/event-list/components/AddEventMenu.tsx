@@ -7,6 +7,7 @@ import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import type { LocalizationKey } from "../../../localize/useLocalization"
 import { Localized, useLocalization } from "../../../localize/useLocalization"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
+import { getFocusedEventId } from "../helpers/focus"
 
 const AddButton = styled(IconButton)`
   width: 1.5rem;
@@ -27,16 +28,6 @@ const CHANNEL_KINDS: readonly KindItem[] = [
 const CONDUCTOR_KINDS: readonly KindItem[] = [
   { kind: "setTempo", name: "tempo" },
 ]
-
-export const EVENT_ID_ATTRIBUTE = "data-event-id"
-
-// The event whose row, or a cell of it, has the focus
-const getFocusedEventId = (): number | null => {
-  const id = document.activeElement
-    ?.closest(`[${EVENT_ID_ATTRIBUTE}]`)
-    ?.getAttribute(EVENT_ID_ATTRIBUTE)
-  return id == null ? null : parseInt(id, 10)
-}
 
 export const AddEventMenu: FC<{
   addEvent: (kind: NewEventKind, atEventId: number | null) => void

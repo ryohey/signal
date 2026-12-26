@@ -1,22 +1,28 @@
 import styled from "@emotion/styled"
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
-import { type FC, useEffect, useState } from "react"
+import { type FC, useEffect, useRef, useState } from "react"
 import { List, type RowComponentProps, useListRef } from "react-window"
 import { useContextMenu } from "../../../hooks/useContextMenu"
 import { Localized } from "../../../localize/useLocalization"
 import { EventListProvider } from "../context/EventListProvider"
-import { useAddEvent } from "../hooks/useAddEvent"
+import { EVENT_LIST_ATTRIBUTE } from "../helpers/focus"
+import { useEventListActions } from "../hooks/useEventListActions"
 import { useEventListEditor } from "../hooks/useEventListEditor"
+import { useEventListGlobalKeyboardShortcut } from "../hooks/useEventListGlobalKeyboardShortcut"
 import { useEventListItems } from "../hooks/useEventListItems"
 import { AddEventMenu } from "./AddEventMenu"
 import { EventListContextMenu } from "./EventListContextMenu"
 import { EventListItem } from "./EventListItem"
+import { EventListPlayhead } from "./EventListPlayhead"
+
+const ROW_HEIGHT = 35
 
 const Container = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
+  outline: none;
 `
 
 const Header = styled.div`
@@ -60,12 +66,16 @@ const EventList: FC = () => {
 
 const EventListContent: FC = () => {
   const items = useEventListItems()
-  const { newEvent, clearNewEvent, addEvent, duplicateEvent } = useAddEvent()
+  const containerRef = useRef<HTMLDivElement>(null)
+  const focusList = () => containerRef.current?.focus()
+  const actions = useEventListActions(focusList)
+  const { newEvent, clearNewEvent, duplicateEvent, removeEvent } = actions
+  useEventListGlobalKeyboardShortcut(actions)
   const editor = useEventListEditor()
   const { onContextMenu, menuProps } = useContextMenu()
   const [menuTarget, setMenuTarget] = useState<{
     id: number
-    canDuplicate: boolean
+    canCopy: boolean
   } | null>(null)
   const listRef = useListRef(null)
   const newEventIndex =
@@ -79,12 +89,23 @@ const EventListContent: FC = () => {
   }, [listRef, newEventIndex])
 
   const onContextMenuItem = (e: React.MouseEvent, id: number) => {
-    setMenuTarget({ id, canDuplicate: editor.canDuplicateEvent(id) })
+    setMenuTarget({ id, canCopy: editor.canCopyEvent(id) })
     onContextMenu(e)
   }
 
+  const withMenuTarget = (run: (id: number) => void) => () => {
+    if (menuTarget !== null) {
+      focusList()
+      run(menuTarget.id)
+    }
+  }
+
   return (
-    <Container>
+    <Container
+      ref={containerRef}
+      tabIndex={-1}
+      {...{ [EVENT_LIST_ATTRIBUTE]: true }}
+    >
       <Header>
         <Row>
           <Cell>
@@ -92,7 +113,7 @@ const EventListContent: FC = () => {
           </Cell>
           <EventHeaderCell>
             <Localized name="event" />
-            <AddEventMenu addEvent={addEvent} />
+            <AddEventMenu addEvent={actions.addEvent} />
           </EventHeaderCell>
           <Cell>
             <Localized name="event-number" />
@@ -109,31 +130,34 @@ const EventListContent: FC = () => {
         listRef={listRef}
         rowComponent={ItemRenderer}
         rowCount={items.length}
-        rowHeight={35}
+        rowHeight={ROW_HEIGHT}
         rowProps={{
           items,
           newEvent,
           clearNewEvent,
           duplicateEvent,
+          removeEvent,
           onContextMenuItem,
         }}
-      />
+      >
+        <EventListPlayhead items={items} rowHeight={ROW_HEIGHT} />
+      </List>
       <EventListContextMenu
         {...menuProps}
-        canDuplicate={menuTarget?.canDuplicate ?? false}
-        onDuplicate={() => {
-          if (menuTarget !== null) {
-            duplicateEvent(menuTarget.id)
-          }
-        }}
+        canCopy={menuTarget?.canCopy ?? false}
+        onCut={withMenuTarget(actions.cutEvent)}
+        onCopy={() => menuTarget !== null && actions.copyEvent(menuTarget.id)}
+        onPaste={withMenuTarget(actions.pasteEvent)}
+        onDuplicate={withMenuTarget(duplicateEvent)}
+        onDelete={withMenuTarget(removeEvent)}
       />
     </Container>
   )
 }
 
 type ItemRendererProps = Pick<
-  ReturnType<typeof useAddEvent>,
-  "newEvent" | "clearNewEvent" | "duplicateEvent"
+  ReturnType<typeof useEventListActions>,
+  "newEvent" | "clearNewEvent" | "duplicateEvent" | "removeEvent"
 > & {
   items: readonly EventListItemData[]
   onContextMenuItem: (e: React.MouseEvent, id: number) => void
@@ -146,6 +170,7 @@ const ItemRenderer = ({
   newEvent,
   clearNewEvent,
   duplicateEvent,
+  removeEvent,
   onContextMenuItem,
 }: RowComponentProps<ItemRendererProps>) => {
   const item = items[index]
@@ -157,6 +182,7 @@ const ItemRenderer = ({
       initialFocus={newEvent?.id === item.id ? newEvent.focus : undefined}
       onInitialFocus={clearNewEvent}
       onDuplicate={duplicateEvent}
+      onDelete={removeEvent}
       onContextMenu={onContextMenuItem}
     />
   )

@@ -2,6 +2,7 @@ import { useElectronMenu } from "../../../hooks/useElectronMenu"
 import { useGlobalClipboardEvents } from "../../../hooks/useGlobalClipboardEvents"
 import { useRouter } from "../../../hooks/useRouter"
 import { isControlPaneFocused } from "../../control-pane/helpers/isControlPaneFocused"
+import { isEventListFocused } from "../../event-list/helpers/focus"
 import {
   useCopySelection,
   useDeleteSelection,
@@ -24,7 +25,7 @@ export function usePianoRollGlobalKeyboardShortcuts() {
   const pasteSelection = usePasteSelection()
 
   const onCut = () => {
-    if (path !== "/track") {
+    if (path !== "/track" || isEventListFocused()) {
       return
     }
     if (selectedNoteIds.length > 0) {
@@ -34,7 +35,7 @@ export function usePianoRollGlobalKeyboardShortcuts() {
   }
 
   const onCopy = () => {
-    if (path !== "/track") {
+    if (path !== "/track" || isEventListFocused()) {
       return
     }
     if (selectedNoteIds.length > 0) {
@@ -69,17 +70,17 @@ function useElectronShortcuts() {
   const { setOpenTransposeDialog } = usePianoRoll()
   const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
 
-  // the control pane handles these while it has the focus
-  const unlessInControlPane = (run: () => void) => () => {
-    if (!isControlPaneFocused()) {
+  // the control pane and the event list handle these while they have the focus
+  const unlessElsewhere = (run: () => void) => () => {
+    if (!isControlPaneFocused() && !isEventListFocused()) {
       run()
     }
   }
 
   useElectronMenu({
-    onDuplicate: unlessInControlPane(duplicateSelection),
-    onDelete: unlessInControlPane(deleteSelection),
-    onSelectAll: unlessInControlPane(selectAllNotes),
+    onDuplicate: unlessElsewhere(duplicateSelection),
+    onDelete: unlessElsewhere(deleteSelection),
+    onSelectAll: unlessElsewhere(selectAllNotes),
     onSelectNextNote: selectNextNote,
     onSelectPreviousNote: selectPreviousNote,
     onQuantize: quantizeSelectedNotes,

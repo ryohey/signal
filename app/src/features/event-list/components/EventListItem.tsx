@@ -1,10 +1,10 @@
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
 import { isEqual } from "lodash-es"
-import React, { type FC } from "react"
+import React, { type FC, useEffect, useRef } from "react"
 import { useHistory } from "../../../hooks/useHistory"
-import type { EventListColumn } from "../hooks/useAddEvent"
+import { EVENT_ID_ATTRIBUTE } from "../helpers/focus"
+import type { EventListFocus } from "../hooks/useEventListActions"
 import { useEventListEditor } from "../hooks/useEventListEditor"
-import { EVENT_ID_ATTRIBUTE } from "./AddEventMenu"
 import { Cell, Row } from "./EventList"
 import { EventListInput } from "./EventListInput"
 
@@ -12,10 +12,11 @@ interface EventListItemProps {
   item: EventListItemData
   style?: React.CSSProperties
   onClick?: (e: React.MouseEvent, item: EventListItemData) => void
-  // The cell that takes the focus when the row appears
-  initialFocus?: EventListColumn | undefined
+  // What takes the focus when the row appears
+  initialFocus?: EventListFocus | undefined
   onInitialFocus?: () => void
   onDuplicate?: (id: number) => void
+  onDelete?: (id: number) => void
   onContextMenu?: (e: React.MouseEvent, id: number) => void
 }
 
@@ -29,6 +30,7 @@ const equalEventListItemProps = (
   a.initialFocus === b.initialFocus &&
   a.onInitialFocus === b.onInitialFocus &&
   a.onDuplicate === b.onDuplicate &&
+  a.onDelete === b.onDelete &&
   a.onContextMenu === b.onContextMenu
 
 export const EventListItem: FC<EventListItemProps> = React.memo(
@@ -39,6 +41,7 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
     initialFocus,
     onInitialFocus,
     onDuplicate,
+    onDelete,
     onContextMenu,
   }) => {
     const editor = useEventListEditor()
@@ -50,10 +53,13 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
       editor.updateEvent(item.id, update)
     }
 
-    const onDelete = (target: EventListItemData) => {
-      pushHistory()
-      editor.removeEvent(target.id)
-    }
+    const ref = useRef<HTMLDivElement>(null)
+    useEffect(() => {
+      if (initialFocus === "row") {
+        ref.current?.focus()
+        onInitialFocus?.()
+      }
+    }, [initialFocus, onInitialFocus])
 
     const onChangeTick = (input: string) => {
       const value = parseInt(input, 10)
@@ -94,6 +100,7 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
 
     return (
       <Row
+        ref={ref}
         style={style}
         onClick={(e: React.MouseEvent) => onClick?.(e, item)}
         onContextMenu={(e: React.MouseEvent) => onContextMenu?.(e, item.id)}
@@ -112,7 +119,7 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
             e.target === e.currentTarget &&
             (e.key === "Delete" || e.key === "Backspace")
           ) {
-            onDelete(item)
+            onDelete?.(item.id)
             e.stopPropagation()
           }
         }}

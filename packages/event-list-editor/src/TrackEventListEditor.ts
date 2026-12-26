@@ -1,5 +1,6 @@
-import type { Track, TrackEvent } from "@signal-app/core"
+import { isSetTempoEvent, type Track, type TrackEvent } from "@signal-app/core"
 import { ObservableValue, type Unsubscribe } from "@signal-app/observable"
+import type { EventListClipboardData } from "./entities/clipboardTypes"
 import {
   createNewEvent,
   type NewEventKind,
@@ -9,9 +10,8 @@ import { getEventController } from "./entities/EventController"
 import type { EventListItem } from "./entities/EventListItem"
 import { getEventsByIdsOrAll } from "./trackQueries/queries"
 
-const isDuplicatable = (event: TrackEvent) =>
-  event.type === "channel" ||
-  (event.type === "meta" && event.subtype === "setTempo")
+const isCopyable = (event: TrackEvent) =>
+  event.type === "channel" || isSetTempoEvent(event)
 
 // Unlike the other domain editors (tempo/control/pianoroll/arrange), this
 // editor's items are heterogeneous by design - it's a generic inspector over
@@ -78,19 +78,44 @@ export class TrackEventListEditor {
   }
 
   // Meta events other than the tempo occur once, or belong to other events.
-  canDuplicateEvent = (id: number): boolean => {
+  canCopyEvent = (id: number): boolean => {
     const event = this.track.getEventById(id)
-    return event !== undefined && isDuplicatable(event)
+    return event !== undefined && isCopyable(event)
   }
 
   // Copies the event to the same tick and returns the id of the copy.
-  duplicateEvent = (id: number): number | undefined => {
-    const event = this.track.getEventById(id)
-    if (event === undefined || !isDuplicatable(event)) {
-      return undefined
-    }
-    return this.track.addEvents([event])[0]?.id
+  duplicateEvent = (id: number): number | undefined =>
+    this.canCopyEvent(id)
+      ? this.addCopies(this.getEventWithLyric(id))
+      : undefined
+
+  getEventClipboardData = (id: number): EventListClipboardData | null =>
+    this.canCopyEvent(id)
+      ? {
+          type: "event_list_events",
+          events: this.getEventWithLyric(id),
+        }
+      : null
+
+  // Returns the id of the new event, or undefined if the track cannot have it.
+  pasteEvent = (
+    data: EventListClipboardData,
+    tick: number,
+  ): number | undefined => {
+    const events = data.events.map((e): TrackEvent => ({ ...e, tick }))
+    return events.some(isSetTempoEvent) && !this.track.isConductorTrack
+      ? undefined
+      : this.addCopies(events)
   }
+
+  private getEventWithLyric = (id: number): TrackEvent[] =>
+    [this.track.getEventById(id), this.track.getNoteLyric(id)].filter(
+      (e) => e !== undefined,
+    )
+
+  // The ids of the originals keep the copy of a lyric linked to its note
+  private addCopies = (events: readonly TrackEvent[]): number | undefined =>
+    this.track.addEvents(events)[0]?.id
 
   removeEvent = (id: number): void => {
     this.track.removeEvents([id])
