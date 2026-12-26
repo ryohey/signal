@@ -142,6 +142,7 @@ function updateMainMenu(isLoggedIn: boolean) {
       onClickTransposeDownOctave: () => ipc.send("onTransposeDownOctave"),
       onClickTranspose: edit("onTranspose"),
       onClickQuantize: edit("onQuantize"),
+      onClickHumanize: () => ipc.send("onHumanize"),
       onClickVelocity: () => ipc.send("onVelocity"),
       onClickSetting: () => whenPageIsReady(() => ipc.send("onOpenSetting")),
       onClickHelp: () => whenPageIsReady(() => ipc.send("onOpenHelp")),

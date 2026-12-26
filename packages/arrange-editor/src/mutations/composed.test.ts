@@ -9,6 +9,7 @@ import {
 import {
   batchUpdateSelectionVelocity,
   duplicateSelection,
+  humanizeSelection,
   moveEvents,
   pasteEventsAt,
   quantizeSelection,
@@ -114,6 +115,23 @@ describe("mutations/composed", () => {
     quantizeSelection(selection, (tick) => Math.round(tick / 10) * 10)(editor)
 
     expect(tracks[0].events.map((e) => e.tick)).toStrictEqual([10, 23])
+  })
+
+  it("humanizeSelection changes notes in range and leaves the others and controllers untouched", () => {
+    const { editor, tracks } = createSongArrangeEditor(1)
+    addNoteToTrack(tracks[0], { tick: 20 })
+    addNoteToTrack(tracks[0], { tick: 200 })
+    addControllerToTrack(tracks[0], { tick: 30 })
+
+    humanizeSelection(
+      selection,
+      { tick: 5, velocity: 0, duration: 0 },
+      () => 0,
+    )(editor)
+
+    expect(
+      tracks[0].events.map((e) => e.tick).sort((a, b) => a - b),
+    ).toStrictEqual([15, 30, 200])
   })
 
   it("batchUpdateSelectionVelocity updates notes and leaves controllers untouched", () => {

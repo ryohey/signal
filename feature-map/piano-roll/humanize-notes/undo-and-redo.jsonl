@@ -1,0 +1,14 @@
+{"do":"open","song":"one-track"}
+{"do":"tool","name":"selection"}
+{"do":"drag","on":"pianoRoll","from":{"tick":720,"pitch":62},"to":{"tick":1680,"pitch":58}}
+{"do":"click","on":"pianoRoll.note","at":{"tick":960,"pitch":60,"part":"center"},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Humanize"}}
+{"do":"input","value":30,"finish":"Enter","on":"field","at":{"index":1}}
+{"see":"dialog","is":null}
+{"see":"song.notes","track":"piano","is":[{"tick":962,"pitch":60,"duration":470,"velocity":103},{"tick":1920,"pitch":64,"duration":480,"velocity":100}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Undo"}}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480,"velocity":100},{"tick":1920,"pitch":64,"duration":480,"velocity":100}]}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Redo"}}
+{"see":"song.notes","track":"piano","is":[{"tick":962,"pitch":60,"duration":470,"velocity":103},{"tick":1920,"pitch":64,"duration":480,"velocity":100}]}

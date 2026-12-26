@@ -1,0 +1,10 @@
+{"do":"open","song":"two-tracks"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":100,"track":"piano"},"to":{"tick":1800,"track":"bass"}}
+{"do":"click","on":"text","at":{"name":"Edit"}}
+{"do":"click","on":"text","at":{"name":"Humanize"}}
+{"do":"input","value":0,"on":"field","at":{"index":1}}
+{"do":"input","value":0,"on":"field","at":{"index":2}}
+{"do":"input","value":100,"on":"field","at":{"index":3}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":551,"velocity":100},{"tick":960,"pitch":64,"duration":525,"velocity":100},{"tick":1920,"pitch":67,"duration":480,"velocity":100}]}

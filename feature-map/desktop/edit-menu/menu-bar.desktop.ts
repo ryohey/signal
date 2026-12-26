@@ -36,6 +36,7 @@ export default defineDesktopScript({
       "Octave Down",
       "Transpose",
       "Quantize",
+      "Humanize",
       "Velocity",
     ])
     // only for development

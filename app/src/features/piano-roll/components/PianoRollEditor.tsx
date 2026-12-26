@@ -10,6 +10,7 @@ import { useTrackList } from "../../track-list/hooks/useTrackList"
 import { PianoRollScope, usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollGlobalKeyboardShortcuts } from "../hooks/usePianoRollGlobalKeyboardShortcuts"
 import { usePianoRollKeyboardShortcut } from "../hooks/usePianoRollKeyboardShortcut"
+import { PianoRollHumanizeDialog } from "./dialogs/PianoRollHumanizeDialog"
 import { PianoRollTransposeDialog } from "./dialogs/PianoRollTransposeDialog"
 import { PianoRollVelocityDialog } from "./dialogs/PianoRollVelocityDialog"
 import { PianoRollEditMenu } from "./menus/PianoRollEditMenu"
@@ -104,6 +105,7 @@ export const PianoRollEditor: FC = () => {
       </ColumnContainer>
       <PianoRollTransposeDialog />
       <PianoRollVelocityDialog />
+      <PianoRollHumanizeDialog />
     </PianoRollScope>
   )
 }

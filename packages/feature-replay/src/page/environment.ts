@@ -23,6 +23,8 @@ export type PageEnvironment = {
   startReadingBack: (refuse?: boolean) => void
   readSavedFile: () => number[] | null
   takeWrittenFiles: () => WrittenFile[]
+  // from now on, Math.random gives the numbers that belong to the seed
+  seedRandom: (seed: number) => void
   takeMessages: () => string[]
   // `reader` keeps its own place, so that it misses nothing others have read
   takeSentMessages: (reader: string) => SentMessage[]
@@ -298,6 +300,16 @@ export const installEnvironment = () => {
             dataTransfer,
           }),
         )
+      }
+    },
+    seedRandom: (seed) => {
+      // mulberry32
+      let state = seed
+      Math.random = () => {
+        state = (state + 0x6d2b79f5) | 0
+        let t = Math.imul(state ^ (state >>> 15), 1 | state)
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+        return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32
       }
     },
     startReadingBack: (refuse = false) => {

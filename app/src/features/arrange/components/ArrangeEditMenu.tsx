@@ -17,7 +17,11 @@ import { useArrangeHasSelectedEvents } from "../hooks/useArrangeHasSelectedEvent
 import { useArrangeView } from "../hooks/useArrangeView"
 
 export const ArrangeEditMenu: FC = () => {
-  const { setOpenTransposeDialog, setOpenVelocityDialog } = useArrangeView()
+  const {
+    setOpenTransposeDialog,
+    setOpenVelocityDialog,
+    setOpenHumanizeDialog,
+  } = useArrangeView()
   const cutSelection = useArrangeCutSelection()
   const copySelection = useArrangeCopySelection()
   const pasteSelection = useArrangePasteSelection()
@@ -92,6 +96,13 @@ export const ArrangeEditMenu: FC = () => {
 
       <MenuItem onClick={quantizeSelection} disabled={!hasSelectedEvents}>
         <Localized name="quantize" />
+      </MenuItem>
+
+      <MenuItem
+        onClick={() => setOpenHumanizeDialog(true)}
+        disabled={!hasSelectedEvents}
+      >
+        <Localized name="humanize" />
       </MenuItem>
 
       <MenuItem

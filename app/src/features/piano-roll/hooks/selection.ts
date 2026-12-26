@@ -1,3 +1,4 @@
+import type { HumanizeRange } from "@signal-app/core"
 import { PianoNotesClipboardDataSchema } from "@signal-app/pianoroll-editor"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePlayer } from "../../../hooks/usePlayer"
@@ -186,6 +187,20 @@ export const useQuantizeSelectedNotes = () => {
     }
     pushHistory()
     pianoRollEditor.quantizeNotes(selectedNoteIds, forceQuantizeRound)
+  }
+}
+
+export const useHumanizeSelectedNotes = () => {
+  const { selectedNoteIds } = usePianoRoll()
+  const { pushHistory } = useHistory()
+  const pianoRollEditor = usePianoRollEditor()
+
+  return (range: HumanizeRange) => {
+    if (selectedNoteIds.length === 0) {
+      return
+    }
+    pushHistory()
+    pianoRollEditor.humanizeNotes(selectedNoteIds, range)
   }
 }
 

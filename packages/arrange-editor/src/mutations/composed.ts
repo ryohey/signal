@@ -1,6 +1,8 @@
 import {
   type BatchUpdateOperation,
   batchUpdateNoteVelocity,
+  type HumanizeRange,
+  humanizeNotes,
   isNoteEvent,
   isNotUndefined,
   type NoteEvent,
@@ -10,11 +12,11 @@ import {
 import type { ArrangePoint } from "../entities/ArrangePoint"
 import type { ArrangeSelection } from "../entities/ArrangeSelection"
 import type { ArrangeEventsClipboardData } from "../entities/clipboardTypes"
-import { getEventsInSelection } from "../queries/items"
+import { getEventIdsInSelection, getEventsInSelection } from "../queries/items"
 import type { ArrangeEditorMutator } from "./type"
 
 // Every mutator below works on whatever events the selection covers, not
-// just notes. transposeSelection/quantizeSelection/
+// just notes. transposeSelection/quantizeSelection/humanizeSelection/
 // batchUpdateSelectionVelocity are the exception only because their transform
 // is note-specific; they skip other event types rather than excluding them
 // from the selection.
@@ -142,6 +144,28 @@ export const quantizeSelection =
             tick: quantizeRound(note.tick),
           }),
         )
+    }
+  }
+
+export const humanizeSelection =
+  (
+    selection: ArrangeSelection,
+    range: HumanizeRange,
+    random?: () => number,
+  ): ArrangeEditorMutator<void> =>
+  (editor) => {
+    const eventIdsByTrackIndex = getEventIdsInSelection(selection)(editor)
+    for (const trackIndexStr in eventIdsByTrackIndex) {
+      const trackIndex = parseInt(trackIndexStr, 10)
+      editor.updateEvents(
+        trackIndex,
+        humanizeNotes(
+          editor.getEvents(trackIndex).filter(isNoteEvent),
+          eventIdsByTrackIndex[trackIndex],
+          range,
+          random,
+        ),
+      )
     }
   }
 

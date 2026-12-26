@@ -35,6 +35,7 @@ export const installDesktop = () => {
     "Octave Down": "onTransposeDownOctave",
     Transpose: "onTranspose",
     Quantize: "onQuantize",
+    Humanize: "onHumanize",
     Velocity: "onVelocity",
     Help: "onOpenHelp",
   }

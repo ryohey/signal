@@ -13,7 +13,7 @@ The main note editing surface.
 - Draw the note grid, notes, and keyboard.
 - Create, select, move, resize, and delete notes.
 - Show other tracks' notes as ghost notes.
-- Quantize, transpose, copy, and paste notes. Preview notes while editing.
+- Quantize, humanize, transpose, copy, and paste notes. Preview notes while editing.
 - Coordinate nearby panes, such as the control pane and event list.
 
 ## Design Notes

@@ -14,6 +14,7 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 - Choose Octave Up or Octave Down: `octave`
 - Choose Transpose: `transpose`
 - Choose Quantize: `quantize`, `arrange-quantize`
+- Choose Humanize: `humanize`
 - Choose Velocity: `velocity`
 - Choose Settings or Help: `settings-and-help`
 - Choose Support in the Help menu: `menu-bar`
@@ -28,6 +29,7 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 - [observed] Octave Up and Octave Down move the selected notes by twelve semitones. `octave`
 - [observed] Transpose opens the dialog Transpose for the selected notes. `transpose`
 - [observed] Quantize snaps the starts of the selected notes to the grid and keeps their lengths. With nothing selected it changes nothing. `quantize`
+- [observed] Humanize opens the dialog Humanize, for the selected notes in the piano roll and for the selected range in the arrange view. `humanize`
 - [observed] Velocity opens the dialog Velocity, which sets the velocity of the selected notes. `velocity`
 - [observed] Settings and Help open their dialogs on every screen. `settings-and-help`
 - [observed] In the arrange view, Cut, Copy, and Paste work on the selected range, and Undo takes back a cut. `arrange-clipboard`

@@ -6,6 +6,7 @@ import { ArrangeViewScope } from "../hooks/useArrangeView"
 import { useArrangeViewGlobalKeyboardShortcut } from "../hooks/useArrangeViewGlobalKeyboardShortcut"
 import { useArrangeViewKeyboardShortcut } from "../hooks/useArrangeViewKeyboardShortcut"
 import { ArrangeEditMenu } from "./ArrangeEditMenu"
+import { ArrangeHumanizeDialog } from "./ArrangeHumanizeDialog"
 import { ArrangeToolbar } from "./ArrangeToolbar"
 import { ArrangeTransposeDialog } from "./ArrangeTransposeDialog"
 import { ArrangeVelocityDialog } from "./ArrangeVelocityDialog"
@@ -35,6 +36,7 @@ const Content: FC = () => {
       </Container>
       <ArrangeTransposeDialog />
       <ArrangeVelocityDialog />
+      <ArrangeHumanizeDialog />
     </>
   )
 }
