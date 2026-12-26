@@ -11,7 +11,7 @@ Shows the notes falling on a piano keyboard, for playing along. It is read-only.
 ## Responsibilities
 
 - Draw the notes of all tracks, or of one, on their way to the keyboard. Light up the keys at the playback position.
-- Move the playback position by dragging the notes or turning the wheel.
+- Move the playback position by dragging the notes or turning the wheel. Playback pauses during a drag and goes on after it.
 
 ## Design Notes
 
