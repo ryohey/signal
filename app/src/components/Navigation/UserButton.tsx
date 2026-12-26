@@ -1,10 +1,10 @@
 import { useTheme } from "@emotion/react"
 import { isRunningInElectron } from "@signal-app/core"
 import { Menu, MenuItem } from "@signal-app/ui"
-import AccountCircle from "mdi-react/AccountCircleIcon"
 import { type FC, useRef, useState } from "react"
 import { useAuth } from "../../hooks/useAuth"
 import { useRootView } from "../../hooks/useRootView"
+import AccountIcon from "../../images/icons/account.svg"
 import { Localized } from "../../localize/useLocalization"
 import { IconStyle, Tab, TabTitle } from "./Navigation"
 
@@ -45,7 +45,7 @@ export const UserButton: FC = () => {
   if (account === null) {
     return (
       <Tab onClick={onClickSignIn}>
-        <AccountCircle style={IconStyle} />
+        <AccountIcon style={IconStyle} viewBox="0 0 128 128" />
         <TabTitle>
           <Localized name="sign-in" />
         </TabTitle>

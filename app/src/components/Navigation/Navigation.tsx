@@ -1,15 +1,15 @@
 import styled from "@emotion/styled"
 import { isRunningInElectron } from "@signal-app/core"
 import { Tooltip } from "@signal-app/ui"
-import Forum from "mdi-react/ForumIcon"
-import Help from "mdi-react/HelpCircleIcon"
-import Settings from "mdi-react/SettingsIcon"
 import type { CSSProperties, FC, MouseEvent } from "react"
 import { getPlatform } from "../../helpers/platform"
 import { useRootView } from "../../hooks/useRootView"
 import { useRouter } from "../../hooks/useRouter"
 import ArrangeIcon from "../../images/icons/arrange.svg"
+import DiscordIcon from "../../images/icons/discord.svg"
+import HelpIcon from "../../images/icons/help.svg"
 import PianoIcon from "../../images/icons/piano.svg"
+import SettingsIcon from "../../images/icons/settings.svg"
 import TempoIcon from "../../images/icons/tempo.svg"
 import VerticalViewIcon from "../../images/icons/vertical-view.svg"
 import { envString } from "../../localize/envString"
@@ -196,21 +196,21 @@ export const Navigation: FC = () => {
       {!isRunningInElectron() && (
         <>
           <Tab onClick={onClickSettings}>
-            <Settings style={IconStyle} />
+            <SettingsIcon style={IconStyle} viewBox="0 0 128 128" />
             <TabTitle>
               <Localized name="settings" />
             </TabTitle>
           </Tab>
 
           <Tab onClick={onClickHelp}>
-            <Help style={IconStyle} />
+            <HelpIcon style={IconStyle} viewBox="0 0 128 128" />
             <TabTitle>
               <Localized name="help" />
             </TabTitle>
           </Tab>
 
           <Tab>
-            <Forum style={IconStyle} />
+            <DiscordIcon style={IconStyle} viewBox="0 0 128 128" />
             <TabTitle>
               <a
                 href="https://discord.gg/XQxzNdDJse"
