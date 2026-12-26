@@ -60,6 +60,18 @@ const removeWebGL2 = () => {
   }
 }
 
+const removeMIDIInput = () => {
+  const requestMIDIAccess = navigator.requestMIDIAccess.bind(navigator)
+  Object.defineProperty(navigator, "requestMIDIAccess", {
+    value: async () => {
+      const access = await requestMIDIAccess()
+      const inputs = access.inputs as unknown as Map<string, MIDIInput>
+      inputs.clear()
+      return access
+    },
+  })
+}
+
 // Animations run in real time, and some dialogs stay until theirs has ended.
 const skipAnimations = () => {
   window.addEventListener("DOMContentLoaded", () => {
@@ -83,6 +95,7 @@ export const pageScripts = ({
   ...(extras.includes("bluetooth") ? [installBluetooth] : []),
   ...(extras.includes("desktop") ? [installDesktop] : []),
   ...(extras.includes("webgl1") ? [removeWebGL2] : []),
+  ...(extras.includes("noMidiInput") ? [removeMIDIInput] : []),
   installInput,
   installScreen,
   installMarkers,

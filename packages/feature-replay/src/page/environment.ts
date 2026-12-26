@@ -206,9 +206,9 @@ export const installEnvironment = () => {
     },
   })
 
-  type InputPort = {
-    onmidimessage: ((event: { data: Uint8Array }) => void) | null
-  }
+  type MessageHandler = ((event: { data: Uint8Array }) => void) | null
+  let onInputMessage: MessageHandler = null
+  let onDevicesChanged: (() => void) | null = null
   const port = (id: string, name: string) => ({
     id,
     name,
@@ -218,9 +218,17 @@ export const installEnvironment = () => {
     open: async () => {},
     close: async () => {},
   })
-  const input: InputPort = {
+  // Browsers report a change when an input is opened, which listening to it
+  // does, but not the devices that are there from the start
+  const input = {
     ...port("replay-input", "Test Keyboard"),
-    onmidimessage: null,
+    set onmidimessage(handler: MessageHandler) {
+      const isOpened = onInputMessage === null && handler !== null
+      onInputMessage = handler
+      if (isOpened) {
+        setTimeout(() => onDevicesChanged?.(), 0)
+      }
+    },
   }
   const output = {
     ...port("replay-output", "Test Synthesizer"),
@@ -229,16 +237,16 @@ export const installEnvironment = () => {
     },
   }
   Object.defineProperty(navigator, "requestMIDIAccess", {
+    configurable: true,
     value: async () => {
-      const access = {
+      return {
         inputs: new Map([["replay-input", input]]),
         outputs: new Map([["replay-output", output]]),
         sysexEnabled: true,
-        onstatechange: null as (() => void) | null,
+        set onstatechange(handler: () => void) {
+          onDevicesChanged = handler
+        },
       }
-      // browsers report the devices they find right after giving access
-      setTimeout(() => access.onstatechange?.(), 0)
-      return access
     },
   })
 
@@ -327,7 +335,7 @@ export const installEnvironment = () => {
       answers.push(ok)
     },
     sendToInput: (data) => {
-      input.onmidimessage?.({ data: new Uint8Array(data) })
+      onInputMessage?.({ data: new Uint8Array(data) })
     },
   }
 }
