@@ -59,12 +59,11 @@ export const Tab = styled.div`
   &:hover {
     background: var(--color-highlight);
   }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
 }
+`
+
+const LinkTab = styled(Tab.withComponent("a"))`
+  text-decoration: none;
 `
 
 export const TabTitle = styled.span`
@@ -209,18 +208,14 @@ export const Navigation: FC = () => {
             </TabTitle>
           </Tab>
 
-          <Tab>
+          <LinkTab
+            href="https://discord.gg/XQxzNdDJse"
+            target="_blank"
+            rel="noreferrer"
+          >
             <DiscordIcon style={IconStyle} viewBox="0 0 128 128" />
-            <TabTitle>
-              <a
-                href="https://discord.gg/XQxzNdDJse"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Discord
-              </a>
-            </TabTitle>
-          </Tab>
+            <TabTitle>Discord</TabTitle>
+          </LinkTab>
         </>
       )}
 
