@@ -1,0 +1,6 @@
+{"do":"open","song":"two-tracks"}
+{"do":"click","on":"text","at":{"name":"Vertical View"}}
+{"do":"click","on":"text","at":{"name":"All Tracks"}}
+{"do":"click","on":"text","at":{"name":"bass"}}
+{"see":"visible","text":"bass","is":true}
+{"see":"visible","text":"All Tracks","is":false}

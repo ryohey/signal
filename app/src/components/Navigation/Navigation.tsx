@@ -11,6 +11,7 @@ import { useRouter } from "../../hooks/useRouter"
 import ArrangeIcon from "../../images/icons/arrange.svg"
 import PianoIcon from "../../images/icons/piano.svg"
 import TempoIcon from "../../images/icons/tempo.svg"
+import VerticalViewIcon from "../../images/icons/vertical-view.svg"
 import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
 import { EditMenuButton } from "./EditMenuButton"
@@ -103,6 +104,11 @@ export const Navigation: FC = () => {
     setPath("/tempo")
   }
 
+  const onClickVerticalViewTab = (e: MouseEvent) => {
+    e.preventDefault()
+    setPath("/vertical")
+  }
+
   const onClickSettings = (e: MouseEvent) => {
     e.preventDefault()
     setOpenSettingDialog(true)
@@ -176,6 +182,16 @@ export const Navigation: FC = () => {
       </Tooltip>
 
       <FlexibleSpacer />
+
+      <Tab
+        className={path === "/vertical" ? "active" : undefined}
+        onMouseDown={onClickVerticalViewTab}
+      >
+        <VerticalViewIcon style={IconStyle} viewBox="0 0 128 128" />
+        <TabTitle>
+          <Localized name="vertical-view" />
+        </TabTitle>
+      </Tab>
 
       {!isRunningInElectron() && (
         <>

@@ -2,7 +2,7 @@
 
 ## What it does
 
-Goes between the piano roll, the arrange view and the tempo screen.
+Goes between the piano roll, the arrange view and the tempo screen. The vertical view has a page of its own: `playback/vertical-view`.
 
 ## Ways in
 
