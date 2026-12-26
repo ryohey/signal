@@ -83,8 +83,8 @@ describe("text in MIDI files", () => {
   })
 
   it("does not change the bytes of text that it can not decode", () => {
-    // 钢琴 in GBK, and Latin-1
-    const texts = [fromHex("b8 d6 c7 d9"), "Café"]
+    // 钢琴 in GBK, Latin-1, and 作曲 in Shift_JIS without kana in the file
+    const texts = [fromHex("b8 d6 c7 d9"), "Café", fromHex("8d ec 8b c8")]
     const saved = writeMidiFile(
       readMidiFile(fileWithBytes(...texts)).tracks,
       480,
