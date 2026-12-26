@@ -171,6 +171,7 @@ const dragSchemas = [
   drag("pianoRoll.instrument", onlyTick, onlyTick),
   drag("pianoKeys", onlyPitch, onlyPitch),
   drag("ruler", onlyTick, onlyTick),
+  drag("ruler.timeSignature", onlyTick, onlyTick),
   drag("control", valuePoint, valuePoint),
   drag(
     "control.point",

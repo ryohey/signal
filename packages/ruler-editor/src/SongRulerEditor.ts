@@ -71,6 +71,40 @@ export class SongRulerEditor {
     track.updateEvent(id, { numerator, denominator })
   }
 
+  // The one at the start decides how the song begins, so it stays there.
+  isMovableTimeSignature = ({ tick }: { tick: number }): boolean => tick > 0
+
+  // Moves a time signature to the free start of a measure closest to `tick`.
+  // Notes and other time signatures stay where they are. `originTick` is where
+  // it was when the move began. It can always go back there, even when that is
+  // in the middle of a measure.
+  moveTimeSignature = (id: number, tick: number, originTick: number): void => {
+    const others: TimeSignatureItem[] = []
+    let target: TimeSignatureItem | undefined
+    for (const e of this.getTimeSignatures()) {
+      if (e.id === id) {
+        target = e
+      } else {
+        others.push(e)
+      }
+    }
+    if (target === undefined || !this.isMovableTimeSignature(target)) {
+      return
+    }
+    const { timebase } = this.song
+    // The measures as they are without the one that moves
+    const measures = Measure.fromTimeSignatures(others, timebase)
+    const position = Math.max(0, tick)
+    const freeStarts = [
+      Measure.getMeasureStart(measures, position, timebase).tick,
+      Measure.getNextMeasureTick(measures, position, timebase),
+    ].filter((t) => others.every((e) => e.tick !== t))
+    const destination = [originTick, ...freeStarts].reduce((a, b) =>
+      Math.abs(b - position) < Math.abs(a - position) ? b : a,
+    )
+    this.conductorTrack.updateEvent(id, { tick: destination })
+  }
+
   removeTimeSignatures = (ids: readonly number[]): void => {
     this.conductorTrack.removeEvents(ids)
   }
