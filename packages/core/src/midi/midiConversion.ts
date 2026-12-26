@@ -1,14 +1,13 @@
 import { groupBy, partition } from "lodash-es"
-import {
-  type AnyEvent,
-  type EndOfTrackEvent,
-  type MidiFile,
-  read,
-  type StreamSource,
-  write as writeMidiFile,
+import type {
+  AnyEvent,
+  EndOfTrackEvent,
+  MidiFile,
+  StreamSource,
 } from "midifile-ts"
 import { type AnyEventFeature, emptyTrack, Song, Track } from "../entities"
 import { isNotNull } from "../helpers/array"
+import { readMidiFile, writeMidiFile } from "./midiFile"
 import { addDeltaTime, toRawEvents } from "./toRawEvents"
 import {
   addTick,
@@ -112,7 +111,7 @@ const getTracks = (midi: MidiFile): Track[] => {
 
 export function songFromMidi(data: StreamSource) {
   const song = new Song()
-  const midi = read(data)
+  const midi = readMidiFile(data)
 
   getTracks(midi).forEach((t) => song.addTrack(t))
 
