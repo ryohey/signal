@@ -109,7 +109,6 @@ export const installDesktop = () => {
     },
     authStateChanged: () => {},
     showWindow: () => {},
-    setWindowBackground: () => {},
     closeMainWindow: () => environment.setWindowClosed(),
   }
 

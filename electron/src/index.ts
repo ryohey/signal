@@ -13,7 +13,6 @@ import { defaultMenuTemplate } from "./defaultMenu"
 import { Ipc, type IpcEvent } from "./ipc"
 import { registerIpcMain } from "./ipcMain"
 import { menuTemplate } from "./menu"
-import { loadWindowBackground, saveWindowBackground } from "./windowBackground"
 
 const isMas = process.mas === true
 
@@ -168,10 +167,6 @@ registerIpcMain({
   onShowWindow() {
     revealMainWindow()
   },
-  onWindowBackgroundChanged(color) {
-    mainWindow?.setBackgroundColor(color)
-    saveWindowBackground(color)
-  },
   onMainWindowClose() {
     mainWindow?.destroy()
     // asking about unsaved changes has stopped the app from quitting
@@ -199,7 +194,8 @@ const createWindow = (): void => {
     width: mainWindowState.width,
     height: mainWindowState.height,
     show: false,
-    backgroundColor: loadWindowBackground(),
+    // of the dark theme. Otherwise the window can be white for a moment.
+    backgroundColor: "hsl(228, 10%, 16%)",
     title: `signal v${app.getVersion()}`,
     titleBarStyle: isMas ? "hidden" : "default",
     trafficLightPosition: { x: 10, y: 17 },

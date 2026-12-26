@@ -20,9 +20,9 @@ import { RootView } from "../RootView/RootView"
 import { GlobalCSS } from "../Theme/GlobalCSS"
 import { Toast } from "../ui/Toast"
 import { DesktopUpdateNotice } from "./DesktopUpdateNotice"
-import { DesktopWindowAppearance } from "./DesktopWindowAppearance"
 import { ElectronCallbackHandler } from "./ElectronCallbackHandler"
 import { LocalizationProvider } from "./LocalizationProvider"
+import { ShowDesktopWindow } from "./ShowDesktopWindow"
 
 export function App() {
   return (
@@ -46,7 +46,7 @@ export function App() {
                                     <>
                                       <ElectronCallbackHandler />
                                       <DesktopUpdateNotice />
-                                      <DesktopWindowAppearance />
+                                      <ShowDesktopWindow />
                                     </>
                                   )}
                                   <RootView />
