@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import { isRunningInElectron } from "@signal-app/core"
 import { Tooltip } from "@signal-app/ui"
-import type { CSSProperties, FC, MouseEvent } from "react"
+import type { FC, MouseEvent } from "react"
 import { getPlatform } from "../../helpers/platform"
 import { useRootView } from "../../hooks/useRootView"
 import { useRouter } from "../../hooks/useRouter"
@@ -16,6 +16,7 @@ import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
 import { EditMenuButton } from "./EditMenuButton"
 import { FileMenuButton } from "./FileMenuButton"
+import { IconStyle, Tab, TabTitle } from "./Tab"
 import { UserButton } from "./UserButton"
 
 const Container = styled.div`
@@ -39,49 +40,13 @@ const Container = styled.div`
   }};
 `
 
-export const Tab = styled.div`
-  display: flex;
-  flex-direction: row;
-  align-items: center; 
-  padding: 0.5rem 1rem;
-  font-size: 0.75rem;
-  border-top: solid 0.1rem transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  -webkit-app-region: none;
-
-  &.active {
-    color: var(--color-text);
-    background: var(--color-background);
-    border-top-color: var(--color-theme);
-  }
-
-  &:hover {
-    background: var(--color-highlight);
-  }
-`
-
 const LinkTab = styled(Tab.withComponent("a"))`
   text-decoration: none;
-`
-
-export const TabTitle = styled.span`
-  margin-left: 0.5rem;
-
-  @media (max-width: 850px) {
-    display: none;
-  }
 `
 
 const FlexibleSpacer = styled.div`
   flex-grow: 1;
 `
-
-export const IconStyle: CSSProperties = {
-  width: "1.3rem",
-  height: "1.3rem",
-  fill: "currentColor",
-}
 
 export const Navigation: FC = () => {
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()

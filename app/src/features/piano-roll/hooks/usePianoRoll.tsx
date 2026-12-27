@@ -11,16 +11,11 @@ import { createContext, use, useEffect } from "react"
 import type { KeySignature } from "../../../entities/scale/KeySignature"
 import { addedSet, deletedSet } from "../../../helpers/set"
 import { historyAtom } from "../../../hooks/historyAtom"
-import { BeatsProvider } from "../../../hooks/useBeats"
-import { QuantizerProvider, useQuantizer } from "../../../hooks/useQuantizer"
+import { useQuantizer } from "../../../hooks/useQuantizer"
 import { useSongSelector } from "../../../hooks/useSongSelector"
-import {
-  TickScrollProvider,
-  tickScrollSlice,
-} from "../../../hooks/useTickScroll"
+import { tickScrollSlice } from "../../../hooks/useTickScroll"
 import { songStore } from "../../../services/services"
 import type { Selection } from "../entities/Selection"
-import { EventViewProvider } from "./useEventView"
 
 type PianoRollStore = {
   quantizerScope: Store
@@ -30,21 +25,6 @@ type PianoRollStore = {
 
 // biome-ignore lint/style/noNonNullAssertion: we ensure the context is provided in PianoRollProvider
 export const PianoRollStoreContext = createContext<PianoRollStore>(null!)
-
-export function PianoRollScope({ children }: { children: React.ReactNode }) {
-  const { quantizerScope, tickScrollScope, beatsScope } = use(
-    PianoRollStoreContext,
-  )
-  return (
-    <TickScrollProvider scope={tickScrollScope} minScaleX={0.15} maxScaleX={15}>
-      <EventViewProvider>
-        <QuantizerProvider scope={quantizerScope} quantize={8}>
-          <BeatsProvider scope={beatsScope}>{children}</BeatsProvider>
-        </QuantizerProvider>
-      </EventViewProvider>
-    </TickScrollProvider>
-  )
-}
 
 export const usePianoRoll = (store?: Store) =>
   useAtomSlice(pianoRollSlice, store === undefined ? undefined : { store })

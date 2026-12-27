@@ -12,7 +12,7 @@ import { Localized } from "../../localize/useLocalization"
 import { CloudFileMenu } from "./CloudFileMenu"
 import { FileMenu } from "./FileMenu"
 import { LegacyFileMenu } from "./LegacyFileMenu"
-import { Tab } from "./Navigation"
+import { Tab } from "./Tab"
 
 export const FileMenuButton: FC = () => {
   const { isLoggedIn } = useAuth()

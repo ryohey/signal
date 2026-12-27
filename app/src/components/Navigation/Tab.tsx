@@ -1,0 +1,38 @@
+import styled from "@emotion/styled"
+import type { CSSProperties } from "react"
+
+export const Tab = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  border-top: solid 0.1rem transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  -webkit-app-region: none;
+
+  &.active {
+    color: var(--color-text);
+    background: var(--color-background);
+    border-top-color: var(--color-theme);
+  }
+
+  &:hover {
+    background: var(--color-highlight);
+  }
+`
+
+export const TabTitle = styled.span`
+  margin-left: 0.5rem;
+
+  @media (max-width: 850px) {
+    display: none;
+  }
+`
+
+export const IconStyle: CSSProperties = {
+  width: "1.3rem",
+  height: "1.3rem",
+  fill: "currentColor",
+}

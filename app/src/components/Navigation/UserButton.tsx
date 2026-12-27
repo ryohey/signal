@@ -6,7 +6,7 @@ import { useAuth } from "../../hooks/useAuth"
 import { useRootView } from "../../hooks/useRootView"
 import AccountIcon from "../../images/icons/account.svg"
 import { Localized } from "../../localize/useLocalization"
-import { IconStyle, Tab, TabTitle } from "./Navigation"
+import { IconStyle, Tab, TabTitle } from "./Tab"
 
 export const UserButton: FC = () => {
   const { account, signOut } = useAuth()

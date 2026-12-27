@@ -5,8 +5,8 @@ import { useHistory } from "../../../hooks/useHistory"
 import { EVENT_ID_ATTRIBUTE } from "../helpers/focus"
 import type { EventListColumn } from "../hooks/useEventListActions"
 import { useEventListEditor } from "../hooks/useEventListEditor"
-import { Cell, Row } from "./EventList"
 import { EventListInput } from "./EventListInput"
+import { Cell, Row } from "./EventListRow"
 
 interface EventListItemProps {
   item: EventListItemData
