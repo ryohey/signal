@@ -5,6 +5,10 @@ export const Layout = {
   blackKeyWidthRatio: 0.64,
   rulerHeight: 32,
   drumKeysWidth: 128,
+  // on a phone
+  compactKeyHeight: 22,
+  compactKeyWidth: 40,
+  compactDrumKeysWidth: 72,
 }
 
 export const MaxNoteNumber = 127
