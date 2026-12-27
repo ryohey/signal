@@ -1,4 +1,4 @@
-import { Dialog, DialogTitle } from "@signal-app/ui"
+import { Dialog, DialogActions, DialogTitle } from "@signal-app/ui"
 import { render, waitFor } from "@testing-library/react"
 import { expect, it } from "vitest"
 
@@ -24,4 +24,11 @@ it("mounts one backdrop and restores editor focus without a Radix trigger", asyn
   ).toHaveLength(1)
   rerender(view(false))
   await waitFor(() => expect(editor).toHaveFocus())
+})
+
+it("allows a dialog to override the action alignment", () => {
+  const { getByText } = render(
+    <DialogActions style={{ justifyContent: "center" }}>Actions</DialogActions>,
+  )
+  expect(getComputedStyle(getByText("Actions")).justifyContent).toBe("center")
 })
