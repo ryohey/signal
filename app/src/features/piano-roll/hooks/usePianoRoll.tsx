@@ -1,4 +1,5 @@
 import {
+  isNoteEvent,
   type Song,
   type TrackId,
   type TrackRemovedEvent,
@@ -59,6 +60,9 @@ export function usePianoRollQuantizer() {
 
 type PianoRollMouseMode = "pencil" | "selection"
 
+// With a finger there is no wheel to scroll, and no edge of a note to hit
+export type CompactTool = PianoRollMouseMode | "hand" | "resize"
+
 // atomWithStorage follows changes made in other browser tabs. Without subscribe,
 // choosing a tool in one browser tab does not switch the tool in another.
 const { subscribe: _, ...mouseModeStorage } =
@@ -73,6 +77,8 @@ const mouseModeAtom = atomWithStorage<PianoRollMouseMode>(
 
 const state = {
   mouseMode: mouseModeAtom,
+  // the tool of the phone layout, see usePianoRollTool
+  compactTool: atom<CompactTool>("pencil"),
   selectedTrackId: historyAtom(atom<TrackId>(UNASSIGNED_TRACK_ID)),
   selection: historyAtom(atom<Selection | null>(null)),
   selectedNoteIds: historyAtom(atom<readonly number[]>([])),
@@ -130,6 +136,11 @@ export const pianoRollSlice = atomSlice({
     resetForLoadedSong: atom(null, (_get, set, song: Song) => {
       set(tickScrollSlice.actions.setScrollLeftInPixels, 0)
       set(state.notGhostTrackIds, new Set())
+      // look around first, unless there is nothing to see
+      set(
+        state.compactTool,
+        song.tracks.some((t) => t.events.some(isNoteEvent)) ? "hand" : "pencil",
+      )
       set(state.selection, null)
       set(state.selectedNoteIds, [])
       set(
@@ -173,11 +184,16 @@ export function useResetSelectionOnTrackChange() {
 export function useResetSelectionOnToolChange() {
   const store = useStore()
 
-  useEffect(
-    () =>
-      store.sub(state.mouseMode, () =>
-        store.set(pianoRollSlice.actions.resetSelection),
-      ),
-    [store],
-  )
+  useEffect(() => {
+    const reset = () => store.set(pianoRollSlice.actions.resetSelection)
+    const subscriptions = [
+      store.sub(state.mouseMode, reset),
+      store.sub(state.compactTool, reset),
+    ]
+    return () => {
+      for (const unsubscribe of subscriptions) {
+        unsubscribe()
+      }
+    }
+  }, [store])
 }

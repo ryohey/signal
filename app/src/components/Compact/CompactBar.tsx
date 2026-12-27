@@ -10,6 +10,7 @@ import { useIsLandscape } from "../../hooks/useIsCompact"
 import { type RoutePath, useRouter } from "../../hooks/useRouter"
 import { Localized } from "../../localize/useLocalization"
 import { CompactMenu } from "./CompactMenu"
+import { CompactToolsSlot } from "./CompactTools"
 import { CompactPlayButtons } from "./CompactTransport"
 import { TrackButton } from "./TrackButton"
 
@@ -72,6 +73,8 @@ export const CompactBar: FC = () => {
           </div>
         )}
       </div>
+
+      {isLandscape && <CompactToolsSlot style={{ flexShrink: 0 }} />}
 
       {isSynthLoading && <CircularProgress size="1rem" />}
 

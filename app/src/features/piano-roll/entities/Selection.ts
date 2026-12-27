@@ -59,6 +59,17 @@ export namespace Selection {
     }
   }
 
+  export const fromNote = (note: {
+    tick: number
+    duration: number
+    noteNumber: number
+  }): Selection => ({
+    fromTick: note.tick,
+    fromNoteNumber: note.noteNumber,
+    toTick: note.tick + note.duration,
+    toNoteNumber: note.noteNumber - 1,
+  })
+
   export function getFrom(selection: Selection): NotePoint {
     return { tick: selection.fromTick, noteNumber: selection.fromNoteNumber }
   }

@@ -1,6 +1,9 @@
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
-import { usePianoRoll } from "../hooks/usePianoRoll"
+import { useIsCompact } from "../../../hooks/useIsCompact"
+import { usePianoRollTool } from "../hooks/usePianoRollTool"
 import { useDragScrollGesture } from "./useDragScrollGesture"
+import { useDrawNoteGesture } from "./useDrawNoteGesture"
+import { useExtendNoteGesture } from "./useExtendNoteGesture"
 import { usePencilGesture } from "./usePencilGesture"
 import { useSelectionGesture } from "./useSelectionGesture"
 
@@ -8,12 +11,19 @@ export const useNoteMouseGesture = (): PointerDownHandler<
   [],
   React.PointerEvent
 > => {
-  const { mouseMode } = usePianoRoll()
+  const tool = usePianoRollTool()
+  const isCompact = useIsCompact()
   const pencilGesture = usePencilGesture()
   const selectionGesture = useSelectionGesture()
-  const currentGesture =
-    mouseMode === "pencil" ? pencilGesture : selectionGesture
+  const drawNoteGesture = useDrawNoteGesture()
+  const extendNoteGesture = useExtendNoteGesture()
   const dragScrollAction = useDragScrollGesture()
+  const currentGesture = {
+    hand: dragScrollAction,
+    pencil: isCompact ? drawNoteGesture : pencilGesture,
+    resize: extendNoteGesture,
+    selection: selectionGesture,
+  }[tool]
 
   return (ev) => {
     const e = ev.nativeEvent

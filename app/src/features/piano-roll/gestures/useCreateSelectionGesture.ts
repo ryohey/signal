@@ -1,12 +1,17 @@
 import { Point } from "@signal-app/geometry"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { observeDrag } from "../../../helpers/observeDrag"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { Selection } from "../entities/Selection"
+import { useFindNote } from "../hooks/useFindNote"
+import { useIsRhythmTrack } from "../hooks/useIsRhythmTrack"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
+
+const TOUCH_SLOP = 8
 
 // 選択範囲外でクリックした場合は選択範囲をリセット
 export const useCreateSelectionGesture = (): PointerDownHandler => {
@@ -16,6 +21,19 @@ export const useCreateSelectionGesture = (): PointerDownHandler => {
   const { selection: _selection } = usePianoRoll()
   const pianoRollEditor = usePianoRollEditor()
   const { setPosition, getIsPlaying } = usePlayer()
+  const isCompact = useIsCompact()
+  const isRhythmTrack = useIsRhythmTrack()
+  const findNote = useFindNote()
+
+  // On a phone, it is easier to tap a note than to drag around it
+  const selectTappedNote = (local: Point) => {
+    const note = isCompact ? findNote(local, TOUCH_SLOP) : undefined
+    setSelection(
+      // the circles of drums are not where their selection would be
+      note === undefined || isRhythmTrack ? null : Selection.fromNote(note),
+    )
+    setSelectedNoteIds(note === undefined ? [] : [note.id])
+  }
 
   return (e: PointerEvent) => {
     let selection = _selection
@@ -47,8 +65,7 @@ export const useCreateSelectionGesture = (): PointerDownHandler => {
         }
 
         if (Selection.isEmpty(selection)) {
-          setSelection(null)
-          setSelectedNoteIds([])
+          selectTappedNote(local)
           return
         }
 

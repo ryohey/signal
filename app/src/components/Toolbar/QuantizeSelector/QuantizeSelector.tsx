@@ -26,6 +26,8 @@ export interface QuantizeSelectorProps {
   enabled: boolean
   onSelect: (value: number) => void
   onClickSwitch: () => void
+  /** Where the popup opens. */
+  side?: "top" | "bottom"
 }
 
 const QuantizeSelectorContent = ({
@@ -33,6 +35,7 @@ const QuantizeSelectorContent = ({
   enabled,
   onSelect,
   onClickSwitch,
+  side = "bottom",
 }: QuantizeSelectorProps) => {
   // 整数ではなく 1.5 をかけると整数になるとき付点
   // When it is not integer and multiply 1.5 becomes integer, it becomes a dotted note
@@ -54,6 +57,7 @@ const QuantizeSelectorContent = ({
     <ToolbarButtonGroup style={{ marginRight: "1em", alignItems: "stretch" }}>
       <QuantizePopup
         id={popupId}
+        side={side}
         value={denominator}
         values={list}
         dotted={dot}
@@ -122,7 +126,9 @@ const QuantizeSelectorContent = ({
   )
 }
 
-export const QuantizeSelector: FC = () => {
+export const QuantizeSelector: FC<Pick<QuantizeSelectorProps, "side">> = (
+  props,
+) => {
   const { quantize, setQuantize, isQuantizeEnabled, setIsQuantizeEnabled } =
     useQuantizer()
 
@@ -136,6 +142,7 @@ export const QuantizeSelector: FC = () => {
       enabled={isQuantizeEnabled}
       onSelect={setQuantize}
       onClickSwitch={onClickQuantizeSwitch}
+      {...props}
     />
   )
 }
