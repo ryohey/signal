@@ -1,5 +1,5 @@
 import { isNoteEvent } from "@signal-app/core"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import {
   addControllerToTrack,
   addNoteToTrack,
@@ -8,6 +8,7 @@ import {
 import {
   getEventIdsInSelection,
   getEventsClipboardData,
+  getEventsInSelection,
   hasEventsInSelection,
   listNotes,
 } from "./items"
@@ -80,4 +81,27 @@ describe("queries/items", () => {
     ])
     expect(copied.some((e) => !isNoteEvent(e))).toBe(true)
   })
+})
+
+it("stops after the first matching track", () => {
+  const { editor, tracks } = createSongArrangeEditor(2)
+  addControllerToTrack(tracks[0], { tick: 10 })
+  const read = vi.spyOn(editor, "getEvents")
+  expect(hasEventsInSelection({ ...selection, toTrackIndex: 2 })(editor)).toBe(
+    true,
+  )
+  expect(read).toHaveBeenCalledTimes(1)
+})
+
+it("collects the half-open range directly and keeps empty tracks", () => {
+  const { editor, tracks } = createSongArrangeEditor(2)
+  tracks[0].setName("lead")
+  tracks[0].setColor({ red: 1, green: 2, blue: 3, alpha: 255 })
+  const start = addControllerToTrack(tracks[0], { tick: 0 })
+  addNoteToTrack(tracks[0], { tick: 50 })
+  const lookup = vi.spyOn(editor, "getEventById")
+  expect(
+    getEventsInSelection({ ...selection, toTrackIndex: 2 })(editor),
+  ).toEqual({ 0: [start], 1: [] })
+  expect(lookup).not.toHaveBeenCalled()
 })
