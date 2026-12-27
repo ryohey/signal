@@ -56,14 +56,23 @@ const paneStyle = {
   background: "var(--color-background-secondary)",
 } as const
 
-const insertButtonStyle = {
-  background: "var(--color-background-secondary)",
-  display: "flex",
-  alignItems: "center",
-  marginBottom: "1rem",
-  minWidth: "7rem",
-  justifyContent: "center",
-} as const
+const insertButtonStyle = css`
+  background: var(--color-background-secondary);
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  min-width: 7rem;
+  justify-content: center;
+
+  /* only the arrow fits between the lists on a narrow screen */
+  @media (max-width: 599px) {
+    min-width: 0;
+
+    > span {
+      display: none;
+    }
+  }
+`
 
 export const ControlSettingDialog = () => {
   const { openControlSettingDialog: open, setOpenControlSettingDialog } =
@@ -150,7 +159,13 @@ export const ControlSettingDialog = () => {
         <Localized name="control-settings" />
       </DialogTitle>
       <DialogContent>
-        <div style={{ maxHeight: "30rem", display: "flex" }}>
+        <div
+          style={{
+            // leaves room for the title and the buttons on a low screen
+            maxHeight: "min(30rem, 85vh - 8rem)",
+            display: "flex",
+          }}
+        >
           <div style={paneStyle}>
             <DraggableList
               items={leftItems}
@@ -180,11 +195,13 @@ export const ControlSettingDialog = () => {
               padding: "1rem",
             }}
           >
-            <Button style={insertButtonStyle} onClick={onClickAdd}>
-              <ChevronDoubleLeftIcon style={{ width: "1.25rem" }} /> Add
+            <Button css={insertButtonStyle} onClick={onClickAdd}>
+              <ChevronDoubleLeftIcon style={{ width: "1.25rem" }} />
+              <span>Add</span>
             </Button>
-            <Button style={insertButtonStyle} onClick={onClickRemove}>
-              Remove <ChevronDoubleRightIcon style={{ width: "1.25rem" }} />
+            <Button css={insertButtonStyle} onClick={onClickRemove}>
+              <span>Remove</span>
+              <ChevronDoubleRightIcon style={{ width: "1.25rem" }} />
             </Button>
           </div>
           <div style={paneStyle}>

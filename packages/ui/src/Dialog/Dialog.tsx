@@ -8,8 +8,7 @@ import {
   Root,
   Title,
 } from "@radix-ui/react-dialog"
-import type { ComponentProps } from "react"
-import { type FC, useRef } from "react"
+import { type ComponentProps, type CSSProperties, type FC, useRef } from "react"
 
 const overlayShow = keyframes`
   from {
@@ -47,7 +46,7 @@ const contentStyle = css`
   left: 50%;
   transform: translate(-50%, -50%);
   margin-bottom: 1rem;
-  max-width: 30rem;
+  max-width: min(30rem, 100vw - 4rem);
   max-height: 85vh;
   padding: 1rem;
   animation: ${contentShow} 150ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -61,8 +60,25 @@ const contentStyle = css`
   }
 `
 
+// Leaves a margin on a phone, for the sizes that suit a larger screen
+const fitToScreen = ({
+  width,
+  minWidth,
+  maxWidth,
+  ...style
+}: CSSProperties) => {
+  const fit = (size: CSSProperties["width"]) =>
+    typeof size === "string" ? `min(${size}, 100vw - 4rem)` : size
+  return {
+    ...style,
+    width: fit(width),
+    minWidth: fit(minWidth),
+    maxWidth: fit(maxWidth),
+  }
+}
+
 export type DialogProps = Props & {
-  style?: React.CSSProperties | undefined
+  style?: CSSProperties | undefined
   // Pass `aria-describedby={undefined}` when the dialog has no DialogDescription
   "aria-describedby"?: string | undefined
 }
@@ -76,7 +92,7 @@ export const Dialog: FC<DialogProps> = ({ children, style, ...props }) => {
         <Overlay css={overlayStyle} />
         <Content
           css={contentStyle}
-          style={style}
+          style={style && fitToScreen(style)}
           onOpenAutoFocus={() => {
             previousActiveElement.current =
               document.activeElement as HTMLElement
