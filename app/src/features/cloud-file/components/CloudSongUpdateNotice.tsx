@@ -12,6 +12,7 @@ const noticeStyle = css`
   top: 4rem;
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
   max-width: calc(100vw - 2rem);
   box-sizing: border-box;
   z-index: 10;
