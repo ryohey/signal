@@ -27,9 +27,9 @@ export interface SelectionBarProps {
   onDelete: () => void
   onCopy: () => void
   onDuplicate: () => void
-  onVelocity: () => void
-  /** Without it, the selected range is empty and only takes a paste. */
-  hasNotes: boolean
+  onVelocity?: () => void
+  /** The selected range has nothing in it, and only takes a paste. */
+  isEmpty?: boolean
 }
 
 /** Floats over a selection made with a finger, in place of the right click. */
@@ -38,40 +38,42 @@ export const SelectionBar: FC<SelectionBarProps> = ({
   onCopy,
   onDuplicate,
   onVelocity,
-  hasNotes,
+  isEmpty = false,
 }) => {
   const [isSheetOpen, setSheetOpen] = useState(false)
   return (
     <div css={barStyle}>
       <TouchButton
         data-toolbar-action="delete"
-        disabled={!hasNotes}
+        disabled={isEmpty}
         onClick={onDelete}
       >
         <DeleteIcon />
       </TouchButton>
       <TouchButton
         data-toolbar-action="copy"
-        disabled={!hasNotes}
+        disabled={isEmpty}
         onClick={onCopy}
       >
         <CopyIcon />
       </TouchButton>
       <TouchButton
         data-toolbar-action="duplicate"
-        disabled={!hasNotes}
+        disabled={isEmpty}
         onClick={onDuplicate}
       >
         <DuplicateIcon />
       </TouchButton>
-      <TouchButton
-        data-toolbar-action="velocity"
-        disabled={!hasNotes}
-        style={{ flexBasis: "auto", padding: "0 0.5rem" }}
-        onClick={onVelocity}
-      >
-        <Localized name="velocity" />
-      </TouchButton>
+      {onVelocity !== undefined && (
+        <TouchButton
+          data-toolbar-action="velocity"
+          disabled={isEmpty}
+          style={{ flexBasis: "auto", padding: "0 0.5rem" }}
+          onClick={onVelocity}
+        >
+          <Localized name="velocity" />
+        </TouchButton>
+      )}
       <TouchButton
         data-toolbar-action="edit"
         onClick={() => setSheetOpen(true)}

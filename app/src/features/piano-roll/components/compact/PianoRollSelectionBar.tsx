@@ -24,7 +24,7 @@ export const PianoRollSelectionBar: FC = () => {
 
   return (
     <SelectionBar
-      hasNotes={hasNotes}
+      isEmpty={!hasNotes}
       onDelete={deleteSelection}
       onCopy={copySelection}
       onDuplicate={duplicateSelection}

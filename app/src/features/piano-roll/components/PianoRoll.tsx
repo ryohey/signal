@@ -18,6 +18,7 @@ import { usePianoKeysLayout } from "../hooks/usePianoKeysLayout"
 import { usePianoNotesKeyboardShortcut } from "../hooks/usePianoNotesKeyboardShortcut"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { useRevealNotes } from "../hooks/useRevealNotes"
+import { PianoRollMenuItems } from "./compact/PianoRollMenuItems"
 import { PianoRollSelectionBar } from "./compact/PianoRollSelectionBar"
 import { PianoRollTools, useIsLaneOpen } from "./compact/PianoRollTools"
 import { PianoRollStage } from "./PianoRollStage"
@@ -179,6 +180,7 @@ const PianoRollWrapper: FC = () => {
       >
         <RevealNotes />
         <PianoRollTools />
+        <PianoRollMenuItems />
         {notesPane}
         {isLaneOpen && (
           <div

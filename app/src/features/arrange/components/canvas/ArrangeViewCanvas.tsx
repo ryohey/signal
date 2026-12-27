@@ -6,7 +6,9 @@ import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
 import { useBeats } from "../../../../hooks/useBeats"
 import type { AbstractMouseEvent } from "../../../../hooks/useContextMenu"
+import { useIsCompact } from "../../../../hooks/useIsCompact"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
+import { useArrangeView } from "../../hooks/useArrangeView"
 import { useDragScrollGesture } from "../../hooks/useDragScrollGesture"
 import { useSelectionGesture } from "../../hooks/useSelectionGesture"
 import { useTrackScroll } from "../../hooks/useTrackScroll"
@@ -30,6 +32,8 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
 
   const selectionGesture = useSelectionGesture()
   const dragScrollGesture = useDragScrollGesture()
+  const { compactTool } = useArrangeView()
+  const isCompact = useIsCompact()
 
   const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
   const scrollYMatrix = matrixFromTranslation(0, -scrollTop)
@@ -38,7 +42,11 @@ export const ArrangeViewCanvas: FC<ArrangeViewCanvasProps> = ({
   const onPointerDown = (e: React.PointerEvent) => {
     switch (e.button) {
       case 0:
-        selectionGesture(e)
+        if (isCompact && compactTool === "hand") {
+          dragScrollGesture(e)
+        } else {
+          selectionGesture(e)
+        }
         break
       case 1:
         dragScrollGesture(e)
