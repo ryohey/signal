@@ -107,8 +107,7 @@ export const CompactMenu: FC<{
 }> = ({ open, onOpenChange }) => {
   const songName = useSongSelector((song) => song.name)
   const { account } = useAuth()
-  const { setOpenSettingDialog, setOpenHelpDialog, setOpenSignInDialog } =
-    useRootView()
+  const { setOpenSettingDialog, setOpenSignInDialog } = useRootView()
   const isLandscape = useIsLandscape()
   const editItems = useEditMenuChildren("compact")
 
@@ -140,9 +139,6 @@ export const CompactMenu: FC<{
       </MenuItem>
       <MenuItem onClick={() => setOpenSettingDialog(true)}>
         <Localized name="settings" />
-      </MenuItem>
-      <MenuItem onClick={() => setOpenHelpDialog(true)}>
-        <Localized name="help" />
       </MenuItem>
       <MenuDivider />
       {account === null ? (

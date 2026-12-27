@@ -17,6 +17,27 @@ const routeItemStyle = css`
   }
 `
 
+const containerStyle = css`
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-width: 12em;
+  margin-right: 2rem;
+
+  /* above the settings on a narrow screen */
+  @media (max-width: 599px) {
+    flex-direction: row;
+    margin: 0 0 1rem;
+    overflow-x: auto;
+
+    > button {
+      flex-shrink: 0;
+      padding: 0 0.75rem;
+      margin-bottom: 0;
+    }
+  }
+`
+
 const RouteName: FC<{ route: SettingRoute }> = ({ route }) => {
   switch (route) {
     case "general":
@@ -35,14 +56,7 @@ export const SettingNavigation: FC<{
   onChange: (route: SettingRoute) => void
 }> = ({ route, onChange }) => {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        minWidth: "12em",
-        marginRight: "2rem",
-      }}
-    >
+    <div css={containerStyle}>
       {routes.map((r) => (
         <Button
           css={routeItemStyle}
