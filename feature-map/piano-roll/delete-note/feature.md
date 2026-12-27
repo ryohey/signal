@@ -13,6 +13,7 @@ Removes notes from the song in the piano roll, one at a time or several at once.
 - Select a note and choose Delete in the Edit menu at the top: `edit-menu`
 - Open the event list, click the row of a note and press Delete: `event-list`
 - Delete in the menu of the desktop app [unrecorded: needs the desktop app]
+- On a phone, select notes and press Delete in the bar over them: `phone-bar`
 
 ## Rules
 

@@ -1,0 +1,7 @@
+{"do":"open","song":"two-tracks","with":["phone"]}
+{"do":"click","on":"toolbar.trackList","fingers":1}
+{"do":"click","on":"trackList","at":{"track":"bass"},"fingers":1}
+{"do":"click","on":"toolbar.selection","fingers":1}
+{"do":"click","on":"pianoRoll.note","at":{"tick":480,"pitch":36,"part":"center"},"fingers":1}
+{"do":"click","on":"toolbar.delete","fingers":1}
+{"see":"song.notes","track":"bass","is":[]}

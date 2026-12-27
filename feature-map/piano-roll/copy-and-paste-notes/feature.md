@@ -9,6 +9,7 @@ Copies the selected notes and pastes them at the playback position. Cut also rem
 - Press Ctrl or ⌘ with C, X or V: `keys`, `cut`
 - Edit menu, Cut, Copy, Paste: `edit-menu`, `edit-menu-cut`
 - With the selection tool, right-click the piano roll and choose Cut, Copy, Paste: `context-menu`, `context-cut`
+- On a phone, Copy in the bar over a selection, and Paste in the menu at the top left, which needs no selection: `phone`
 
 ## Rules
 

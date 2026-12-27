@@ -37,7 +37,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 - A click on `toolbar.volume` or `toolbar.pan` hits the handle of the slider.
 - `input` leaves the field with a click next to it. To leave it with a key, add `"finish":"Enter"`, `"Escape"`, or `"Tab"`.
 - A choice in a list is given by the text it shows, not by its internal value.
-- What needs time or changes the app has to be asked for when opening the song: `"with":["soundFont"]` for the [sound of the app](#sound), `["bluetooth"]` for a [Bluetooth keyboard](#midi-devices), `["desktop"]` for the [desktop app](#desktop-app), `["webgl1"]` for a browser that has WebGL 1 but not WebGL 2, `["noMidiInput"]` for a computer without a [MIDI keyboard](#midi-devices). Several can be combined
+- What needs time or changes the app has to be asked for when opening the song: `"with":["soundFont"]` for the [sound of the app](#sound), `["bluetooth"]` for a [Bluetooth keyboard](#midi-devices), `["desktop"]` for the [desktop app](#desktop-app), `["webgl1"]` for a browser that has WebGL 1 but not WebGL 2, `["noMidiInput"]` for a computer without a [MIDI keyboard](#midi-devices), `["phone"]` for the [layout for phones](#phones). Several can be combined
 - After every step the replay saves the song to read it, so the app never has unsaved changes. If that matters, open the song with `"keepUnsaved":true`. Then the song is only saved by a `see` that starts with `song.`, which also gives a new song a file
 - Playback goes on for about 0.1 seconds with every step.
 
@@ -88,7 +88,7 @@ These are drawn on a canvas and are given as positions in the song.
 The rest needs no `at`:
 
 - `transport.` with `rewind`, `stop`, `play`, `record`, `fastForward`, `loop`, `metronome`, `tempo`, `position`. `record` is only there while a MIDI input is enabled, `loop` only after a loop has been set
-- `toolbar.` with `trackList`, `trackName`, `eventList`, `instrument`, `volume`, `pan`, `pencil`, `selection`, `quantize`, `quantizeValue`, `autoScroll`
+- `toolbar.` with `trackList`, `trackName`, `eventList`, `instrument`, `volume`, `pan`, `pencil`, `selection`, `quantize`, `quantizeValue`, `autoScroll`, and more on [phones](#phones)
 - `eventList.add`, the button with a plus above the event list
 - `quantize.up` and `quantize.down` in the popup of `toolbar.quantizeValue`
 - `control.` with `pencil`, `line`, `curve`, `curveMenu`, `settings`
@@ -134,6 +134,16 @@ The rest needs no `at`:
 - `transport.position` shows bar, beat, and ticks: `0002:03:240`.
 - Channels are the numbers the app shows, from 1. In the song files they start at 0.
 - `within` allows for what a pixel cannot express, such as `{"bpm":0.6}` in the tempo graph.
+
+## Phones
+
+With `"with":["phone"]`, the page is as small as the screen of a phone in portrait and shows the layout for phones. Use it with `"fingers":1`.
+
+- The tools have no keys. Click `toolbar.hand`, `toolbar.pencil`, `toolbar.resize`, or `toolbar.selection`.
+- `toolbar.trackList` shows the name of the track and opens the list of tracks, which is closed after opening a song.
+- `toolbar.menu` opens the menu with the screens and the files. `toolbar.lane` opens the lane below the notes.
+- `toolbar.` with `delete`, `copy`, `duplicate`, `velocity`, and `edit` are in the bar that floats over a selection. `edit` opens the rest of the edit menu.
+- There are no scroll bars, and only about two octaves and two bars are visible.
 
 ## MIDI devices
 
