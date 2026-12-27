@@ -1,15 +1,15 @@
-import { rectToTriangles } from "@ryohey/webgl-react"
+import { pixelCoordinates, rectToTriangles } from "@ryohey/webgl-react"
 import {
   Attrib,
   Shader,
   uniformFloat,
   uniformMat4,
+  uniformPixelRatio,
   uniformVec4,
 } from "@ryohey/webgl-react/legacy"
 import type { Rect } from "@signal-app/geometry"
-import { uniform } from "../../../../../gl/legacyUniform"
-import { pixelCoordinates, pixelRatioUniform } from "../../../../../gl/pixels"
 import { gridRow } from "../shaders/gridRow"
+import { uniform } from "./uniform"
 
 class HorizontalGridBuffer {
   readonly buffers: {
@@ -69,13 +69,7 @@ export const HorizontalGridShader = (gl: WebGLRenderingContext) =>
       position: new Attrib(gl, program, "aVertexPosition", 2),
     }),
     (program) => ({
-      pixelRatio: uniform(
-        gl,
-        program,
-        "pixelRatio",
-        1,
-        pixelRatioUniform.upload,
-      ),
+      pixelRatio: uniformPixelRatio(gl, program),
       projectionMatrix: uniformMat4(gl, program, "projectionMatrix"),
       color: uniformVec4(gl, program, "uColor"),
       highlightedColor: uniformVec4(gl, program, "uHighlightedColor"),

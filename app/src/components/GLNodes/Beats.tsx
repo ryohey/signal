@@ -1,9 +1,9 @@
 import { useTheme } from "@emotion/react"
+import { Rectangles } from "@ryohey/webgl-react"
 import Color from "color"
 import { partition } from "lodash-es"
 import type { FC } from "react"
 import { colorToVec4 } from "../../gl/color"
-import { VerticalLines } from "./VerticalLines"
 
 export interface BeatsProps {
   height: number
@@ -20,26 +20,23 @@ export const Beats: FC<BeatsProps> = ({ height, beats, zIndex }) => {
     (b) => b.beat === 0,
   )
 
-  const lines = nonHighlightedBeats.map((b) => b.x)
-  const highlightedLines = highlightedBeats.map((b) => b.x)
+  const line = ({ x }: { x: number }) => ({ x, y: 0, width: 1, height })
 
   const color = colorToVec4(Color(theme.editorSecondaryGridColor))
   const highlightedColor = colorToVec4(Color(theme.editorGridColor))
 
   return (
     <>
-      <VerticalLines
-        xArray={lines}
+      <Rectangles
+        pixelSnap
+        rects={nonHighlightedBeats.map(line)}
         color={color}
-        height={height}
-        lineWidth={1}
         zIndex={zIndex}
       />
-      <VerticalLines
-        xArray={highlightedLines}
+      <Rectangles
+        pixelSnap
+        rects={highlightedBeats.map(line)}
         color={highlightedColor}
-        height={height}
-        lineWidth={1}
         zIndex={zIndex + 0.1}
       />
     </>

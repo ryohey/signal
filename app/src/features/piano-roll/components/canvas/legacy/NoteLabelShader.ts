@@ -6,8 +6,8 @@ import {
   uniformVec4,
 } from "@ryohey/webgl-react/legacy"
 import type { Rect } from "@signal-app/geometry"
-import { uniform } from "../../../../../gl/legacyUniform"
 import type { INoteLabelData } from "../shaders/NoteLabelShader"
+import { uniform } from "./uniform"
 
 const VERTICES = 6
 const UNIT_RECT = rectToTriangles({ x: 0, y: 0, width: 1, height: 1 })

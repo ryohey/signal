@@ -3,11 +3,12 @@ import {
   rectToTriangles,
   Shader,
   uniformMat4,
+  uniformPixelRatio,
   uniformVec4,
   type VertexArray,
 } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
-import { pixelCoordinates, pixelRatioUniform } from "../../../../../gl/pixels"
+import { noteFragment, noteVertex } from "./noteBorder"
 
 export interface INoteData {
   velocity: number
@@ -79,8 +80,6 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
     `#version 300 es
       precision highp float;
 
-      uniform mat4 projectionMatrix;
-
       in vec4 position;
       in vec4 bounds;  // [x, y, width, height]
       in vec2 state; // [velocity, isSelected]
@@ -88,13 +87,10 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
       flat out vec4 vBounds;
       out vec2 vState;
 
-      ${pixelCoordinates}
+      ${noteVertex}
 
       void main() {
-        vec2 start = floor(toPixels(projectionMatrix * vec4(bounds.xy, 0.0, 1.0)) + 0.5);
-        vec2 end = floor(toPixels(projectionMatrix * vec4(bounds.xy + bounds.zw, 0.0, 1.0)) + 0.5);
-        vBounds = vec4(start, end);
-        gl_Position = vec4(toClip(mix(start, end, position.xy)), 0.0, 1.0);
+        gl_Position = notePosition(bounds, position.xy);
         vState = state;
       }
     `,
@@ -111,12 +107,10 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
 
       out vec4 outColor;
 
-      ${pixelCoordinates}
+      ${noteFragment}
 
       void main() {
-        vec2 pixel = vec2(gl_FragCoord.x, pixelRatio.y - gl_FragCoord.y);
-        vec2 distanceToEdge = min(pixel - vBounds.xy, vBounds.zw - pixel);
-        if (min(distanceToEdge.x, distanceToEdge.y) < strokeWidth(1.0)) {
+        if (isNoteBorder()) {
           outColor = strokeColor;
         } else {
           // if selected, draw selected color
@@ -131,7 +125,7 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
       state: { size: 2, type: gl.FLOAT, divisor: 1 },
     },
     {
-      pixelRatio: pixelRatioUniform,
+      pixelRatio: uniformPixelRatio(),
       projectionMatrix: uniformMat4(),
       strokeColor: uniformVec4(),
       inactiveColor: uniformVec4(),

@@ -1,4 +1,4 @@
-import { GLNode, useTransform } from "@ryohey/webgl-react"
+import { GLNode, usePixelRatio, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import type { vec4 } from "gl-matrix"
 import type { FC } from "react"
@@ -22,13 +22,14 @@ export const NoteRectangles: FC<NoteRectanglesProps> = ({
   zIndex = 0,
 }) => {
   const projectionMatrix = useTransform()
+  const pixelRatio = usePixelRatio()
 
   return (
     <GLNode
       shader={NoteShader}
       uniforms={{
         projectionMatrix,
-        pixelRatio: window.devicePixelRatio,
+        pixelRatio,
         strokeColor,
         selectedColor,
         inactiveColor,

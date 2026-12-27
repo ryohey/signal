@@ -1,15 +1,16 @@
 import {
   type Buffer,
+  pixelCoordinates,
   rectToTriangles,
   Shader,
   uniformFloat,
   uniformMat4,
+  uniformPixelRatio,
   uniformVec4,
   type VertexArray,
 } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import { isEqual } from "lodash-es"
-import { pixelCoordinates, pixelRatioUniform } from "../../../../../gl/pixels"
 import { gridRow } from "./gridRow"
 
 export class HorizontalGridBuffer implements Buffer<Rect, "position"> {
@@ -62,7 +63,7 @@ export const HorizontalGridShader = (gl: WebGL2RenderingContext) =>
       position: { size: 2, type: gl.FLOAT },
     },
     {
-      pixelRatio: pixelRatioUniform,
+      pixelRatio: uniformPixelRatio(),
       projectionMatrix: uniformMat4(),
       color: uniformVec4(),
       highlightedColor: uniformVec4(),
