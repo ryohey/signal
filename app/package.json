@@ -32,7 +32,6 @@
     "@dnd-kit/utilities": "catalog:",
     "@emotion/react": "catalog:",
     "@radix-ui/primitive": "catalog:",
-    "@radix-ui/react-checkbox": "catalog:",
     "@radix-ui/react-dialog": "catalog:",
     "@radix-ui/react-dropdown-menu": "catalog:",
     "@radix-ui/react-focus-scope": "catalog:",
