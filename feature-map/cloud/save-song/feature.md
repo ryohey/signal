@@ -24,6 +24,8 @@ While signed in, the File menu stores the song in the account of the user instea
 - [observed] Rename asks for a name in an empty field. It renames the stored song and saves the unsaved changes with it. `rename`
 - [observed] Cancel in the dialog of Save As or Rename changes nothing. `cancel-name`
 - [observed] When a song without a name is saved, Cancel in the dialog that asks for the name stops the saving. The song stays unsaved. `cancel-first-name`
+- [observed] When another device or an AI app changed the open song, a message says "This song was updated" and offers to reload it. Its own saves show no message.
+- [observed] Save then does not replace the other change without asking. A dialog offers to overwrite it, to reload the song, or to cancel.
 
 ## Pitfalls
 

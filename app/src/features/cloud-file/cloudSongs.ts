@@ -1,6 +1,11 @@
 import { type Song, songToMidi } from "@signal-app/core"
 import { getCloud } from "../../services/cloud"
 import { reportFailure } from "../../services/reportFailure"
+import {
+  getKnownVersion,
+  setKnownVersion,
+  whileSaving,
+} from "./cloudSongVersion"
 
 /** An entry of the list of the user's songs */
 export interface CloudSong {
@@ -27,24 +32,31 @@ const assertOk = async (res: { ok: boolean; text(): Promise<string> }) => {
   }
 }
 
+const listPage = async (userId: string, cursor: string | null) => {
+  const res = await reportFailure(
+    getCloud().api.users[":id"].songs.$get({
+      param: { id: userId },
+      query: { limit: "100", ...(cursor !== null && { cursor }) },
+    }),
+  )
+  if (!res.ok) {
+    throw await toError(res)
+  }
+  return res.json()
+}
+
 export const listOwnSongs = async (): Promise<CloudSong[]> => {
-  const { api, auth } = getCloud()
-  const account = await auth.getAccount()
+  const account = await getCloud().auth.getAccount()
   if (account === null) {
     throw new Error("You must be logged in to get songs from the cloud")
   }
   const result: CloudSong[] = []
   let cursor: string | null = null
   do {
-    const request = api.users[":id"].songs.$get({
-      param: { id: account.id },
-      query: { limit: "100", ...(cursor !== null && { cursor }) },
-    })
-    const res = await reportFailure(request)
-    if (!res.ok) {
-      throw await toError(res)
-    }
-    const page = await res.json()
+    const page: Awaited<ReturnType<typeof listPage>> = await listPage(
+      account.id,
+      cursor,
+    )
     result.push(
       ...page.songs.map(({ id, name, createdAt, updatedAt }) => ({
         id,
@@ -73,6 +85,10 @@ export const getCloudSong = async (id: string) => {
 export const getCloudSongMidi = async (id: string): Promise<Uint8Array> => {
   const res = await reportFailure(songs()[":id"].midi.$get({ param: { id } }))
   await assertOk(res)
+  const updatedAt = res.headers.get("Song-Updated-At")
+  if (updatedAt !== null) {
+    setKnownVersion(id, updatedAt)
+  }
   return new Uint8Array(await res.arrayBuffer())
 }
 
@@ -88,15 +104,40 @@ export const createCloudSong = async (song: Song): Promise<string> => {
   if (!res.ok) {
     throw await toError(res)
   }
-  return (await res.json()).id
+  const { id, updatedAt } = await res.json()
+  setKnownVersion(id, updatedAt)
+  return id
 }
 
-export const updateCloudSong = async (id: string, song: Song) =>
-  assertOk(
-    await reportFailure(
-      songs()[":id"].$put({ param: { id }, form: toForm(song) }),
-    ),
-  )
+/** Somebody else saved the song, and saving it now would undo that */
+export class CloudSongChangedError extends Error {
+  override readonly name = "CloudSongChangedError"
+}
+
+export const updateCloudSong = (
+  id: string,
+  song: Song,
+  { overwrite }: { overwrite: boolean },
+) =>
+  whileSaving(async () => {
+    const ifUpdatedAt = overwrite ? undefined : getKnownVersion(id)
+    const res = await reportFailure(
+      songs()[":id"].$put({
+        param: { id },
+        form: {
+          ...toForm(song),
+          ...(ifUpdatedAt !== undefined && { ifUpdatedAt }),
+        },
+      }),
+    )
+    if (res.status === 409) {
+      throw new CloudSongChangedError()
+    }
+    if (!res.ok) {
+      throw await toError(res)
+    }
+    setKnownVersion(id, (await res.json()).updatedAt)
+  })
 
 export const deleteCloudSong = async (id: string) =>
   assertOk(await reportFailure(songs()[":id"].$delete({ param: { id } })))

@@ -54,6 +54,19 @@
       "source": "/mcp",
       "destination": "https://us-central1-signal-9546d.cloudfunctions.net/api/mcp"
     },
+    {
+      "source": "/oauth/token",
+      "destination": "https://us-central1-signal-9546d.cloudfunctions.net/api/oauth/token"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/:path*",
+      "destination": "https://us-central1-signal-9546d.cloudfunctions.net/api/.well-known/oauth-protected-resource/:path*"
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "destination": "https://us-central1-signal-9546d.cloudfunctions.net/api/.well-known/oauth-authorization-server"
+    },
+    { "source": "/connect", "destination": "/connect.html" },
     { "source": "/edit", "destination": "/edit.html" },
     { "source": "/auth", "destination": "/auth.html" },
     {
@@ -83,6 +96,15 @@
     {
       "source": "/community-assets/:path*",
       "destination": "https://signal-community-gamma.vercel.app/community-assets/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/connect",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
     }
   ],
   "builds": [

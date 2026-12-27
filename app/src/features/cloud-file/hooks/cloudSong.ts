@@ -56,8 +56,8 @@ const getCloudSongId = (song: Song) => {
   return song.cloudSongId
 }
 
-const updateSong = async (song: Song) => {
-  await updateCloudSong(getCloudSongId(song), song)
+const updateSong = async (song: Song, options: { overwrite: boolean }) => {
+  await updateCloudSong(getCloudSongId(song), song, options)
   song.isSaved = true
 }
 
