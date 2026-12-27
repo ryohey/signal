@@ -10,6 +10,7 @@ export const EventListButton: FC = () => {
   return (
     <Tooltip title={<Localized name="event-list" />}>
       <ToolbarButton
+        data-toolbar-action="eventList"
         selected={open}
         onMouseDown={(e: MouseEvent) => {
           e.preventDefault()

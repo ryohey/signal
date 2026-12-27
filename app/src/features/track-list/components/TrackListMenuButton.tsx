@@ -39,6 +39,7 @@ export const TrackListMenuButton: FC = () => {
   return (
     <>
       <NavBackButton
+        data-toolbar-action="trackList"
         ref={ref}
         tabIndex={-1}
         onMouseDown={(e) => {

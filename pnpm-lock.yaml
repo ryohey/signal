@@ -699,6 +699,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      jsdom:
+        specifier: 'catalog:'
+        version: 31.3.0
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
