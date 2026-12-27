@@ -2,7 +2,7 @@ import styled from "@emotion/styled"
 import { FocusScope } from "@radix-ui/react-focus-scope"
 import { type FC, type ReactNode, useEffect, useState } from "react"
 import { createPortal } from "react-dom"
-import { MenuContextProvider } from "./Menu"
+import { CloseMenuContext } from "./Menu"
 
 export const ContextMenuHotKey = styled.div`
   font-size: 0.9em;
@@ -77,14 +77,6 @@ export const ContextMenu: FC<ContextMenuProps> = ({
     }
   }, [isOpen, handleClose])
 
-  const contextValue = {
-    onOpenChange: (open: boolean) => {
-      if (!open) {
-        handleClose()
-      }
-    },
-  }
-
   if (!isOpen) {
     return <></>
   }
@@ -100,9 +92,9 @@ export const ContextMenu: FC<ContextMenuProps> = ({
     <Wrapper onClick={handleClose}>
       <FocusScope onUnmountAutoFocus={(e) => onCloseAutoFocus?.(e)}>
         <Content style={{ left: fixedX, top: fixedY }} onClick={onClickContent}>
-          <MenuContextProvider value={contextValue}>
+          <CloseMenuContext value={handleClose}>
             <List ref={listRef}>{children}</List>
-          </MenuContextProvider>
+          </CloseMenuContext>
         </Content>
       </FocusScope>
     </Wrapper>,

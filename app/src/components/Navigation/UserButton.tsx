@@ -1,7 +1,7 @@
 import { useTheme } from "@emotion/react"
 import { isRunningInElectron } from "@signal-app/core"
 import { Menu, MenuItem } from "@signal-app/ui"
-import { type FC, useRef, useState } from "react"
+import type { FC } from "react"
 import { useAuth } from "../../hooks/useAuth"
 import { useRootView } from "../../hooks/useRootView"
 import AccountIcon from "../../images/icons/account.svg"
@@ -12,35 +12,15 @@ export const UserButton: FC = () => {
   const { account, signOut } = useAuth()
   const { setOpenSignInDialog, setOpenUserSettingsDialog } = useRootView()
 
-  const [open, setOpen] = useState(false)
-
   const onClickSignIn = () => {
     if (isRunningInElectron()) {
       window.electronAPI.openAuthWindow()
     } else {
       setOpenSignInDialog(true)
     }
-    setOpen(false)
-  }
-
-  const onClickSignOut = async () => {
-    await signOut()
-    setOpen(false)
-  }
-
-  const onClickProfile = () => {
-    if (account !== null) {
-      window.open(`https://signalmidi.app/users/${account.id}`)
-    }
-    setOpen(false)
-  }
-
-  const onClickUserSettings = () => {
-    setOpenUserSettingsDialog(true)
   }
 
   const theme = useTheme()
-  const ref = useRef<HTMLDivElement>(null)
 
   if (account === null) {
     return (
@@ -55,10 +35,8 @@ export const UserButton: FC = () => {
 
   return (
     <Menu
-      open={open}
-      onOpenChange={setOpen}
       trigger={
-        <Tab ref={ref}>
+        <Tab>
           <img
             style={{
               ...IconStyle,
@@ -71,15 +49,19 @@ export const UserButton: FC = () => {
         </Tab>
       }
     >
-      <MenuItem onClick={onClickProfile}>
+      <MenuItem
+        onClick={() =>
+          window.open(`https://signalmidi.app/users/${account.id}`)
+        }
+      >
         <Localized name="profile" />
       </MenuItem>
 
-      <MenuItem onClick={onClickUserSettings}>
+      <MenuItem onClick={() => setOpenUserSettingsDialog(true)}>
         <Localized name="user-settings" />
       </MenuItem>
 
-      <MenuItem onClick={onClickSignOut}>
+      <MenuItem onClick={() => signOut()}>
         <Localized name="sign-out" />
       </MenuItem>
     </Menu>
