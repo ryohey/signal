@@ -885,6 +885,9 @@ importers:
       '@types/react-dom':
         specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.4)
+      jsdom:
+        specifier: 'catalog:'
+        version: 31.3.0
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
