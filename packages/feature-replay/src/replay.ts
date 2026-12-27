@@ -315,7 +315,14 @@ export class Replayer {
     }
   }
 
-  private press(keys: string) {
+  private async press(keys: string) {
+    // Synthetic key events cannot dismiss a native popover or restore focus.
+    if (
+      keys === "Escape" &&
+      (await this.page.locator(":popover-open").count())
+    ) {
+      return this.page.keyboard.press("Escape")
+    }
     return this.page.evaluate((k) => window.__input.press(k), parseKeys(keys))
   }
 
