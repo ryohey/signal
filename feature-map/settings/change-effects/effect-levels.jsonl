@@ -15,3 +15,8 @@
 {"do":"click","on":"text","at":{"name":"Settings"}}
 {"see":"value","on":"field","at":{"name":"Reverb"},"is":150}
 {"see":"value","on":"field","at":{"name":"Chorus"},"is":0}
+{"do":"click","on":"text","at":{"name":"General"}}
+{"see":"value","on":"field","at":{"name":"Theme"},"is":"Dark"}
+{"do":"click","on":"text","at":{"name":"Effects"}}
+{"see":"value","on":"field","at":{"name":"Reverb"},"is":150}
+{"see":"value","on":"field","at":{"name":"Chorus"},"is":0}
