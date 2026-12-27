@@ -1,5 +1,4 @@
-import { useTheme } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, useTheme } from "@emotion/react"
 import {
   Alert,
   Button,
@@ -103,15 +102,26 @@ export const PublishDialog: FC = () => {
         )}
         {publishState === "published" && cloudSongId !== null && (
           <>
-            <SongLink href={getCloudSongUrl(cloudSongId)} target="_blank">
+            <a
+              css={songLinkStyle}
+              href={getCloudSongUrl(cloudSongId)}
+              target="_blank"
+              rel="noopener"
+            >
               <Localized name="published-notice" />
               <OpenInNewIcon color={theme.secondaryTextColor} size="1rem" />
-            </SongLink>
+            </a>
             <LinkShare
               url={getCloudSongUrl(cloudSongId)}
               text={localized["share-my-song-text"]}
             />
-            <Divider />
+            <div
+              style={{
+                margin: "1rem 0 0 0",
+                height: 1,
+                background: "var(--color-divider)",
+              }}
+            />
           </>
         )}
       </DialogContent>
@@ -134,7 +144,7 @@ export const PublishDialog: FC = () => {
   )
 }
 
-const SongLink = styled.a`
+const songLinkStyle = css`
   display: flex;
   align-items: center;
   color: var(--color-text);
@@ -144,12 +154,6 @@ const SongLink = styled.a`
   &:hover {
     opacity: 0.8;
   }
-`
-
-const Divider = styled.div`
-  margin: 1rem 0 0 0;
-  height: 1px;
-  background: var(--color-divider);
 `
 
 const getCloudSongUrl = (cloudSongId: string) =>

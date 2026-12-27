@@ -1,18 +1,9 @@
-import styled from "@emotion/styled"
 import { DialogTitle } from "@radix-ui/react-dialog"
 import { Button, Dialog, DialogActions, DialogContent } from "@signal-app/ui"
 import type { FC } from "react"
 import { useAuth } from "../../hooks/useAuth"
 import { useRootView } from "../../hooks/useRootView"
 import { Localized } from "../../localize/useLocalization"
-
-const UserIcon = styled.img`
-  width: 3rem;
-  height: 3rem;
-  border-radius: 1.5rem;
-  border: 2px solid var(--color-divider);
-  box-sizing: border-box;
-`
 
 const UserCard = () => {
   const { account } = useAuth()
@@ -23,15 +14,20 @@ const UserCard = () => {
 
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-      <UserIcon src={account.photoURL ?? undefined} />
+      <img
+        style={{
+          width: "3rem",
+          height: "3rem",
+          borderRadius: "1.5rem",
+          border: "2px solid var(--color-divider)",
+          boxSizing: "border-box",
+        }}
+        src={account.photoURL ?? undefined}
+      />
       <p>{account.name}</p>
     </div>
   )
 }
-
-const DeleteButton = styled(Button)`
-  color: var(--color-red);
-`
 
 export const UserSettingsDialog: FC = () => {
   const {
@@ -71,9 +67,9 @@ export const UserSettingsDialog: FC = () => {
           <Button onClick={onClickProfile}>
             <Localized name="profile" />
           </Button>
-          <DeleteButton onClick={onClickDelete}>
+          <Button style={{ color: "var(--color-red)" }} onClick={onClickDelete}>
             <Localized name="delete-account" />
-          </DeleteButton>
+          </Button>
         </div>
       </DialogContent>
       <DialogActions>

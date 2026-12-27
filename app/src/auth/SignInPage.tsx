@@ -1,26 +1,9 @@
-import styled from "@emotion/styled"
 import type { SignInProvider } from "@signal-app/api"
 import { type FC, useState } from "react"
 import { Localized } from "../localize/useLocalization"
 import { getCloud } from "../services/cloud"
 import { SignInButtons } from "./SignInButtons"
 import { SignInSuccessPage } from "./SignInSuccessPage"
-
-const Title = styled.div`
-  font-size: 1.25rem;
-  color: var(--color-text);
-  margin-bottom: 1.5rem;
-`
-
-const Content = styled.div`
-  overflow-x: hidden;
-  overflow-y: auto;
-  margin-bottom: 1rem;
-`
-
-const Container = styled.div`
-  padding: 2rem 3rem;
-`
 
 export const SignInPage: FC = () => {
   const [isSucceeded, setIsSucceeded] = useState(false)
@@ -47,13 +30,21 @@ export const SignInPage: FC = () => {
   }
 
   return (
-    <Container>
-      <Title>
+    <div style={{ padding: "2rem 3rem" }}>
+      <div
+        style={{
+          fontSize: "1.25rem",
+          color: "var(--color-text)",
+          marginBottom: "1.5rem",
+        }}
+      >
         <Localized name="sign-in" />
-      </Title>
-      <Content>
+      </div>
+      <div
+        style={{ overflowX: "hidden", overflowY: "auto", marginBottom: "1rem" }}
+      >
         <SignInButtons onClick={onClick} />
-      </Content>
-    </Container>
+      </div>
+    </div>
   )
 }
