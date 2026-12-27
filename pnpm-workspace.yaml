@@ -27,7 +27,7 @@ catalog:
   "@ryohey/react-svg-spinners": 0.3.2
   "@ryohey/webgl-react": 0.8.0
   "@sentry/browser": 11.29.0
-  "@signal-app/api": 0.4.0
+  "@signal-app/api": 0.8.0
   "@svgr/plugin-svgo": 8.1.0
   "@testing-library/dom": 10.4.2
   "@testing-library/jest-dom": 8.0.0
