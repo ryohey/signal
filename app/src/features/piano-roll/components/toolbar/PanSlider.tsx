@@ -1,34 +1,33 @@
-import styled from "@emotion/styled"
 import { Slider } from "@signal-app/ui"
 import type { FC } from "react"
 import { Localized } from "../../../../localize/useLocalization"
 import { usePanSlider } from "../../hooks/usePanSlider"
-
-const Container = styled.div`
-  display: flex;
-  flex-grow: 1;
-  max-width: 8rem;
-  min-width: 5rem;
-  margin-left: 1rem;
-  margin-right: 2rem;
-`
-
-const Label = styled.div`
-  display: flex;
-  align-items: center;
-  margin-right: 0.5rem;
-  color: var(--color-text-secondary);
-`
 
 export const PanSlider: FC = () => {
   const { value, setValue, defaultValue, onPointerDown, onPointerUp } =
     usePanSlider()
 
   return (
-    <Container>
-      <Label>
+    <div
+      style={{
+        display: "flex",
+        flexGrow: 1,
+        maxWidth: "8rem",
+        minWidth: "5rem",
+        marginLeft: "1rem",
+        marginRight: "2rem",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          marginRight: "0.5rem",
+          color: "var(--color-text-secondary)",
+        }}
+      >
         <Localized name="pan" />
-      </Label>
+      </div>
       <Slider
         value={value}
         onChange={setValue}
@@ -41,6 +40,6 @@ export const PanSlider: FC = () => {
         minStepsBetweenThumbs={1}
         marks={[defaultValue]}
       ></Slider>
-    </Container>
+    </div>
   )
 }

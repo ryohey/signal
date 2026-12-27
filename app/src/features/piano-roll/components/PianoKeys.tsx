@@ -1,5 +1,4 @@
-import { useTheme } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, useTheme } from "@emotion/react"
 import { noteNameWithOctString } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
 import Color from "color"
@@ -209,14 +208,7 @@ function drawKeys(
   ctx.restore()
 }
 
-const Wrapper = styled.div``
-
-const DrumKeysContainer = styled.div`
-  border-right: 1px solid var(--color-divider);
-  pointer-events: none;
-`
-
-const DrumKeyLabelBody = styled.div`
+const drumKeyLabelBodyStyle = css`
   position: absolute;
   left: 0;
   width: ${Layout.drumKeysWidth}px;
@@ -242,7 +234,8 @@ const DrumKeyLabel: FC<{
 }> = ({ noteNumber, name }) => {
   const { transform } = useKeyScroll()
   return (
-    <DrumKeyLabelBody
+    <div
+      css={drumKeyLabelBodyStyle}
       style={{
         top: transform.getY(noteNumber),
         height: transform.pixelsPerKey,
@@ -250,7 +243,7 @@ const DrumKeyLabel: FC<{
       data-highlighted={noteNumber % 12 === 0}
     >
       {name}
-    </DrumKeyLabelBody>
+    </div>
   )
 }
 
@@ -260,11 +253,17 @@ const DrumKeys: FC<{ width: number; keyNames: Map<number, string> }> = ({
 }) => {
   const drumKeyNames = Array.from(keyNames.entries())
   return (
-    <DrumKeysContainer style={{ width: width - 1 }}>
+    <div
+      style={{
+        borderRight: "1px solid var(--color-divider)",
+        pointerEvents: "none",
+        width: width - 1,
+      }}
+    >
       {drumKeyNames.map(([noteNumber, name]) => (
         <DrumKeyLabel key={noteNumber} noteNumber={noteNumber} name={name} />
       ))}
-    </DrumKeysContainer>
+    </div>
   )
 }
 
@@ -367,7 +366,7 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
 
   return (
     <>
-      <Wrapper
+      <div
         onPointerDown={onPointerDown}
         onContextMenu={onContextMenuKey}
         style={{ width, height: keyHeight * numberOfKeys }}
@@ -383,7 +382,7 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
             pointerEvents: "none",
           }}
         />
-      </Wrapper>
+      </div>
       <PianoKeysContextMenu {...menuProps} noteNumber={menuNoteNumber} />
     </>
   )

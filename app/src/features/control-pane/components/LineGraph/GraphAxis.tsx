@@ -1,21 +1,7 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import type { FC } from "react"
 
-const Parent = styled.div`
-  text-align: right;
-  padding-right: 0.3em;
-  box-sizing: border-box;
-`
-
-const Values = styled.div`
-  position: relative;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-`
-
-const Value = styled.div`
+const valueStyle = css`
   padding: 0.3em;
   font-size: 90%;
   color: var(--color-text-secondary);
@@ -42,21 +28,37 @@ export const GraphAxis: FC<GraphAxisProps> = ({
   onClick,
 }) => {
   return (
-    <Parent style={{ width }}>
-      <Values>
+    <div
+      style={{
+        textAlign: "right",
+        paddingRight: "0.3em",
+        boxSizing: "border-box",
+        width,
+      }}
+    >
+      <div
+        style={{
+          position: "relative",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }}
+      >
         {values
           .slice()
           .reverse()
           .map((value) => (
-            <Value
+            <div
+              css={valueStyle}
               key={value}
               className="AxisValue"
               onClick={() => onClick(value)}
             >
               {valueFormatter(value)}
-            </Value>
+            </div>
           ))}
-      </Values>
-    </Parent>
+      </div>
+    </div>
   )
 }

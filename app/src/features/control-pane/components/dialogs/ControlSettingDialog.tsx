@@ -1,5 +1,5 @@
 import { arrayMove } from "@dnd-kit/sortable"
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import {
   Button,
   Dialog,
@@ -40,7 +40,7 @@ const getAllControlModes = (): ControlMode[] =>
     range(0, 128).map((i) => ({ type: "controller", controllerType: i })),
   )
 
-const Item = styled.div`
+const itemStyle = css`
   padding: 0.5rem 1rem;
   white-space: nowrap;
 
@@ -49,34 +49,21 @@ const Item = styled.div`
   }
 `
 
-const Content = styled.div`
-  max-height: 30rem;
-  display: flex;
-`
+const paneStyle = {
+  flexGrow: 1,
+  flexBasis: 0,
+  overflow: "auto",
+  background: "var(--color-background-secondary)",
+} as const
 
-const Pane = styled.div`
-  flex-grow: 1;
-  flex-basis: 0;
-  overflow: auto;
-  background: var(--color-background-secondary);
-`
-
-const CenterPane = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-`
-
-const InsertButton = styled(Button)`
-  background: var(--color-background-secondary);
-  display: flex;
-  align-items: center;
-  margin-bottom: 1rem;
-  min-width: 7rem;
-  justify-content: center;
-`
+const insertButtonStyle = {
+  background: "var(--color-background-secondary)",
+  display: "flex",
+  alignItems: "center",
+  marginBottom: "1rem",
+  minWidth: "7rem",
+  justifyContent: "center",
+} as const
 
 export const ControlSettingDialog = () => {
   const { openControlSettingDialog: open, setOpenControlSettingDialog } =
@@ -163,14 +150,15 @@ export const ControlSettingDialog = () => {
         <Localized name="control-settings" />
       </DialogTitle>
       <DialogContent>
-        <Content>
-          <Pane>
+        <div style={{ maxHeight: "30rem", display: "flex" }}>
+          <div style={paneStyle}>
             <DraggableList
               items={leftItems}
               getItemId={(item) => controlModeKey(item.mode)}
               onItemMoved={onLeftItemMoved}
               render={(item) => (
-                <Item
+                <div
+                  css={itemStyle}
                   key={controlModeKey(item.mode)}
                   data-selected={item.isSelected}
                   onClick={() => {
@@ -179,21 +167,30 @@ export const ControlSettingDialog = () => {
                   }}
                 >
                   <ControlName mode={item.mode} />
-                </Item>
+                </div>
               )}
             />
-          </Pane>
-          <CenterPane>
-            <InsertButton onClick={onClickAdd}>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "1rem",
+            }}
+          >
+            <Button style={insertButtonStyle} onClick={onClickAdd}>
               <ChevronDoubleLeftIcon style={{ width: "1.25rem" }} /> Add
-            </InsertButton>
-            <InsertButton onClick={onClickRemove}>
+            </Button>
+            <Button style={insertButtonStyle} onClick={onClickRemove}>
               Remove <ChevronDoubleRightIcon style={{ width: "1.25rem" }} />
-            </InsertButton>
-          </CenterPane>
-          <Pane>
+            </Button>
+          </div>
+          <div style={paneStyle}>
             {rightItems.map((item) => (
-              <Item
+              <div
+                css={itemStyle}
                 key={controlModeKey(item.mode)}
                 data-selected={item.isSelected}
                 onClick={() => {
@@ -202,10 +199,10 @@ export const ControlSettingDialog = () => {
                 }}
               >
                 <ControlName mode={item.mode} />
-              </Item>
+              </div>
             ))}
-          </Pane>
-        </Content>
+          </div>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClickRestoreDefaults}>

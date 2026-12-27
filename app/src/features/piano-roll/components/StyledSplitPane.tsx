@@ -1,7 +1,7 @@
-import styled from "@emotion/styled"
-import SplitPane from "@ryohey/react-split-pane"
+import { css } from "@emotion/react"
+import SplitPane, { type SplitPaneProps } from "@ryohey/react-split-pane"
 
-export const StyledSplitPane = styled(SplitPane)`
+const splitPaneStyle = css`
   .Resizer {
     background: #000;
     opacity: 0.2;
@@ -52,3 +52,7 @@ export const StyledSplitPane = styled(SplitPane)`
     border-color: transparent;
   }
 `
+
+export const StyledSplitPane = (props: SplitPaneProps) => (
+  <SplitPane css={splitPaneStyle} {...props} />
+)

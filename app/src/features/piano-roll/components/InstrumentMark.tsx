@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import type { TrackEventOf } from "@signal-app/core"
 import type { ProgramChangeEvent } from "midifile-ts"
 import { type FC, useState } from "react"
@@ -14,7 +14,7 @@ import { InstrumentBrowser } from "../../instrument-browser"
 import { InstrumentName } from "../../track-list/components/InstrumentName"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 
-const Container = styled.div`
+const containerStyle = css`
   position: absolute;
   white-space: nowrap;
   background: var(--color-theme);
@@ -120,7 +120,8 @@ export const InstrumentMark: FC<{
 
   return (
     <>
-      <Container
+      <div
+        css={containerStyle}
         style={{
           left: transform.getX(event.tick),
         }}
@@ -139,7 +140,7 @@ export const InstrumentMark: FC<{
           bankLSB={bankLSB}
           isRhythmTrack={isRhythmTrack}
         />
-      </Container>
+      </div>
       <InstrumentBrowser
         isOpen={isOpenInstrumentBrowser}
         onOpenChange={setIsOpenInstrumentBrowser}

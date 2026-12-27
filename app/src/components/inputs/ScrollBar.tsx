@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import useComponentSize from "@rehooks/component-size"
 import type { Point } from "@signal-app/geometry"
 import ArrowDropUp from "mdi-react/ArrowDropUpIcon"
@@ -29,11 +29,7 @@ export interface ScrollBarProps {
   onScroll?: (scroll: number) => void
 }
 
-const Thumb = styled.div`
-  box-sizing: border-box;
-`
-
-const Container = styled.div`
+const containerStyle = css`
   height: 100%;
   width: 100%;
   position: absolute;
@@ -219,7 +215,7 @@ export const ScrollBar = ({
   const triangle = <ArrowDropUp className="triangle" />
 
   return (
-    <Container ref={ref} className={`ScrollBar ${className}`}>
+    <div css={containerStyle} ref={ref} className={`ScrollBar ${className}`}>
       <div
         className="button-backward"
         style={{ [lengthProp]: buttonLength }}
@@ -233,9 +229,9 @@ export const ScrollBar = ({
         onPointerDown={handlePointerDown(-4 * SCROLL_BASE_AMOUNT)}
       />
       {!disabled && (
-        <Thumb
+        <div
           className="thumb"
-          style={{ [lengthProp]: thumbLength }}
+          style={{ boxSizing: "border-box", [lengthProp]: thumbLength }}
           onPointerDown={onPointerDownThumb}
         />
       )}
@@ -252,7 +248,7 @@ export const ScrollBar = ({
         {triangle}
       </div>
       {children}
-    </Container>
+    </div>
   )
 }
 
