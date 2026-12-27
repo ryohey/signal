@@ -38,7 +38,7 @@ const pendingRender = () => {
 }
 
 const setup = () => {
-  vi.clearAllMocks()
+  vi.resetAllMocks()
   return renderHook(() => ({ run: useExportSong(), ...useExport() }), {
     wrapper: Provider,
   }).result
@@ -57,17 +57,19 @@ it("ignores progress and completion from a canceled render after restarting", as
   })
   const options = vi.mocked(renderAudio).mock.calls[0][4]
   act(() => result.current.cancelExport())
+  expect(result.current.openExportProgressDialog).toBe(false)
   let second!: Promise<void>
   act(() => {
     second = result.current.run("WAV")
   })
   await act(async () => {
+    vi.mocked(renderAudio).mock.calls[1][4].onProgress?.(1, 4)
     options.onProgress?.(1, 2)
     old.finish()
     await first
   })
   expect(options.cancel?.()).toBe(true)
-  expect(result.current.progress).toBe(0)
+  expect(result.current.progress).toBe(0.25)
   expect(result.current.openExportProgressDialog).toBe(true)
   expect(encodeWAV).not.toHaveBeenCalled()
   expect(downloadBlob).not.toHaveBeenCalled()
@@ -87,11 +89,36 @@ it("skips the download if canceled during encoding", async () => {
   })
   await act(() => result.current.run("WAV"))
   expect(downloadBlob).not.toHaveBeenCalled()
+  expect(result.current.openExportProgressDialog).toBe(false)
 })
 
 it("closes progress on failure", async () => {
   const result = setup()
-  vi.mocked(renderAudio).mockRejectedValueOnce(new Error("failed"))
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+  const error = new Error("failed")
+  vi.mocked(renderAudio).mockRejectedValueOnce(error)
   await act(() => result.current.run("WAV"))
+  expect(warn).toHaveBeenCalledWith(error)
+  warn.mockRestore()
   expect(result.current.openExportProgressDialog).toBe(false)
+})
+
+it("replaces an export without letting the old encoder dismiss its successor", async () => {
+  const result = setup()
+  const next = pendingRender()
+  let second!: Promise<void>
+  vi.mocked(encodeWAV).mockImplementationOnce(async () => {
+    vi.mocked(renderAudio).mockReturnValueOnce(next.promise)
+    second = result.current.run("MP3")
+    throw new Error("obsolete encoder")
+  })
+  await act(() => result.current.run("WAV"))
+  expect(result.current.openExportProgressDialog).toBe(true)
+  expect(downloadBlob).not.toHaveBeenCalled()
+  await act(async () => {
+    next.finish()
+    await second
+  })
+  expect(downloadBlob).toHaveBeenCalledTimes(1)
+  expect(downloadBlob).toHaveBeenCalledWith(expect.any(Blob), "song.mp3")
 })
