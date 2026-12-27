@@ -1,7 +1,8 @@
 import path from "node:path"
-import { defineAppConfig } from "./vite.shared.mts"
+import { defineConfig, mergeConfig, type UserConfig } from "vite"
+import { sharedConfig } from "./vite.shared.mts"
 
-export default defineAppConfig({
+const webConfig: UserConfig = {
   plugins: [
     {
       name: "rewrite-path",
@@ -36,4 +37,8 @@ export default defineAppConfig({
     sourcemap: true,
   },
   resolve: { dedupe: ["react", "react-dom"] },
-})
+}
+
+export default defineConfig(({ mode }) =>
+  mergeConfig(sharedConfig(mode), webConfig),
+)

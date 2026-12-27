@@ -1,3 +1,6 @@
-import { defineAppConfig } from "./vite.shared.mts"
+import { defineConfig, mergeConfig } from "vite"
+import { sharedConfig } from "./vite.shared.mts"
 
-export default defineAppConfig({ base: "./" })
+export default defineConfig(({ mode }) =>
+  mergeConfig(sharedConfig(mode), { base: "./" }),
+)
