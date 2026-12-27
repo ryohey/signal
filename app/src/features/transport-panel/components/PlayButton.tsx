@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { Tooltip } from "@signal-app/ui"
 import Pause from "mdi-react/PauseIcon"
 import PlayArrow from "mdi-react/PlayArrowIcon"
@@ -6,7 +6,7 @@ import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { CircleButton } from "./CircleButton"
 
-export const StyledButton = styled(CircleButton)`
+const buttonStyle = css`
   color: var(--color-on-surface);
   background: var(--color-theme);
 
@@ -35,13 +35,14 @@ export const PlayButton: FC<PlayButtonProps> = ({ onMouseDown, isPlaying }) => {
       }
       side="top"
     >
-      <StyledButton
+      <CircleButton
+        css={buttonStyle}
         id="button-play"
         onMouseDown={onMouseDown}
         className={isPlaying ? "active" : undefined}
       >
         {isPlaying ? <Pause /> : <PlayArrow />}
-      </StyledButton>
+      </CircleButton>
     </Tooltip>
   )
 }

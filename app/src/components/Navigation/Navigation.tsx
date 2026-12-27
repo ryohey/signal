@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { isRunningInElectron } from "@signal-app/core"
 import { Tooltip } from "@signal-app/ui"
 import type { FC, MouseEvent } from "react"
@@ -16,32 +16,16 @@ import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
 import { EditMenuButton } from "./EditMenuButton"
 import { FileMenuButton } from "./FileMenuButton"
-import { IconStyle, Tab, TabTitle } from "./Tab"
+import { IconStyle, Tab, TabTitle, tabStyle } from "./Tab"
 import { UserButton } from "./UserButton"
 
-const Container = styled.div`
+const containerStyle = css`
   display: flex;
   flex-direction: row;
   background: var(--color-background-dark);
   height: 3rem;
   flex-shrink: 0;
   -webkit-app-region: drag;
-  padding: ${() => {
-    if (isRunningInElectron()) {
-      const platform = getPlatform()
-      switch (platform) {
-        case "Windows":
-          return "0 0 0 0"
-        case "macOS":
-          return "0 0 0 76px"
-      }
-    }
-    return undefined
-  }};
-`
-
-const LinkTab = styled(Tab.withComponent("a"))`
-  text-decoration: none;
 `
 
 export const Navigation: FC = () => {
@@ -79,7 +63,13 @@ export const Navigation: FC = () => {
   }
 
   return (
-    <Container>
+    <div
+      css={containerStyle}
+      style={{
+        paddingLeft:
+          isRunningInElectron() && getPlatform() === "macOS" ? 76 : undefined,
+      }}
+    >
       {!isRunningInElectron() && <FileMenuButton />}
       {!isRunningInElectron() && <EditMenuButton />}
 
@@ -168,18 +158,20 @@ export const Navigation: FC = () => {
             </TabTitle>
           </Tab>
 
-          <LinkTab
+          <a
+            css={tabStyle}
+            style={{ textDecoration: "none" }}
             href="https://discord.gg/XQxzNdDJse"
             target="_blank"
             rel="noreferrer"
           >
             <DiscordIcon style={IconStyle} viewBox="0 0 128 128" />
             <TabTitle>Discord</TabTitle>
-          </LinkTab>
+          </a>
         </>
       )}
 
       <UserButton />
-    </Container>
+    </div>
   )
 }

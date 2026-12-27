@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import KeyboardArrowDown from "mdi-react/KeyboardArrowDownIcon"
 import KeyboardArrowUp from "mdi-react/KeyboardArrowUpIcon"
 import type { FC } from "react"
@@ -11,17 +11,7 @@ export interface NumberPickerProps {
   onChange: (v: number) => void
 }
 
-const Value = styled.div`
-  font-size: 150%;
-  font-family: var(--font-mono);
-  background: var(--color-background);
-  border: 1px solid var(--color-divider);
-  width: 2em;
-  padding: 0.25em;
-  text-align: center;
-`
-
-const Container = styled.div`
+const containerStyle = css`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -47,14 +37,27 @@ export const NumberPicker: FC<NumberPickerProps> = ({
   }
 
   return (
-    <Container className={className}>
+    <div css={containerStyle} className={className}>
       <div className="button-up" onClick={() => onChange(nextValue())}>
         <KeyboardArrowUp />
       </div>
-      <Value onWheel={handleWheel}>{value}</Value>
+      <div
+        style={{
+          fontSize: "150%",
+          fontFamily: "var(--font-mono)",
+          background: "var(--color-background)",
+          border: "1px solid var(--color-divider)",
+          width: "2em",
+          padding: "0.25em",
+          textAlign: "center",
+        }}
+        onWheel={handleWheel}
+      >
+        {value}
+      </div>
       <div className="button-down" onClick={() => onChange(prevValue())}>
         <KeyboardArrowDown />
       </div>
-    </Container>
+    </div>
   )
 }

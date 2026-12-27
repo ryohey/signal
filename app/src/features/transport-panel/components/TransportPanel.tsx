@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { CircularProgress, Tooltip } from "@signal-app/ui"
 import FastForward from "mdi-react/FastForwardIcon"
 import FastRewind from "mdi-react/FastRewindIcon"
@@ -17,59 +17,47 @@ import { CircleButton } from "./CircleButton"
 import { PlayButton } from "./PlayButton"
 import { TempoForm } from "./TempoForm"
 
-const Toolbar = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25rem 1rem;
-  background: var(--color-background);
-  border-top: 1px solid var(--color-divider);
-  height: 3rem;
-  box-sizing: border-box;
-`
-
-const RecordButton = styled(CircleButton)`
+const recordButtonStyle = css`
   &[data-active="true"] {
     color: var(--color-record);
   }
 `
 
-const LoopButton = styled(CircleButton)`
+const loopButtonStyle = css`
   &[data-active="true"] {
     color: var(--color-theme);
   }
 `
 
-const MetronomeButton = styled(CircleButton)`
+const metronomeButtonStyle = css`
   color: var(--color-text-secondary);
 
   &[data-active="true"] {
     color: var(--color-theme);
   }
-`
-
-const TimestampText = styled.div`
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
 `
 
 const Timestamp: FC = () => {
   const currentMBTTime = useCurrentMBTTime()
-  return <TimestampText>{currentMBTTime}</TimestampText>
+  return (
+    <div
+      style={{
+        fontFamily: "var(--font-mono)",
+        fontSize: "0.9rem",
+        color: "var(--color-text-secondary)",
+      }}
+    >
+      {currentMBTTime}
+    </div>
+  )
 }
 
-export const ToolbarSeparator = styled.div`
-  background: var(--color-divider);
-  margin: 0.4em 1em;
-  width: 1px;
-  height: 1rem;
-`
-
-export const Right = styled.div`
-  position: absolute;
-  right: 1em;
-`
+const toolbarSeparatorStyle = {
+  background: "var(--color-divider)",
+  margin: "0.4em 1em",
+  width: 1,
+  height: "1rem",
+} as const
 
 export const TransportPanel: FC = () => {
   const {
@@ -90,7 +78,18 @@ export const TransportPanel: FC = () => {
   const { isLoading: isSynthLoading } = useSoundFont()
 
   return (
-    <Toolbar>
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0.25rem 1rem",
+        background: "var(--color-background)",
+        borderTop: "1px solid var(--color-divider)",
+        height: "3rem",
+        boxSizing: "border-box",
+      }}
+    >
       <Tooltip title={<Localized name="rewind" />} side="top">
         <CircleButton onMouseDown={rewindOneBar}>
           <FastRewind />
@@ -107,9 +106,13 @@ export const TransportPanel: FC = () => {
 
       {canRecording && (
         <Tooltip title={<Localized name="record" />} side="top">
-          <RecordButton onMouseDown={toggleRecording} data-active={isRecording}>
+          <CircleButton
+            css={recordButtonStyle}
+            onMouseDown={toggleRecording}
+            data-active={isRecording}
+          >
             <FiberManualRecord />
-          </RecordButton>
+          </CircleButton>
         </Tooltip>
       )}
 
@@ -120,31 +123,36 @@ export const TransportPanel: FC = () => {
       </Tooltip>
 
       {isLoopEnabled && (
-        <LoopButton onMouseDown={toggleEnableLoop} data-active={isLoopActive}>
+        <CircleButton
+          css={loopButtonStyle}
+          onMouseDown={toggleEnableLoop}
+          data-active={isLoopActive}
+        >
           <Loop />
-        </LoopButton>
+        </CircleButton>
       )}
 
-      <ToolbarSeparator />
+      <div style={toolbarSeparatorStyle} />
 
-      <MetronomeButton
+      <CircleButton
+        css={metronomeButtonStyle}
         onMouseDown={toggleMetronome}
         data-active={isMetronomeEnabled}
       >
         <MetronomeIcon />
-      </MetronomeButton>
+      </CircleButton>
 
       <TempoForm />
 
-      <ToolbarSeparator />
+      <div style={toolbarSeparatorStyle} />
 
       <Timestamp />
 
       {isSynthLoading && (
-        <Right>
+        <div style={{ position: "absolute", right: "1em" }}>
           <CircularProgress size="1rem" />
-        </Right>
+        </div>
       )}
-    </Toolbar>
+    </div>
   )
 }
