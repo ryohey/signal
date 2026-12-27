@@ -10,7 +10,7 @@ export const saveSong = ({
   autoSaveService: Pick<AutoSaveService, "onUserExplicitAction">
 }) => {
   const { song } = songStore
+  downloadSongAsMidi(song)
   song.isSaved = true
   autoSaveService.onUserExplicitAction()
-  downloadSongAsMidi(song)
 }

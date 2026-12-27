@@ -16,8 +16,12 @@ export const useSongFile = () => {
   const openSong = useOpenSong()
   const openFile = useOpenFile()
   const { onUserExplicitAction } = useAutoSave()
-  const saveSongFile = useSongCallback((song) => saveFile(song))
-  const saveSongFileAs = useSongCallback((song) => saveFileAs(song))
+  const save = async (write: typeof saveFile) => {
+    const { song } = songStore
+    if ((await write(song)) && songStore.song === song && song.isSaved) {
+      onUserExplicitAction()
+    }
+  }
 
   // Ask before discarding unsaved changes
   const confirmDiscard = (message: string) =>
@@ -50,14 +54,8 @@ export const useSongFile = () => {
         toast.error((e as Error).message)
       }
     },
-    saveSong: async () => {
-      await saveSongFile()
-      onUserExplicitAction()
-    },
-    saveAsSong: async () => {
-      await saveSongFileAs()
-      onUserExplicitAction()
-    },
+    saveSong: () => save(saveFile),
+    saveAsSong: () => save(saveFileAs),
     downloadSong: async () => {
       saveSong({ songStore, autoSaveService })
     },

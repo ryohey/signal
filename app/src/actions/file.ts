@@ -83,25 +83,38 @@ export const songFromArrayBuffer = (
 export const saveFile = async (song: Song) => {
   const fileHandle = song.fileHandle
   if (fileHandle === null) {
-    await saveFileAs(song)
-    return
+    return saveFileAs(song)
   }
 
-  const data = songToMidi(song).buffer as ArrayBuffer
+  return saveToHandle(song, fileHandle)
+}
+
+const saveToHandle = async (song: Song, handle: FileSystemFileHandle) => {
+  let changed = false
+  const unsubscribe = song.onContentChanged.subscribe(() => {
+    changed = true
+  })
   try {
-    await writeFile(fileHandle, data)
+    await writeFile(handle, songToMidi(song).buffer as ArrayBuffer)
+    if (changed) {
+      return false
+    }
+    if (handle !== song.fileHandle) {
+      song.fileHandle = handle
+      song.name = getNameFromPathOrName(handle.name)
+    }
     song.isSaved = true
-  } catch (e) {
-    console.error(e)
-    alert("unable to save file")
+    return true
+  } catch (error) {
+    console.error(error)
+    alert("Unable to save file.")
+    return false
+  } finally {
+    unsubscribe()
   }
 }
 
-// Writes the song to a file that the user picks. Returns null when nothing was
-// written. The song itself is left alone.
-export const exportFile = async (
-  song: Song,
-): Promise<FileSystemFileHandle | null> => {
+const pickSaveHandle = async () => {
   let fileHandle: FileSystemFileHandle
   try {
     fileHandle = await window.showSaveFilePicker({
@@ -121,6 +134,18 @@ export const exportFile = async (
     alert(msg)
     return null
   }
+  return fileHandle
+}
+
+// Writes the song to a file that the user picks. Returns null when nothing was
+// written. The song itself is left alone.
+export const exportFile = async (
+  song: Song,
+): Promise<FileSystemFileHandle | null> => {
+  const fileHandle = await pickSaveHandle()
+  if (!fileHandle) {
+    return null
+  }
   try {
     const data = songToMidi(song).buffer as ArrayBuffer
     await writeFile(fileHandle, data)
@@ -134,11 +159,9 @@ export const exportFile = async (
 }
 
 export const saveFileAs = async (song: Song) => {
-  const fileHandle = await exportFile(song)
-  if (fileHandle === null) {
-    return
+  const fileHandle = await pickSaveHandle()
+  if (!fileHandle) {
+    return false
   }
-  song.fileHandle = fileHandle
-  song.name = getNameFromPathOrName(fileHandle.name)
-  song.isSaved = true
+  return saveToHandle(song, fileHandle)
 }
