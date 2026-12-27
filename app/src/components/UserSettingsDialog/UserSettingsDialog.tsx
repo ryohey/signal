@@ -14,12 +14,6 @@ const UserIcon = styled.img`
   box-sizing: border-box;
 `
 
-const UserCardWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-`
-
 const UserCard = () => {
   const { account } = useAuth()
 
@@ -28,18 +22,12 @@ const UserCard = () => {
   }
 
   return (
-    <UserCardWrapper>
+    <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
       <UserIcon src={account.photoURL ?? undefined} />
       <p>{account.name}</p>
-    </UserCardWrapper>
+    </div>
   )
 }
-
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`
 
 const DeleteButton = styled(Button)`
   color: var(--color-red);
@@ -78,7 +66,7 @@ export const UserSettingsDialog: FC = () => {
         <Localized name="user-settings" />
       </DialogTitle>
       <DialogContent>
-        <Content>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <UserCard />
           <Button onClick={onClickProfile}>
             <Localized name="profile" />
@@ -86,7 +74,7 @@ export const UserSettingsDialog: FC = () => {
           <DeleteButton onClick={onClickDelete}>
             <Localized name="delete-account" />
           </DeleteButton>
-        </Content>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClickCancel}>

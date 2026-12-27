@@ -76,11 +76,6 @@ const Remove = styled(RemoveIcon)`
   color: var(--color-text-secondary);
 `
 
-const RowWrapper = styled.div`
-  display: flex;
-  align-items: center;
-`
-
 const SoundFontRow: FC<SoundFontRowProps> = ({
   item,
   isSelected,
@@ -88,7 +83,7 @@ const SoundFontRow: FC<SoundFontRowProps> = ({
   onClickDelete,
 }) => {
   return (
-    <RowWrapper>
+    <div style={{ display: "flex", alignItems: "center" }}>
       <RadioButton
         label={item.name}
         isSelected={isSelected}
@@ -102,6 +97,6 @@ const SoundFontRow: FC<SoundFontRowProps> = ({
           <Remove />
         </Button>
       )}
-    </RowWrapper>
+    </div>
   )
 }

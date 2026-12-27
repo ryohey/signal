@@ -81,11 +81,6 @@ const Name = styled.div`
   }
 `
 
-const Controls = styled.div`
-  display: flex;
-  align-items: center;
-`
-
 const ChannelName = styled.div`
   flex-shrink: 0;
   color: var(--color-text-secondary);
@@ -299,7 +294,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
               />
             </Instrument>
           </Label>
-          <Controls>
+          <div style={{ display: "flex", alignItems: "center" }}>
             <ControlButton
               data-active={isSolo}
               onMouseDown={onClickSolo}
@@ -326,7 +321,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
                 {`CH ${channel + 1}`}
               </ChannelName>
             )}
-          </Controls>
+          </div>
         </div>
       </Container>
       <TrackListContextMenu {...menuProps} trackId={trackId} />

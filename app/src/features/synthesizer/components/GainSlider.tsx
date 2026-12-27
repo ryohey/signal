@@ -16,12 +16,6 @@ export type GainKey = keyof Pick<
   "gain" | "reverbGain" | "chorusGain" | "gsDelayGain" | "xgVariationGain"
 >
 
-const SliderRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-`
-
 const SliderValue = styled.span`
   min-width: 3rem;
   text-align: right;
@@ -37,7 +31,7 @@ export const GainSlider: FC<{ parameter: GainKey; name: LocalizationKey }> = ({
   return (
     <Label>
       <Localized name={name} />
-      <SliderRow>
+      <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
         <Slider
           value={percent}
           onChange={(value) => preview(value / 100)}
@@ -47,7 +41,7 @@ export const GainSlider: FC<{ parameter: GainKey; name: LocalizationKey }> = ({
           step={1}
         />
         <SliderValue>{`${percent}%`}</SliderValue>
-      </SliderRow>
+      </div>
     </Label>
   )
 }

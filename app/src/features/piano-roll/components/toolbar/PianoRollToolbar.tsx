@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import { Toolbar } from "@signal-app/ui"
 import type { FC } from "react"
 import { AutoScrollButton } from "../../../../components/Toolbar/AutoScrollButton"
@@ -11,14 +10,6 @@ import { PanSlider } from "./PanSlider"
 import { PianoRollToolSelector } from "./PianoRollToolSelector"
 import { VolumeSlider } from "./VolumeSlider"
 
-const Spacer = styled.div`
-  width: 1rem;
-`
-
-const FlexibleSpacer = styled.div`
-  flex-grow: 1;
-`
-
 export const PianoRollToolbar: FC = () => {
   return (
     <Toolbar>
@@ -28,14 +19,14 @@ export const PianoRollToolbar: FC = () => {
 
       <EventListButton />
 
-      <Spacer />
+      <div style={{ width: "1rem" }} />
 
       <InstrumentButton />
 
       <VolumeSlider />
       <PanSlider />
 
-      <FlexibleSpacer />
+      <div style={{ flexGrow: "1" }} />
 
       <PianoRollToolSelector />
 

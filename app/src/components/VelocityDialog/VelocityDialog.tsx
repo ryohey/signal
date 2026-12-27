@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { BatchUpdateOperation } from "@signal-app/core"
 import {
   Button,
@@ -11,17 +10,6 @@ import {
 import { type FC, useEffect, useEffectEvent, useState } from "react"
 import { Localized } from "../../localize/useLocalization"
 import { StyledNumberInput } from "../ui/StyledNumberInput"
-
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`
-
-const Row = styled.div`
-  display: flex;
-  gap: 2rem;
-`
 
 export interface VelocityDialogProps {
   open: boolean
@@ -66,7 +54,7 @@ export const VelocityDialog: FC<VelocityDialogProps> = ({
         <Localized name="velocity" />
       </DialogTitle>
       <DialogContent>
-        <Column>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <StyledNumberInput
             value={value}
             onChange={setValue}
@@ -74,7 +62,7 @@ export const VelocityDialog: FC<VelocityDialogProps> = ({
             onEnter={_onClickOK}
             allowNegative={operationType === "add"}
           />
-          <Row>
+          <div style={{ display: "flex", gap: "2rem" }}>
             <RadioButton
               label={<Localized name="operation-set" />}
               isSelected={operationType === "set"}
@@ -90,8 +78,8 @@ export const VelocityDialog: FC<VelocityDialogProps> = ({
               isSelected={operationType === "multiply"}
               onClick={() => setOperationType("multiply")}
             />
-          </Row>
-        </Column>
+          </div>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>

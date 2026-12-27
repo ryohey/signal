@@ -85,20 +85,9 @@ const ShowNoteLabelCheckbox: FC = () => {
   )
 }
 
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`
-
 const SectionTitle = styled.div`
   font-weight: bold;
   margin: 1rem 0;
-`
-
-const SectionContent = styled.div`
-  display: flex;
-  flex-direction: column;
 `
 
 export const GeneralSettingsView: FC = () => {
@@ -108,16 +97,16 @@ export const GeneralSettingsView: FC = () => {
         <Localized name="general" />
       </DialogSectionTitle>
       <DialogContent>
-        <Column>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <LanguageSelect />
           <ThemeSelect />
-          <SectionContent>
+          <div style={{ display: "flex", flexDirection: "column" }}>
             <SectionTitle>
               <Localized name="appearance" />
             </SectionTitle>
             <ShowNoteLabelCheckbox />
-          </SectionContent>
-        </Column>
+          </div>
+        </div>
       </DialogContent>
     </>
   )

@@ -15,12 +15,6 @@ const effectGains: { key: GainKey; name: LocalizationKey }[] = [
   { key: "xgVariationGain", name: "variation" },
 ]
 
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`
-
 const LinkButton = styled(Button)`
   align-self: flex-start;
   padding: 0;
@@ -58,12 +52,12 @@ export const EffectsSettingsView: FC = () => {
         <Localized name="effects" />
       </DialogSectionTitle>
       <DialogContent>
-        <Column>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           {effectGains.map((item) => (
             <GainSlider key={item.key} parameter={item.key} name={item.name} />
           ))}
           <AdvancedSettingsLink />
-        </Column>
+        </div>
       </DialogContent>
     </>
   )

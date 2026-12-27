@@ -44,10 +44,6 @@ const LinkTab = styled(Tab.withComponent("a"))`
   text-decoration: none;
 `
 
-const FlexibleSpacer = styled.div`
-  flex-grow: 1;
-`
-
 export const Navigation: FC = () => {
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
   const { path, setPath } = useRouter()
@@ -144,7 +140,7 @@ export const Navigation: FC = () => {
         </Tab>
       </Tooltip>
 
-      <FlexibleSpacer />
+      <div style={{ flexGrow: "1" }} />
 
       <Tab
         className={path === "/vertical" ? "active" : undefined}

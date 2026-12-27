@@ -6,13 +6,6 @@ import {
 } from "../../../components/InstrumentIcon"
 import { Localized } from "../../../localize/useLocalization"
 
-const Label = styled.span`
-  display: flex;
-  align-items: center;
-  height: 100%;
-  gap: 0.5rem;
-`
-
 const Name = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
@@ -24,12 +17,19 @@ export const CategoryName: FC<{
 }> = ({ programNumber, isRhythmTrack = false }) => {
   const category = getInstrumentCategory(programNumber, isRhythmTrack)
   return (
-    <Label>
+    <span
+      style={{
+        display: "flex",
+        alignItems: "center",
+        height: "100%",
+        gap: "0.5rem",
+      }}
+    >
       <InstrumentIcon
         programNumber={programNumber}
         isRhythmTrack={isRhythmTrack}
       />
       <Name>{category && <Localized name={category.name} />}</Name>
-    </Label>
+    </span>
   )
 }

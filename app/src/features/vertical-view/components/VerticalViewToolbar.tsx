@@ -22,10 +22,6 @@ const Title = styled.span`
   white-space: nowrap;
 `
 
-const FlexibleSpacer = styled.div`
-  flex-grow: 1;
-`
-
 const TrackColorMark = styled.span`
   width: 0.7rem;
   height: 0.7rem;
@@ -108,7 +104,7 @@ export const VerticalViewToolbar: FC = () => (
     <Title>
       <Localized name="vertical-view" />
     </Title>
-    <FlexibleSpacer />
+    <div style={{ flexGrow: "1" }} />
     <TrackSelector />
     <ZoomSlider />
   </Toolbar>

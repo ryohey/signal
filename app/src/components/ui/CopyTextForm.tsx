@@ -4,11 +4,6 @@ import { useToast } from "dialog-hooks"
 import type { FC } from "react"
 import { Localized, useLocalization } from "../../localize/useLocalization"
 
-const Form = styled.div`
-  display: flex;
-  flex-grow: 1;
-`
-
 const Input = styled.input`
   flex-grow: 1;
   border: none;
@@ -31,7 +26,7 @@ export const CopyTextForm: FC<{ text: string }> = ({ text }) => {
   }
 
   return (
-    <Form>
+    <div style={{ display: "flex", flexGrow: "1" }}>
       <Input
         type="text"
         value={text}
@@ -45,6 +40,6 @@ export const CopyTextForm: FC<{ text: string }> = ({ text }) => {
           <Localized name="copy" />
         </PrimaryButton>
       </Action>
-    </Form>
+    </div>
   )
 }
