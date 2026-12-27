@@ -13,6 +13,7 @@ import { useTrackSelector } from "../../../hooks/useTrackSelector"
 import { InstrumentBrowser } from "../../instrument-browser"
 import { InstrumentName } from "../../track-list/components/InstrumentName"
 import { usePianoRoll } from "../hooks/usePianoRoll"
+import { usePianoRollTool } from "../hooks/usePianoRollTool"
 
 const containerStyle = css`
   position: absolute;
@@ -42,6 +43,7 @@ export const InstrumentMark: FC<{
 }> = ({ event, transform }) => {
   const [isOpenInstrumentBrowser, setIsOpenInstrumentBrowser] = useState(false)
   const { selectedTrackId } = usePianoRoll()
+  const tool = usePianoRollTool()
   const isRhythmTrack =
     useTrackSelector(selectedTrackId, (track) => track.isRhythmTrack) ?? false
   const removeProgramChange = useTrackCallback(
@@ -82,7 +84,8 @@ export const InstrumentMark: FC<{
   }
 
   const handlePointerDown = (e: React.PointerEvent) => {
-    if (e.button !== 0) {
+    // A finger that looks around must not move it
+    if (e.button !== 0 || tool === "hand") {
       return
     }
     e.stopPropagation()

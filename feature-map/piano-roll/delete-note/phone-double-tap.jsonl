@@ -1,0 +1,8 @@
+{"do":"open","song":"one-track","with":["phone"]}
+{"do":"click","on":"toolbar.pencil","fingers":1}
+{"do":"click","on":"pianoRoll.note","at":{"tick":960,"pitch":60,"part":"center"},"fingers":1,"times":2}
+{"see":"song.notes","track":"piano","is":[{"tick":1920,"pitch":64,"duration":480}]}
+{"do":"click","on":"toolbar.undo","fingers":1}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}
+{"do":"click","on":"pianoRoll","at":{"tick":2500,"pitch":62},"fingers":1,"times":2}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480},{"tick":2400,"pitch":62,"duration":240}]}

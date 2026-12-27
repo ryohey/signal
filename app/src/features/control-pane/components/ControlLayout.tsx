@@ -2,10 +2,12 @@ import { css } from "@emotion/react"
 import useComponentSize from "@rehooks/component-size"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
 import React, { type FC, type HTMLAttributes, useRef } from "react"
+import { observeDrag } from "../../../helpers/observeDrag"
 import { useRootView } from "../../../hooks/useRootView"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useTouch } from "../../../hooks/useTouch"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
+import { usePianoRollTool } from "../../piano-roll/hooks/usePianoRollTool"
 import {
   type ControlMode,
   controlModeKey,
@@ -141,6 +143,7 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   const contentRef = useRef<HTMLDivElement>(null)
   const containerSize = useComponentSize(ref)
   const { setActivePane } = usePianoRoll()
+  const tool = usePianoRollTool()
   const { controlMode: mode, setControlMode } = useControlPane()
 
   const { setScrollLeftInPixels, setAutoScroll, scaleAroundPointX } =
@@ -157,6 +160,29 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
       }
     },
   })
+
+  // The other tools of a phone have nothing to do here
+  const isScrollTool = tool === "hand" || tool === "resize"
+
+  const onPointerDownCapture = (e: React.PointerEvent) => {
+    if (!isScrollTool || !(e.target instanceof HTMLCanvasElement)) {
+      return
+    }
+    // useTouch holds this one back and sends it again, without a second finger
+    if (e.pointerType === "touch" && e.isTrusted) {
+      return
+    }
+    e.stopPropagation()
+    let lastX = 0
+    observeDrag(e.nativeEvent, {
+      onMouseMove: (_e, { x }) => {
+        const dx = x - lastX
+        lastX = x
+        setScrollLeftInPixels((prev) => prev - dx)
+        setAutoScroll(false)
+      },
+    })
+  }
 
   const onFocus = () => setActivePane(pane)
   const onBlur = () => setActivePane(null)
@@ -200,6 +226,7 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
         // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
         tabIndex={0}
         data-pane={pane}
+        onPointerDownCapture={onPointerDownCapture}
         onFocus={onFocus}
         onBlur={onBlur}
       >

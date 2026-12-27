@@ -12,6 +12,7 @@ import {
 import { BAR_WIDTH } from "../../../components/inputs/ScrollBar"
 import { isTouchPadEvent } from "../../../helpers/touchpad"
 import { useContextMenu } from "../../../hooks/useContextMenu"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { useRouter } from "../../../hooks/useRouter"
 import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useTickScroll } from "../../../hooks/useTickScroll"
@@ -22,6 +23,7 @@ import { useArrangeNoteTransform } from "../hooks/useArrangeNoteTransform"
 import { useArrangeView } from "../hooks/useArrangeView"
 import { useRulerSelectionGesture } from "../hooks/useRulerSelectionGesture"
 import { useTrackScroll } from "../hooks/useTrackScroll"
+import { ArrangeSelectionBar } from "./ArrangeCompactTools"
 import { ArrangeContextMenu } from "./ArrangeContextMenu"
 import { ArrangeTrackContextMenu } from "./ArrangeTrackContextMenu"
 import { ArrangeViewCanvas } from "./canvas/ArrangeViewCanvas"
@@ -41,12 +43,19 @@ const trackHeaderStyle = css`
   &[data-selected="true"] {
     background-color: var(--color-background-secondary);
   }
+
+  &[data-compact="true"] {
+    width: 5.5rem;
+    font-size: 0.8125rem;
+  }
 `
 
 export const ArrangeView: FC = () => {
+  const isCompact = useIsCompact()
   const { selectedTrackIndex, setSelectedTrackIndex } = useArrangeView()
   const { transform } = useArrangeNoteTransform()
   const trackIds = useSongSelector((song) => song.trackIds)
+  const conductorTrackId = useSongSelector((song) => song.conductorTrack?.id)
   const {
     trackHeight,
     contentHeight,
@@ -156,6 +165,8 @@ export const ArrangeView: FC = () => {
         position: "relative",
         background: "var(--color-background)",
         overflow: "hidden",
+        // keeps the bar over the selection below sheets and dialogs
+        isolation: isCompact ? "isolate" : undefined,
       }}
     >
       <div
@@ -176,7 +187,12 @@ export const ArrangeView: FC = () => {
               style={{ height: trackHeight }}
               key={trackId}
               data-selected={i === selectedTrackIndex}
-              onClick={() => setSelectedTrackIndex(i)}
+              data-compact={isCompact}
+              onClick={() =>
+                isCompact && trackId !== conductorTrackId
+                  ? openTrack(trackId)
+                  : setSelectedTrackIndex(i)
+              }
               onDoubleClick={() => openTrack(trackId)}
               onContextMenu={(e) => {
                 setSelectedTrackIndex(i)
@@ -187,16 +203,18 @@ export const ArrangeView: FC = () => {
             </div>
           ))}
         </div>
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            bottom: 0,
-            width: "100%",
-            background: "var(--color-background)",
-            height: BAR_WIDTH,
-          }}
-        />
+        {!isCompact && (
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              bottom: 0,
+              width: "100%",
+              background: "var(--color-background)",
+              height: BAR_WIDTH,
+            }}
+          />
+        )}
       </div>
       <div
         style={{
@@ -244,51 +262,59 @@ export const ArrangeView: FC = () => {
             onContextMenu={onContextMenu}
           />
         </div>
-        <div
-          style={{
-            width: `calc(100% - ${BAR_WIDTH}px)`,
-            position: "absolute",
-            bottom: 0,
-          }}
-        >
-          <HorizontalScaleScrollBar
-            scrollOffset={scrollLeft}
-            contentLength={contentWidth}
-            viewportLength={containerWidth}
-            onScroll={setScrollLeft}
-            onClickScaleUp={onClickScaleUpHorizontal}
-            onClickScaleDown={onClickScaleDownHorizontal}
-            onClickScaleReset={onClickScaleResetHorizontal}
+        {isCompact ? (
+          <ArrangeSelectionBar />
+        ) : (
+          <div
+            style={{
+              width: `calc(100% - ${BAR_WIDTH}px)`,
+              position: "absolute",
+              bottom: 0,
+            }}
+          >
+            <HorizontalScaleScrollBar
+              scrollOffset={scrollLeft}
+              contentLength={contentWidth}
+              viewportLength={containerWidth}
+              onScroll={setScrollLeft}
+              onClickScaleUp={onClickScaleUpHorizontal}
+              onClickScaleDown={onClickScaleDownHorizontal}
+              onClickScaleReset={onClickScaleResetHorizontal}
+            />
+          </div>
+        )}
+      </div>
+      {!isCompact && (
+        <>
+          <div
+            style={{
+              height: `calc(100% - ${BAR_WIDTH}px)`,
+              position: "absolute",
+              top: 0,
+              right: 0,
+            }}
+          >
+            <VerticalScaleScrollBar
+              scrollOffset={scrollTop}
+              contentLength={contentHeight - BAR_WIDTH}
+              onScroll={setScrollTop}
+              onClickScaleUp={onClickScaleUpVertical}
+              onClickScaleDown={onClickScaleDownVertical}
+              onClickScaleReset={onClickScaleResetVertical}
+            />
+          </div>
+          <div
+            style={{
+              width: BAR_WIDTH,
+              height: BAR_WIDTH,
+              position: "absolute",
+              bottom: 0,
+              right: 0,
+              background: theme.backgroundColor,
+            }}
           />
-        </div>
-      </div>
-      <div
-        style={{
-          height: `calc(100% - ${BAR_WIDTH}px)`,
-          position: "absolute",
-          top: 0,
-          right: 0,
-        }}
-      >
-        <VerticalScaleScrollBar
-          scrollOffset={scrollTop}
-          contentLength={contentHeight - BAR_WIDTH}
-          onScroll={setScrollTop}
-          onClickScaleUp={onClickScaleUpVertical}
-          onClickScaleDown={onClickScaleDownVertical}
-          onClickScaleReset={onClickScaleResetVertical}
-        />
-      </div>
-      <div
-        style={{
-          width: BAR_WIDTH,
-          height: BAR_WIDTH,
-          position: "absolute",
-          bottom: 0,
-          right: 0,
-          background: theme.backgroundColor,
-        }}
-      />
+        </>
+      )}
       <ArrangeContextMenu {...menuProps} />
       <ArrangeTrackContextMenu {...trackMenuProps} />
     </div>

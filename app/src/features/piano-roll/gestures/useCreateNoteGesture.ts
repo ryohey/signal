@@ -1,4 +1,5 @@
 import { NoteNumber } from "@signal-app/core"
+import type { NoteEvent } from "@signal-app/pianoroll-editor"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { useHistory } from "../../../hooks/useHistory"
 import { useQuantizer } from "../../../hooks/useQuantizer"
@@ -10,7 +11,13 @@ import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
 import { useDragNoteCenterGesture } from "./useDragNoteEdgeGesture"
 
-export const useCreateNoteGesture = (): PointerDownHandler => {
+/**
+ * @param dragNote What to do with the new note until the pointer is released.
+ * Moves it by default.
+ */
+export const useCreateNoteGesture = (
+  dragNote?: PointerDownHandler<[NoteEvent]>,
+): PointerDownHandler => {
   const { selectedTrackId, newNoteVelocity, lastNoteDuration } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound, quantizeFloor, quantizeUnit } = useQuantizer()
@@ -54,6 +61,10 @@ export const useCreateNoteGesture = (): PointerDownHandler => {
       return
     }
 
-    dragNoteCenterAction(e, note)
+    if (dragNote !== undefined) {
+      dragNote(e, note)
+    } else {
+      dragNoteCenterAction(e, note)
+    }
   }
 }

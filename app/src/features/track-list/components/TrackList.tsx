@@ -5,7 +5,11 @@ import { useNonConductorTrackIds } from "../hooks/useNonConductorTrackIds"
 import { AddTrackButton } from "./AddTrackButton"
 import { TrackListItem } from "./TrackListItem"
 
-export const TrackList: FC = () => {
+export interface TrackListProps {
+  onSelectTrack?: () => void
+}
+
+export const TrackList: FC<TrackListProps> = ({ onSelectTrack }) => {
   const moveTrack = useMoveTrack()
   const trackIds = useNonConductorTrackIds()
 
@@ -22,7 +26,13 @@ export const TrackList: FC = () => {
         items={trackIds}
         getItemId={(trackId) => trackId}
         onItemMoved={moveTrack}
-        render={(trackId) => <TrackListItem key={trackId} trackId={trackId} />}
+        render={(trackId) => (
+          <TrackListItem
+            key={trackId}
+            trackId={trackId}
+            onSelect={onSelectTrack}
+          />
+        )}
       ></DraggableList>
       <AddTrackButton />
     </div>

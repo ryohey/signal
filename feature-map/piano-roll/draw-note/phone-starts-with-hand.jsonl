@@ -1,0 +1,4 @@
+{"do":"open","song":"one-track","with":["phone"]}
+{"do":"click","on":"pianoRoll","at":{"tick":2400,"pitch":62},"fingers":1}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":60,"duration":480},{"tick":1920,"pitch":64,"duration":480}]}
+{"see":"value","on":"toolbar.hand","is":true}

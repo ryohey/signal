@@ -618,7 +618,10 @@ export const installScreen = () => {
   }
 
   const readTrackName = () => {
-    const element = trackNameElement()
+    // on a phone, the button for the track list shows the name
+    const element =
+      trackNameElement() ??
+      document.querySelector('[data-toolbar-action="trackList"]')
     return element instanceof HTMLInputElement
       ? null
       : (element?.textContent ?? null)
@@ -627,9 +630,11 @@ export const installScreen = () => {
   window.__screen = {
     measure: () => ({
       canvases: [...document.querySelectorAll("canvas")].map(toRect),
-      selectables: [...document.querySelectorAll("[data-selected]")].map(
-        toRect,
-      ),
+      selectables: [
+        ...document.querySelectorAll(
+          "[data-selected]:not([data-toolbar-action])",
+        ),
+      ].map(toRect),
       ruler: readRuler(),
       controlTab: readControlTab(),
       editedTrackName: readTrackName(),

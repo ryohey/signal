@@ -1,22 +1,14 @@
 import { useTheme } from "@emotion/react"
 import { Menu, MenuDivider, MenuItem, SubMenu } from "@signal-app/ui"
 import ChevronRight from "mdi-react/ChevronRightIcon"
-import CloudOutlined from "mdi-react/CloudOutlineIcon"
 import KeyboardArrowDown from "mdi-react/KeyboardArrowDownIcon"
 import type { FC } from "react"
-import { hasFSAccess } from "../../actions/file"
 import { useExportSong } from "../../features/export/hooks/useExport"
-import { useAuth } from "../../hooks/useAuth"
-import { useRootView } from "../../hooks/useRootView"
 import { Localized } from "../../localize/useLocalization"
-import { CloudFileMenu } from "./CloudFileMenu"
-import { FileMenu } from "./FileMenu"
-import { LegacyFileMenu } from "./LegacyFileMenu"
+import { SongFileMenu } from "./SongFileMenu"
 import { Tab } from "./Tab"
 
 export const FileMenuButton: FC = () => {
-  const { isLoggedIn } = useAuth()
-  const { setOpenSignInDialog } = useRootView()
   const exportSong = useExportSong()
   const theme = useTheme()
 
@@ -31,25 +23,7 @@ export const FileMenuButton: FC = () => {
         </Tab>
       }
     >
-      {!isLoggedIn && hasFSAccess && <FileMenu />}
-
-      {!isLoggedIn && !hasFSAccess && <LegacyFileMenu />}
-
-      {isLoggedIn && <CloudFileMenu />}
-
-      {!isLoggedIn && (
-        <>
-          <MenuDivider />
-          <MenuItem
-            onClick={() => {
-              setOpenSignInDialog(true)
-            }}
-          >
-            <CloudOutlined style={{ marginRight: "0.5em" }} />
-            <Localized name="please-sign-up" />
-          </MenuItem>
-        </>
-      )}
+      <SongFileMenu />
 
       <MenuDivider />
 

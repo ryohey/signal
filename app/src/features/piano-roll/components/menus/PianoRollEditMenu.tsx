@@ -8,19 +8,15 @@ import {
   useDeleteSelection,
   useDuplicateSelection,
   usePasteSelection,
-  useQuantizeSelectedNotes,
   useSelectAllNotes,
   useSelectNextNote,
   useSelectPreviousNote,
-  useTransposeSelection,
 } from "../../hooks/selection"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
-import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
+import { useSelectedNotesMenuItems } from "../../hooks/useSelectedNotesMenuItems"
 
 export const PianoRollEditMenu: FC = () => {
-  const { selectedNoteIds, setOpenTransposeDialog, setOpenHumanizeDialog } =
-    usePianoRoll()
-  const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
+  const { selectedNoteIds } = usePianoRoll()
   const copySelection = useCopySelection()
   const pasteSelection = usePasteSelection()
   const deleteSelection = useDeleteSelection()
@@ -28,8 +24,7 @@ export const PianoRollEditMenu: FC = () => {
   const selectAllNotes = useSelectAllNotes()
   const selectNextNote = useSelectNextNote()
   const selectPreviousNote = useSelectPreviousNote()
-  const quantizeSelectedNotes = useQuantizeSelectedNotes()
-  const transposeSelection = useTransposeSelection()
+  const selectedNotesMenuItems = useSelectedNotesMenuItems()
   const anySelectedNotes = selectedNoteIds.length > 0
 
   const onClickCut = async () => {
@@ -63,30 +58,6 @@ export const PianoRollEditMenu: FC = () => {
 
   const onClickSelectPreviousNote = () => {
     selectPreviousNote()
-  }
-
-  const onClickQuantizeSelectedNotes = () => {
-    quantizeSelectedNotes()
-  }
-
-  const onClickTransposeUpOctave = () => {
-    transposeSelection(12)
-  }
-
-  const onClickTransposeDownOctave = () => {
-    transposeSelection(-12)
-  }
-
-  const onClickTranspose = () => {
-    setOpenTransposeDialog(true)
-  }
-
-  const onClickHumanize = () => {
-    setOpenHumanizeDialog(true)
-  }
-
-  const onClickVelocity = () => {
-    setOpenVelocityDialog(true)
   }
 
   return (
@@ -140,41 +111,7 @@ export const PianoRollEditMenu: FC = () => {
 
       <MenuDivider />
 
-      <MenuItem onClick={onClickTransposeUpOctave} disabled={!anySelectedNotes}>
-        <Localized name="one-octave-up" />
-        <HotKey>Shift+↑</HotKey>
-      </MenuItem>
-
-      <MenuItem
-        onClick={onClickTransposeDownOctave}
-        disabled={!anySelectedNotes}
-      >
-        <Localized name="one-octave-down" />
-        <HotKey>Shift+↓</HotKey>
-      </MenuItem>
-
-      <MenuItem onClick={onClickTranspose} disabled={!anySelectedNotes}>
-        <Localized name="transpose" />
-        <HotKey>T</HotKey>
-      </MenuItem>
-
-      <MenuDivider />
-
-      <MenuItem
-        onClick={onClickQuantizeSelectedNotes}
-        disabled={!anySelectedNotes}
-      >
-        <Localized name="quantize" />
-        <HotKey>Q</HotKey>
-      </MenuItem>
-
-      <MenuItem onClick={onClickHumanize} disabled={!anySelectedNotes}>
-        <Localized name="humanize" />
-      </MenuItem>
-
-      <MenuItem onClick={onClickVelocity} disabled={!anySelectedNotes}>
-        <Localized name="velocity" />
-      </MenuItem>
+      {selectedNotesMenuItems}
     </EditMenuPortal>
   )
 }

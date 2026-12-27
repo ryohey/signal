@@ -1,6 +1,6 @@
 import type { ValueEventType } from "@signal-app/control-editor"
 import type { FC } from "react"
-import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
+import { usePianoRollTool } from "../../piano-roll/hooks/usePianoRollTool"
 import { ControlEditorProvider } from "../context/ControlEditorProvider"
 import { LyricsEditorProvider } from "../context/LyricsEditorProvider"
 import { VelocityEditorProvider } from "../context/VelocityEditorProvider"
@@ -46,11 +46,11 @@ const ControllerGraph: FC<ControlPaneProps & { type: ValueEventType }> = ({
   axisWidth,
   type,
 }) => {
-  const { mouseMode } = usePianoRoll()
+  const tool = usePianoRollTool()
   const keyboardShortcutProps = useControlPaneKeyboardShortcut()
   useControlPaneGlobalKeyboardShortcut()
 
-  const showPencilModeSelector = mouseMode === "pencil"
+  const showPencilModeSelector = tool === "pencil"
 
   return (
     <ControlLayout

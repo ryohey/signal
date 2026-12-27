@@ -11,6 +11,7 @@ import {
   useTransposeSelection,
 } from "./selection"
 import { usePianoRoll } from "./usePianoRoll"
+import { usePianoRollTool } from "./usePianoRollTool"
 
 export const usePianoNotesKeyboardShortcut = () => {
   const selectNextNote = useSelectNextNote()
@@ -22,7 +23,8 @@ export const usePianoNotesKeyboardShortcut = () => {
   const duplicateSelection = useDuplicateSelection()
   const quantizeSelectedNotes = useQuantizeSelectedNotes()
   const transposeSelection = useTransposeSelection()
-  const { mouseMode, resetSelection } = usePianoRoll()
+  const { resetSelection } = usePianoRoll()
+  const tool = usePianoRollTool()
   const { setOpenTransposeDialog } = usePianoRoll()
 
   const actions = [
@@ -80,12 +82,12 @@ export const usePianoNotesKeyboardShortcut = () => {
     {
       code: "ArrowRight",
       run: selectNextNote,
-      enabled: () => mouseMode === "pencil",
+      enabled: () => tool === "pencil",
     },
     {
       code: "ArrowLeft",
       run: selectPreviousNote,
-      enabled: () => mouseMode === "pencil",
+      enabled: () => tool === "pencil",
     },
     { code: "Escape", run: resetSelection },
   ]
