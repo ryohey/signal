@@ -11,6 +11,7 @@ import { type RoutePath, useRouter } from "../../hooks/useRouter"
 import { Localized } from "../../localize/useLocalization"
 import { CompactMenu } from "./CompactMenu"
 import { CompactPlayButtons } from "./CompactTransport"
+import { TrackButton } from "./TrackButton"
 
 const containerStyle = css`
   display: flex;
@@ -31,10 +32,8 @@ const titleStyle = {
   fontWeight: 600,
 } as const
 
-const Title: FC<{ path: RoutePath }> = ({ path }) => {
+const Title: FC<{ path: Exclude<RoutePath, "/track"> }> = ({ path }) => {
   switch (path) {
-    case "/track":
-      return <Localized name="piano-roll" />
     case "/arrange":
       return <Localized name="arrange" />
     case "/tempo":
@@ -65,9 +64,13 @@ export const CompactBar: FC = () => {
       <CompactMenu open={isMenuOpen} onOpenChange={setMenuOpen} />
 
       <div style={{ display: "flex", flex: "1", minWidth: 0 }}>
-        <div style={titleStyle}>
-          <Title path={path} />
-        </div>
+        {path === "/track" ? (
+          <TrackButton />
+        ) : (
+          <div style={titleStyle}>
+            <Title path={path} />
+          </div>
+        )}
       </div>
 
       {isSynthLoading && <CircularProgress size="1rem" />}
