@@ -1,8 +1,8 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import type { LyricItem } from "@signal-app/lyrics-editor"
 import { memo } from "react"
 
-const Cell = styled.div`
+const cellStyle = css`
   position: absolute;
   top: 0;
   height: 100%;
@@ -36,7 +36,8 @@ export interface LyricCellProps {
 
 // memo, because the list renders again while scrolling
 export const LyricCell = memo(({ item, x, width, onClick }: LyricCellProps) => (
-  <Cell
+  <div
+    css={cellStyle}
     style={{ left: x, width }}
     title={item.text}
     data-testid="lyric"
@@ -45,5 +46,5 @@ export const LyricCell = memo(({ item, x, width, onClick }: LyricCellProps) => (
     onClick={() => onClick(item)}
   >
     {item.text}
-  </Cell>
+  </div>
 ))

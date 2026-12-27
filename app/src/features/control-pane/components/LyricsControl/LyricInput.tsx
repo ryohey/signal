@@ -1,27 +1,26 @@
-import styled from "@emotion/styled"
 import { type FC, useEffect, useRef } from "react"
 import { useLocalization } from "../../../../localize/useLocalization"
 
 const MIN_WIDTH = 120
 
-const TextArea = styled.textarea`
-  position: absolute;
-  top: 0;
-  height: 100%;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0.25rem 0.125rem 0 0.25rem;
-  border: 1px solid var(--color-theme);
-  border-radius: 0;
-  outline: none;
-  resize: none;
-  font-family: inherit;
-  font-size: 0.8125rem;
-  line-height: 1.35;
-  color: var(--color-text);
-  background: var(--color-background-secondary);
-  overflow-wrap: anywhere;
-`
+const textAreaStyle = {
+  position: "absolute",
+  top: 0,
+  height: "100%",
+  boxSizing: "border-box",
+  margin: 0,
+  padding: "0.25rem 0.125rem 0 0.25rem",
+  border: "1px solid var(--color-theme)",
+  borderRadius: 0,
+  outline: "none",
+  resize: "none",
+  fontFamily: "inherit",
+  fontSize: "0.8125rem",
+  lineHeight: 1.35,
+  color: "var(--color-text)",
+  background: "var(--color-background-secondary)",
+  overflowWrap: "anywhere",
+} as const
 
 export interface LyricInputProps {
   initialText: string
@@ -86,11 +85,11 @@ export const LyricInput: FC<LyricInputProps> = ({
   }
 
   return (
-    <TextArea
+    <textarea
       ref={ref}
       aria-label={lyrics}
       defaultValue={initialText}
-      style={{ left: x, width: Math.max(width, MIN_WIDTH) }}
+      style={{ ...textAreaStyle, left: x, width: Math.max(width, MIN_WIDTH) }}
       onKeyDown={onKeyDown}
       onBlur={(e) => {
         if (!isCanceledRef.current) {

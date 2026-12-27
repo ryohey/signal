@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { Menu, MenuItem, Tooltip } from "@signal-app/ui"
 import ArrowDropDownIcon from "mdi-react/ArrowDropDownIcon"
 import CheckIcon from "mdi-react/CheckIcon"
@@ -7,15 +7,7 @@ import { Localized } from "../../../localize/useLocalization"
 import { type CurveType, curveTypes } from "../gestures/useCurveGesture"
 import { useControlPane } from "../hooks/useControlPane"
 
-const Wrapper = styled.div`
-  display: flex;
-  flex-direction: row;
-  background-color: transparent;
-  flex-shrink: 0;
-  border-left: 1px solid var(--color-border);
-`
-
-const ToolButton = styled.button`
+const toolButtonStyle = css`
   border: none;
   outline: none;
   -webkit-appearance: none;
@@ -37,7 +29,8 @@ const ToolButton = styled.button`
   }
 `
 
-const ModeButton = styled(ToolButton)`
+const modeButtonStyle = css`
+  ${toolButtonStyle}
   width: 2rem;
   text-transform: none;
   overflow: hidden;
@@ -49,35 +42,13 @@ const ModeButton = styled(ToolButton)`
   }
 `
 
-const CurveSplitButton = styled.div`
+const curveSplitButtonStyle = css`
   display: flex;
   border-bottom: 1px solid transparent;
 
   &:has(> [aria-pressed="true"]) {
     border-bottom-color: var(--color-theme);
   }
-`
-
-const CurveMainButton = styled(ToolButton)`
-  width: 1.75rem;
-`
-
-const CurveDropdownButton = styled(ToolButton)`
-  width: 0.875rem;
-  padding: 0;
-`
-
-const CurveMenuItemContent = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-`
-
-const CheckMark = styled(CheckIcon)`
-  width: 1rem;
-  height: 1rem;
-  fill: currentColor;
 `
 
 // Straight line icon
@@ -166,9 +137,19 @@ export function PencilModeSelector() {
   }
 
   return (
-    <Wrapper>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        backgroundColor: "transparent",
+        flexShrink: 0,
+        borderLeft: "1px solid var(--color-border)",
+      }}
+    >
       <Tooltip title={<Localized name="control-pencil-tool" />}>
-        <ModeButton
+        <button
+          type="button"
+          css={modeButtonStyle}
           onMouseDown={onSelectPencilMode}
           aria-pressed={controlPencilMode === "pencil"}
         >
@@ -180,49 +161,71 @@ export function PencilModeSelector() {
             }}
             viewBox="0 0 128 128"
           />
-        </ModeButton>
+        </button>
       </Tooltip>
       <Tooltip title={<Localized name="control-line-tool" />}>
-        <ModeButton
+        <button
+          type="button"
+          css={modeButtonStyle}
           onMouseDown={onSelectLineMode}
           aria-pressed={controlPencilMode === "line"}
         >
           <LineIcon />
-        </ModeButton>
+        </button>
       </Tooltip>
-      <CurveSplitButton onWheel={onWheelCurveButton}>
+      <div css={curveSplitButtonStyle} onWheel={onWheelCurveButton}>
         {/* The menu stays outside, its events would bring the tooltip back */}
         <Tooltip title={<Localized name="control-curve-tool" />}>
-          <CurveMainButton
+          <button
+            type="button"
+            css={toolButtonStyle}
+            style={{ width: "1.75rem" }}
             onMouseDown={onSelectCurveMode}
             aria-pressed={controlPencilMode === "curve"}
           >
             <CurveIcon type={controlCurveType} />
-          </CurveMainButton>
+          </button>
         </Tooltip>
         <Menu
           trigger={
-            <CurveDropdownButton>
+            <button
+              type="button"
+              css={toolButtonStyle}
+              style={{ width: "0.875rem", padding: 0 }}
+            >
               <ArrowDropDownIcon />
-            </CurveDropdownButton>
+            </button>
           }
         >
           {curveTypes.map((type) => (
             <MenuItem key={type} onClick={() => onSelectCurveType(type)}>
-              <CurveMenuItemContent>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  whiteSpace: "nowrap",
+                }}
+              >
                 {controlCurveType === type ? (
-                  <CheckMark />
+                  <CheckIcon
+                    style={{
+                      width: "1rem",
+                      height: "1rem",
+                      fill: "currentColor",
+                    }}
+                  />
                 ) : (
                   <div style={{ width: "1rem" }} />
                 )}
                 <CurveIcon type={type} />
                 <CurveLabel type={type} />
-              </CurveMenuItemContent>
+              </div>
             </MenuItem>
           ))}
         </Menu>
-      </CurveSplitButton>
-    </Wrapper>
+      </div>
+    </div>
   )
 }
 

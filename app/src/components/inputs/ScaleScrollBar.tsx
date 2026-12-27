@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import useComponentSize from "@rehooks/component-size"
 import Add from "mdi-react/AddIcon"
 import FiberManualRecord from "mdi-react/FiberManualRecordIcon"
@@ -6,10 +6,12 @@ import Minus from "mdi-react/MinusIcon"
 import React, { type FC, useRef } from "react"
 import { BAR_WIDTH, ScrollBar, type ScrollBarProps } from "./ScrollBar"
 
-const ScaleButton = styled.div`
+const scaleButtonStyle = css`
   display: flex;
   align-items: center;
   justify-content: center;
+  height: ${BAR_WIDTH}px;
+  width: ${BAR_WIDTH}px;
 
   > svg {
     width: 15px;
@@ -18,7 +20,7 @@ const ScaleButton = styled.div`
   }
 `
 
-type HorizontalScaleScrollBarProps = Omit<
+type ScaleScrollBarProps = Omit<
   ScrollBarProps,
   "isVertical" | "barLength" | "style"
 > & {
@@ -27,65 +29,44 @@ type HorizontalScaleScrollBarProps = Omit<
   onClickScaleUp?: () => void
 }
 
-export const HorizontalScaleScrollBar: FC<HorizontalScaleScrollBarProps> = (
-  props,
-) => {
+export const HorizontalScaleScrollBar: FC<ScaleScrollBarProps> = (props) => {
   const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
 
-  const buttonSize = BAR_WIDTH
-  const barLength = size.width - buttonSize * 3
-  const buttonStyle = {
-    width: buttonSize,
-    height: buttonSize,
-  }
+  const barLength = size.width - BAR_WIDTH * 3
   return (
     <ScrollBar ref={ref} isVertical={false} {...props} barLength={barLength}>
-      <ScaleButton style={buttonStyle} onClick={props.onClickScaleDown}>
+      <div css={scaleButtonStyle} onClick={props.onClickScaleDown}>
         <Minus />
-      </ScaleButton>
-      <ScaleButton style={buttonStyle} onClick={props.onClickScaleReset}>
+      </div>
+      <div css={scaleButtonStyle} onClick={props.onClickScaleReset}>
         <FiberManualRecord />
-      </ScaleButton>
-      <ScaleButton style={buttonStyle} onClick={props.onClickScaleUp}>
+      </div>
+      <div css={scaleButtonStyle} onClick={props.onClickScaleUp}>
         <Add />
-      </ScaleButton>
+      </div>
     </ScrollBar>
   )
 }
 
-type VerticalScaleScrollBarProps = Omit<
-  ScrollBarProps,
-  "isVertical" | "barLength" | "style"
-> & {
-  onClickScaleDown?: () => void
-  onClickScaleReset?: () => void
-  onClickScaleUp?: () => void
-}
-
 export const VerticalScaleScrollBar: FC<
-  React.PropsWithChildren<VerticalScaleScrollBarProps>
+  React.PropsWithChildren<ScaleScrollBarProps>
 > = (props) => {
   const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
 
-  const buttonSize = BAR_WIDTH
-  const barLength = size.height - buttonSize * 3
-  const buttonStyle = {
-    width: buttonSize,
-    height: buttonSize,
-  }
+  const barLength = size.height - BAR_WIDTH * 3
   return (
     <ScrollBar ref={ref} isVertical={true} {...props} barLength={barLength}>
-      <ScaleButton style={buttonStyle} onClick={props.onClickScaleUp}>
+      <div css={scaleButtonStyle} onClick={props.onClickScaleUp}>
         <Add />
-      </ScaleButton>
-      <ScaleButton style={buttonStyle} onClick={props.onClickScaleReset}>
+      </div>
+      <div css={scaleButtonStyle} onClick={props.onClickScaleReset}>
         <FiberManualRecord />
-      </ScaleButton>
-      <ScaleButton style={buttonStyle} onClick={props.onClickScaleDown}>
+      </div>
+      <div css={scaleButtonStyle} onClick={props.onClickScaleDown}>
         <Minus />
-      </ScaleButton>
+      </div>
     </ScrollBar>
   )
 }

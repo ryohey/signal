@@ -1,22 +1,6 @@
-import styled from "@emotion/styled"
 import { type FC, useRef } from "react"
 import { useHeardTickEffect } from "../hooks/usePlayer"
 import { useTickScroll } from "../hooks/useTickScroll"
-
-const Clip = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: hidden;
-  pointer-events: none;
-`
-
-const Line = styled.div`
-  width: 1px;
-  height: 100%;
-  background: rgb(255, 0, 0);
-  will-change: transform;
-`
 
 /**
  * The line at the tick that is heard now. Put it over a canvas, in a positioned
@@ -43,8 +27,27 @@ export const PlaybackCursor: FC<{ width: number; height: number }> = ({
   })
 
   return (
-    <Clip style={{ width, height }}>
-      <Line ref={ref} data-testid="playback-cursor" />
-    </Clip>
+    <div
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        overflow: "hidden",
+        pointerEvents: "none",
+        width,
+        height,
+      }}
+    >
+      <div
+        style={{
+          width: 1,
+          height: "100%",
+          background: "rgb(255, 0, 0)",
+          willChange: "transform",
+        }}
+        ref={ref}
+        data-testid="playback-cursor"
+      />
+    </div>
   )
 }

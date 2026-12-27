@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
 import { clamp } from "lodash-es"
 import { type FC, useEffect, useRef } from "react"
@@ -18,23 +17,6 @@ import { usePianoNotesKeyboardShortcut } from "../hooks/usePianoNotesKeyboardSho
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { PianoRollStage } from "./PianoRollStage"
 import { StyledSplitPane } from "./StyledSplitPane"
-
-const Parent = styled.div`
-  flex-grow: 1;
-  background: var(--color-background);
-  position: relative;
-`
-
-const Alpha = styled.div`
-  flex-grow: 1;
-  position: relative;
-  outline: none;
-`
-
-const Beta = styled.div`
-  border-top: 1px solid var(--color-divider);
-  height: calc(100% - 17px);
-`
 
 const PianoRollWrapper: FC = () => {
   const { transform, scrollBy } = useNoteCoordTransform()
@@ -132,19 +114,28 @@ const PianoRollWrapper: FC = () => {
   )
 
   return (
-    <Parent ref={ref}>
+    <div
+      style={{
+        flexGrow: 1,
+        background: "var(--color-background)",
+        position: "relative",
+      }}
+      ref={ref}
+    >
       <StyledSplitPane
         split="horizontal"
         minSize={50}
         defaultSize={"60%"}
         onChange={onChangeSplitPane}
       >
-        <Alpha
+        <div
+          style={{ flexGrow: 1, position: "relative", outline: "none" }}
           onWheel={onWheel}
           ref={alphaRef}
           {...keyboardShortcutProps}
           onFocus={onFocusNotes}
           onBlur={onBlurNotes}
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
           tabIndex={0}
         >
           <PianoRollStage
@@ -160,10 +151,15 @@ const PianoRollWrapper: FC = () => {
             onClickScaleDown={onClickScaleDownVertical}
             onClickScaleReset={onClickScaleResetVertical}
           />
-        </Alpha>
-        <Beta>
+        </div>
+        <div
+          style={{
+            borderTop: "1px solid var(--color-divider)",
+            height: "calc(100% - 17px)",
+          }}
+        >
           <ControlPane axisWidth={keyWidth} />
-        </Beta>
+        </div>
       </StyledSplitPane>
       <HorizontalScaleScrollBar
         scrollOffset={scrollLeft}
@@ -177,7 +173,7 @@ const PianoRollWrapper: FC = () => {
         onClickScaleDown={onClickScaleDownHorizontal}
         onClickScaleReset={onClickScaleResetHorizontal}
       />
-    </Parent>
+    </div>
   )
 }
 

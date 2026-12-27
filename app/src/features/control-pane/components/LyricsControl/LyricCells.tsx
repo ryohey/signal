@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { LyricItem } from "@signal-app/lyrics-editor"
 import { type FC, useState } from "react"
 import { useHistory } from "../../../../hooks/useHistory"
@@ -12,18 +11,6 @@ import { LyricInput } from "./LyricInput"
 
 // Does not scroll by itself when the text cursor gets out of it, unlike with
 // `overflow: hidden`
-const Viewport = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: clip;
-`
-
-const Content = styled.div`
-  position: absolute;
-  top: 0;
-  height: 100%;
-`
 
 export const LyricCells: FC<{ width: number; height: number }> = ({
   width,
@@ -68,8 +55,24 @@ export const LyricCells: FC<{ width: number; height: number }> = ({
   }
 
   return (
-    <Viewport style={{ width, height }}>
-      <Content style={{ left: -scrollLeft }}>
+    <div
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        overflow: "clip",
+        width,
+        height,
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          height: "100%",
+          left: -scrollLeft,
+        }}
+      >
         {layouts
           .filter((layout) => isLyricVisible(layout, scrollLeft, width))
           .map(({ item, x, width }) => (
@@ -92,7 +95,7 @@ export const LyricCells: FC<{ width: number; height: number }> = ({
             onClose={() => close(editing.item)}
           />
         )}
-      </Content>
-    </Viewport>
+      </div>
+    </div>
   )
 }

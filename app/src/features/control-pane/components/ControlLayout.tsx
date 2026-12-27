@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import useComponentSize from "@rehooks/component-size"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
 import React, { type FC, type HTMLAttributes, useRef } from "react"
@@ -19,7 +19,7 @@ interface TabBarProps {
   selectedMode: ControlMode
 }
 
-const TabButtonBase = styled.div`
+const tabButtonBaseStyle = css`
   background: transparent;
   -webkit-appearance: none;
   padding: 0.5em 0.8em;
@@ -37,7 +37,8 @@ const TabButtonBase = styled.div`
   }
 `
 
-const TabButton = styled(TabButtonBase)`
+const tabButtonStyle = css`
+  ${tabButtonBaseStyle}
   min-width: 4rem;
   overflow: hidden;
   border-bottom: 1px solid;
@@ -50,13 +51,7 @@ const TabButton = styled(TabButtonBase)`
   }
 `
 
-const NoWrap = styled.span`
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-`
-
-const Toolbar = styled.div`
+const toolbarStyle = css`
   box-sizing: border-box;
   display: flex;
   height: 2rem;
@@ -73,35 +68,36 @@ const TabBar: FC<TabBarProps> = ({ onSelect, selectedMode }) => {
   const { controlModes } = useControlPane()
 
   return (
-    <Toolbar>
+    <div css={toolbarStyle}>
       {controlModes.map((mode) => (
-        <TabButton
+        <div
+          css={tabButtonStyle}
           data-selected={isEqualControlMode(selectedMode, mode)}
           onMouseDown={() => onSelect(mode)}
           key={controlModeKey(mode)}
         >
-          <NoWrap>
+          <span
+            style={{
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              whiteSpace: "nowrap",
+            }}
+          >
             <ControlName mode={mode} />
-          </NoWrap>
-        </TabButton>
+          </span>
+        </div>
       ))}
-      <TabButtonBase onClick={() => setOpenControlSettingDialog(true)}>
+      <div
+        css={tabButtonBaseStyle}
+        onClick={() => setOpenControlSettingDialog(true)}
+      >
         <DotsHorizontalIcon style={{ width: "1rem" }} />
-      </TabButtonBase>
-    </Toolbar>
+      </div>
+    </div>
   )
 }
 
-const Parent = styled.div`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: var(--color-background);
-  outline: none;
-`
-
-const Content = styled.div`
+const contentStyle = css`
   flex-grow: 1;
   position: relative;
   outline: none;
@@ -112,12 +108,6 @@ const Content = styled.div`
     top: 0;
     left: 0;
   }
-`
-
-const TabBarWrapper = styled.div`
-  position: relative;
-  display: flex;
-  align-items: stretch;
 `
 
 const TAB_HEIGHT = 32
@@ -178,23 +168,43 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   }
 
   return (
-    <Parent ref={ref} {...props}>
-      <TabBarWrapper style={{ paddingLeft: axisWidth }}>
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        background: "var(--color-background)",
+        outline: "none",
+      }}
+      ref={ref}
+      {...props}
+    >
+      <div
+        style={{
+          position: "relative",
+          display: "flex",
+          alignItems: "stretch",
+          paddingLeft: axisWidth,
+        }}
+      >
         <div style={{ flex: "1", overflow: "hidden" }}>
           <TabBar onSelect={setControlMode} selectedMode={mode} />
         </div>
         {toolbarTrailing}
-      </TabBarWrapper>
+      </div>
       {/* only the graph takes focus, so clicking the tabs does not activate the pane */}
-      <Content
+      <div
+        css={contentStyle}
         ref={contentRef}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
         tabIndex={0}
         data-pane={pane}
         onFocus={onFocus}
         onBlur={onBlur}
       >
         {content(controlSize)}
-      </Content>
-    </Parent>
+      </div>
+    </div>
   )
 }

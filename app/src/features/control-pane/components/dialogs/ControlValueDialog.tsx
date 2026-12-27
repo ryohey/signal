@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import {
   Button,
   Dialog,
@@ -9,11 +8,6 @@ import {
 import { type FC, type ReactNode, useEffect, useState } from "react"
 import { StyledNumberInput } from "../../../../components/ui/StyledNumberInput"
 import { Localized } from "../../../../localize/useLocalization"
-
-const RangeLabel = styled.div`
-  font-size: 0.8rem;
-  color: var(--color-text-secondary);
-`
 
 export interface ControlValueDialogProps {
   open: boolean
@@ -60,7 +54,9 @@ export const ControlValueDialog: FC<ControlValueDialogProps> = ({
             onEnter={_onClickOK}
             allowNegative={minValue < 0}
           />
-          <RangeLabel>{`${minValue} – ${maxValue}`}</RangeLabel>
+          <div
+            style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}
+          >{`${minValue} – ${maxValue}`}</div>
         </div>
       </DialogContent>
       <DialogActions>
