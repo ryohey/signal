@@ -11,17 +11,7 @@ import { Localized } from "../../../localize/useLocalization"
 import { useExport } from "../hooks/useExport"
 
 export const ExportProgressDialog: FC = () => {
-  const {
-    openExportProgressDialog: open,
-    setOpenExportProgressDialog: setOpen,
-    progress,
-    cancelExport,
-  } = useExport()
-
-  const onClickCancel = () => {
-    setOpen(false)
-    cancelExport()
-  }
+  const { openExportProgressDialog: open, progress, cancelExport } = useExport()
 
   return (
     <Dialog
@@ -36,7 +26,7 @@ export const ExportProgressDialog: FC = () => {
         <LinearProgress value={progress} max={1} />
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClickCancel}>
+        <Button onClick={cancelExport}>
           <Localized name="cancel" />
         </Button>
       </DialogActions>

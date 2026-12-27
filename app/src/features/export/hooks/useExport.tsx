@@ -1,50 +1,73 @@
-import type { Song } from "@signal-app/core"
-import { renderAudio } from "@signal-app/player"
 import { useDialog } from "dialog-hooks"
-import { atom, useStore } from "jotai"
-import { atomSlice, useAtomSlice } from "jotai-slice"
+import { atom, type PrimitiveAtom, useAtomValue, useSetAtom } from "jotai"
 import { downloadBlob } from "../../../helpers/Downloader"
 import { useSongCallback } from "../../../hooks/useSongCallback"
-import { useSongSelector } from "../../../hooks/useSongSelector"
 import { useLocalization } from "../../../localize/useLocalization"
 import { chosenSampleRate, synth } from "../../../services/services"
-import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
+import { type AudioExportInput, startAudioExport } from "../lib/audioExportJob"
 
-// private: read by the running export to stop rendering
-const isCanceledAtom = atom(false)
+type ActiveExport = {
+  cancel: () => void
+  progress: PrimitiveAtom<number>
+}
 
-const exportSlice = atomSlice({
-  state: {
-    openExportProgressDialog: atom(false),
-    progress: atom(0),
-  },
-  actions: {
-    cancelExport: atom(null, (_get, set) => {
-      set(isCanceledAtom, true)
-    }),
-  },
+const activeExportAtom = atom<ActiveExport | null>(null)
+const progressAtom = atom((get) => {
+  const job = get(activeExportAtom)
+  return job && get(job.progress)
 })
 
-export const useExport = () => useAtomSlice(exportSlice)
+const cancelExportAtom = atom(null, (get, set) => {
+  get(activeExportAtom)?.cancel()
+  set(activeExportAtom, null)
+})
 
-const waitForAnimationFrame = () =>
-  new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
+const startExportAtom = atom(
+  null,
+  async (get, set, input: AudioExportInput) => {
+    get(activeExportAtom)?.cancel()
+    // Late progress updates only reach the old job's atom.
+    const progress = atom(0)
+    const job = startAudioExport(input, (fraction) => set(progress, fraction))
+    const active = { cancel: job.cancel, progress }
+    set(activeExportAtom, active)
+
+    const outcome = await job.result.then(
+      (file) => ({ file }),
+      (error: unknown) => ({ error }),
+    )
+    if (get(activeExportAtom) !== active) {
+      return
+    }
+    set(activeExportAtom, null)
+    if ("error" in outcome) {
+      throw outcome.error
+    }
+    downloadBlob(outcome.file, outcome.file.name)
+  },
+)
+
+export const useExport = () => {
+  const progress = useAtomValue(progressAtom)
+  return {
+    openExportProgressDialog: progress !== null,
+    progress: progress ?? 0,
+    cancelExport: useSetAtom(cancelExportAtom),
+  }
+}
 
 export const useExportSong = () => {
-  const updateEndOfSong = useSongCallback((song) => song.updateEndOfSong())
-  const canExportSong = useSongCallback((song) => canExport(song))
-  const getAllEvents = useSongCallback((song) => song.allEvents)
-  const timebase = useSongSelector((song) => song.timebase)
+  const getSongData = useSongCallback((song) => {
+    song.updateEndOfSong()
+    return { events: song.allEvents, timebase: song.timebase }
+  })
   const localized = useLocalization()
   const dialog = useDialog()
-  const { setOpenExportProgressDialog: setOpenDialog, setProgress } =
-    useExport()
-  const store = useStore()
+  const start = useSetAtom(startExportAtom)
 
-  return async (format: "WAV" | "MP3") => {
-    updateEndOfSong()
-
-    if (!canExportSong()) {
+  return async (format: AudioExportInput["format"]) => {
+    const { events, timebase } = getSongData()
+    if (!events.some((event) => event.tick >= 120)) {
       await dialog.show({
         title: localized["export"],
         message: localized["export-error-too-short"],
@@ -58,59 +81,14 @@ export const useExportSong = () => {
       return
     }
 
-    const sampleRate = chosenSampleRate === null ? 44100 : synth.sampleRate
-
-    store.set(isCanceledAtom, false)
-    setOpenDialog(true)
-    setProgress(0)
-
-    try {
-      const audioBuffer = await renderAudio(
-        soundFontData,
-        getAllEvents(),
-        timebase,
-        sampleRate,
-        {
-          cancel: () => store.get(isCanceledAtom),
-          waitForEventLoop: waitForAnimationFrame,
-          onProgress: (numFrames, totalFrames) =>
-            setProgress(numFrames / totalFrames),
-          // The live values, a slider drag only saves when released.
-          // MP3 encoding normalizes to the peak, so master
-          // volume only changes the level of WAV exports.
-          systemParameters: synth.systemParameters,
-        },
-      )
-
-      setProgress(1)
-
-      const encoder = getEncoder(format)
-      const audioData = await encoder.encode(audioBuffer)
-
-      const blob = new Blob([audioData as BlobPart], { type: encoder.mimeType })
-      setOpenDialog(false)
-      downloadBlob(blob, "song." + encoder.ext)
-    } catch (e) {
-      console.warn(e)
-    }
-  }
-}
-
-const canExport = (song: Song) => song.allEvents.some((e) => e.tick >= 120)
-
-const getEncoder = (format: "WAV" | "MP3") => {
-  switch (format) {
-    case "WAV":
-      return {
-        encode: encodeWAV,
-        ext: "wav",
-        mimeType: "audio/wav",
-      }
-    case "MP3":
-      return {
-        encode: encodeMp3,
-        ext: "mp3",
-        mimeType: "audio/mp3",
-      }
+    return start({
+      format,
+      events,
+      timebase,
+      soundFontData,
+      sampleRate: chosenSampleRate === null ? 44100 : synth.sampleRate,
+      // Use live slider values. MP3 normalizes to peak, so master volume only affects WAV.
+      systemParameters: synth.systemParameters,
+    }).catch((error) => console.warn(error))
   }
 }
