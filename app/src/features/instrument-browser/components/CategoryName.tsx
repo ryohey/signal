@@ -1,15 +1,9 @@
-import styled from "@emotion/styled"
 import type { FC } from "react"
 import {
   getInstrumentCategory,
   InstrumentIcon,
 } from "../../../components/InstrumentIcon"
 import { Localized } from "../../../localize/useLocalization"
-
-const Name = styled.span`
-  overflow: hidden;
-  text-overflow: ellipsis;
-`
 
 export const CategoryName: FC<{
   programNumber: number
@@ -29,7 +23,9 @@ export const CategoryName: FC<{
         programNumber={programNumber}
         isRhythmTrack={isRhythmTrack}
       />
-      <Name>{category && <Localized name={category.name} />}</Name>
+      <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+        {category && <Localized name={category.name} />}
+      </span>
     </span>
   )
 }

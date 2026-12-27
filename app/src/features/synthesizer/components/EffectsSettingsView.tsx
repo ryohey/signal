@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { Button, DialogContent, DialogSectionTitle } from "@signal-app/ui"
 import { type FC, useState } from "react"
 import {
@@ -15,7 +15,7 @@ const effectGains: { key: GainKey; name: LocalizationKey }[] = [
   { key: "xgVariationGain", name: "variation" },
 ]
 
-const LinkButton = styled(Button)`
+const linkButtonStyle = css`
   align-self: flex-start;
   padding: 0;
   color: var(--color-text-secondary);
@@ -37,9 +37,9 @@ const AdvancedSettingsLink: FC = () => {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <LinkButton type="button" onClick={() => setOpen(true)}>
+      <Button css={linkButtonStyle} type="button" onClick={() => setOpen(true)}>
         <Localized name="synthesizer-advanced-settings" />
-      </LinkButton>
+      </Button>
       <SynthesizerSettingsDialog open={open} onClose={() => setOpen(false)} />
     </>
   )

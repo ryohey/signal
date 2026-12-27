@@ -1,15 +1,8 @@
-import styled from "@emotion/styled"
 import { Button } from "@signal-app/ui"
 import RemoveIcon from "mdi-react/RemoveIcon"
 import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useSoundFont } from "../hooks/useSoundFont"
-
-const Actions = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 1rem;
-`
 
 export const SoundFontScanPathList: FC = () => {
   const { scanPaths, addScanPath, removeScanPath, scanSoundFonts } =
@@ -36,32 +29,23 @@ export const SoundFontScanPathList: FC = () => {
           onClickDelete={() => removeScanPath(path)}
         />
       ))}
-      <Actions>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "flex-end",
+          marginTop: "1rem",
+        }}
+      >
         <Button onClick={onClickAddButton}>
           <Localized name="add" />
         </Button>
         <Button onClick={scanSoundFonts}>
           <Localized name="scan" />
         </Button>
-      </Actions>
+      </div>
     </>
   )
 }
-
-const ScanPathLabel = styled.span`
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.8rem;
-  color: var(--color-text-secondary);
-`
-
-const Remove = styled(RemoveIcon)`
-  width: 1rem;
-  color: var(--color-text-secondary);
-`
 
 interface ScanPathRowProps {
   path: string
@@ -71,12 +55,27 @@ interface ScanPathRowProps {
 const ScanPathRow: FC<ScanPathRowProps> = ({ path, onClickDelete }) => {
   return (
     <div style={{ display: "flex", alignItems: "center" }}>
-      <ScanPathLabel title={path}>{path}</ScanPathLabel>
+      <span
+        style={{
+          flex: 1,
+          minWidth: 0,
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
+          fontSize: "0.8rem",
+          color: "var(--color-text-secondary)",
+        }}
+        title={path}
+      >
+        {path}
+      </span>
       <Button
         style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}
         onClick={onClickDelete}
       >
-        <Remove />
+        <RemoveIcon
+          style={{ width: "1rem", color: "var(--color-text-secondary)" }}
+        />
       </Button>
     </div>
   )
