@@ -31,10 +31,13 @@ const bankStyle = {
 // The columns shrink on a narrow screen, and the ones for banks scroll in
 const columnsStyle = css`
   display: flex;
-  overflow-x: auto;
 
-  > div {
-    min-width: 8rem;
+  @media (max-width: 599px) {
+    overflow-x: auto;
+
+    > div {
+      min-width: 8rem;
+    }
   }
 `
 
