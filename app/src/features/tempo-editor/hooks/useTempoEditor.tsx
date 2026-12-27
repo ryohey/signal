@@ -5,6 +5,7 @@ import { atomSlice, useAtomSlice } from "jotai-slice"
 import { createContext, use } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { BeatsProvider } from "../../../hooks/useBeats"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { QuantizerProvider } from "../../../hooks/useQuantizer"
 import { TickScrollProvider } from "../../../hooks/useTickScroll"
 import type { TempoSelection } from "../entities/TempoSelection"
@@ -39,6 +40,7 @@ export function useTempoEditorService() {
 }
 
 type TempoEditorMouseMode = "pencil" | "selection"
+type CompactTool = TempoEditorMouseMode | "hand"
 
 // atomWithStorage follows changes made in other browser tabs. Without subscribe,
 // choosing a tool in one browser tab does not switch the tool in another.
@@ -56,11 +58,18 @@ const state = {
   selection: historyAtom(atom<TempoSelection | null>(null)),
   selectedEventIds: historyAtom(atom<readonly number[]>([])),
   mouseMode: mouseModeAtom,
+  // the tool of the phone layout, see useTempoTool
+  compactTool: atom<CompactTool>("hand"),
 }
 
 const tempoEditorSlice = atomSlice({
   state,
   actions: {
+    chooseCompactTool: atom(null, (_get, set, tool: CompactTool) => {
+      set(state.compactTool, tool)
+      set(state.selection, null)
+      set(state.selectedEventIds, [])
+    }),
     resetSelection: atom(null, (_get, set) => {
       set(state.selection, null)
       set(state.selectedEventIds, [])
@@ -69,3 +78,9 @@ const tempoEditorSlice = atomSlice({
 })
 
 export const useTempoEditor = () => useAtomSlice(tempoEditorSlice)
+
+/** The tool in use. The phone layout has its own choice. */
+export const useTempoTool = (): CompactTool => {
+  const { mouseMode, compactTool } = useTempoEditor()
+  return useIsCompact() ? compactTool : mouseMode
+}

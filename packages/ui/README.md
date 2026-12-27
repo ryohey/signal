@@ -14,6 +14,7 @@ Reusable presentational UI components shared across Signal apps.
 - Dialogs, tooltips, alerts, and progress indicators.
 - Menus and context menus.
 - Toolbars and layout helpers.
+- Sheets and touch buttons for phones.
 
 ## Design Notes
 

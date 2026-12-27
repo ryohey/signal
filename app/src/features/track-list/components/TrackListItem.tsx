@@ -8,6 +8,7 @@ import React, { type FC, type MouseEventHandler, useRef, useState } from "react"
 import { useSelectTrack } from "../../../actions"
 import { InstrumentIcon } from "../../../components/InstrumentIcon"
 import { useContextMenu } from "../../../hooks/useContextMenu"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { useRouter } from "../../../hooks/useRouter"
 import { useToggleGhostTrack } from "../../../hooks/useToggleGhostTrack"
 import {
@@ -25,10 +26,12 @@ import { useToggleAllGhostTracks } from "../hooks/useToggleAllGhostTracks"
 import { InstrumentName } from "./InstrumentName"
 import { TrackDialog } from "./TrackDialog"
 import { TrackListContextMenu } from "./TrackListContextMenu"
+import { TrackMenuButton } from "./TrackMenuButton"
 import { TrackName } from "./TrackName"
 
 export type TrackListItemProps = {
   trackId: TrackId
+  onSelect?: (() => void) | undefined
 }
 
 const containerStyle = css`
@@ -154,13 +157,20 @@ const controlButtonStyle = css`
     height: 1.1rem;
   }
 
+  &[data-compact="true"] {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+  }
+
   &[data-active="true"] {
     color: var(--color-text);
   }
 `
 
-const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
+const _TrackListItem: FC<TrackListItemProps> = ({ trackId, onSelect }) => {
   "use memo"
+  const isCompact = useIsCompact()
   const { selectedTrackId, notGhostTrackIds } = usePianoRoll()
   const channel = useTrackSelector(trackId, (track) => track.channel)
   const isConductorTrack =
@@ -214,6 +224,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
   const onSelectTrack = () => {
     setPath("/track")
     selectTrack(trackId)
+    onSelect?.()
   }
 
   const onClickChannel = () => {
@@ -247,7 +258,8 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
         css={containerStyle}
         data-selected={selected}
         onMouseDown={onSelectTrack}
-        onContextMenu={onContextMenu}
+        // The list is in a dialog there, which blocks a menu outside of it
+        onContextMenu={isCompact ? undefined : onContextMenu}
         tabIndex={-1}
       >
         <div css={midiActivityDotStyle} ref={midiIndicatorRef} />
@@ -298,6 +310,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
           <div style={{ display: "flex", alignItems: "center" }}>
             <div
               css={controlButtonStyle}
+              data-compact={isCompact}
               data-active={isSolo}
               onMouseDown={onClickSolo}
               tabIndex={-1}
@@ -306,6 +319,7 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
             </div>
             <div
               css={controlButtonStyle}
+              data-compact={isCompact}
               data-active={isMuted}
               onMouseDown={onClickMute}
               tabIndex={-1}
@@ -314,19 +328,21 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
             </div>
             <div
               css={controlButtonStyle}
+              data-compact={isCompact}
               data-active={ghostTrack}
               onMouseDown={onClickGhostTrack}
               tabIndex={-1}
             >
               <Layers />
             </div>
-            {channel !== undefined && (
+            {channel !== undefined && !isCompact && (
               <div css={channelNameStyle} onMouseDown={onClickChannel}>
                 {`CH ${channel + 1}`}
               </div>
             )}
           </div>
         </div>
+        {isCompact && <TrackMenuButton trackId={trackId} />}
       </div>
       <TrackListContextMenu {...menuProps} trackId={trackId} />
       <TrackDialog

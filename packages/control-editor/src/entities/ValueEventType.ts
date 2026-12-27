@@ -8,8 +8,7 @@ import { clamp } from "lodash-es"
 import { MIDIControlEvents } from "midifile-ts"
 
 export type ValueEventType =
-  | { type: "pitchBend" }
-  | { type: "controller"; controllerType: number }
+  { type: "pitchBend" } | { type: "controller"; controllerType: number }
 
 export namespace ValueEventType {
   export const getEventFactory = (t: ValueEventType) => (value: number) => {

@@ -26,6 +26,9 @@ export type MenuProps = PropsWithChildren<{
   onCloseAutoFocus?: (e: Event) => void
 }>
 
+// Off where there is no keyboard
+export const ShowHotKeyContext = React.createContext(true)
+
 export const CloseMenuContext = React.createContext<(() => void) | null>(null)
 
 const listStyle = {
@@ -196,16 +199,21 @@ export const SubMenu: FC<Pick<MenuProps, "trigger" | "children">> = ({
   )
 }
 
-export const MenuHotKey = ({ style, ...props }: ComponentProps<"div">) => (
-  <div
-    {...props}
-    style={{
-      fontSize: "0.9em",
-      flexGrow: "1",
-      textAlign: "right",
-      color: "var(--color-text-secondary)",
-      marginLeft: "2em",
-      ...style,
-    }}
-  />
-)
+export const MenuHotKey = ({ style, ...props }: ComponentProps<"div">) => {
+  if (!use(ShowHotKeyContext)) {
+    return null
+  }
+  return (
+    <div
+      {...props}
+      style={{
+        fontSize: "0.9em",
+        flexGrow: "1",
+        textAlign: "right",
+        color: "var(--color-text-secondary)",
+        marginLeft: "2em",
+        ...style,
+      }}
+    />
+  )
+}

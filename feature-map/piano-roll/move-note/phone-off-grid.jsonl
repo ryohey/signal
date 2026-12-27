@@ -1,0 +1,4 @@
+{"do":"open","song":"off-grid","with":["phone"]}
+{"do":"click","on":"toolbar.pencil","fingers":1}
+{"do":"drag","on":"pianoRoll.note","from":{"tick":1800,"pitch":64,"part":"center"},"to":{"tick":1800,"pitch":67},"fingers":1}
+{"see":"song.notes","track":"piano","is":[{"tick":50,"pitch":60,"duration":500},{"tick":1100,"pitch":62,"duration":100},{"tick":1800,"pitch":67,"duration":700}]}

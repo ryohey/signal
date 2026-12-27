@@ -10,6 +10,7 @@ Picks the one track that the piano roll works on. Its name is shown in the toolb
 - Press S for the next track or W for the previous one: `keys-next-and-previous`
 - Double click a track name in the arrange view, which also opens the piano roll: `arrange-double-click`
 - Right click a track in the track list, which also opens its menu: `right-click`
+- On a phone, tap the name of the track at the top and then a track in the list: `phone`
 
 ## Rules
 

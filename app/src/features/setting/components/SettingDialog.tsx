@@ -1,3 +1,4 @@
+import { css } from "@emotion/react"
 import {
   Button,
   Dialog,
@@ -13,6 +14,14 @@ import { SoundFontSettingsView } from "../../soundfont/components/SoundFontSetti
 import { EffectsSettingsView } from "../../synthesizer/components/EffectsSettingsView"
 import { GeneralSettingsView } from "./GeneralSettingsView"
 import { SettingNavigation, type SettingRoute } from "./SettingNavigation"
+
+const contentStyle = css`
+  display: flex;
+
+  @media (max-width: 599px) {
+    flex-direction: column;
+  }
+`
 
 const RouteContent: FC<{ route: SettingRoute }> = ({ route }) => {
   switch (route) {
@@ -43,7 +52,7 @@ export const SettingDialog: FC = () => {
       <DialogTitle>
         <Localized name="settings" />
       </DialogTitle>
-      <DialogContent style={{ display: "flex", flexDirection: "row" }}>
+      <DialogContent css={contentStyle}>
         <SettingNavigation route={route} onChange={setRoute} />
         <div style={{ flexGrow: "1", minWidth: "0", minHeight: "24rem" }}>
           <RouteContent route={route} />

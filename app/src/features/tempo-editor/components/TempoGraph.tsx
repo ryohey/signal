@@ -5,14 +5,17 @@ import {
   BAR_WIDTH,
   HorizontalScrollBar,
 } from "../../../components/inputs/ScrollBar"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useTouch } from "../../../hooks/useTouch"
 import { Ruler } from "../../ruler"
 import { useTempoTransform } from "../hooks/useTempoTransform"
 import { TempoGraphCanvas } from "./canvas/TempoGraphCanvas"
+import { TempoSelectionBar } from "./TempoCompactTools"
 import { TempoGraphAxis } from "./TempoGraphAxis"
 
 const AXIS_WIDTH = 64
+const COMPACT_AXIS_WIDTH = 48
 
 export const TempoGraph: FC = () => {
   const { transform, setCanvasHeight } = useTempoTransform()
@@ -23,6 +26,9 @@ export const TempoGraph: FC = () => {
     setScrollLeftInPixels,
     setAutoScroll,
   } = useTickScroll()
+
+  const isCompact = useIsCompact()
+  const axisWidth = isCompact ? COMPACT_AXIS_WIDTH : AXIS_WIDTH
 
   const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
@@ -54,7 +60,8 @@ export const TempoGraph: FC = () => {
   const containerWidth = size.width
   const containerHeight = size.height
 
-  const contentHeight = containerHeight - Layout.rulerHeight - BAR_WIDTH
+  const contentHeight =
+    containerHeight - Layout.rulerHeight - (isCompact ? 0 : BAR_WIDTH)
 
   useEffect(() => {
     setCanvasWidth(containerWidth)
@@ -68,6 +75,8 @@ export const TempoGraph: FC = () => {
         flexGrow: 1,
         background: "var(--color-background)",
         color: "var(--color-text-secondary)",
+        // keeps the bar over the selection below sheets and dialogs
+        isolation: isCompact ? "isolate" : undefined,
       }}
       ref={ref}
       onWheel={onWheel}
@@ -75,7 +84,7 @@ export const TempoGraph: FC = () => {
       <Ruler
         style={{
           position: "absolute",
-          left: AXIS_WIDTH,
+          left: axisWidth,
           top: 0,
           background: "var(--color-background)",
           borderBottom: "1px solid var(--color-divider)",
@@ -86,22 +95,26 @@ export const TempoGraph: FC = () => {
         style={{
           position: "absolute",
           top: Layout.rulerHeight,
-          left: AXIS_WIDTH,
+          left: axisWidth,
           backgroundColor: "var(--color-editor-background)",
         }}
         width={containerWidth}
         height={contentHeight}
       />
       <TempoGraphAxis
-        width={AXIS_WIDTH}
+        width={axisWidth}
         offset={Layout.rulerHeight}
         transform={transform}
       />
-      <HorizontalScrollBar
-        scrollOffset={scrollLeft}
-        contentLength={contentWidth}
-        onScroll={setScrollLeft}
-      />
+      {isCompact ? (
+        <TempoSelectionBar />
+      ) : (
+        <HorizontalScrollBar
+          scrollOffset={scrollLeft}
+          contentLength={contentWidth}
+          onScroll={setScrollLeft}
+        />
+      )}
     </div>
   )
 }

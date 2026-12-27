@@ -25,6 +25,25 @@ const cellStyle = {
   boxSizing: "border-box",
 } as const
 
+// No room for the time next to the name on a narrow screen
+export const dateCellStyle = css`
+  width: 12rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  .time {
+    margin-left: 0.25em;
+  }
+
+  @media (max-width: 599px) {
+    width: 8rem;
+
+    .time {
+      display: none;
+    }
+  }
+`
+
 export interface CloudFileRowProps {
   onClick: () => void
   song: CloudSong
@@ -49,7 +68,6 @@ export const CloudFileRow: FC<CloudFileRowProps> = ({
     }
   })()
   const songName = song.name.length > 0 ? song.name : localized["untitled-song"]
-  const dateStr = date.toLocaleDateString() + " " + date.toLocaleTimeString()
   return (
     <div css={containerStyle} onClick={onClick}>
       <div style={{ ...cellStyle, overflow: "hidden", flexGrow: 1 }}>
@@ -63,8 +81,9 @@ export const CloudFileRow: FC<CloudFileRowProps> = ({
           {songName}
         </span>
       </div>
-      <div style={{ ...cellStyle, width: "12rem", flexShrink: 0 }}>
-        {dateStr}
+      <div css={dateCellStyle} style={cellStyle}>
+        <span>{date.toLocaleDateString()}</span>
+        <span className="time">{date.toLocaleTimeString()}</span>
       </div>
       <div style={{ ...cellStyle, width: "4rem", flexShrink: 0 }}>
         <Menu

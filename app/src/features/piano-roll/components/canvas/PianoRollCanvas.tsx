@@ -10,10 +10,8 @@ import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useChangeToolGesture } from "../../gestures/useChangeToolGesture"
 import { useNoteMouseGesture } from "../../gestures/useNoteMouseGesture"
 import { useKeyScroll } from "../../hooks/useKeyScroll"
-import {
-  usePianoRoll,
-  usePianoRollGhostTrackIds,
-} from "../../hooks/usePianoRoll"
+import { usePianoRollGhostTrackIds } from "../../hooks/usePianoRoll"
+import { usePianoRollTool } from "../../hooks/usePianoRollTool"
 import { PianoSelectionContextMenu } from "../menus/PianoSelectionContextMenu"
 import { GhostNotes } from "./GhostNotes"
 import { Lines } from "./Lines"
@@ -29,7 +27,7 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
   width,
   height,
 }) => {
-  const { mouseMode } = usePianoRoll()
+  const tool = usePianoRollTool()
   const ghostTrackIds = usePianoRollGhostTrackIds()
   const beats = useBeats()
   const { setCanvasWidth, scrollLeft } = useTickScroll()
@@ -48,7 +46,7 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
       return
     }
 
-    if (mouseMode === "selection") {
+    if (tool === "selection") {
       e.stopPropagation()
       onContextMenu(e)
       return
@@ -74,7 +72,7 @@ export const PianoRollCanvas: FC<PianoRollCanvasProps> = ({
       <GLCanvas
         width={width}
         height={height}
-        cursor={mouseMode === "pencil" ? "auto" : "crosshair"}
+        cursor={tool === "pencil" ? "auto" : "crosshair"}
         style={{
           backgroundColor: theme.editorBackgroundColor,
         }}

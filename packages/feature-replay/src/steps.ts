@@ -53,8 +53,20 @@ export const WIDGETS = [
   "toolbar.instrument",
   "toolbar.volume",
   "toolbar.pan",
+  "toolbar.menu",
+  "toolbar.undo",
+  "toolbar.redo",
+  "toolbar.hand",
   "toolbar.pencil",
+  "toolbar.resize",
   "toolbar.selection",
+  "toolbar.lane",
+  "toolbar.delete",
+  "toolbar.cut",
+  "toolbar.copy",
+  "toolbar.paste",
+  "toolbar.duplicate",
+  "toolbar.edit",
   "toolbar.quantize",
   "toolbar.quantizeValue",
   "toolbar.autoScroll",
@@ -264,13 +276,15 @@ export type ClickStep = (PointTarget | ElementTarget) & {
 
 // These cost time or change what the app shows, so logs have to ask for them:
 // the sounds the app comes with, a Bluetooth keyboard, the desktop app, a
-// browser that only has WebGL 1, a computer without a MIDI keyboard
+// browser that only has WebGL 1, a computer without a MIDI keyboard, the screen
+// of a phone
 export const EXTRAS = [
   "soundFont",
   "bluetooth",
   "desktop",
   "webgl1",
   "noMidiInput",
+  "phone",
 ] as const
 export type Extra = (typeof EXTRAS)[number]
 

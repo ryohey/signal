@@ -1,6 +1,7 @@
 import type { SplitPaneProps } from "@ryohey/react-split-pane"
 import { type FC, type ReactNode, useEffect } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { useControlSelection } from "../../control-pane/hooks/useControlSelection"
 import EventList from "../../event-list/components/EventList"
 import { useEventList } from "../../event-list/hooks/useEventList"
@@ -85,6 +86,7 @@ const useResetSelectionOnLeave = () => {
 export const PianoRollEditor: FC = () => {
   const keyboardShortcutProps = usePianoRollKeyboardShortcut()
   const ref = useAutoFocus<HTMLDivElement>()
+  const isCompact = useIsCompact()
 
   usePianoRollGlobalKeyboardShortcuts()
   useResetSelectionOnLeave()
@@ -104,8 +106,16 @@ export const PianoRollEditor: FC = () => {
         tabIndex={0}
         ref={ref}
       >
-        <PianoRollToolbar />
-        <PianoRollPanes />
+        {isCompact ? (
+          <div style={{ display: "flex", flexGrow: 1, minHeight: 0 }}>
+            <PianoRoll />
+          </div>
+        ) : (
+          <>
+            <PianoRollToolbar />
+            <PianoRollPanes />
+          </>
+        )}
       </div>
       <PianoRollTransposeDialog />
       <PianoRollVelocityDialog />

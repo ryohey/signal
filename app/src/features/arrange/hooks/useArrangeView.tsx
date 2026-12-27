@@ -119,6 +119,8 @@ export function useArrangeSelectedTrackId() {
 const state = {
   selection: historyAtom(atom<ArrangeSelection | null>(null)),
   selectedTrackIndex: atom(0),
+  // the tool of the phone layout
+  compactTool: atom<"hand" | "selection">("hand"),
   openTransposeDialog: atom(false),
   openVelocityDialog: atom(false),
   openHumanizeDialog: atom(false),
@@ -128,6 +130,10 @@ const arrangeViewSlice = atomSlice({
   state,
   actions: {
     resetSelection: atom(null, (_get, set) => {
+      set(state.selection, null)
+    }),
+    chooseCompactTool: atom(null, (_get, set, tool: "hand" | "selection") => {
+      set(state.compactTool, tool)
       set(state.selection, null)
     }),
     clampSelectedTrackIndex: atom(null, (get, set) => {

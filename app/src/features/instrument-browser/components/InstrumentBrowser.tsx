@@ -28,6 +28,19 @@ const bankStyle = {
   overflow: "hidden",
 } as const
 
+// The columns shrink on a narrow screen, and the ones for banks scroll in
+const columnsStyle = css`
+  display: flex;
+
+  @media (max-width: 599px) {
+    overflow-x: auto;
+
+    > div {
+      min-width: 8rem;
+    }
+  }
+`
+
 const headerStyle = {
   display: "flex",
   alignItems: "center",
@@ -172,7 +185,7 @@ const InstrumentBrowserContent: FC<
         </DialogTitle>
       </VisuallyHidden>
       <DialogContent className="InstrumentBrowser">
-        <div style={{ display: "flex" }}>
+        <div css={columnsStyle}>
           <div
             style={{ width: "13rem", display: "flex", flexDirection: "column" }}
           >
