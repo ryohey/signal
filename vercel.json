@@ -3,6 +3,10 @@
   "rewrites": [
     { "source": "/", "destination": "https://signalmidi.vercel.app/" },
     {
+      "source": "/:lang(en|fr|ja|zh-hans|zh-hant)",
+      "destination": "https://signalmidi.vercel.app/:lang"
+    },
+    {
       "source": "/en/:path*",
       "destination": "https://signalmidi.vercel.app/en/:path*"
     },
@@ -21,6 +25,10 @@
     {
       "source": "/zh-hant/:path*",
       "destination": "https://signalmidi.vercel.app/zh-hant/:path*"
+    },
+    {
+      "source": "/sitemap-landing.xml",
+      "destination": "https://signalmidi.vercel.app/sitemap-landing.xml"
     },
     {
       "source": "/privacy",
