@@ -1,7 +1,6 @@
 import { TouchButton } from "@signal-app/ui"
 import ResizeIcon from "mdi-react/ArrowExpandHorizontalIcon"
 import HandIcon from "mdi-react/PanIcon"
-import { useIsLandscape } from "../../hooks/useIsCompact"
 import PencilIcon from "../../images/icons/pencil.svg"
 import SelectionIcon from "../../images/icons/selection.svg"
 
@@ -27,22 +26,18 @@ export const ToolButtons = <T extends Tool>({
   value,
   onSelect,
   disabledTools = [],
-}: ToolButtonsProps<T>) => {
-  const isLandscape = useIsLandscape()
-  return (
-    <div style={{ display: "flex" }}>
-      {tools.map((tool) => (
-        <TouchButton
-          key={tool}
-          data-toolbar-action={tool}
-          selected={value === tool}
-          disabled={disabledTools.includes(tool)}
-          style={{ flexShrink: isLandscape ? 1 : 0 }}
-          onClick={() => onSelect(tool)}
-        >
-          {icons[tool]}
-        </TouchButton>
-      ))}
-    </div>
-  )
-}
+}: ToolButtonsProps<T>) => (
+  <div style={{ display: "flex", minWidth: 0 }}>
+    {tools.map((tool) => (
+      <TouchButton
+        key={tool}
+        data-toolbar-action={tool}
+        selected={value === tool}
+        disabled={disabledTools.includes(tool)}
+        onClick={() => onSelect(tool)}
+      >
+        {icons[tool]}
+      </TouchButton>
+    ))}
+  </div>
+)

@@ -3,8 +3,8 @@ import { useIsCompact } from "../../../hooks/useIsCompact"
 import { usePianoRollTool } from "../hooks/usePianoRollTool"
 import { useDragScrollGesture } from "./useDragScrollGesture"
 import { useDrawNoteGesture } from "./useDrawNoteGesture"
-import { useExtendNoteGesture } from "./useExtendNoteGesture"
 import { usePencilGesture } from "./usePencilGesture"
+import { useResizeNoteGesture } from "./useResizeNoteGesture"
 import { useSelectionGesture } from "./useSelectionGesture"
 
 export const useNoteMouseGesture = (): PointerDownHandler<
@@ -16,12 +16,12 @@ export const useNoteMouseGesture = (): PointerDownHandler<
   const pencilGesture = usePencilGesture()
   const selectionGesture = useSelectionGesture()
   const drawNoteGesture = useDrawNoteGesture()
-  const extendNoteGesture = useExtendNoteGesture()
+  const resizeNoteGesture = useResizeNoteGesture()
   const dragScrollAction = useDragScrollGesture()
   const currentGesture = {
     hand: dragScrollAction,
     pencil: isCompact ? drawNoteGesture : pencilGesture,
-    resize: extendNoteGesture,
+    resize: resizeNoteGesture,
     selection: selectionGesture,
   }[tool]
 

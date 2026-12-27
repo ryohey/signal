@@ -4,7 +4,8 @@ import type { ComponentProps } from "react"
 const touchButtonStyle = css`
   -webkit-appearance: none;
   /* gives way when a row is full on a very narrow phone */
-  flex: 0 1 2.75rem;
+  flex: 0 1 auto;
+  width: 2.75rem;
   min-width: 2.25rem;
   height: 2.75rem;
   padding: 0;

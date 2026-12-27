@@ -7,6 +7,7 @@ import { ToolButtons } from "../../../components/Compact/ToolButtons"
 import { CompactMenuPortal } from "../../../components/Navigation/EditMenuPortal"
 import {
   useArrangeCopySelection,
+  useArrangeCutSelection,
   useArrangeDeleteSelection,
   useArrangeDuplicateSelection,
   useArrangePasteSelection,
@@ -14,6 +15,7 @@ import {
 } from "../hooks/arrangeView"
 import { useArrangeHasSelectedEvents } from "../hooks/useArrangeHasSelectedEvents"
 import { useArrangeView } from "../hooks/useArrangeView"
+import { ArrangeSelectedEventsMenuItems } from "./ArrangeSelectedEventsMenuItems"
 
 /** The tools of the arrange view on a phone. */
 export const ArrangeCompactTools: FC = () => {
@@ -45,23 +47,28 @@ export const ArrangeCompactTools: FC = () => {
 }
 
 export const ArrangeSelectionBar: FC = () => {
-  const { selection, compactTool, setOpenVelocityDialog } = useArrangeView()
+  const { compactTool } = useArrangeView()
   const hasSelectedEvents = useArrangeHasSelectedEvents()
-  const deleteSelection = useArrangeDeleteSelection()
+  const cutSelection = useArrangeCutSelection()
   const copySelection = useArrangeCopySelection()
+  const pasteSelection = useArrangePasteSelection()
+  const deleteSelection = useArrangeDeleteSelection()
   const duplicateSelection = useArrangeDuplicateSelection()
 
-  if (compactTool !== "selection" || selection === null) {
+  if (compactTool !== "selection") {
     return null
   }
 
   return (
     <SelectionBar
-      isEmpty={!hasSelectedEvents}
-      onDelete={deleteSelection}
+      hasSelection={hasSelectedEvents}
+      onCut={cutSelection}
       onCopy={copySelection}
+      onPaste={() => pasteSelection()}
       onDuplicate={duplicateSelection}
-      onVelocity={() => setOpenVelocityDialog(true)}
-    />
+      onDelete={deleteSelection}
+    >
+      <ArrangeSelectedEventsMenuItems />
+    </SelectionBar>
   )
 }

@@ -20,5 +20,5 @@ The main note editing surface.
 
 - Note editing uses the piano roll editor package. The feature holds only UI state, such as selected track, selection, and tool.
 - Selection state is part of undo and redo.
-- On a phone, the pencil and the resize tool have gestures of their own (`useDrawNoteGesture`, `useExtendNoteGesture`), because an edge of a note is too small for a finger.
+- On a phone, the pencil and the resize tool have gestures of their own (`useDrawNoteGesture`, `useResizeNoteGesture`), because an edge of a note is too small for a finger.
 - Drawing is GPU-accelerated to stay smooth with many notes.

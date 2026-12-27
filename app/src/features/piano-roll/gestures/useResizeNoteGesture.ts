@@ -3,7 +3,7 @@ import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useQuantizer } from "../../../hooks/useQuantizer"
-import { extended } from "../helpers/noteLength"
+import { withMovedEnd } from "../helpers/noteLength"
 import { useSelectNote } from "../hooks/selection"
 import { useFindNote } from "../hooks/useFindNote"
 import { useIsRhythmTrack } from "../hooks/useIsRhythmTrack"
@@ -16,10 +16,10 @@ import { useMinDuration } from "./useDrawNoteGesture"
 const TOUCH_SLOP = 12
 
 /**
- * The resize tool of the phone layout. The whole note is the handle: a drag to
- * the right moves its right end, a drag to the left its left end.
+ * The resize tool of the phone layout. The whole note is the handle, and a drag
+ * sideways only changes its length.
  */
-export const useExtendNoteGesture = (): PointerDownHandler => {
+export const useResizeNoteGesture = (): PointerDownHandler => {
   const { selectedTrackId, setLastNoteDuration } = usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound } = useQuantizer()
@@ -44,14 +44,11 @@ export const useExtendNoteGesture = (): PointerDownHandler => {
 
     observeDrag(e, {
       onMouseMove: (_e, delta) => {
-        const length = extended(note, transform.getTick(delta.x), {
+        const length = withMovedEnd(note, transform.getTick(delta.x), {
           quantizeRound,
           minDuration,
         })
-        if (
-          length.tick === current.tick &&
-          length.duration === current.duration
-        ) {
+        if (length.duration === current.duration) {
           return
         }
         if (!isInHistory) {

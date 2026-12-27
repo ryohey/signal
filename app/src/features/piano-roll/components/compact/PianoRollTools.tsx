@@ -20,22 +20,26 @@ export const PianoRollTools: FC = () => {
   const isRhythmTrack = useIsRhythmTrack()
 
   return (
-    <CompactTools>
-      <ToolButtons
-        tools={["hand", "pencil", "resize", "selection"]}
-        value={compactTool}
-        onSelect={setCompactTool}
-        // Notes of drums have no length
-        disabledTools={isRhythmTrack ? ["resize"] : []}
-      />
-      <CompactQuantizeSelector />
-      <TouchButton
-        data-toolbar-action="lane"
-        selected={isLaneOpen}
-        onClick={() => setLaneOpen((prev) => !prev)}
-      >
-        <LaneIcon />
-      </TouchButton>
-    </CompactTools>
+    <>
+      <CompactTools>
+        <ToolButtons
+          tools={["hand", "pencil", "resize", "selection"]}
+          value={compactTool}
+          onSelect={setCompactTool}
+          // Notes of drums have no length
+          disabledTools={isRhythmTrack ? ["resize"] : []}
+        />
+        <CompactQuantizeSelector />
+      </CompactTools>
+      <CompactTools slot="view">
+        <TouchButton
+          data-toolbar-action="lane"
+          selected={isLaneOpen}
+          onClick={() => setLaneOpen((prev) => !prev)}
+        >
+          <LaneIcon />
+        </TouchButton>
+      </CompactTools>
+    </>
   )
 }

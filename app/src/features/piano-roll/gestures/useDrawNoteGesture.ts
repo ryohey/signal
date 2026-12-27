@@ -1,5 +1,6 @@
 import { NoteNumber } from "@signal-app/core"
 import type { NoteEvent } from "@signal-app/pianoroll-editor"
+import { useRef } from "react"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
@@ -13,10 +14,13 @@ import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
 import { useCreateNoteGesture } from "./useCreateNoteGesture"
-import { useDragNoteCenterGesture } from "./useDragNoteEdgeGesture"
 
 // The shortest length without a grid
 const MIN_DURATION = 10
+
+// In milliseconds. A touch that takes longer is not a tap.
+const TAP_DURATION = 300
+const DOUBLE_TAP_INTERVAL = 400
 
 export const useMinDuration = () => {
   const { isQuantizeEnabled, quantizeUnit } = useQuantizer()
@@ -25,10 +29,12 @@ export const useMinDuration = () => {
 
 /**
  * The pencil of the phone layout. A finger puts a note down, or takes the one
- * under it, and then drags its length and its pitch until it lets go.
+ * under it, and then drags its length and its pitch until it lets go. The start
+ * of a note stays where it is. A double tap removes a note.
  */
 export const useDrawNoteGesture = (): PointerDownHandler => {
-  const { selectedTrackId, setLastNoteDuration } = usePianoRoll()
+  const { selectedTrackId, setLastNoteDuration, resetSelection } =
+    usePianoRoll()
   const { transform, getLocal } = useNoteCoordTransform()
   const { quantizeRound } = useQuantizer()
   const minDuration = useMinDuration()
@@ -38,7 +44,13 @@ export const useDrawNoteGesture = (): PointerDownHandler => {
   const pianoRollEditor = usePianoRollEditor()
   const selectNote = useSelectNote()
   const findNote = useFindNote()
-  const moveDrumGesture = useDragNoteCenterGesture()
+  const lastTap = useRef({ noteId: -1, time: 0 })
+
+  const removeNote = (note: NoteEvent) => {
+    pushHistory()
+    pianoRollEditor.removeNotes([note.id])
+    resetSelection()
+  }
 
   const dragNote = (e: PointerEvent, note: NoteEvent, isNew: boolean) => {
     let current = note
@@ -50,10 +62,13 @@ export const useDrawNoteGesture = (): PointerDownHandler => {
 
     observeDrag(e, {
       onMouseMove: (_e, delta) => {
-        const length = withMovedEnd(note, transform.getTick(delta.x), {
-          quantizeRound,
-          minDuration,
-        })
+        // Notes of drums have no visible length
+        const { duration } = isRhythmTrack
+          ? note
+          : withMovedEnd(note, transform.getTick(delta.x), {
+              quantizeRound,
+              minDuration,
+            })
         draggedKeys = getDraggedKeys(
           draggedKeys,
           transform.getDeltaNoteNumber(delta.y),
@@ -61,31 +76,46 @@ export const useDrawNoteGesture = (): PointerDownHandler => {
         const noteNumber = NoteNumber.clamp(note.noteNumber + draggedKeys)
         const isPitchChanged = noteNumber !== current.noteNumber
 
-        if (!isPitchChanged && length.duration === current.duration) {
+        if (!isPitchChanged && duration === current.duration) {
           return
         }
         if (!isInHistory) {
           isInHistory = true
           pushHistory()
         }
-        current = { ...note, ...length, noteNumber }
+        current = { ...note, duration, noteNumber }
         pianoRollEditor.updateNote(current)
         if (isPitchChanged) {
           previewNoteOn(noteNumber)
         }
       },
-      onMouseUp: () => {
+      onMouseUp: (up) => {
         previewNoteOff()
         if (current.duration !== note.duration) {
           setLastNoteDuration(current.duration)
+        }
+
+        // The tap that puts a note down is not the first of two that remove it
+        const isTap =
+          !isNew &&
+          current === note &&
+          up.timeStamp - e.timeStamp < TAP_DURATION
+        const { noteId, time } = lastTap.current
+        lastTap.current = { noteId: isTap ? note.id : -1, time: up.timeStamp }
+
+        if (
+          isTap &&
+          noteId === note.id &&
+          e.timeStamp - time < DOUBLE_TAP_INTERVAL
+        ) {
+          removeNote(note)
         }
       },
     })
   }
 
-  // Notes of drums have no length to drag, so they move instead
-  const createNoteGesture = useCreateNoteGesture(
-    isRhythmTrack ? moveDrumGesture : (e, note) => dragNote(e, note, true),
+  const createNoteGesture = useCreateNoteGesture((e, note) =>
+    dragNote(e, note, true),
   )
 
   return (e) => {
@@ -95,8 +125,6 @@ export const useDrawNoteGesture = (): PointerDownHandler => {
     const note = findNote(getLocal(e))
     if (note === undefined) {
       createNoteGesture(e)
-    } else if (isRhythmTrack) {
-      moveDrumGesture(e, note)
     } else {
       dragNote(e, note, false)
     }

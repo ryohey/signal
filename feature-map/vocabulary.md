@@ -142,7 +142,7 @@ With `"with":["phone"]`, the page is as small as the screen of a phone in portra
 - The tools have no keys. Click `toolbar.hand`, `toolbar.pencil`, `toolbar.resize`, or `toolbar.selection`.
 - `toolbar.trackList` shows the name of the track and opens the list of tracks, which is closed after opening a song.
 - `toolbar.menu` opens the menu with the screens and the files. `toolbar.lane` opens the lane below the notes.
-- `toolbar.` with `delete`, `copy`, `duplicate`, `velocity`, and `edit` are in the bar that floats over a selection. `edit` opens the rest of the edit menu.
+- `toolbar.` with `cut`, `copy`, `paste`, `duplicate`, `delete`, and `edit` are in the bar that floats over the editor with the selection tool. `edit` opens the menu with the rest, such as Transpose and Velocity.
 - There are no scroll bars, and only about two octaves and two bars are visible.
 
 ## MIDI devices

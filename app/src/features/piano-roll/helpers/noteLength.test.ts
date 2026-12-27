@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { extended, getDraggedKeys, withMovedEnd } from "./noteLength"
+import { getDraggedKeys, withMovedEnd } from "./noteLength"
 
 const grid = {
   quantizeRound: (tick: number) => Math.round(tick / 100) * 100,
@@ -25,33 +25,6 @@ describe("withMovedEnd", () => {
   it("leaves an end off the grid for a small movement", () => {
     const offGrid = { tick: 200, duration: 230 }
     expect(withMovedEnd(offGrid, 20, grid)).toEqual(offGrid)
-  })
-})
-
-describe("extended", () => {
-  it("moves the right end for a drag to the right", () => {
-    expect(extended(note, 210, grid)).toEqual({ tick: 200, duration: 400 })
-  })
-
-  it("moves the left end for a drag to the left", () => {
-    expect(extended(note, -110, grid)).toEqual({ tick: 100, duration: 300 })
-  })
-
-  it("stops at the start of the song", () => {
-    expect(extended(note, -900, grid)).toEqual({ tick: 0, duration: 400 })
-  })
-
-  it("never makes a note shorter", () => {
-    const offGrid = { tick: 200, duration: 245 }
-    expect(extended(offGrid, 0, grid)).toEqual(offGrid)
-    expect(extended({ tick: 170, duration: 30 }, -60, grid)).toEqual({
-      tick: 100,
-      duration: 100,
-    })
-    expect(extended({ tick: 130, duration: 100 }, 55, grid)).toEqual({
-      tick: 130,
-      duration: 170,
-    })
   })
 })
 

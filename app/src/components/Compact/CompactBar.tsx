@@ -1,17 +1,15 @@
 import { css } from "@emotion/react"
 import { CircularProgress, TouchButton } from "@signal-app/ui"
 import MenuIcon from "mdi-react/MenuIcon"
-import RedoIcon from "mdi-react/RedoIcon"
-import UndoIcon from "mdi-react/UndoIcon"
 import { type FC, useState } from "react"
 import { useSoundFont } from "../../features/soundfont/hooks/useSoundFont"
-import { useHasRedo, useHasUndo, useHistory } from "../../hooks/useHistory"
 import { useIsLandscape } from "../../hooks/useIsCompact"
 import { type RoutePath, useRouter } from "../../hooks/useRouter"
 import { Localized } from "../../localize/useLocalization"
 import { CompactMenu } from "./CompactMenu"
 import { CompactToolsSlot } from "./CompactTools"
 import { CompactPlayButtons } from "./CompactTransport"
+import { HistoryButtons } from "./HistoryButtons"
 import { TrackButton } from "./TrackButton"
 
 const containerStyle = css`
@@ -22,6 +20,13 @@ const containerStyle = css`
   box-sizing: border-box;
   padding: 0 0.25rem;
   background: var(--color-background);
+`
+
+// In landscape the tools give way first, as far as they can
+const nameStyle = css`
+  display: flex;
+  flex: 1;
+  min-width: clamp(4.5rem, 100vw - 34rem, 7.5rem);
 `
 
 const titleStyle = {
@@ -51,9 +56,6 @@ const Title: FC<{ path: Exclude<RoutePath, "/track"> }> = ({ path }) => {
 export const CompactBar: FC = () => {
   const { path } = useRouter()
   const isLandscape = useIsLandscape()
-  const { undo, redo } = useHistory()
-  const hasUndo = useHasUndo()
-  const hasRedo = useHasRedo()
   const { isLoading: isSynthLoading } = useSoundFont()
   const [isMenuOpen, setMenuOpen] = useState(false)
 
@@ -64,7 +66,7 @@ export const CompactBar: FC = () => {
       </TouchButton>
       <CompactMenu open={isMenuOpen} onOpenChange={setMenuOpen} />
 
-      <div style={{ display: "flex", flex: "1", minWidth: 0 }}>
+      <div css={nameStyle}>
         {path === "/track" ? (
           <TrackButton />
         ) : (
@@ -74,24 +76,12 @@ export const CompactBar: FC = () => {
         )}
       </div>
 
-      {isLandscape && <CompactToolsSlot style={{ flexShrink: 0 }} />}
+      {isLandscape && <CompactToolsSlot style={{ minWidth: 0 }} />}
 
       {isSynthLoading && <CircularProgress size="1rem" />}
 
-      <TouchButton
-        data-toolbar-action="undo"
-        disabled={!hasUndo}
-        onClick={undo}
-      >
-        <UndoIcon />
-      </TouchButton>
-      <TouchButton
-        data-toolbar-action="redo"
-        disabled={!hasRedo}
-        onClick={redo}
-      >
-        <RedoIcon />
-      </TouchButton>
+      <CompactToolsSlot name="view" />
+      {isLandscape && <HistoryButtons />}
       {isLandscape && <CompactPlayButtons />}
     </div>
   )

@@ -27,7 +27,7 @@ Makes notes in the piano roll longer or shorter, by moving either their end or t
 - [observed] The event list takes any length typed in, whether or not it fits the grid. `event-list`
 - [observed] One undo takes back one whole drag, and one redo repeats it. `undo-and-redo`
 - [observed] On a phone, the pencil always moves the end of a note, to make it longer or shorter. `phone-pencil`
-- [observed] On a phone, the resize tool moves the end when the finger goes right and the start when it goes left, so it only makes notes longer. `phone-resize-tool`
+- [observed] On a phone, the resize tool moves the end too, but never changes the pitch. `phone-resize-tool`
 
 ## Pitfalls
 

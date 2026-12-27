@@ -630,9 +630,11 @@ export const installScreen = () => {
   window.__screen = {
     measure: () => ({
       canvases: [...document.querySelectorAll("canvas")].map(toRect),
-      selectables: [...document.querySelectorAll("[data-selected]")].map(
-        toRect,
-      ),
+      selectables: [
+        ...document.querySelectorAll(
+          "[data-selected]:not([data-toolbar-action])",
+        ),
+      ].map(toRect),
       ruler: readRuler(),
       controlTab: readControlTab(),
       editedTrackName: readTrackName(),

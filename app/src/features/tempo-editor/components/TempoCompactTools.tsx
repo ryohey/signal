@@ -7,6 +7,7 @@ import { ToolButtons } from "../../../components/Compact/ToolButtons"
 import { CompactMenuPortal } from "../../../components/Navigation/EditMenuPortal"
 import {
   useCopyTempoSelection,
+  useCutTempoSelection,
   useDeleteTempoSelection,
   useDuplicateTempoSelection,
   usePasteTempoSelection,
@@ -45,19 +46,24 @@ export const TempoCompactTools: FC = () => {
 
 export const TempoSelectionBar: FC = () => {
   const { selectedEventIds, compactTool } = useTempoEditor()
-  const deleteSelection = useDeleteTempoSelection()
+  const cutSelection = useCutTempoSelection()
   const copySelection = useCopyTempoSelection()
+  const pasteSelection = usePasteTempoSelection()
+  const deleteSelection = useDeleteTempoSelection()
   const duplicateSelection = useDuplicateTempoSelection()
 
-  if (compactTool !== "selection" || selectedEventIds.length === 0) {
+  if (compactTool !== "selection") {
     return null
   }
 
   return (
     <SelectionBar
-      onDelete={deleteSelection}
+      hasSelection={selectedEventIds.length > 0}
+      onCut={cutSelection}
       onCopy={copySelection}
+      onPaste={() => pasteSelection()}
       onDuplicate={duplicateSelection}
+      onDelete={deleteSelection}
     />
   )
 }

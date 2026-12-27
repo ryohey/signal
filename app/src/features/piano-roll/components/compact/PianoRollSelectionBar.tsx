@@ -2,33 +2,37 @@ import type { FC } from "react"
 import { SelectionBar } from "../../../../components/Compact/SelectionBar"
 import {
   useCopySelection,
+  useCutSelection,
   useDeleteSelection,
   useDuplicateSelection,
+  usePasteSelection,
 } from "../../hooks/selection"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
-import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
+import { SelectedNotesMenuItems } from "../menus/SelectedNotesMenuItems"
 
 export const PianoRollSelectionBar: FC = () => {
-  const { compactTool, selection, selectedNoteIds } = usePianoRoll()
-  const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()
-  const deleteSelection = useDeleteSelection()
+  const { compactTool, selectedNoteIds } = usePianoRoll()
+  const cutSelection = useCutSelection()
   const copySelection = useCopySelection()
+  const pasteSelection = usePasteSelection()
   const duplicateSelection = useDuplicateSelection()
-
-  const hasNotes = selectedNoteIds.length > 0
+  const deleteSelection = useDeleteSelection()
 
   // The other tools select the note they edit, which is not a choice
-  if (compactTool !== "selection" || (selection === null && !hasNotes)) {
+  if (compactTool !== "selection") {
     return null
   }
 
   return (
     <SelectionBar
-      isEmpty={!hasNotes}
-      onDelete={deleteSelection}
+      hasSelection={selectedNoteIds.length > 0}
+      onCut={cutSelection}
       onCopy={copySelection}
+      onPaste={() => pasteSelection()}
       onDuplicate={duplicateSelection}
-      onVelocity={() => setOpenVelocityDialog(true)}
-    />
+      onDelete={deleteSelection}
+    >
+      <SelectedNotesMenuItems />
+    </SelectionBar>
   )
 }

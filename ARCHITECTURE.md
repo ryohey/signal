@@ -136,7 +136,7 @@ These rules are enforced by lint:
 
 - The editors stay the same components. They leave out toolbars, split panes and scroll bars, and put their tools into the bars with `CompactTools`, a portal, so that the tools keep the scopes of the editor.
 - A finger has more tools than the mouse (hand, resize). They are in `compactTool`, next to the saved `mouseMode` of larger screens. Read the tool in use with `usePianoRollTool` or `useTempoTool`.
-- What needs a right click or a key elsewhere is in `SelectionBar`, or in the menu through `CompactMenuPortal` if it needs no selection.
+- What needs a right click or a key elsewhere is in `SelectionBar`, which is there with the selection tool, or in the menu through `CompactMenuPortal` if it needs no selection.
 
 ## 6. Platform Dependencies
 

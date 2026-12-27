@@ -64,10 +64,22 @@ const titleStyle = {
   flexShrink: 0,
 } as const
 
+const hiddenTitleStyle = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  margin: 0,
+  overflow: "hidden",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+} as const
+
 export interface SheetProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   title: ReactNode
+  /** Leaves the title to screen readers. */
+  isTitleHidden?: boolean
   children?: ReactNode
 }
 
@@ -79,6 +91,7 @@ export const Sheet: FC<SheetProps> = ({
   open,
   onOpenChange,
   title,
+  isTitleHidden = false,
   children,
 }) => {
   // Sheets open from buttons that never take the focus from the editor
@@ -105,10 +118,20 @@ export const Sheet: FC<SheetProps> = ({
             previousActiveElement.current = null
           }}
         >
-          <Title style={titleStyle}>{title}</Title>
+          <Title style={isTitleHidden ? hiddenTitleStyle : titleStyle}>
+            {title}
+          </Title>
           <CloseMenuContext value={() => onOpenChange(false)}>
             <ShowHotKeyContext value={false}>
-              <div style={{ overflowY: "auto", minHeight: 0 }}>{children}</div>
+              <div
+                style={{
+                  overflowY: "auto",
+                  minHeight: 0,
+                  padding: isTitleHidden ? "0.5rem 0" : 0,
+                }}
+              >
+                {children}
+              </div>
             </ShowHotKeyContext>
           </CloseMenuContext>
         </Content>

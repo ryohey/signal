@@ -26,29 +26,6 @@ export const withMovedEnd = (
 }
 
 /**
- * Makes a note longer in the direction of the drag. The other end stays, and a
- * note never gets shorter.
- */
-export const extended = (
-  note: NoteLength,
-  deltaTick: number,
-  grid: Grid,
-): NoteLength => {
-  if (deltaTick >= 0) {
-    const { duration } = withMovedEnd(note, deltaTick, grid)
-    return { tick: note.tick, duration: Math.max(duration, note.duration) }
-  }
-  if (-deltaTick < grid.minDuration / 2) {
-    return note
-  }
-  const tick = Math.min(
-    Math.max(grid.quantizeRound(note.tick + deltaTick), 0),
-    note.tick,
-  )
-  return { tick, duration: note.duration + note.tick - tick }
-}
-
-/**
  * How many keys a drag has moved, given the last result. A finger that drags
  * along a note is never quite level, so this takes more than half a key.
  */

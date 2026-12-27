@@ -14,6 +14,7 @@ Removes notes from the song in the piano roll, one at a time or several at once.
 - Open the event list, click the row of a note and press Delete: `event-list`
 - Delete in the menu of the desktop app [unrecorded: needs the desktop app]
 - On a phone, select notes and press Delete in the bar over them: `phone-bar`
+- On a phone, double tap a note with the pencil: `phone-double-tap`
 
 ## Rules
 
@@ -23,6 +24,7 @@ Removes notes from the song in the piano roll, one at a time or several at once.
 - [observed] With nothing selected, for example after pressing Escape, the Delete key removes nothing. `nothing-selected`
 - [observed] One undo brings back everything removed by one press of Delete, and one redo removes it again. `undo-and-redo`, `delete-selected-notes`
 - [observed] Pressing Delete after drawing a selection box around no notes adds no step for undo. `empty-box-adds-no-undo`
+- [observed] On a phone, a double tap with the pencil on an empty place puts a note down and does not remove it. `phone-double-tap`
 
 ## Pitfalls
 

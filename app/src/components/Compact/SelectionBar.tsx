@@ -1,19 +1,23 @@
 import { css } from "@emotion/react"
-import { TouchButton } from "@signal-app/ui"
+import { Sheet, TouchButton } from "@signal-app/ui"
 import CopyIcon from "mdi-react/ContentCopyIcon"
+import CutIcon from "mdi-react/ContentCutIcon"
 import DuplicateIcon from "mdi-react/ContentDuplicateIcon"
+import PasteIcon from "mdi-react/ContentPasteIcon"
 import DeleteIcon from "mdi-react/DeleteOutlineIcon"
 import MoreIcon from "mdi-react/DotsHorizontalIcon"
-import { type FC, useState } from "react"
-import { Localized } from "../../localize/useLocalization"
-import { EditSheet } from "./EditSheet"
+import { type FC, type ReactNode, useState } from "react"
+import { useLocalization } from "../../localize/useLocalization"
 
 const barStyle = css`
   position: absolute;
-  left: 50%;
+  right: 0.25rem;
   bottom: 0.75rem;
-  transform: translateX(-50%);
-  width: max-content;
+  left: 0.25rem;
+  width: fit-content;
+  max-width: calc(100% - 0.5rem);
+  margin: 0 auto;
+  box-sizing: border-box;
   display: flex;
   padding: 0.125rem 0.375rem;
   border-radius: 0.75rem;
@@ -24,63 +28,72 @@ const barStyle = css`
 `
 
 export interface SelectionBarProps {
-  onDelete: () => void
+  /** Without a selection, there is only something to paste. */
+  hasSelection: boolean
+  onCut: () => void
   onCopy: () => void
+  onPaste: () => void
   onDuplicate: () => void
-  onVelocity?: () => void
-  /** The selected range has nothing in it, and only takes a paste. */
-  isEmpty?: boolean
+  onDelete: () => void
+  /** Menu items for what has no button. */
+  children?: ReactNode
 }
 
-/** Floats over a selection made with a finger, in place of the right click. */
+/** Floats over the editor with the selection tool, in place of the right click. */
 export const SelectionBar: FC<SelectionBarProps> = ({
-  onDelete,
+  hasSelection,
+  onCut,
   onCopy,
+  onPaste,
   onDuplicate,
-  onVelocity,
-  isEmpty = false,
+  onDelete,
+  children,
 }) => {
   const [isSheetOpen, setSheetOpen] = useState(false)
+  const localized = useLocalization()
+
+  const renderButton = (
+    name: "cut" | "copy" | "paste" | "duplicate" | "delete",
+    icon: ReactNode,
+    onClick: () => void,
+  ) => (
+    <TouchButton
+      data-toolbar-action={name}
+      aria-label={localized[name]}
+      disabled={!hasSelection && name !== "paste"}
+      onClick={onClick}
+    >
+      {icon}
+    </TouchButton>
+  )
+
   return (
     <div css={barStyle}>
-      <TouchButton
-        data-toolbar-action="delete"
-        disabled={isEmpty}
-        onClick={onDelete}
-      >
-        <DeleteIcon />
-      </TouchButton>
-      <TouchButton
-        data-toolbar-action="copy"
-        disabled={isEmpty}
-        onClick={onCopy}
-      >
-        <CopyIcon />
-      </TouchButton>
-      <TouchButton
-        data-toolbar-action="duplicate"
-        disabled={isEmpty}
-        onClick={onDuplicate}
-      >
-        <DuplicateIcon />
-      </TouchButton>
-      {onVelocity !== undefined && (
-        <TouchButton
-          data-toolbar-action="velocity"
-          disabled={isEmpty}
-          style={{ flexBasis: "auto", padding: "0 0.5rem" }}
-          onClick={onVelocity}
-        >
-          <Localized name="velocity" />
-        </TouchButton>
+      {renderButton("cut", <CutIcon />, onCut)}
+      {renderButton("copy", <CopyIcon />, onCopy)}
+      {renderButton("paste", <PasteIcon />, onPaste)}
+      {renderButton("duplicate", <DuplicateIcon />, onDuplicate)}
+      {renderButton("delete", <DeleteIcon />, onDelete)}
+      {children !== undefined && (
+        <>
+          <TouchButton
+            data-toolbar-action="edit"
+            aria-label={localized.edit}
+            disabled={!hasSelection}
+            onClick={() => setSheetOpen(true)}
+          >
+            <MoreIcon />
+          </TouchButton>
+          <Sheet
+            open={isSheetOpen}
+            onOpenChange={setSheetOpen}
+            title={localized.edit}
+            isTitleHidden
+          >
+            {children}
+          </Sheet>
+        </>
       )}
-      <TouchButton
-        data-toolbar-action="edit"
-        onClick={() => setSheetOpen(true)}
-      >
-        <MoreIcon />
-      </TouchButton>
-      <EditSheet open={isSheetOpen} onOpenChange={setSheetOpen} />
     </div>
   )
 }

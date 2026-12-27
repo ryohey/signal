@@ -32,7 +32,7 @@ Selects notes in the piano roll, so that one operation (such as transposing or d
 - [observed] Escape clears the selection. `escape`
 - [observed] Needs a decision: with the selection tool, clicking a note without dragging does not select it, and clears the current selection. `selection-click`
 - [observed] After a box was dragged with a finger, the Edit menu works on the selected notes. `finger`
-- [observed] On a phone, a bar with Delete, Copy, Duplicate, Velocity and the rest of the Edit menu is there for a selection made with the selection tool, and not for a note touched with the pencil. `phone-bar`
+- [observed] On a phone, a bar with Cut, Copy, Paste, Duplicate and Delete is there as long as the selection tool is chosen, and not with the other tools. Its last button opens a menu with the rest, such as Transpose and Velocity. `phone-bar`
 
 ## Pitfalls
 
