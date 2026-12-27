@@ -1,5 +1,4 @@
 import { css } from "@emotion/react"
-import type { CheckedState } from "@radix-ui/react-checkbox"
 import type { TrackEventOf, TrackId } from "@signal-app/core"
 import {
   Button,
@@ -110,9 +109,6 @@ const InstrumentBrowserContent: FC<
     deleteTargetEvent,
   } = useInstrumentBrowser(trackId, targetEvent)
   const [showBank, setShowBank] = useShowBank()
-
-  const handleChangeRhythmTrack = (state: CheckedState) =>
-    changeRhythmTrack(state === true)
 
   const categoryOptions = categoryIndices.map((i) => ({
     value: i,
@@ -258,7 +254,7 @@ const InstrumentBrowserContent: FC<
         <div style={{ marginTop: "1rem" }}>
           <Checkbox
             checked={isRhythmTrack}
-            onCheckedChange={handleChangeRhythmTrack}
+            onChange={changeRhythmTrack}
             label={<Localized name="rhythm-track" />}
           />
         </div>

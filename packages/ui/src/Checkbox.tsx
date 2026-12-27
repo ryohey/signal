@@ -1,43 +1,55 @@
 import { css } from "@emotion/react"
-import { type CheckboxProps, Indicator, Root } from "@radix-ui/react-checkbox"
-import Check from "mdi-react/CheckIcon"
-import type { FC, ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { Label } from "./Label"
 
-const rootStyle = css`
-  border: 1px solid var(--color-divider);
-  background-color: var(--color-background);
+const checkboxStyle = css`
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin: 0;
   width: 1.5rem;
   height: 1.5rem;
+  border: 1px solid var(--color-divider);
   border-radius: 0.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--color-background);
 
   &:hover {
     border-color: var(--color-text-secondary);
   }
+
+  &:checked::before {
+    content: "";
+    width: 0.35rem;
+    height: 0.65rem;
+    border: solid var(--color-text);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-0.08rem) rotate(45deg);
+  }
 `
 
-export const Checkbox: FC<CheckboxProps & { label?: ReactNode }> = ({
+interface CheckboxProps {
+  checked: boolean
+  onChange: (checked: boolean) => void
+  label: ReactNode
+  style?: CSSProperties
+}
+
+export const Checkbox = ({
+  checked,
+  onChange,
   label,
   style,
-  ...props
-}) => (
-  <Label style={{ display: "flex", alignItems: "center", ...style }}>
-    <Root css={rootStyle} {...props}>
-      <Indicator
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Check
-          style={{ fill: "var(--color-text)", width: "1rem", height: "1rem" }}
-        />
-      </Indicator>
-    </Root>
-    <span style={{ marginLeft: "0.5rem" }}>{label}</span>
+}: CheckboxProps) => (
+  <Label
+    style={{ display: "flex", alignItems: "center", gap: "0.5rem", ...style }}
+  >
+    <input
+      type="checkbox"
+      css={checkboxStyle}
+      checked={checked}
+      onChange={(e) => onChange(e.currentTarget.checked)}
+    />
+    <span>{label}</span>
   </Label>
 )
