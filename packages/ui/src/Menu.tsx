@@ -19,7 +19,6 @@ import React, {
 } from "react"
 
 export type MenuProps = PropsWithChildren<{
-  open?: boolean
   onOpenChange?: (open: boolean) => void
   trigger: React.ReactNode
   // Called when the menu gives the focus back. Prevent the default to move the
@@ -27,14 +26,7 @@ export type MenuProps = PropsWithChildren<{
   onCloseAutoFocus?: (e: Event) => void
 }>
 
-export interface MenuContextValue {
-  onOpenChange(open: boolean): void
-}
-
-const MenuContext = React.createContext<MenuContextValue | undefined>(undefined)
-export const MenuContextProvider = MenuContext
-
-export const useMenuContext = () => use(MenuContext)
+export const CloseMenuContext = React.createContext<(() => void) | null>(null)
 
 const StyledContent = styled(Content)`
   min-width: 8rem;
@@ -57,15 +49,10 @@ const List = styled.ul`
 export const Menu: FC<MenuProps> = ({
   trigger,
   children,
-  open: controlledOpen,
   onOpenChange,
   onCloseAutoFocus: onCloseAutoFocusProp,
 }) => {
-  // MenuItem closes the menu through MenuContext rather than Radix, so the
-  // open state must be held here when the caller does not control it.
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false)
-  const isControlled = controlledOpen !== undefined
-  const open = isControlled ? controlledOpen : uncontrolledOpen
+  const [open, setOpen] = useState(false)
   // Element focused before the menu opened. Radix tries to focus the trigger
   // on close, but triggers are often non-focusable elements, which leaves
   // focus on document.body and breaks keyboard shortcuts bound to containers.
@@ -75,9 +62,7 @@ export const Menu: FC<MenuProps> = ({
     if (open && document.activeElement instanceof HTMLElement) {
       previouslyFocusedRef.current = document.activeElement
     }
-    if (!isControlled) {
-      setUncontrolledOpen(open)
-    }
+    setOpen(open)
     onOpenChange?.(open)
   }
 
@@ -94,10 +79,6 @@ export const Menu: FC<MenuProps> = ({
     }
   }
 
-  const contextValue: MenuContextValue = {
-    onOpenChange: handleOpenChange,
-  }
-
   return (
     <Root open={open} onOpenChange={handleOpenChange}>
       <Trigger asChild>{trigger}</Trigger>
@@ -105,9 +86,9 @@ export const Menu: FC<MenuProps> = ({
       <Portal>
         <StyledContent onCloseAutoFocus={onCloseAutoFocus}>
           <FocusScope asChild>
-            <MenuContextProvider value={contextValue}>
+            <CloseMenuContext value={() => handleOpenChange(false)}>
               <List>{children}</List>
-            </MenuContextProvider>
+            </CloseMenuContext>
           </FocusScope>
         </StyledContent>
       </Portal>
@@ -148,11 +129,11 @@ export const MenuItem: FC<MenuItemProps> = ({
   onClick,
   disabled = false,
 }) => {
-  const contextValue = useMenuContext()
+  const close = use(CloseMenuContext)
   const handleClick = (e: React.MouseEvent) => {
     if (!disabled && onClick) {
       onClick(e)
-      contextValue?.onOpenChange(false)
+      close?.()
     }
   }
   return (

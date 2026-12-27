@@ -3,7 +3,7 @@ import { Menu, MenuDivider, MenuItem, SubMenu } from "@signal-app/ui"
 import ChevronRight from "mdi-react/ChevronRightIcon"
 import CloudOutlined from "mdi-react/CloudOutlineIcon"
 import KeyboardArrowDown from "mdi-react/KeyboardArrowDownIcon"
-import { type FC, useState } from "react"
+import type { FC } from "react"
 import { hasFSAccess } from "../../actions/file"
 import { useExportSong } from "../../features/export/hooks/useExport"
 import { useAuth } from "../../hooks/useAuth"
@@ -19,20 +19,9 @@ export const FileMenuButton: FC = () => {
   const { setOpenSignInDialog } = useRootView()
   const exportSong = useExportSong()
   const theme = useTheme()
-  const [isOpen, setOpen] = useState(false)
-
-  const onClickExportWav = () => {
-    exportSong("WAV")
-  }
-
-  const onClickExportMp3 = () => {
-    exportSong("MP3")
-  }
 
   return (
     <Menu
-      open={isOpen}
-      onOpenChange={setOpen}
       trigger={
         <Tab id="tab-file">
           <span style={{ marginLeft: "0.25rem" }}>
@@ -74,8 +63,8 @@ export const FileMenuButton: FC = () => {
           </MenuItem>
         }
       >
-        <MenuItem onClick={onClickExportWav}>WAV</MenuItem>
-        <MenuItem onClick={onClickExportMp3}>MP3</MenuItem>
+        <MenuItem onClick={() => exportSong("WAV")}>WAV</MenuItem>
+        <MenuItem onClick={() => exportSong("MP3")}>MP3</MenuItem>
       </SubMenu>
     </Menu>
   )
