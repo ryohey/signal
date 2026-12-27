@@ -167,71 +167,22 @@ export const MenuDivider = styled.hr`
   border-top: 1px solid var(--color-divider);
 `
 
-const slideUpAndFade = keyframes`
-	from {
-		opacity: 0;
-		transform: translateY(2px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-`
-
-const slideRightAndFade = keyframes`
-	from {
-		opacity: 0;
-		transform: translateX(-2px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-`
-
-const slideDownAndFade = keyframes`
-	from {
-		opacity: 0;
-		transform: translateY(-2px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-`
-
-const slideLeftAndFade = keyframes`
-	from {
-		opacity: 0;
-		transform: translateX(2px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
+const showSubMenu = keyframes`
+  from {
+    opacity: 0;
+    transform: translateX(var(--submenu-offset));
+  }
 `
 
 const StyledSubContent = styled(SubContent)`
   min-width: 8rem;
-  border-radius: 6px;
-  box-shadow:
-    0px 10px 38px -10px rgba(22, 23, 24, 0.35),
-    0px 10px 20px -15px rgba(22, 23, 24, 0.2);
+  --submenu-offset: 2px;
+  animation-name: ${showSubMenu};
   animation-duration: 400ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
 
-  &[data-side="top"] {
-    animation-name: ${slideDownAndFade};
-  }
-  &[data-side="bottom"] {
-    animation-name: ${slideUpAndFade};
-  }
-  $[data-side="left"] {
-    animation-name: ${slideRightAndFade};
-  }
-  &[data-side="right"] {
-    animation-name: ${slideLeftAndFade};
+  &[data-side="left"] {
+    --submenu-offset: -2px;
   }
 
   background: var(--color-background-secondary);
@@ -245,7 +196,6 @@ const StyledSubTrigger = styled(SubTrigger)`
   outline: none;
 `
 
-// New SubMenu component using Radix's Sub, SubTrigger, and SubContent
 export const SubMenu: FC<Pick<MenuProps, "trigger" | "children">> = ({
   trigger,
   children,
