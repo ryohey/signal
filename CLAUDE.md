@@ -43,7 +43,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Backend
 
 - Firestore rules, indexes, and Cloud Functions live in [signal-backend](https://github.com/ryohey/signal-backend), the only repository that deploys to Firebase
-- The pages with published songs (`/home`, `/songs`, `/users`, `/profile`, `/embed`) live in [signal-community](https://github.com/ryohey/signal-community). `vercel.json` forwards to them in production; `pnpm dev` redirects to their dev server on port 5173
+- The pages with published songs (`/home`, `/songs`, `/users`, `/profile`, `/reports`, `/embed`) live in [signal-community](https://github.com/ryohey/signal-community). `vercel.json` forwards to them in production; `pnpm dev` redirects to their dev server on port 5173
 - The app reaches the backend only through `app/src/services/cloud.ts`, which uses the npm package `@signal-app/api` from `client/` in signal-backend. Do not import Firebase here
 - `pnpm run firebase` - Start the Firebase emulators from a clone of signal-backend next to this repository
 - `FIREBASE_USE_PRODUCTION=true`, in the shell or `.env`, makes `pnpm dev` and `pnpm dev:electron` use the production backend, with real accounts and songs, instead of the emulators
