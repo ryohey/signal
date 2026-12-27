@@ -7,11 +7,6 @@ import { Localized } from "../../../localize/useLocalization"
 import { useLoadedSoundFont } from "../../soundfont/hooks/useSoundFont"
 import { InstrumentName } from "../../track-list/components/InstrumentName"
 
-const Container = styled.span`
-  display: flex;
-  align-items: center;
-`
-
 const BankNumber = styled.span`
   flex-shrink: 0;
   min-width: 2rem;
@@ -63,7 +58,7 @@ export const InstrumentLabel: FC<InstrumentLabelProps> = ({
       : soundFont.selectPreset(patch, isRhythmTrack)
 
   return (
-    <Container>
+    <span style={{ display: "flex", alignItems: "center" }}>
       {bankNumber !== undefined && <BankNumber>{bankNumber}</BankNumber>}
       <Name>
         <InstrumentName
@@ -93,6 +88,6 @@ export const InstrumentLabel: FC<InstrumentLabelProps> = ({
           </WarningIcon>
         </Tooltip>
       )}
-    </Container>
+    </span>
   )
 }

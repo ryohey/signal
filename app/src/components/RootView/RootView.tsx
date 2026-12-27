@@ -27,14 +27,6 @@ import { DeleteAccountDialog } from "../UserSettingsDialog/DeleteAccountDialog"
 import { UserSettingsDialog } from "../UserSettingsDialog/UserSettingsDialog"
 import { DropZone } from "./DropZone"
 
-const Container = styled.div`
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  overflow: hidden;
-`
-
 const Column = styled.div`
   height: 100%;
   display: flex;
@@ -67,11 +59,19 @@ export const RootView: FC = () => {
         <DropZone>
           <Column {...keyboardShortcutProps} tabIndex={0}>
             <Navigation />
-            <Container>
+            <div
+              style={{
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+                flexGrow: "1",
+                overflow: "hidden",
+              }}
+            >
               <Routes />
               <TransportPanel />
               <BuildInfo />
-            </Container>
+            </div>
           </Column>
         </DropZone>
       </EditMenuChildrenProvider>

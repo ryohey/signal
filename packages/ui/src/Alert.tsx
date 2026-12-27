@@ -25,12 +25,6 @@ const SeverityIcon: FC<{ severity: Severity; style: CSSProperties }> = ({
   }
 }
 
-const Content = styled.div`
-  flex-grow: 1;
-  display: flex;
-  align-items: center;
-`
-
 export const Alert: FC<
   React.DetailedHTMLProps<
     React.HTMLAttributes<HTMLDivElement>,
@@ -43,7 +37,9 @@ export const Alert: FC<
         severity={severity}
         style={{ marginRight: "1rem", flexShrink: "0" }}
       />
-      <Content>{children}</Content>
+      <div style={{ flexGrow: "1", display: "flex", alignItems: "center" }}>
+        {children}
+      </div>
     </Wrapper>
   )
 }

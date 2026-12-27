@@ -16,10 +16,6 @@ const Title = styled.div`
   margin-left: 0.5rem;
 `
 
-const FlexibleSpacer = styled.div`
-  flex-grow: 1;
-`
-
 export const ArrangeToolbar: FC = () => {
   return (
     <Toolbar>
@@ -27,7 +23,7 @@ export const ArrangeToolbar: FC = () => {
         <Localized name="arrangement-view" />
       </Title>
 
-      <FlexibleSpacer />
+      <div style={{ flexGrow: "1" }} />
 
       <QuantizeSelector />
 

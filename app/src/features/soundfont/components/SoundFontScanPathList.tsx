@@ -63,11 +63,6 @@ const Remove = styled(RemoveIcon)`
   color: var(--color-text-secondary);
 `
 
-const RowWrapper = styled.div`
-  display: flex;
-  align-items: center;
-`
-
 interface ScanPathRowProps {
   path: string
   onClickDelete: () => void
@@ -75,7 +70,7 @@ interface ScanPathRowProps {
 
 const ScanPathRow: FC<ScanPathRowProps> = ({ path, onClickDelete }) => {
   return (
-    <RowWrapper>
+    <div style={{ display: "flex", alignItems: "center" }}>
       <ScanPathLabel title={path}>{path}</ScanPathLabel>
       <Button
         style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}
@@ -83,6 +78,6 @@ const ScanPathRow: FC<ScanPathRowProps> = ({ path, onClickDelete }) => {
       >
         <Remove />
       </Button>
-    </RowWrapper>
+    </div>
   )
 }

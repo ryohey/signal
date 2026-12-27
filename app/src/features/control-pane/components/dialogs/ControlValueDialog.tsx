@@ -10,12 +10,6 @@ import { type FC, type ReactNode, useEffect, useState } from "react"
 import { StyledNumberInput } from "../../../../components/ui/StyledNumberInput"
 import { Localized } from "../../../../localize/useLocalization"
 
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`
-
 const RangeLabel = styled.div`
   font-size: 0.8rem;
   color: var(--color-text-secondary);
@@ -58,7 +52,7 @@ export const ControlValueDialog: FC<ControlValueDialogProps> = ({
     <Dialog open={open} onOpenChange={onClose} style={{ minWidth: "20rem" }}>
       <DialogTitle>{title}</DialogTitle>
       <DialogContent>
-        <Column>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <StyledNumberInput
             value={value}
             onChange={setValue}
@@ -67,7 +61,7 @@ export const ControlValueDialog: FC<ControlValueDialogProps> = ({
             allowNegative={minValue < 0}
           />
           <RangeLabel>{`${minValue} – ${maxValue}`}</RangeLabel>
-        </Column>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>

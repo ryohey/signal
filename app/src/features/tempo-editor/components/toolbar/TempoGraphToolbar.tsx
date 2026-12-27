@@ -13,10 +13,6 @@ const Title = styled.span`
   margin-left: 0.5rem;
 `
 
-const FlexibleSpacer = styled.div`
-  flex-grow: 1;
-`
-
 export const TempoGraphToolbar: FC = () => {
   return (
     <Toolbar>
@@ -24,7 +20,7 @@ export const TempoGraphToolbar: FC = () => {
         <Localized name="tempo" />
       </Title>
 
-      <FlexibleSpacer />
+      <div style={{ flexGrow: "1" }} />
 
       <TempoGraphToolSelector />
 

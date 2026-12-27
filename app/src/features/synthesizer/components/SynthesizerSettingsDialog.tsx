@@ -50,12 +50,6 @@ const switches: { key: SwitchKey; name: LocalizationKey }[] = [
   { key: "pitchBasedKeyShift", name: "pitch-based-key-shift" },
 ]
 
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`
-
 const SectionTitle = styled.div`
   font-weight: bold;
   margin-top: 0.5rem;
@@ -190,7 +184,7 @@ export const SynthesizerSettingsDialog: FC<{
         <Localized name="synthesizer-advanced-settings" />
       </DialogTitle>
       <DialogContent>
-        <Column>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <SampleRateSelect />
           <GainSlider parameter="gain" name="master-volume" />
           <InterpolationSelect />
@@ -206,7 +200,7 @@ export const SynthesizerSettingsDialog: FC<{
             />
           ))}
           <ResetButton />
-        </Column>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>

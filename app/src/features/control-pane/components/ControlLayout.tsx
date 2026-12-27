@@ -120,11 +120,6 @@ const TabBarWrapper = styled.div`
   align-items: stretch;
 `
 
-const TabBarScrollArea = styled.div`
-  flex: 1;
-  overflow: hidden;
-`
-
 const TAB_HEIGHT = 32
 const BORDER_WIDTH = 1
 
@@ -185,9 +180,9 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   return (
     <Parent ref={ref} {...props}>
       <TabBarWrapper style={{ paddingLeft: axisWidth }}>
-        <TabBarScrollArea>
+        <div style={{ flex: "1", overflow: "hidden" }}>
           <TabBar onSelect={setControlMode} selectedMode={mode} />
-        </TabBarScrollArea>
+        </div>
         {toolbarTrailing}
       </TabBarWrapper>
       {/* only the graph takes focus, so clicking the tabs does not activate the pane */}

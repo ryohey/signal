@@ -80,10 +80,6 @@ const CheckMark = styled(CheckIcon)`
   fill: currentColor;
 `
 
-const CheckMarkSpace = styled.div`
-  width: 1rem;
-`
-
 // Straight line icon
 const LineIcon = () => (
   <svg
@@ -214,7 +210,11 @@ export function PencilModeSelector() {
           {curveTypes.map((type) => (
             <MenuItem key={type} onClick={() => onSelectCurveType(type)}>
               <CurveMenuItemContent>
-                {controlCurveType === type ? <CheckMark /> : <CheckMarkSpace />}
+                {controlCurveType === type ? (
+                  <CheckMark />
+                ) : (
+                  <div style={{ width: "1rem" }} />
+                )}
                 <CurveIcon type={type} />
                 <CurveLabel type={type} />
               </CurveMenuItemContent>

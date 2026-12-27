@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import {
   Button,
   Dialog,
@@ -27,11 +26,6 @@ const RouteContent: FC<{ route: SettingRoute }> = ({ route }) => {
       return <EffectsSettingsView />
   }
 }
-const Content = styled.div`
-  flex-grow: 1;
-  min-width: 0;
-  min-height: 24rem;
-`
 
 export const SettingDialog: FC = () => {
   const { openSettingDialog: open, setOpenSettingDialog } = useRootView()
@@ -51,9 +45,9 @@ export const SettingDialog: FC = () => {
       </DialogTitle>
       <DialogContent style={{ display: "flex", flexDirection: "row" }}>
         <SettingNavigation route={route} onChange={setRoute} />
-        <Content>
+        <div style={{ flexGrow: "1", minWidth: "0", minHeight: "24rem" }}>
           <RouteContent route={route} />
-        </Content>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>

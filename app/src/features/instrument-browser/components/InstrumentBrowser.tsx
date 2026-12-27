@@ -22,23 +22,6 @@ import { CategoryName } from "./CategoryName"
 import { InstrumentLabel } from "./InstrumentLabel"
 import { SelectBox } from "./SelectBox"
 
-const Finder = styled.div`
-  display: flex;
-`
-
-const Left = styled.div`
-  width: 13rem;
-  display: flex;
-  flex-direction: column;
-`
-
-const Right = styled.div`
-  width: 18.5rem;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-`
-
 const Bank = styled.div`
   width: 13rem;
   display: flex;
@@ -197,8 +180,10 @@ const InstrumentBrowserContent: FC<
         </DialogTitle>
       </VisuallyHidden>
       <DialogContent className="InstrumentBrowser">
-        <Finder>
-          <Left>
+        <div style={{ display: "flex" }}>
+          <div
+            style={{ width: "13rem", display: "flex", flexDirection: "column" }}
+          >
             <Header>
               <Label>
                 <Localized name="categories" />
@@ -209,8 +194,15 @@ const InstrumentBrowserContent: FC<
               selectedValue={selectedCategoryIndex}
               onChange={selectCategory}
             />
-          </Left>
-          <Right>
+          </div>
+          <div
+            style={{
+              width: "18.5rem",
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden",
+            }}
+          >
             <Header>
               <Label>
                 <Localized name="instruments" />
@@ -226,7 +218,7 @@ const InstrumentBrowserContent: FC<
               selectedValue={patch.programNumber}
               onChange={selectInstrument}
             />
-          </Right>
+          </div>
           {showBank && (
             <Bank>
               <Header>
@@ -258,7 +250,7 @@ const InstrumentBrowserContent: FC<
               />
             </Bank>
           )}
-        </Finder>
+        </div>
         <Footer>
           <Checkbox
             checked={isRhythmTrack}

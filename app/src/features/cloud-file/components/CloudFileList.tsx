@@ -67,11 +67,6 @@ const SortButton: FC<{ sortAscending: boolean }> = ({ sortAscending }) =>
 
 const Container = styled.div``
 
-const Header = styled.div`
-  display: flex;
-  height: 2.5rem;
-`
-
 export const CloudFileList = () => {
   const {
     isLoading,
@@ -126,7 +121,7 @@ export const CloudFileList = () => {
 
   return (
     <Container>
-      <Header>
+      <div style={{ display: "flex", height: "2.5rem" }}>
         <NameCell
           onClick={() => {
             if (selectedColumn === "name") {
@@ -177,7 +172,7 @@ export const CloudFileList = () => {
           )}
         </DateCell>
         <MenuCell></MenuCell>
-      </Header>
+      </div>
       <Body>
         {files.map((song) => (
           <CloudFileRow
