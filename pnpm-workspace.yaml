@@ -1,3 +1,5 @@
+useNodeVersion: 24.24.0
+
 packages:
   - app
   - packages/*

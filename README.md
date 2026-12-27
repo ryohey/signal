@@ -47,10 +47,12 @@ By setting these constraints, signal aims to offer a streamlined and distraction
 
 ### Installing Dependencies
 
+Use Node.js from `.nvmrc` (run `fnm use --install-if-missing` or `nvm install`). Corepack reads the pnpm version from `package.json`. The workspace pins Node.js for pnpm scripts.
+
 1. In the project root directory, run the following command to install the required dependencies:
    ```sh
    corepack enable
-   pnpm install
+   pnpm install --frozen-lockfile
    ```
 
 ### Running the Application
