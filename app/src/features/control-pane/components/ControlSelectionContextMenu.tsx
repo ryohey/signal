@@ -2,12 +2,11 @@ import { ValueEventType } from "@signal-app/control-editor"
 import {
   ContextMenu,
   type ContextMenuProps,
-  ContextMenuHotKey as HotKey,
   MenuDivider,
   MenuItem,
 } from "@signal-app/ui"
 import type { FC } from "react"
-import { envString } from "../../../localize/envString"
+import { SelectionContextItems } from "../../../components/SelectionMenuItems"
 import { Localized } from "../../../localize/useLocalization"
 import {
   useCopyControlSelection,
@@ -35,22 +34,6 @@ export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
     deleteControlSelection()
   }
 
-  const onClickCopy = () => {
-    copyControlSelection()
-  }
-
-  const onClickPaste = () => {
-    pasteControlSelection()
-  }
-
-  const onClickDuplicate = () => {
-    duplicateControlSelection()
-  }
-
-  const onClickDelete = () => {
-    deleteControlSelection()
-  }
-
   const onClickSetValue = () => {
     // start from the value of the first selected point
     const [item] = controlEditor.getItemsByIds(selectedEventIds)
@@ -65,26 +48,14 @@ export const ControlSelectionContextMenu: FC<ContextMenuProps> = (props) => {
 
   return (
     <ContextMenu {...props}>
-      <MenuItem onClick={onClickCut} disabled={!isEventSelected}>
-        <Localized name="cut" />
-        <HotKey>{envString.cmdOrCtrl}+X</HotKey>
-      </MenuItem>
-      <MenuItem onClick={onClickCopy} disabled={!isEventSelected}>
-        <Localized name="copy" />
-        <HotKey>{envString.cmdOrCtrl}+C</HotKey>
-      </MenuItem>
-      <MenuItem onClick={onClickPaste}>
-        <Localized name="paste" />
-        <HotKey>{envString.cmdOrCtrl}+V</HotKey>
-      </MenuItem>
-      <MenuItem onClick={onClickDuplicate} disabled={!isEventSelected}>
-        <Localized name="duplicate" />
-        <HotKey>{envString.cmdOrCtrl}+D</HotKey>
-      </MenuItem>
-      <MenuItem onClick={onClickDelete} disabled={!isEventSelected}>
-        <Localized name="delete" />
-        <HotKey>Del</HotKey>
-      </MenuItem>
+      <SelectionContextItems
+        disabled={!isEventSelected}
+        cut={onClickCut}
+        copy={copyControlSelection}
+        paste={pasteControlSelection}
+        remove={deleteControlSelection}
+        duplicate={duplicateControlSelection}
+      />
       <MenuDivider />
       <MenuItem onClick={onClickSetValue} disabled={!isEventSelected}>
         <Localized name="set-value" />

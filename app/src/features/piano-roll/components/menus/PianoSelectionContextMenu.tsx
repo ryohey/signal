@@ -6,7 +6,7 @@ import {
   MenuItem,
 } from "@signal-app/ui"
 import type { FC } from "react"
-import { envString } from "../../../../localize/envString"
+import { SelectionContextItems } from "../../../../components/SelectionMenuItems"
 import { Localized } from "../../../../localize/useLocalization"
 import {
   useCopySelection,
@@ -37,90 +37,53 @@ export const PianoSelectionContextMenu: FC<ContextMenuProps> = (props) => {
     deleteSelection()
   }
 
-  const onClickCopy = () => {
-    copySelection()
-  }
-
-  const onClickPaste = () => {
-    pasteSelection()
-  }
-
-  const onClickDuplicate = () => {
-    duplicateSelection()
-  }
-
-  const onClickDelete = () => {
-    deleteSelection()
-  }
-
-  const onClickOctaveUp = () => {
-    transposeSelection(12)
-  }
-
-  const onClickOctaveDown = () => {
-    transposeSelection(-12)
-  }
-
-  const onClickQuantize = () => {
-    quantizeSelectedNotes()
-  }
-
-  const onClickTranspose = () => {
-    setOpenTransposeDialog(true)
-  }
-
-  const onClickHumanize = () => {
-    setOpenHumanizeDialog(true)
-  }
-
-  const onClickVelocity = () => {
-    setOpenVelocityDialog(true)
-  }
-
   return (
     <ContextMenu {...props}>
-      <MenuItem onClick={onClickCut} disabled={!isNoteSelected}>
-        <Localized name="cut" />
-        <HotKey>{envString.cmdOrCtrl}+X</HotKey>
-      </MenuItem>
-      <MenuItem onClick={onClickCopy} disabled={!isNoteSelected}>
-        <Localized name="copy" />
-        <HotKey>{envString.cmdOrCtrl}+C</HotKey>
-      </MenuItem>
-      <MenuItem onClick={onClickPaste}>
-        <Localized name="paste" />
-        <HotKey>{envString.cmdOrCtrl}+V</HotKey>
-      </MenuItem>
-      <MenuItem onClick={onClickDuplicate} disabled={!isNoteSelected}>
-        <Localized name="duplicate" />
-        <HotKey>{envString.cmdOrCtrl}+D</HotKey>
-      </MenuItem>
-      <MenuItem onClick={onClickDelete} disabled={!isNoteSelected}>
-        <Localized name="delete" />
-        <HotKey>Del</HotKey>
-      </MenuItem>
+      <SelectionContextItems
+        disabled={!isNoteSelected}
+        cut={onClickCut}
+        copy={copySelection}
+        paste={pasteSelection}
+        remove={deleteSelection}
+        duplicate={duplicateSelection}
+      />
       <MenuDivider />
-      <MenuItem onClick={onClickOctaveUp} disabled={!isNoteSelected}>
+      <MenuItem
+        onClick={() => transposeSelection(12)}
+        disabled={!isNoteSelected}
+      >
         <Localized name="one-octave-up" />
         <HotKey>Shift+↑</HotKey>
       </MenuItem>
-      <MenuItem onClick={onClickOctaveDown} disabled={!isNoteSelected}>
+      <MenuItem
+        onClick={() => transposeSelection(-12)}
+        disabled={!isNoteSelected}
+      >
         <Localized name="one-octave-down" />
         <HotKey>Shift+↓</HotKey>
       </MenuItem>
-      <MenuItem onClick={onClickTranspose} disabled={!isNoteSelected}>
+      <MenuItem
+        onClick={() => setOpenTransposeDialog(true)}
+        disabled={!isNoteSelected}
+      >
         <Localized name="transpose" />
         <HotKey>T</HotKey>
       </MenuItem>
       <MenuDivider />
-      <MenuItem onClick={onClickQuantize} disabled={!isNoteSelected}>
+      <MenuItem onClick={quantizeSelectedNotes} disabled={!isNoteSelected}>
         <Localized name="quantize" />
         <HotKey>Q</HotKey>
       </MenuItem>
-      <MenuItem onClick={onClickHumanize} disabled={!isNoteSelected}>
+      <MenuItem
+        onClick={() => setOpenHumanizeDialog(true)}
+        disabled={!isNoteSelected}
+      >
         <Localized name="humanize" />
       </MenuItem>
-      <MenuItem onClick={onClickVelocity} disabled={!isNoteSelected}>
+      <MenuItem
+        onClick={() => setOpenVelocityDialog(true)}
+        disabled={!isNoteSelected}
+      >
         <Localized name="velocity" />
       </MenuItem>
     </ContextMenu>

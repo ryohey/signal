@@ -1,7 +1,7 @@
 import { MenuHotKey as HotKey, MenuDivider, MenuItem } from "@signal-app/ui"
 import type { FC } from "react"
 import { EditMenuPortal } from "../../../components/Navigation/EditMenuPortal"
-import { envString } from "../../../localize/envString"
+import { SelectionEditItems } from "../../../components/SelectionMenuItems"
 import { Localized } from "../../../localize/useLocalization"
 import {
   useArrangeCopySelection,
@@ -34,39 +34,15 @@ export const ArrangeEditMenu: FC = () => {
 
   return (
     <EditMenuPortal>
-      <MenuDivider />
-
-      <MenuItem onClick={cutSelection} disabled={!hasSelectedEvents}>
-        <Localized name="cut" />
-        <HotKey>{envString.cmdOrCtrl}+X</HotKey>
-      </MenuItem>
-
-      <MenuItem onClick={copySelection} disabled={!hasSelectedEvents}>
-        <Localized name="copy" />
-        <HotKey>{envString.cmdOrCtrl}+C</HotKey>
-      </MenuItem>
-
-      <MenuItem onClick={() => pasteSelection()}>
-        <Localized name="paste" />
-        <HotKey>{envString.cmdOrCtrl}+V</HotKey>
-      </MenuItem>
-
-      <MenuItem onClick={deleteSelection} disabled={!hasSelectedEvents}>
-        <Localized name="delete" />
-        <HotKey>Delete</HotKey>
-      </MenuItem>
-
-      <MenuItem onClick={duplicateSelection} disabled={!hasSelectedEvents}>
-        <Localized name="duplicate" />
-        <HotKey>{envString.cmdOrCtrl}+D</HotKey>
-      </MenuItem>
-
-      <MenuDivider />
-
-      <MenuItem onClick={selectAll}>
-        <Localized name="select-all" />
-        <HotKey>{envString.cmdOrCtrl}+A</HotKey>
-      </MenuItem>
+      <SelectionEditItems
+        disabled={!hasSelectedEvents}
+        cut={cutSelection}
+        copy={copySelection}
+        paste={pasteSelection}
+        remove={deleteSelection}
+        duplicate={duplicateSelection}
+        selectAll={selectAll}
+      />
 
       <MenuDivider />
 
