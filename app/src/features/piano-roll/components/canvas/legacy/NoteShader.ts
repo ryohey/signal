@@ -3,10 +3,12 @@ import {
   Attrib,
   Shader,
   uniformMat4,
+  uniformPixelRatio,
   uniformVec4,
 } from "@ryohey/webgl-react/legacy"
 import type { Rect } from "@signal-app/geometry"
 import type { vec4 } from "gl-matrix"
+import { noteFragment, noteVertex } from "../shaders/noteBorder"
 
 export interface IColorData {
   color: vec4
@@ -57,40 +59,35 @@ export const NoteShader = (gl: WebGLRenderingContext) =>
   new Shader(
     gl,
     `
-      precision lowp float;
+      precision highp float;
       attribute vec4 aVertexPosition;
 
       // XYZW -> X, Y, Width, Height
       attribute vec4 aBounds;
       attribute vec4 aColor;
 
-      uniform mat4 uProjectionMatrix;
       varying vec4 vBounds;
-      varying vec2 vPosition;
       varying vec4 vColor;
 
+      ${noteVertex}
+
       void main() {
-        gl_Position = uProjectionMatrix * aVertexPosition;
-        vBounds = aBounds;
-        vPosition = aVertexPosition.xy;
+        vec2 corner = step(aBounds.xy + aBounds.zw * 0.5, aVertexPosition.xy);
+        gl_Position = notePosition(aBounds, corner);
         vColor = aColor;
       }
     `,
     `
-      precision lowp float;
+      precision highp float;
 
       uniform vec4 uStrokeColor;
       varying vec4 vBounds;
-      varying vec2 vPosition;
       varying vec4 vColor;
 
-      void main() {
-        float border = 1.0;
-        float localX = vPosition.x - vBounds.x;
-        float localY = vPosition.y - vBounds.y;
+      ${noteFragment}
 
-        if ((localX < border) || (localX >= (vBounds.z - border)) || (localY < border) || (localY > (vBounds.w - border))) {
-          // draw outline
+      void main() {
+        if (isNoteBorder()) {
           gl_FragColor = uStrokeColor;
         } else {
           gl_FragColor = vColor;
@@ -103,7 +100,8 @@ export const NoteShader = (gl: WebGLRenderingContext) =>
       color: new Attrib(gl, program, "aColor", 4),
     }),
     (program) => ({
-      projectionMatrix: uniformMat4(gl, program, "uProjectionMatrix"),
+      pixelRatio: uniformPixelRatio(gl, program),
+      projectionMatrix: uniformMat4(gl, program, "projectionMatrix"),
       strokeColor: uniformVec4(gl, program, "uStrokeColor"),
     }),
     (gl) => new NoteBuffer(gl),

@@ -61,8 +61,8 @@ catalogs:
       specifier: 0.3.2
       version: 0.3.2
     '@ryohey/webgl-react':
-      specifier: 0.7.2
-      version: 0.7.2
+      specifier: 0.8.0
+      version: 0.8.0
     '@sentry/browser':
       specifier: 11.29.0
       version: 11.29.0
@@ -292,7 +292,7 @@ importers:
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@ryohey/webgl-react':
         specifier: 'catalog:'
-        version: 0.7.2(react@19.3.1)
+        version: 0.8.0(react@19.3.1)
       '@sentry/browser':
         specifier: 'catalog:'
         version: 11.29.0
@@ -885,6 +885,9 @@ importers:
       '@types/react-dom':
         specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.4)
+      jsdom:
+        specifier: 'catalog:'
+        version: 31.3.0
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -3233,8 +3236,8 @@ packages:
       react: ^18.2.0
       react-dom: ^18.2.0
 
-  '@ryohey/webgl-react@0.7.2':
-    resolution: {integrity: sha512-ZsgmHLAMIqcfj0Vig7zjTIJEIM/OVIpf3YFXfHh2YFGn+aHQ4vtBR+gvgDzOwAqgDsVoGrTXHL3SFkSKFyzzdA==}
+  '@ryohey/webgl-react@0.8.0':
+    resolution: {integrity: sha512-yZ6xIF59KRWNBxMyzv5xesBy0I7+zLvzdrMjHnkGnFT0N2/7pgRjgZwCNksCoQ/u/xRwzsNyIUWp4itf7mKvaw==}
     peerDependencies:
       react: '>=18.1.0'
 
@@ -8616,7 +8619,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@ryohey/webgl-react@0.7.2(react@19.3.1)':
+  '@ryohey/webgl-react@0.8.0(react@19.3.1)':
     dependencies:
       '@rehooks/component-size': 1.0.3(react@19.3.1)
       gl-matrix: 3.4.4

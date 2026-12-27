@@ -39,6 +39,10 @@
       "destination": "https://signalmidi.vercel.app/terms"
     },
     {
+      "source": "/ai",
+      "destination": "https://signalmidi.vercel.app/ai"
+    },
+    {
       "source": "/support",
       "destination": "https://signalmidi.vercel.app/support"
     },
