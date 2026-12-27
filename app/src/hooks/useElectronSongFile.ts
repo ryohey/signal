@@ -1,53 +1,64 @@
-import { songToMidi } from "@signal-app/core"
+import { type Song, songToMidi } from "@signal-app/core"
 import { useSetSong } from "../actions"
 import { songFromArrayBuffer } from "../actions/file"
 import { useLocalization } from "../localize/useLocalization"
-import { useAutoSave } from "./useAutoSave"
+import { autoSaveService, songStore } from "../services/services"
 import { useSongCallback } from "./useSongCallback"
+
+// Menu and keyboard handlers can be mounted separately.
+const saving = new WeakSet<Song>()
+
+const save = async (filepath?: string) => {
+  const { song } = songStore
+  if (saving.has(song)) {
+    return
+  }
+  saving.add(song)
+  let changed = false
+  const unsubscribe = song.onContentChanged.subscribe(() => {
+    changed = true
+  })
+  try {
+    const path = filepath || (await window.electronAPI.showSaveDialog())?.path
+    if (!path || song !== songStore.song || changed) {
+      return
+    }
+    await window.electronAPI.saveFile(
+      path,
+      songToMidi(song).buffer as ArrayBuffer,
+    )
+    if (song !== songStore.song || changed) {
+      return
+    }
+    song.filepath = path
+    song.isSaved = true
+    autoSaveService.onUserExplicitAction()
+    if (!filepath) {
+      window.electronAPI.addRecentDocument(path)
+    }
+  } catch (e) {
+    alert((e as Error).message)
+  } finally {
+    unsubscribe()
+    saving.delete(song)
+  }
+}
 
 // Opens and saves files of the computer in the desktop app, for the menu bar
 // as well as for the keys.
 export const useElectronSongFile = () => {
   const isSaved = useSongCallback((song) => song.isSaved)
-  const getFilepath = useSongCallback((song) => song.filepath)
-  const markSongAsSavedTo = useSongCallback((song, filepath: string) => {
-    song.filepath = filepath
-    song.isSaved = true
-  })
-  const getMidiData = useSongCallback(
-    (song) => songToMidi(song).buffer as ArrayBuffer,
-  )
   const localized = useLocalization()
   const setSong = useSetSong()
-  const { onUserExplicitAction } = useAutoSave()
 
   const loadSong = (data: ArrayBuffer, filePath: string) => {
     setSong(songFromArrayBuffer(data, filePath))
     window.electronAPI.addRecentDocument(filePath)
   }
 
-  const writeSong = async (filePath: string) => {
-    await window.electronAPI.saveFile(filePath, getMidiData())
-    markSongAsSavedTo(filePath)
-    onUserExplicitAction()
-  }
-
   // Ask before discarding unsaved changes
   const confirmOpen = () =>
     isSaved() || window.confirm(localized["confirm-open"])
-
-  const saveAsSong = async () => {
-    try {
-      const res = await window.electronAPI.showSaveDialog()
-      if (res === null) {
-        return // canceled
-      }
-      await writeSong(res.path)
-      window.electronAPI.addRecentDocument(res.path)
-    } catch (e) {
-      alert((e as Error).message)
-    }
-  }
 
   return {
     openSong: async () => {
@@ -77,18 +88,7 @@ export const useElectronSongFile = () => {
         alert((e as Error).message)
       }
     },
-    saveSong: async () => {
-      const filepath = getFilepath()
-      if (!filepath) {
-        await saveAsSong()
-        return
-      }
-      try {
-        await writeSong(filepath)
-      } catch (e) {
-        alert((e as Error).message)
-      }
-    },
-    saveAsSong,
+    saveSong: () => save(songStore.song.filepath ?? undefined),
+    saveAsSong: () => save(),
   }
 }
