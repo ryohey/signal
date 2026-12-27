@@ -71,14 +71,11 @@ const ThemeSelect: FC = () => {
 
 const ShowNoteLabelCheckbox: FC = () => {
   const { showNoteLabels, setShowNoteLabels } = useSettings()
-  const onCheckedChange = (checked: boolean) => {
-    setShowNoteLabels(checked)
-  }
 
   return (
     <Checkbox
       checked={showNoteLabels}
-      onCheckedChange={onCheckedChange}
+      onChange={setShowNoteLabels}
       label={<Localized name="show-note-labels" />}
     />
   )

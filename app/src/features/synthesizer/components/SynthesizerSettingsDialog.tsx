@@ -145,7 +145,7 @@ const ParameterCheckbox: FC<{
   return (
     <Checkbox
       checked={value}
-      onCheckedChange={(checked) => set(checked === true)}
+      onChange={set}
       label={<Localized name={name} />}
     />
   )

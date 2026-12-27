@@ -92,13 +92,13 @@ export function QuantizePopup({
         }}
       >
         <Checkbox
-          onCheckedChange={(state) => onChangeTriplet(state === true)}
+          onChange={onChangeTriplet}
           checked={triplet}
           label={<Localized name="triplet" />}
           style={{ marginBottom: "0.5rem" }}
         />
         <Checkbox
-          onCheckedChange={(state) => onChangeDotted(state === true)}
+          onChange={onChangeDotted}
           checked={dotted}
           label={<Localized name="dotted" />}
         />

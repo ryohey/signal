@@ -5,7 +5,6 @@ import {
   CircularProgress,
   DialogContent,
   DialogSectionTitle,
-  Label,
   RadioButton,
 } from "@signal-app/ui"
 import BluetoothIcon from "mdi-react/BluetoothIcon"
@@ -19,28 +18,14 @@ interface ListItem {
   onCheck: (isChecked: boolean) => void
 }
 
-const DeviceRow: FC<ListItem> = ({ device, onCheck }) => {
-  return (
-    <Label
-      style={{
-        display: "flex",
-        alignItems: "center",
-        marginBottom: "1rem",
-      }}
-    >
-      <Checkbox
-        checked={device.isEnabled}
-        onCheckedChange={(state) => onCheck(state === true)}
-        style={{ marginRight: "0.5rem" }}
-        label={
-          <span>
-            {device.isConnected ? device.name : `${device.name} (disconnected)`}
-          </span>
-        }
-      />
-    </Label>
-  )
-}
+const DeviceRow: FC<ListItem> = ({ device, onCheck }) => (
+  <Checkbox
+    checked={device.isEnabled}
+    onChange={onCheck}
+    style={{ marginRight: "0.5rem", marginBottom: "1rem" }}
+    label={device.isConnected ? device.name : `${device.name} (disconnected)`}
+  />
+)
 
 const sectionTitleStyle = {
   fontWeight: "bold",
