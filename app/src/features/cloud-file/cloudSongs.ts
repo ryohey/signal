@@ -27,24 +27,31 @@ const assertOk = async (res: { ok: boolean; text(): Promise<string> }) => {
   }
 }
 
+const listPage = async (userId: string, cursor: string | null) => {
+  const res = await reportFailure(
+    getCloud().api.users[":id"].songs.$get({
+      param: { id: userId },
+      query: { limit: "100", ...(cursor !== null && { cursor }) },
+    }),
+  )
+  if (!res.ok) {
+    throw await toError(res)
+  }
+  return res.json()
+}
+
 export const listOwnSongs = async (): Promise<CloudSong[]> => {
-  const { api, auth } = getCloud()
-  const account = await auth.getAccount()
+  const account = await getCloud().auth.getAccount()
   if (account === null) {
     throw new Error("You must be logged in to get songs from the cloud")
   }
   const result: CloudSong[] = []
   let cursor: string | null = null
   do {
-    const request = api.users[":id"].songs.$get({
-      param: { id: account.id },
-      query: { limit: "100", ...(cursor !== null && { cursor }) },
-    })
-    const res = await reportFailure(request)
-    if (!res.ok) {
-      throw await toError(res)
-    }
-    const page = await res.json()
+    const page: Awaited<ReturnType<typeof listPage>> = await listPage(
+      account.id,
+      cursor,
+    )
     result.push(
       ...page.songs.map(({ id, name, createdAt, updatedAt }) => ({
         id,
