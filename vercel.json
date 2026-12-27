@@ -53,6 +53,10 @@
       "destination": "https://signal-community-gamma.vercel.app/songs/:path*"
     },
     {
+      "source": "/embed/:path*",
+      "destination": "https://signal-community-gamma.vercel.app/embed/:path*"
+    },
+    {
       "source": "/community-assets/:path*",
       "destination": "https://signal-community-gamma.vercel.app/community-assets/:path*"
     }
