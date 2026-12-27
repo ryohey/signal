@@ -215,7 +215,7 @@ export default {
     "connect-read": "See your songs, also private ones",
     "connect-create": "Save new songs to your account",
     "connect-change":
-      "Change your songs. Changes to published songs are public at once. The version from before stays for 30 days.",
+      "Change your songs. Changes to published songs are public at once. The version from before stays in the version history.",
     "connect-local-app":
       "This app runs on your computer. Only allow it if you have just started this there.",
     "connect-sign-in": "Sign in to continue",
@@ -692,7 +692,7 @@ export default {
     "connect-read": "Voir vos musiques, y compris les privées",
     "connect-create": "Enregistrer de nouvelles musiques dans votre compte",
     "connect-change":
-      "Modifier vos musiques. Les modifications des musiques publiées sont publiques immédiatement. La version précédente est conservée 30 jours.",
+      "Modifier vos musiques. Les modifications des musiques publiées sont publiques immédiatement. La version précédente reste dans l'historique des versions.",
     "connect-local-app":
       "Cette application fonctionne sur votre ordinateur. Autorisez-la seulement si vous venez de lancer cette demande.",
     "connect-sign-in": "Connectez-vous pour continuer",
@@ -1162,7 +1162,7 @@ export default {
     "connect-read": "あなたの曲を見る（非公開の曲も含みます）",
     "connect-create": "新しい曲をアカウントに保存する",
     "connect-change":
-      "あなたの曲を変更する（公開中の曲の変更はすぐに公開されます。変更前の曲は30日間残ります）",
+      "あなたの曲を変更する（公開中の曲の変更はすぐに公開されます。変更前の曲は変更履歴に残ります）",
     "connect-local-app":
       "このアプリはお使いのコンピューターで動いています。いま自分で始めた操作の場合だけ許可してください。",
     "connect-sign-in": "続けるにはサインインしてください",
@@ -1623,7 +1623,7 @@ export default {
     "connect-read": "查看你的歌曲，包括未公开的歌曲",
     "connect-create": "将新歌曲保存到你的账号",
     "connect-change":
-      "更改你的歌曲。对已发布歌曲的更改会立即公开。更改前的版本会保留 30 天。",
+      "更改你的歌曲。对已发布歌曲的更改会立即公开。更改前的版本会保留在版本历史记录中。",
     "connect-local-app":
       "此应用在你的电脑上运行。请仅在你刚刚自己发起此操作时允许。",
     "connect-sign-in": "请登录以继续",
@@ -2081,7 +2081,7 @@ export default {
     "connect-read": "檢視你的歌曲，包括未公開的歌曲",
     "connect-create": "將新歌曲儲存到你的帳號",
     "connect-change":
-      "變更你的歌曲。對已發布歌曲的變更會立即公開。變更前的版本會保留 30 天。",
+      "變更你的歌曲。對已發布歌曲的變更會立即公開。變更前的版本會保留在版本記錄中。",
     "connect-local-app":
       "此應用程式在你的電腦上執行。請僅在你剛剛自己發起此操作時允許。",
     "connect-sign-in": "請登入以繼續",
@@ -2550,7 +2550,7 @@ export default {
     "connect-read": "Zobraziť vaše skladby, aj súkromné",
     "connect-create": "Ukladať nové skladby do vášho účtu",
     "connect-change":
-      "Meniť vaše skladby. Zmeny zverejnených skladieb sú hneď verejné. Predchádzajúca verzia zostane 30 dní.",
+      "Meniť vaše skladby. Zmeny zverejnených skladieb sú hneď verejné. Predchádzajúca verzia zostane v histórii verzií.",
     "connect-local-app":
       "Táto aplikácia beží vo vašom počítači. Povoľte ju, len ak ste to práve sami spustili.",
     "connect-sign-in": "Ak chcete pokračovať, prihláste sa",
