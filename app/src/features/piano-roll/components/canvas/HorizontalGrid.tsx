@@ -1,4 +1,4 @@
-import { GLNode, useTransform } from "@ryohey/webgl-react"
+import { GLNode, usePixelRatio, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import type { vec4 } from "gl-matrix"
 import type { FC } from "react"
@@ -23,6 +23,7 @@ export const HorizontalGrid: FC<HorizontalGridProps> = ({
   zIndex = 0,
 }) => {
   const projectionMatrix = useTransform()
+  const pixelRatio = usePixelRatio()
 
   return (
     <GLNode
@@ -30,6 +31,7 @@ export const HorizontalGrid: FC<HorizontalGridProps> = ({
       shaderFallback={LegacyHorizontalGridShader}
       uniforms={{
         projectionMatrix,
+        pixelRatio,
         color,
         highlightedColor,
         laneColors,
