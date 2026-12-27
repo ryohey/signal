@@ -1,7 +1,7 @@
 import { Point, Rect } from "@signal-app/geometry"
 import { getOffsetPos } from "../../../../helpers/mouseEvent"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
-import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
+import { usePianoRollTool } from "../../../piano-roll/hooks/usePianoRollTool"
 import type { ControlCoordTransform } from "../../entities/ControlCoordTransform"
 import { useDragSelectionGesture } from "../../gestures/useDragSelectionGesture"
 import { useControlSelection } from "../../hooks/useControlSelection"
@@ -27,7 +27,7 @@ export const ControlLineGraphItems = ({
   controlTransform: ControlCoordTransform
 }) => {
   const { selectedEventIds } = useControlSelection()
-  const { mouseMode } = usePianoRoll()
+  const tool = usePianoRollTool()
   const { scrollLeft } = useTickScroll()
   const dragSelectionGesture = useDragSelectionGesture()
 
@@ -40,7 +40,7 @@ export const ControlLineGraphItems = ({
     Point.add(getOffsetPos(e), { x: scrollLeft, y: 0 })
 
   const handlePointerDownItem = (e: PointerEvent, hitEventId: number) => {
-    if (mouseMode !== "selection") {
+    if (tool !== "selection") {
       return
     }
     e.stopPropagation()

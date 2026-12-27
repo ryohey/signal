@@ -18,6 +18,8 @@ import { usePianoKeysLayout } from "../hooks/usePianoKeysLayout"
 import { usePianoNotesKeyboardShortcut } from "../hooks/usePianoNotesKeyboardShortcut"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { useRevealNotes } from "../hooks/useRevealNotes"
+import { PianoRollSelectionBar } from "./compact/PianoRollSelectionBar"
+import { PianoRollTools, useIsLaneOpen } from "./compact/PianoRollTools"
 import { PianoRollStage } from "./PianoRollStage"
 import { StyledSplitPane } from "./StyledSplitPane"
 
@@ -31,6 +33,7 @@ const PianoRollWrapper: FC = () => {
   const { setActivePane } = usePianoRoll()
   const isRhythmTrack = useIsRhythmTrack()
   const isCompact = useIsCompact()
+  const [isLaneOpen] = useIsLaneOpen()
   const {
     contentHeight,
     scrollTop,
@@ -131,6 +134,8 @@ const PianoRollWrapper: FC = () => {
         outline: "none",
         // the piano keys are higher than the pane
         overflow: isCompact ? "hidden" : undefined,
+        // keeps the bar over the selection below sheets and dialogs
+        isolation: isCompact ? "isolate" : undefined,
       }}
       onWheel={onWheel}
       ref={alphaRef}
@@ -145,6 +150,7 @@ const PianoRollWrapper: FC = () => {
         height={alphaHeight}
         keyWidth={keyWidth}
       />
+      {isCompact && <PianoRollSelectionBar />}
       {/* Two fingers scroll and zoom on a phone */}
       {!isCompact && (
         <VerticalScaleScrollBar
@@ -172,7 +178,19 @@ const PianoRollWrapper: FC = () => {
         ref={ref}
       >
         <RevealNotes />
+        <PianoRollTools />
         {notesPane}
+        {isLaneOpen && (
+          <div
+            style={{
+              height: "36%",
+              flexShrink: 0,
+              borderTop: "1px solid var(--color-divider)",
+            }}
+          >
+            <ControlPane axisWidth={keyWidth} />
+          </div>
+        )}
       </div>
     )
   }

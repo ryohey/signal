@@ -10,7 +10,7 @@ import { getOffsetPos } from "../../../../helpers/mouseEvent"
 import { useBeats } from "../../../../hooks/useBeats"
 import { useContextMenu } from "../../../../hooks/useContextMenu"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
-import { usePianoRoll } from "../../../piano-roll/hooks/usePianoRoll"
+import { usePianoRollTool } from "../../../piano-roll/hooks/usePianoRollTool"
 import { ControlCoordTransform } from "../../entities/ControlCoordTransform"
 import { useCreateSelectionGesture } from "../../gestures/useCreateSelectionGesture"
 import { curveEasings, useCurveGesture } from "../../gestures/useCurveGesture"
@@ -38,7 +38,7 @@ export const LineGraphCanvas = ({
   circleRadius = 4,
 }: LineGraphCanvasProps) => {
   const events = useControlValueEvents()
-  const { mouseMode } = usePianoRoll()
+  const tool = usePianoRollTool()
   const { controlPencilMode, controlCurveType } = useControlPane()
   const beats = useBeats()
   const theme = useTheme()
@@ -55,7 +55,7 @@ export const LineGraphCanvas = ({
     controlPencilMode === "line" || controlPencilMode === "curve"
 
   const cursor =
-    mouseMode !== "pencil"
+    tool !== "pencil"
       ? "auto"
       : isLineMode
         ? "crosshair"
@@ -105,7 +105,7 @@ export const LineGraphCanvas = ({
   }
 
   const onPointerDown =
-    mouseMode !== "pencil"
+    tool !== "pencil"
       ? selectionPointerDown
       : isLineMode
         ? curvePointerDown

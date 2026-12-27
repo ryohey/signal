@@ -9,6 +9,7 @@ export interface QuantizePopupProps {
   triplet: boolean
   dotted: boolean
   id: string
+  side: "top" | "bottom"
   onChangeValue: (value: number) => void
   onChangeTriplet: (value: boolean) => void
   onChangeDotted: (value: boolean) => void
@@ -34,6 +35,19 @@ const containerStyle = css`
     left: clamp(6rem, anchor(center), 100vw - 6rem);
     margin: 0;
     translate: -50% 0;
+  }
+
+  /* above the selector at the bottom of a phone */
+  &[data-side="top"] {
+    @supports (top: anchor(bottom)) {
+      top: auto;
+      bottom: calc(anchor(top) + 1rem);
+    }
+
+    &::before {
+      top: auto;
+      bottom: -0.5rem;
+    }
   }
 
   &::before {
@@ -65,6 +79,7 @@ export function QuantizePopup({
   onChangeTriplet,
   onChangeDotted,
   id,
+  side,
 }: QuantizePopupProps) {
   const prevValue = () => {
     const index = Math.max(values.indexOf(value) - 1, 0)
@@ -76,7 +91,7 @@ export function QuantizePopup({
   }
 
   return (
-    <div id={id} popover="auto" css={containerStyle}>
+    <div id={id} data-side={side} popover="auto" css={containerStyle}>
       <NumberPicker
         value={value}
         prevValue={prevValue}

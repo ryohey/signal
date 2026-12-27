@@ -2,6 +2,7 @@ import { css } from "@emotion/react"
 import { MenuDivider, MenuItem, Sheet } from "@signal-app/ui"
 import type { FC, ReactNode } from "react"
 import { useExportSong } from "../../features/export/hooks/useExport"
+import { PianoRollMenuItems } from "../../features/piano-roll/components/compact/PianoRollMenuItems"
 import { useAuth } from "../../hooks/useAuth"
 import { useIsLandscape } from "../../hooks/useIsCompact"
 import { useRootView } from "../../hooks/useRootView"
@@ -109,6 +110,7 @@ export const CompactMenu: FC<{
   const { setOpenSettingDialog, setOpenHelpDialog, setOpenSignInDialog } =
     useRootView()
   const isLandscape = useIsLandscape()
+  const { path } = useRouter()
 
   return (
     <Sheet
@@ -121,6 +123,12 @@ export const CompactMenu: FC<{
       <ScreenSelector onSelect={() => onOpenChange(false)} />
       {/* The bar only has room for a part of the playback buttons there */}
       {isLandscape && <CompactTransport />}
+      {path === "/track" && (
+        <>
+          <MenuDivider />
+          <PianoRollMenuItems />
+        </>
+      )}
       <MenuDivider />
       <SongFileMenu />
       <MenuDivider />
