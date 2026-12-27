@@ -1,10 +1,9 @@
 import { isRunningInElectron } from "@signal-app/core"
 import { useSyncExternalStore } from "react"
 
-// The layout is not finished yet, so it only shows with ?compact in the address
-const isAvailable =
-  !isRunningInElectron() &&
-  new URL(window.location.href).searchParams.has("compact")
+// The desktop app has its commands in the menu bar, which the layout knows
+// nothing of. Its window can be narrow, but there is a mouse.
+const isAvailable = !isRunningInElectron()
 
 const createMediaQueryHook = (query: string) => {
   const subscribe = (onChange: () => void) => {

@@ -10,6 +10,7 @@ Adds a new note in the piano roll with the pencil tool, at the time and pitch wh
 - With the pencil tool, press on an empty place and drag before letting go: `drag-while-drawing`
 - Coming from the selection tool, switch to the pencil with its button or the 1 key first: `pencil-tool`
 - On a touch screen, do the same with one finger: `finger`
+- On a phone, choose the pencil and touch an empty place: `phone-tap`, `phone-length-and-pitch`
 
 ## Rules
 
@@ -25,6 +26,8 @@ Adds a new note in the piano roll with the pencil tool, at the time and pitch wh
 - [observed] The selection tool does not draw. `pencil-tool`
 - [observed] The first time, the pencil is chosen. After that the piano roll and the tempo screen each start with the tool that was used last there. `tool-kept-after-reload`
 - [observed] One undo removes the drawn note, and one redo brings it back. `undo-and-redo`
+- [observed] On a phone, one finger scrolls after a song is opened, and draws nothing until the pencil is chosen. `phone-starts-with-hand`
+- [observed] On a phone, the note is there as soon as the finger is down. Dragging sideways changes its length and dragging up or down its pitch, until the finger lets go. One undo removes it. `phone-length-and-pitch`, `phone-tap`
 
 ## Pitfalls
 

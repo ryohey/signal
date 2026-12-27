@@ -1,0 +1,10 @@
+{"do":"open","song":"one-track","with":["phone"]}
+{"see":"value","on":"toolbar.copy","is":null}
+{"do":"click","on":"toolbar.pencil","fingers":1}
+{"do":"click","on":"pianoRoll.note","at":{"tick":960,"pitch":60,"part":"center"},"fingers":1}
+{"see":"value","on":"toolbar.edit","is":null}
+{"do":"click","on":"toolbar.selection","fingers":1}
+{"do":"drag","on":"pianoRoll","from":{"tick":480,"pitch":66},"to":{"tick":2880,"pitch":57},"fingers":1}
+{"do":"click","on":"toolbar.edit","fingers":1}
+{"do":"click","on":"text","at":{"name":"+1 Oct"},"fingers":1}
+{"see":"song.notes","track":"piano","is":[{"tick":960,"pitch":72,"duration":480},{"tick":1920,"pitch":76,"duration":480}]}

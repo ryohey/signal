@@ -618,7 +618,10 @@ export const installScreen = () => {
   }
 
   const readTrackName = () => {
-    const element = trackNameElement()
+    // on a phone, the button for the track list shows the name
+    const element =
+      trackNameElement() ??
+      document.querySelector('[data-toolbar-action="trackList"]')
     return element instanceof HTMLInputElement
       ? null
       : (element?.textContent ?? null)
