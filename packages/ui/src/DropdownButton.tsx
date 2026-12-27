@@ -1,26 +1,9 @@
-import styled from "@emotion/styled"
+import { useTheme } from "@emotion/react"
 import Color from "color"
 import ChevronDown from "mdi-react/ChevronDownIcon"
 import type { FC, ReactNode } from "react"
 import { PrimaryButton } from "./Button"
 import { Menu, MenuItem } from "./Menu"
-
-const DropdownButtonContainer = styled.div`
-  position: relative;
-  display: inline-flex;
-`
-
-const DropdownButtonMain = styled(PrimaryButton)`
-  border-radius: 0.2rem 0 0 0.2rem;
-  border-right: 1px solid ${({ theme }) => Color(theme.themeColor).darken(0.3).hex()};
-`
-
-const DropdownButtonChevron = styled(PrimaryButton)`
-  border-radius: 0 0.2rem 0.2rem 0;
-  padding: 0.5rem;
-  min-width: 2rem;
-  justify-content: center;
-`
 
 export interface DropdownAction {
   label: ReactNode
@@ -41,16 +24,32 @@ export const DropdownButton: FC<DropdownButtonProps> = ({
   onClick,
   disabled = false,
 }) => {
+  const theme = useTheme()
   return (
-    <DropdownButtonContainer>
-      <DropdownButtonMain onClick={onClick} disabled={disabled}>
+    <div style={{ position: "relative", display: "inline-flex" }}>
+      <PrimaryButton
+        style={{
+          borderRadius: "0.2rem 0 0 0.2rem",
+          borderRight: `1px solid ${Color(theme.themeColor).darken(0.3).hex()}`,
+        }}
+        onClick={onClick}
+        disabled={disabled}
+      >
         {children}
-      </DropdownButtonMain>
+      </PrimaryButton>
       <Menu
         trigger={
-          <DropdownButtonChevron disabled={disabled}>
+          <PrimaryButton
+            style={{
+              borderRadius: "0 0.2rem 0.2rem 0",
+              padding: "0.5rem",
+              minWidth: "2rem",
+              justifyContent: "center",
+            }}
+            disabled={disabled}
+          >
             <ChevronDown style={{ width: "1rem", height: "1rem" }} />
-          </DropdownButtonChevron>
+          </PrimaryButton>
         }
       >
         {actions.map((action, index) => (
@@ -63,6 +62,6 @@ export const DropdownButton: FC<DropdownButtonProps> = ({
           </MenuItem>
         ))}
       </Menu>
-    </DropdownButtonContainer>
+    </div>
   )
 }

@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import {
   ToolbarButtonGroup,
   ToolbarButtonGroupItem,
@@ -10,45 +9,6 @@ import type { FC } from "react"
 import { useQuantizer } from "../../../hooks/useQuantizer"
 import { Localized } from "../../../localize/useLocalization"
 import { QuantizePopup } from "./QuantizePopup"
-
-const Container = styled(ToolbarButtonGroup)`
-  margin-right: 1em;
-  align-items: stretch;
-`
-
-const Switch = styled(ToolbarButtonGroupItem)`
-  padding: 0.4rem;
-`
-
-const DotLabel = styled(FiberManualRecord)`
-  top: -0.5rem;
-  left: 0.1rem;
-  position: relative;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin: 0 -0.1rem;
-`
-
-const TripletLabel = styled.span`
-  color: var(--color-text-secondary);
-  font-size: 70%;
-  padding: 0 0.24em;
-`
-
-const Content = styled(ToolbarButtonGroupItem)`
-  padding: 0;
-`
-
-const Value = styled.div`
-  min-width: 3em;
-  pointer-events: none;
-  font-size: 0.9rem;
-  font-family: var(--font-mono);
-`
-
-const Note = styled(MusicNote)`
-  width: 1.1rem;
-`
 
 function calcQuantize(num: number, dot: boolean, triplet: boolean): number {
   let val = num
@@ -90,11 +50,15 @@ const QuantizeSelectorContent = ({
   const list = [1, 2, 4, 8, 16, 32, 64, 128]
 
   return (
-    <Container>
+    <ToolbarButtonGroup style={{ marginRight: "1em", alignItems: "stretch" }}>
       <Tooltip title={<Localized name="snap-to-grid" />}>
-        <Switch selected={enabled} onMouseDown={onClickSwitch}>
-          <Note />
-        </Switch>
+        <ToolbarButtonGroupItem
+          style={{ padding: "0.4rem" }}
+          selected={enabled}
+          onMouseDown={onClickSwitch}
+        >
+          <MusicNote style={{ width: "1.1rem" }} />
+        </ToolbarButtonGroupItem>
       </Tooltip>
       <QuantizePopup
         value={denominator}
@@ -105,7 +69,8 @@ const QuantizeSelectorContent = ({
         onChangeDotted={(d) => onSelect(calcQuantize(denominator, d, false))}
         onChangeTriplet={(t) => onSelect(calcQuantize(denominator, false, t))}
         trigger={
-          <Content
+          <ToolbarButtonGroupItem
+            style={{ padding: 0 }}
             onWheel={(e) => {
               const currentIndex = list.indexOf(denominator)
               const delta = e.deltaY < 0 ? 1 : -1
@@ -116,15 +81,43 @@ const QuantizeSelectorContent = ({
               onSelect(calcQuantize(list[index], dot, triplet))
             }}
           >
-            <Value>
+            <div
+              style={{
+                minWidth: "3em",
+                pointerEvents: "none",
+                fontSize: "0.9rem",
+                fontFamily: "var(--font-mono)",
+              }}
+            >
               <span className="denominator">{denominator}</span>
-              {triplet && <TripletLabel>3</TripletLabel>}
-              {dot && <DotLabel />}
-            </Value>
-          </Content>
+              {triplet && (
+                <span
+                  style={{
+                    color: "var(--color-text-secondary)",
+                    fontSize: "70%",
+                    padding: "0 0.24em",
+                  }}
+                >
+                  3
+                </span>
+              )}
+              {dot && (
+                <FiberManualRecord
+                  style={{
+                    top: "-0.5rem",
+                    left: "0.1rem",
+                    position: "relative",
+                    width: "0.5rem",
+                    height: "0.5rem",
+                    margin: "0 -0.1rem",
+                  }}
+                />
+              )}
+            </div>
+          </ToolbarButtonGroupItem>
         }
       />
-    </Container>
+    </ToolbarButtonGroup>
   )
 }
 

@@ -1,7 +1,8 @@
-import styled from "@emotion/styled"
+import { css, type Theme } from "@emotion/react"
 import Color from "color"
+import type { ComponentProps } from "react"
 
-export const Button = styled.button`
+export const buttonStyle = (theme: Theme) => css`
   display: flex;
   align-items: center;
   background: transparent;
@@ -18,19 +19,26 @@ export const Button = styled.button`
     background: var(--color-highlight);
   }
   &:active {
-    background: ${({ theme }) =>
-      Color(theme.secondaryBackgroundColor).lighten(0.1).hex()};
+    background: ${Color(theme.secondaryBackgroundColor).lighten(0.1).hex()};
   }
 `
 
-export const PrimaryButton = styled(Button)`
+export const Button = (props: ComponentProps<"button">) => (
+  <button type="button" css={buttonStyle} {...props} />
+)
+
+const primaryButtonStyle = (theme: Theme) => css`
   background: var(--color-theme);
   color: var(--color-on-surface);
 
   &:hover {
-    background: ${({ theme }) => Color(theme.themeColor).darken(0.1).hex()};
+    background: ${Color(theme.themeColor).darken(0.1).hex()};
   }
   &:active {
-    background: ${({ theme }) => Color(theme.themeColor).darken(0.2).hex()};
+    background: ${Color(theme.themeColor).darken(0.2).hex()};
   }
 `
+
+export const PrimaryButton = (props: ComponentProps<typeof Button>) => (
+  <Button css={primaryButtonStyle} {...props} />
+)

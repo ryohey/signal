@@ -1,6 +1,7 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
+import type { ComponentProps } from "react"
 
-export const LinearProgress = styled.progress`
+const linearProgressStyle = css`
   width: 100%;
   -moz-appearance: none;
   -webkit-appearance: none;
@@ -30,3 +31,7 @@ export const LinearProgress = styled.progress`
     height: 100%;
   }
 `
+
+export const LinearProgress = (props: ComponentProps<"progress">) => (
+  <progress css={linearProgressStyle} {...props} />
+)

@@ -1,5 +1,4 @@
-import { keyframes } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, keyframes } from "@emotion/react"
 import {
   Content,
   Portal,
@@ -10,6 +9,7 @@ import {
   Trigger,
 } from "@radix-ui/react-dropdown-menu"
 import { FocusScope } from "@radix-ui/react-focus-scope"
+import type { ComponentProps } from "react"
 import React, {
   type FC,
   type PropsWithChildren,
@@ -28,23 +28,12 @@ export type MenuProps = PropsWithChildren<{
 
 export const CloseMenuContext = React.createContext<(() => void) | null>(null)
 
-const StyledContent = styled(Content)`
-  min-width: 8rem;
-  background: var(--color-background-secondary);
-  border-radius: 0.5rem;
-  box-shadow: 0 1rem 3rem var(--color-shadow);
-  border: 1px solid var(--color-popup-border);
-  margin: 0 1rem;
-  padding: 0.5rem 0;
-  outline: none;
-`
-
-const List = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  outline: none;
-`
+const listStyle = {
+  listStyle: "none",
+  padding: 0,
+  margin: 0,
+  outline: "none",
+} as const
 
 export const Menu: FC<MenuProps> = ({
   trigger,
@@ -84,19 +73,31 @@ export const Menu: FC<MenuProps> = ({
       <Trigger asChild>{trigger}</Trigger>
 
       <Portal>
-        <StyledContent onCloseAutoFocus={onCloseAutoFocus}>
+        <Content
+          style={{
+            minWidth: "8rem",
+            background: "var(--color-background-secondary)",
+            borderRadius: "0.5rem",
+            boxShadow: "0 1rem 3rem var(--color-shadow)",
+            border: "1px solid var(--color-popup-border)",
+            margin: "0 1rem",
+            padding: "0.5rem 0",
+            outline: "none",
+          }}
+          onCloseAutoFocus={onCloseAutoFocus}
+        >
           <FocusScope asChild>
             <CloseMenuContext value={() => handleOpenChange(false)}>
-              <List>{children}</List>
+              <ul style={listStyle}>{children}</ul>
             </CloseMenuContext>
           </FocusScope>
-        </StyledContent>
+        </Content>
       </Portal>
     </Root>
   )
 }
 
-const StyledLi = styled.li`
+const liStyle = css`
   font-size: 0.8rem;
   color: var(--color-text);
   display: flex;
@@ -137,16 +138,22 @@ export const MenuItem: FC<MenuItemProps> = ({
     }
   }
   return (
-    <StyledLi data-disabled={disabled} onClick={handleClick}>
+    <li css={liStyle} data-disabled={disabled} onClick={handleClick}>
       {children}
-    </StyledLi>
+    </li>
   )
 }
 
-export const MenuDivider = styled.hr`
-  border: none;
-  border-top: 1px solid var(--color-divider);
-`
+export const MenuDivider = ({ style, ...props }: ComponentProps<"hr">) => (
+  <hr
+    {...props}
+    style={{
+      border: "none",
+      borderTop: "1px solid var(--color-divider)",
+      ...style,
+    }}
+  />
+)
 
 const showSubMenu = keyframes`
   from {
@@ -155,7 +162,7 @@ const showSubMenu = keyframes`
   }
 `
 
-const StyledSubContent = styled(SubContent)`
+const subContentStyle = css`
   min-width: 8rem;
   --submenu-offset: 2px;
   animation-name: ${showSubMenu};
@@ -173,30 +180,32 @@ const StyledSubContent = styled(SubContent)`
   padding: 0.5rem 0;
 `
 
-const StyledSubTrigger = styled(SubTrigger)`
-  outline: none;
-`
-
 export const SubMenu: FC<Pick<MenuProps, "trigger" | "children">> = ({
   trigger,
   children,
 }) => {
   return (
     <Sub>
-      <StyledSubTrigger>{trigger}</StyledSubTrigger>
+      <SubTrigger style={{ outline: "none" }}>{trigger}</SubTrigger>
       <Portal>
-        <StyledSubContent sideOffset={-4} alignOffset={-4}>
-          <List>{children}</List>
-        </StyledSubContent>
+        <SubContent css={subContentStyle} sideOffset={-4} alignOffset={-4}>
+          <ul style={listStyle}>{children}</ul>
+        </SubContent>
       </Portal>
     </Sub>
   )
 }
 
-export const MenuHotKey = styled.div`
-  font-size: 0.9em;
-  flex-grow: 1;
-  text-align: right;
-  color: var(--color-text-secondary);
-  margin-left: 2em;
-`
+export const MenuHotKey = ({ style, ...props }: ComponentProps<"div">) => (
+  <div
+    {...props}
+    style={{
+      fontSize: "0.9em",
+      flexGrow: "1",
+      textAlign: "right",
+      color: "var(--color-text-secondary)",
+      marginLeft: "2em",
+      ...style,
+    }}
+  />
+)
