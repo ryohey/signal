@@ -12,7 +12,7 @@ import {
   useArrangeSelectAll,
 } from "../hooks/arrangeView"
 import { useArrangeHasSelectedEvents } from "../hooks/useArrangeHasSelectedEvents"
-import { ArrangeSelectedEventsMenuItems } from "./ArrangeSelectedEventsMenuItems"
+import { useArrangeSelectedEventsMenuItems } from "../hooks/useArrangeSelectedEventsMenuItems"
 
 export const ArrangeEditMenu: FC = () => {
   const cutSelection = useArrangeCutSelection()
@@ -22,6 +22,7 @@ export const ArrangeEditMenu: FC = () => {
   const duplicateSelection = useArrangeDuplicateSelection()
   const selectAll = useArrangeSelectAll()
   const hasSelectedEvents = useArrangeHasSelectedEvents()
+  const selectedEventsMenuItems = useArrangeSelectedEventsMenuItems()
 
   return (
     <EditMenuPortal>
@@ -61,7 +62,7 @@ export const ArrangeEditMenu: FC = () => {
 
       <MenuDivider />
 
-      <ArrangeSelectedEventsMenuItems />
+      {selectedEventsMenuItems}
     </EditMenuPortal>
   )
 }

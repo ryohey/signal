@@ -13,7 +13,7 @@ import {
   useSelectPreviousNote,
 } from "../../hooks/selection"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
-import { SelectedNotesMenuItems } from "./SelectedNotesMenuItems"
+import { useSelectedNotesMenuItems } from "../../hooks/useSelectedNotesMenuItems"
 
 export const PianoRollEditMenu: FC = () => {
   const { selectedNoteIds } = usePianoRoll()
@@ -24,6 +24,7 @@ export const PianoRollEditMenu: FC = () => {
   const selectAllNotes = useSelectAllNotes()
   const selectNextNote = useSelectNextNote()
   const selectPreviousNote = useSelectPreviousNote()
+  const selectedNotesMenuItems = useSelectedNotesMenuItems()
   const anySelectedNotes = selectedNoteIds.length > 0
 
   const onClickCut = async () => {
@@ -110,7 +111,7 @@ export const PianoRollEditMenu: FC = () => {
 
       <MenuDivider />
 
-      <SelectedNotesMenuItems />
+      {selectedNotesMenuItems}
     </EditMenuPortal>
   )
 }

@@ -14,8 +14,8 @@ import {
   useArrangeSelectAll,
 } from "../hooks/arrangeView"
 import { useArrangeHasSelectedEvents } from "../hooks/useArrangeHasSelectedEvents"
+import { useArrangeSelectedEventsMenuItems } from "../hooks/useArrangeSelectedEventsMenuItems"
 import { useArrangeView } from "../hooks/useArrangeView"
-import { ArrangeSelectedEventsMenuItems } from "./ArrangeSelectedEventsMenuItems"
 
 /** The tools of the arrange view on a phone. */
 export const ArrangeCompactTools: FC = () => {
@@ -49,6 +49,7 @@ export const ArrangeCompactTools: FC = () => {
 export const ArrangeSelectionBar: FC = () => {
   const { compactTool } = useArrangeView()
   const hasSelectedEvents = useArrangeHasSelectedEvents()
+  const menuItems = useArrangeSelectedEventsMenuItems()
   const cutSelection = useArrangeCutSelection()
   const copySelection = useArrangeCopySelection()
   const pasteSelection = useArrangePasteSelection()
@@ -68,7 +69,7 @@ export const ArrangeSelectionBar: FC = () => {
       onDuplicate={duplicateSelection}
       onDelete={deleteSelection}
     >
-      <ArrangeSelectedEventsMenuItems />
+      {menuItems}
     </SelectionBar>
   )
 }

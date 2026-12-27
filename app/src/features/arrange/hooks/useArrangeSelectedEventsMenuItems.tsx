@@ -1,15 +1,19 @@
 import { MenuHotKey as HotKey, MenuDivider, MenuItem } from "@signal-app/ui"
-import type { FC } from "react"
+import type { ReactNode } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import {
   useArrangeQuantizeSelection,
   useArrangeTransposeSelection,
-} from "../hooks/arrangeView"
-import { useArrangeHasSelectedEvents } from "../hooks/useArrangeHasSelectedEvents"
-import { useArrangeView } from "../hooks/useArrangeView"
+} from "./arrangeView"
+import { useArrangeHasSelectedEvents } from "./useArrangeHasSelectedEvents"
+import { useArrangeView } from "./useArrangeView"
 
-/** What changes the selected events, apart from the clipboard. */
-export const ArrangeSelectedEventsMenuItems: FC = () => {
+/**
+ * Menu items that change the selected events, apart from the clipboard.
+ * This is a hook and not a component, because the Edit menu shows the items
+ * outside of the editor, where a component would miss its contexts.
+ */
+export const useArrangeSelectedEventsMenuItems = (): ReactNode => {
   const {
     setOpenTransposeDialog,
     setOpenVelocityDialog,

@@ -1,15 +1,16 @@
 import { MenuHotKey as HotKey, MenuDivider, MenuItem } from "@signal-app/ui"
-import type { FC } from "react"
-import { Localized } from "../../../../localize/useLocalization"
-import {
-  useQuantizeSelectedNotes,
-  useTransposeSelection,
-} from "../../hooks/selection"
-import { usePianoRoll } from "../../hooks/usePianoRoll"
-import { usePianoRollVelocityDialog } from "../../hooks/usePianoRollVelocityDialog"
+import type { ReactNode } from "react"
+import { Localized } from "../../../localize/useLocalization"
+import { useQuantizeSelectedNotes, useTransposeSelection } from "./selection"
+import { usePianoRoll } from "./usePianoRoll"
+import { usePianoRollVelocityDialog } from "./usePianoRollVelocityDialog"
 
-/** What changes the selected notes, apart from the clipboard. */
-export const SelectedNotesMenuItems: FC = () => {
+/**
+ * Menu items that change the selected notes, apart from the clipboard.
+ * This is a hook and not a component, because the Edit menu shows the items
+ * outside of the editor, where a component would miss its contexts.
+ */
+export const useSelectedNotesMenuItems = (): ReactNode => {
   const { selectedNoteIds, setOpenTransposeDialog, setOpenHumanizeDialog } =
     usePianoRoll()
   const { setOpen: setOpenVelocityDialog } = usePianoRollVelocityDialog()

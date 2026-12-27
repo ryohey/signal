@@ -8,7 +8,7 @@ import {
   usePasteSelection,
 } from "../../hooks/selection"
 import { usePianoRoll } from "../../hooks/usePianoRoll"
-import { SelectedNotesMenuItems } from "../menus/SelectedNotesMenuItems"
+import { useSelectedNotesMenuItems } from "../../hooks/useSelectedNotesMenuItems"
 
 export const PianoRollSelectionBar: FC = () => {
   const { compactTool, selectedNoteIds } = usePianoRoll()
@@ -17,6 +17,7 @@ export const PianoRollSelectionBar: FC = () => {
   const pasteSelection = usePasteSelection()
   const duplicateSelection = useDuplicateSelection()
   const deleteSelection = useDeleteSelection()
+  const menuItems = useSelectedNotesMenuItems()
 
   // The other tools select the note they edit, which is not a choice
   if (compactTool !== "selection") {
@@ -32,7 +33,7 @@ export const PianoRollSelectionBar: FC = () => {
       onDuplicate={duplicateSelection}
       onDelete={deleteSelection}
     >
-      <SelectedNotesMenuItems />
+      {menuItems}
     </SelectionBar>
   )
 }
