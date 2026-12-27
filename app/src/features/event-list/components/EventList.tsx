@@ -19,6 +19,7 @@ import { AddEventMenu } from "./AddEventMenu"
 import { EventListContextMenu } from "./EventListContextMenu"
 import { EventListItem } from "./EventListItem"
 import { EventListPlayhead } from "./EventListPlayhead"
+import { Cell, Row } from "./EventListRow"
 
 const ROW_HEIGHT = 35
 
@@ -37,27 +38,10 @@ const Header = styled.div`
   padding-right: 14px;
 `
 
-export const Row = styled.div`
-  display: grid;
-  grid-template-columns: 5em 1fr 5em 5em 5em;
-
-  &[data-selected="true"] {
-    background: var(--color-highlight);
-  }
-`
-
 const EventHeaderCell = styled.div`
   display: flex;
   align-items: center;
   padding-left: 0.5rem;
-`
-
-export const Cell = styled.div`
-  padding: 0.5rem;
-
-  &:focus-within {
-    background: var(--color-highlight);
-  }
 `
 
 const EventList: FC = () => {
