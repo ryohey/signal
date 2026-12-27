@@ -17,10 +17,7 @@ export const InstrumentButton: FC = () => {
     <>
       <ToolbarButton
         data-toolbar-action="instrument"
-        onMouseDown={(e) => {
-          e.preventDefault()
-          setOpen(true)
-        }}
+        onMouseDown={() => setOpen(true)}
       >
         <span style={{ marginRight: "0.5rem" }}>
           <InstrumentIcon

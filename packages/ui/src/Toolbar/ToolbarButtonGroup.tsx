@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import type { ComponentProps } from "react"
+import { ToolbarButton } from "./ToolbarButton"
 
 export const ToolbarButtonGroup = styled.div`
   min-width: auto;
@@ -11,23 +11,10 @@ export const ToolbarButtonGroup = styled.div`
   flex-shrink: 0;
 `
 
-const _ToolbarButtonGroupItem = styled.button`
-  outline: none;
-  -webkit-appearance: none;
-  min-width: auto;
+export const ToolbarButtonGroupItem = styled(ToolbarButton)`
   padding: 0 0.5rem;
-  color: var(--color-text);
-  background: var(--color-background-dark);
-  text-transform: none;
-  height: 2rem;
-  overflow: hidden;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
   margin: 0;
-
-  border: none;
+  flex-shrink: 1;
   border-radius: 4px;
 
   &:first-of-type {
@@ -37,34 +24,4 @@ const _ToolbarButtonGroupItem = styled.button`
   &:last-child {
     border-radius: 0 4px 4px 0;
   }
-
-  &:hover {
-    background: var(--color-highlight);
-  }
-
-  &[data-selected="true"] {
-    color: var(--color-on-surface);
-    background: var(--color-theme);
-  }
 `
-
-export const ToolbarButtonGroupItem = ({
-  children,
-  onMouseDown,
-  selected = false,
-  ...props
-}: React.PropsWithChildren<
-  Omit<ComponentProps<typeof _ToolbarButtonGroupItem>, "tabIndex">
-> & { selected?: boolean }) => (
-  <_ToolbarButtonGroupItem
-    {...props}
-    onMouseDown={(e) => {
-      e.preventDefault()
-      onMouseDown?.(e)
-    }}
-    data-selected={selected}
-    tabIndex={-1}
-  >
-    {children}
-  </_ToolbarButtonGroupItem>
-)

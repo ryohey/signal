@@ -10,41 +10,18 @@ const AutoScrollIcon = styled(KeyboardTab)`
   fill: currentColor;
 `
 
-export interface AutoScrollButtonProps {
-  onClick: () => void
-  selected: boolean
-}
+export const AutoScrollButton: FC = () => {
+  const { autoScroll, setAutoScroll } = useTickScroll()
 
-const AutoScrollButtonContent: FC<AutoScrollButtonProps> = ({
-  onClick,
-  selected,
-}) => {
-  const onMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault()
-    onClick()
-  }
   return (
     <Tooltip title={<Localized name="auto-scroll" />}>
       <ToolbarButton
         data-toolbar-action="autoScroll"
-        onMouseDown={onMouseDown}
-        selected={selected}
+        onMouseDown={() => setAutoScroll((prev) => !prev)}
+        selected={autoScroll}
       >
         <AutoScrollIcon />
       </ToolbarButton>
     </Tooltip>
-  )
-}
-
-export const AutoScrollButton: FC = () => {
-  const { autoScroll, setAutoScroll } = useTickScroll()
-
-  const onClickAutoScroll = () => setAutoScroll((prev) => !prev)
-
-  return (
-    <AutoScrollButtonContent
-      onClick={onClickAutoScroll}
-      selected={autoScroll}
-    />
   )
 }
