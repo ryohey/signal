@@ -1,6 +1,6 @@
 import { type Song, songToMidi } from "@signal-app/core"
 import { useSetSong } from "../actions"
-import { songFromArrayBuffer } from "../actions/file"
+import { songFromArrayBuffer } from "../actions/songFromFile"
 import { useLocalization } from "../localize/useLocalization"
 import { autoSaveService, songStore } from "../services/services"
 import { useSongCallback } from "./useSongCallback"

@@ -1,12 +1,7 @@
-import {
-  isRunningInElectron,
-  type Song,
-  songFromMidi,
-  songToMidi,
-} from "@signal-app/core"
-import { basename } from "../helpers/path"
+import { type Song, songToMidi } from "@signal-app/core"
 import { writeFile } from "../services/fs-helper"
 import { useSetSong } from "./song"
+import { getNameFromPathOrName, songFromFile } from "./songFromFile"
 
 // URL parameter for automation purposes used in scripts/perf/index.js
 // /edit?disableFileSystem=true
@@ -47,37 +42,6 @@ export const useOpenFile = () => {
     song.fileHandle = fileHandle
     setSong(song)
   }
-}
-
-export const songFromFile = async (file: File) =>
-  songFromArrayBuffer(
-    await file.arrayBuffer(),
-    (isRunningInElectron() && window.electronAPI.getPathForFile(file)) ||
-      undefined,
-    file.name,
-  )
-
-// Use the file name without extension as the song title
-const getNameFromPathOrName = (pathOrName: string) => {
-  return basename(pathOrName)?.replace(/\.[^/.]+$/, "") ?? ""
-}
-
-export const songFromArrayBuffer = (
-  content: ArrayBuffer,
-  filePath?: string,
-  name?: string,
-) => {
-  const song = songFromMidi(new Uint8Array(content))
-  const pathOrName = filePath ?? name
-  if (song.name.length === 0 && pathOrName) {
-    // Use the file name without extension as the song title
-    song.name = getNameFromPathOrName(pathOrName)
-  }
-  if (filePath) {
-    song.filepath = filePath
-  }
-  song.isSaved = true
-  return song
 }
 
 export const saveFile = async (song: Song) => {
