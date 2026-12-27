@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import {
   ToolbarButtonGroup,
   ToolbarButtonGroupItem,
@@ -9,17 +9,12 @@ import PencilIcon from "../../images/icons/pencil.svg"
 import SelectionIcon from "../../images/icons/selection.svg"
 import { Localized } from "../../localize/useLocalization"
 
-const ButtonGroup = styled(ToolbarButtonGroup)`
-  background-color: transparent;
-  margin-right: 1rem;
-`
-
 export interface ToolSelectorProps {
   mouseMode: "pencil" | "selection"
   onSelect: (mouseMode: "pencil" | "selection") => void
 }
 
-const IconWrapper = styled.div`
+const iconWrapperStyle = css`
   display: flex;
 
   > svg {
@@ -34,7 +29,9 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
   onSelect,
 }) => {
   return (
-    <ButtonGroup>
+    <ToolbarButtonGroup
+      style={{ backgroundColor: "transparent", marginRight: "1rem" }}
+    >
       <ToolbarButtonGroupItem
         data-toolbar-action="pencil"
         onMouseDown={() => onSelect("pencil")}
@@ -47,9 +44,9 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
             </>
           }
         >
-          <IconWrapper>
+          <div css={iconWrapperStyle}>
             <PencilIcon viewBox="0 0 128 128" />
-          </IconWrapper>
+          </div>
         </Tooltip>
       </ToolbarButtonGroupItem>
       <ToolbarButtonGroupItem
@@ -64,11 +61,11 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
             </>
           }
         >
-          <IconWrapper>
+          <div css={iconWrapperStyle}>
             <SelectionIcon viewBox="0 0 128 128" />
-          </IconWrapper>
+          </div>
         </Tooltip>
       </ToolbarButtonGroupItem>
-    </ButtonGroup>
+    </ToolbarButtonGroup>
   )
 }

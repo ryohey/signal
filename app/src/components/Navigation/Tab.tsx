@@ -1,7 +1,7 @@
-import styled from "@emotion/styled"
-import type { CSSProperties } from "react"
+import { css } from "@emotion/react"
+import type { ComponentProps, CSSProperties } from "react"
 
-export const Tab = styled.div`
+export const tabStyle = css`
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -23,13 +23,21 @@ export const Tab = styled.div`
   }
 `
 
-export const TabTitle = styled.span`
+export const Tab = (props: ComponentProps<"div">) => (
+  <div css={tabStyle} {...props} />
+)
+
+const tabTitleStyle = css`
   margin-left: 0.5rem;
 
   @media (max-width: 850px) {
     display: none;
   }
 `
+
+export const TabTitle = (props: ComponentProps<"span">) => (
+  <span css={tabTitleStyle} {...props} />
+)
 
 export const IconStyle: CSSProperties = {
   width: "1.3rem",

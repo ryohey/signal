@@ -1,7 +1,7 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
+import type { ComponentProps } from "react"
 
-export const CircleButton = styled.div`
-  --webkit-appearance: none;
+const circleButtonStyle = css`
   outline: none;
   border: none;
   border-radius: 100%;
@@ -22,3 +22,7 @@ export const CircleButton = styled.div`
     height: 1.2rem;
   }
 `
+
+export const CircleButton = (props: ComponentProps<"div">) => (
+  <div css={circleButtonStyle} {...props} />
+)
