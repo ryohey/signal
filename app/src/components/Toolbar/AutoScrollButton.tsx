@@ -25,7 +25,11 @@ const AutoScrollButtonContent: FC<AutoScrollButtonProps> = ({
   }
   return (
     <Tooltip title={<Localized name="auto-scroll" />}>
-      <ToolbarButton onMouseDown={onMouseDown} selected={selected}>
+      <ToolbarButton
+        data-toolbar-action="autoScroll"
+        onMouseDown={onMouseDown}
+        selected={selected}
+      >
         <AutoScrollIcon />
       </ToolbarButton>
     </Tooltip>

@@ -272,7 +272,12 @@ export const installScreen = () => {
             return buttonWith([name], bar, on)
         }
       }
-      case "toolbar":
+      case "toolbar": {
+        const button = document.querySelector(`[data-toolbar-action="${name}"]`)
+        if (button) {
+          return button
+        }
+        // Older builds lack action attributes. Keep their icon and layout lookups.
         switch (name) {
           case "trackList":
             return iconsIn("menuLeft")[0]?.closest("button")
@@ -303,6 +308,7 @@ export const installScreen = () => {
             return iconsIn("tab")[0]?.closest("button")
         }
         return null
+      }
       case "eventList":
         return iconsIn("plus", readEventRows()?.header[1])[0]?.closest("button")
       case "quantize": {

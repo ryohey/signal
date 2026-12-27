@@ -16,6 +16,7 @@ export const InstrumentButton: FC = () => {
   return (
     <>
       <ToolbarButton
+        data-toolbar-action="instrument"
         onMouseDown={(e) => {
           e.preventDefault()
           setOpen(true)

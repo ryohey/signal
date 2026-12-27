@@ -30,6 +30,7 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
   return (
     <ButtonGroup>
       <ToolbarButtonGroupItem
+        data-toolbar-action="pencil"
         onMouseDown={() => onSelect("pencil")}
         selected={mouseMode === "pencil"}
       >
@@ -53,6 +54,7 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
         </Tooltip>
       </ToolbarButtonGroupItem>
       <ToolbarButtonGroupItem
+        data-toolbar-action="selection"
         onMouseDown={() => onSelect("selection")}
         selected={mouseMode === "selection"}
       >
