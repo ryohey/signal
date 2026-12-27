@@ -1,20 +1,7 @@
-import styled from "@emotion/styled"
 import { PrimaryButton } from "@signal-app/ui"
 import { useToast } from "dialog-hooks"
 import type { FC } from "react"
 import { Localized, useLocalization } from "../../localize/useLocalization"
-
-const Input = styled.input`
-  flex-grow: 1;
-  border: none;
-  border-radius: 0.2rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.8rem;
-  outline: none;
-  margin-right: 0.5rem;
-`
-
-const Action = styled.div``
 
 export const CopyTextForm: FC<{ text: string }> = ({ text }) => {
   const toast = useToast()
@@ -27,7 +14,16 @@ export const CopyTextForm: FC<{ text: string }> = ({ text }) => {
 
   return (
     <div style={{ display: "flex", flexGrow: "1" }}>
-      <Input
+      <input
+        style={{
+          flexGrow: 1,
+          border: "none",
+          borderRadius: "0.2rem",
+          padding: "0.5rem 1rem",
+          fontSize: "0.8rem",
+          outline: "none",
+          marginRight: "0.5rem",
+        }}
         type="text"
         value={text}
         readOnly
@@ -35,11 +31,11 @@ export const CopyTextForm: FC<{ text: string }> = ({ text }) => {
           e.target.select()
         }}
       />
-      <Action>
+      <div>
         <PrimaryButton onClick={onClick}>
           <Localized name="copy" />
         </PrimaryButton>
-      </Action>
+      </div>
     </div>
   )
 }

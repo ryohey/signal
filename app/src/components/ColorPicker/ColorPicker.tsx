@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import {
   Button,
   Dialog,
@@ -17,19 +17,13 @@ export interface ColorPickerProps {
   onClose: () => void
 }
 
-const ColorItem = styled.div`
+const colorItemStyle = css`
   height: 2rem;
 
   &:hover {
     z-index: 2;
     box-shadow: 0 0 0 2px white;
   }
-`
-
-const Container = styled.div`
-  display: grid;
-  padding: 2px;
-  grid-template-columns: repeat(8, 2rem);
 `
 
 export const ColorPicker: FC<ColorPickerProps> = ({
@@ -65,15 +59,22 @@ export const ColorPicker: FC<ColorPickerProps> = ({
         </DialogTitle>
       </VisuallyHidden>
       <DialogContent>
-        <Container>
+        <div
+          style={{
+            display: "grid",
+            padding: 2,
+            gridTemplateColumns: "repeat(8, 2rem)",
+          }}
+        >
           {colors.map((color) => (
-            <ColorItem
+            <div
+              css={colorItemStyle}
               key={color}
               style={{ backgroundColor: color }}
               onClick={() => _onSelect(color)}
             />
           ))}
-        </Container>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={() => _onSelect(null)}>

@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { HumanizeRange } from "@signal-app/core"
 import {
   Button,
@@ -15,19 +14,6 @@ import { atom, useAtom } from "jotai"
 import { type FC, type ReactNode, useId, useState } from "react"
 import { useSongSelector } from "../../hooks/useSongSelector"
 import { Localized } from "../../localize/useLocalization"
-
-const Fields = styled.div`
-  display: grid;
-  grid-template-columns: 1fr auto 6rem;
-  align-items: center;
-  gap: 0.75rem 0.5rem;
-  margin-top: 1.5rem;
-`
-
-const Description = styled(DialogDescription)`
-  color: var(--color-text-secondary);
-  font-size: 0.8rem;
-`
 
 const RangeField: FC<{
   label: ReactNode
@@ -102,10 +88,20 @@ const HumanizeForm: FC<HumanizeFormProps> = ({ onClickOK, onClose }) => {
   return (
     <>
       <DialogContent>
-        <Description>
+        <DialogDescription
+          style={{ color: "var(--color-text-secondary)", fontSize: "0.8rem" }}
+        >
           <Localized name="humanize-description" />
-        </Description>
-        <Fields>
+        </DialogDescription>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr auto 6rem",
+            alignItems: "center",
+            gap: "0.75rem 0.5rem",
+            marginTop: "1.5rem",
+          }}
+        >
           <RangeField
             label={<Localized name="humanize-timing" />}
             value={tick}
@@ -125,7 +121,7 @@ const HumanizeForm: FC<HumanizeFormProps> = ({ onClickOK, onClose }) => {
             onChange={setDuration}
             onEnter={_onClickOK}
           />
-        </Fields>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>

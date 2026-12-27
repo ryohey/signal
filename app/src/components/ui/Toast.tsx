@@ -1,5 +1,4 @@
-import { keyframes, useTheme } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, keyframes, useTheme } from "@emotion/react"
 import type { ToastSeverity } from "dialog-hooks"
 import ErrorIcon from "mdi-react/AlertCircleIcon"
 import Warning from "mdi-react/AlertIcon"
@@ -37,15 +36,7 @@ const contentHide = keyframes`
   }
 `
 
-const Root = styled.div`
-  position: fixed;
-  bottom: 2rem;
-  left: 0;
-  right: 0;
-  display: flex;
-`
-
-const Content = styled.div`
+const contentStyle = (show: boolean) => css`
   margin: 0 auto;
   background: var(--color-background-secondary);
   padding: 1rem;
@@ -55,8 +46,7 @@ const Content = styled.div`
   display: flex;
   align-items: center;
 
-  animation: ${({ show }: { show: boolean }) =>
-    show ? contentShow : contentHide}
+  animation: ${show ? contentShow : contentHide}
     500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 `
 
@@ -89,13 +79,21 @@ export const Toast: FC<ToastProps> = ({ message, severity, onExited }) => {
     }
   })
   return createPortal(
-    <Root>
-      <Content show={show}>
+    <div
+      style={{
+        position: "fixed",
+        bottom: "2rem",
+        left: 0,
+        right: 0,
+        display: "flex",
+      }}
+    >
+      <div css={contentStyle(show)}>
         <SeverityIcon severity={severity} />
         <div style={{ width: "0.5rem" }} />
         <span>{message}</span>
-      </Content>
-    </Root>,
+      </div>
+    </div>,
     document.body,
   )
 }

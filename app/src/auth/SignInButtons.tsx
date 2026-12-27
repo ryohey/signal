@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { SignInError, type SignInProvider } from "@signal-app/api"
 import { Alert } from "@signal-app/ui"
 import AppleIcon from "mdi-react/AppleIcon"
@@ -14,15 +14,7 @@ const PROVIDERS = [
   { id: "apple", label: "sign-in-with-apple", Icon: AppleIcon },
 ] as const satisfies readonly { id: SignInProvider; [key: string]: unknown }[]
 
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin: 1rem 0;
-`
-
-const ProviderButton = styled.button`
+const providerButtonStyle = css`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -82,9 +74,18 @@ export const SignInButtons: FC<SignInButtonsProps> = ({ onClick }) => {
   }
 
   return (
-    <Container>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "1rem",
+        margin: "1rem 0",
+      }}
+    >
       {PROVIDERS.map(({ id, label, Icon }) => (
-        <ProviderButton
+        <button
+          css={providerButtonStyle}
           key={id}
           type="button"
           disabled={!isReady}
@@ -92,13 +93,13 @@ export const SignInButtons: FC<SignInButtonsProps> = ({ onClick }) => {
         >
           <Icon />
           <Localized name={label} />
-        </ProviderButton>
+        </button>
       ))}
       {error !== null && (
         <Alert severity="warning" role="alert">
           <Localized name={error} />
         </Alert>
       )}
-    </Container>
+    </div>
   )
 }

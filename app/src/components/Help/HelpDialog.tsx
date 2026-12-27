@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import {
   Button,
   Dialog,
@@ -16,7 +16,7 @@ interface HotKeyProps {
   text: ReactNode
 }
 
-const HotKeyContainer = styled.div`
+const hotKeyContainerStyle = css`
   display: flex;
   align-items: center;
   margin-bottom: 0.5rem;
@@ -26,32 +26,33 @@ const HotKeyContainer = styled.div`
   }
 `
 
-const Key = styled.div`
-  display: inline-block;
-  border: 1px solid white;
-  border-radius: 4px;
-  padding: 0.1em 0.5em 0.2em 0.5em;
-  background: var(--color-text);
-  color: var(--color-background);
-  box-shadow: inset 0 -2px 0 0px #0000006b;
-`
-
-const HotKeyText = styled.div`
-  margin-left: 1em;
-`
-
 const HotKey: FC<HotKeyProps> = ({ hotKeys, text }) => {
   return (
-    <HotKeyContainer>
+    <div css={hotKeyContainerStyle}>
       {hotKeys
         .map((c) =>
           c
-            .map<ReactNode>((k) => <Key key={k}>{k}</Key>)
+            .map<ReactNode>((k) => (
+              <div
+                style={{
+                  display: "inline-block",
+                  border: "1px solid white",
+                  borderRadius: 4,
+                  padding: "0.1em 0.5em 0.2em 0.5em",
+                  background: "var(--color-text)",
+                  color: "var(--color-background)",
+                  boxShadow: "inset 0 -2px 0 0px #0000006b",
+                }}
+                key={k}
+              >
+                {k}
+              </div>
+            ))
             .reduce((a, b, i) => [a, <span key={`plus-${i}`}>+</span>, b]),
         )
         .reduce((a, b, i) => [a, <span key={`slash-${i}`}>/</span>, b])}
-      <HotKeyText>{text}</HotKeyText>
-    </HotKeyContainer>
+      <div style={{ marginLeft: "1em" }}>{text}</div>
+    </div>
   )
 }
 

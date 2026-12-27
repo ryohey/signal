@@ -1,5 +1,4 @@
-import { useTheme } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, useTheme } from "@emotion/react"
 import { IconButton, Menu, MenuItem } from "@signal-app/ui"
 import { useToast } from "dialog-hooks"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
@@ -8,7 +7,7 @@ import { Localized, useLocalization } from "../../../localize/useLocalization"
 import type { CloudSong } from "../cloudSongs"
 import { useCloudFileList } from "../hooks/useCloudFile"
 
-const Container = styled.div`
+const containerStyle = css`
   display: flex;
   cursor: pointer;
   height: 2.5rem;
@@ -19,33 +18,12 @@ const Container = styled.div`
   }
 `
 
-const Cell = styled.div`
-  display: flex;
-  align-items: center;
-  padding: 0 1rem;
-  box-sizing: border-box;
-`
-
-const NameCell = styled(Cell)`
-  overflow: hidden;
-  flex-grow: 1;
-`
-
-const DateCell = styled(Cell)`
-  width: 12rem;
-  flex-shrink: 0;
-`
-
-const MenuCell = styled(Cell)`
-  width: 4rem;
-  flex-shrink: 0;
-`
-
-const NoWrapText = styled.span`
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-`
+const cellStyle = {
+  display: "flex",
+  alignItems: "center",
+  padding: "0 1rem",
+  boxSizing: "border-box",
+} as const
 
 export interface CloudFileRowProps {
   onClick: () => void
@@ -73,12 +51,22 @@ export const CloudFileRow: FC<CloudFileRowProps> = ({
   const songName = song.name.length > 0 ? song.name : localized["untitled-song"]
   const dateStr = date.toLocaleDateString() + " " + date.toLocaleTimeString()
   return (
-    <Container onClick={onClick}>
-      <NameCell>
-        <NoWrapText>{songName}</NoWrapText>
-      </NameCell>
-      <DateCell>{dateStr}</DateCell>
-      <MenuCell>
+    <div css={containerStyle} onClick={onClick}>
+      <div style={{ ...cellStyle, overflow: "hidden", flexGrow: 1 }}>
+        <span
+          style={{
+            whiteSpace: "nowrap",
+            textOverflow: "ellipsis",
+            overflow: "hidden",
+          }}
+        >
+          {songName}
+        </span>
+      </div>
+      <div style={{ ...cellStyle, width: "12rem", flexShrink: 0 }}>
+        {dateStr}
+      </div>
+      <div style={{ ...cellStyle, width: "4rem", flexShrink: 0 }}>
         <Menu
           trigger={
             <IconButton
@@ -105,7 +93,7 @@ export const CloudFileRow: FC<CloudFileRowProps> = ({
             <Localized name="delete" />
           </MenuItem>
         </Menu>
-      </MenuCell>
-    </Container>
+      </div>
+    </div>
   )
 }

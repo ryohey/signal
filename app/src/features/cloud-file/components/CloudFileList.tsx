@@ -1,5 +1,4 @@
-import { useTheme } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, useTheme } from "@emotion/react"
 import { CircularProgress, IconButton, Menu, MenuItem } from "@signal-app/ui"
 import { useToast } from "dialog-hooks"
 import ArrowDownward from "mdi-react/ArrowDownwardIcon"
@@ -14,17 +13,7 @@ import { useLoadSong } from "../hooks/cloudSong"
 import { useCloudFileList } from "../hooks/useCloudFile"
 import { CloudFileRow } from "./CloudFileRow"
 
-const ArrowUp = styled(ArrowUpward)`
-  width: 1.1rem;
-  height: 1.1rem;
-`
-
-const ArrowDown = styled(ArrowDownward)`
-  width: 1.1rem;
-  height: 1.1rem;
-`
-
-const HeaderCell = styled.div`
+const headerCellStyle = css`
   display: flex;
   align-items: center;
   background: var(--color-background);
@@ -41,19 +30,7 @@ const HeaderCell = styled.div`
   }
 `
 
-const NameCell = styled(HeaderCell)`
-  flex-grow: 1;
-`
-
-const DateCell = styled(HeaderCell)`
-  width: 12rem;
-`
-
-const MenuCell = styled(HeaderCell)`
-  width: 4rem;
-`
-
-const Body = styled.div`
+const bodyStyle = css`
   max-height: 20rem;
   overflow-y: auto;
 
@@ -63,9 +40,11 @@ const Body = styled.div`
 `
 
 const SortButton: FC<{ sortAscending: boolean }> = ({ sortAscending }) =>
-  sortAscending ? <ArrowDown /> : <ArrowUp />
-
-const Container = styled.div``
+  sortAscending ? (
+    <ArrowDownward style={{ width: "1.1rem", height: "1.1rem" }} />
+  ) : (
+    <ArrowUpward style={{ width: "1.1rem", height: "1.1rem" }} />
+  )
 
 export const CloudFileList = () => {
   const {
@@ -120,9 +99,11 @@ export const CloudFileList = () => {
   })()
 
   return (
-    <Container>
+    <div>
       <div style={{ display: "flex", height: "2.5rem" }}>
-        <NameCell
+        <div
+          css={headerCellStyle}
+          style={{ flexGrow: 1 }}
           onClick={() => {
             if (selectedColumn === "name") {
               setSortAscending(!sortAscending)
@@ -137,8 +118,10 @@ export const CloudFileList = () => {
           {selectedColumn === "name" && (
             <SortButton sortAscending={sortAscending} />
           )}
-        </NameCell>
-        <DateCell
+        </div>
+        <div
+          css={headerCellStyle}
+          style={{ width: "12rem" }}
           onClick={() => {
             if (selectedColumn === "date") {
               setSortAscending(!sortAscending)
@@ -170,10 +153,10 @@ export const CloudFileList = () => {
           {selectedColumn === "date" && (
             <SortButton sortAscending={sortAscending} />
           )}
-        </DateCell>
-        <MenuCell></MenuCell>
+        </div>
+        <div css={headerCellStyle} style={{ width: "4rem" }}></div>
       </div>
-      <Body>
+      <div css={bodyStyle}>
         {files.map((song) => (
           <CloudFileRow
             key={song.id}
@@ -182,7 +165,7 @@ export const CloudFileList = () => {
             onClick={() => onClickSong(song)}
           />
         ))}
-      </Body>
-    </Container>
+      </div>
+    </div>
   )
 }
