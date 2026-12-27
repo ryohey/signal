@@ -42,6 +42,14 @@
       "source": "/_next/:path*",
       "destination": "https://signalmidi.vercel.app/_next/:path*"
     },
+    {
+      "source": "/robots.txt",
+      "destination": "https://signal-community-gamma.vercel.app/robots.txt"
+    },
+    {
+      "source": "/community-sitemap.xml",
+      "destination": "https://signal-community-gamma.vercel.app/community-sitemap.xml"
+    },
     { "source": "/edit", "destination": "/edit.html" },
     { "source": "/auth", "destination": "/auth.html" },
     {
