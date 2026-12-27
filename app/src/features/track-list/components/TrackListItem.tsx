@@ -1,5 +1,4 @@
-import { keyframes } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, keyframes } from "@emotion/react"
 import { type TrackId, trackColorToCSSColor } from "@signal-app/core"
 import Headset from "mdi-react/HeadphonesIcon"
 import Layers from "mdi-react/LayersIcon"
@@ -32,7 +31,7 @@ export type TrackListItemProps = {
   trackId: TrackId
 }
 
-const Container = styled.div`
+const containerStyle = css`
   position: relative;
   background-color: transparent;
   border: 1px solid;
@@ -54,21 +53,7 @@ const Container = styled.div`
   }
 `
 
-const Label = styled.div`
-  display: flex;
-  padding-bottom: 0.3em;
-  align-items: baseline;
-`
-
-const Instrument = styled.div`
-  color: var(--color-text-secondary);
-  font-size: 0.75rem;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-`
-
-const Name = styled.div`
+const nameStyle = css`
   font-weight: 600;
   color: var(--color-text-secondary);
   padding-right: 0.5em;
@@ -81,7 +66,7 @@ const Name = styled.div`
   }
 `
 
-const ChannelName = styled.div`
+const channelNameStyle = css`
   flex-shrink: 0;
   color: var(--color-text-secondary);
   font-size: 0.625rem;
@@ -98,7 +83,7 @@ const ChannelName = styled.div`
   }
 `
 
-const Icon = styled.div`
+const iconStyle = css`
   position: relative;
   display: flex;
   align-items: center;
@@ -123,7 +108,7 @@ const midiPulse = keyframes`
   100% { opacity: 0; }
 `
 
-const MIDIActivityDot = styled.div`
+const midiActivityDotStyle = css`
   position: absolute;
   top: 6px;
   left: 6px;
@@ -139,7 +124,7 @@ const MIDIActivityDot = styled.div`
   }
 `
 
-const IconInner = styled.div`
+const iconInnerStyle = css`
   display: flex;
   opacity: 0.5;
 
@@ -148,7 +133,7 @@ const IconInner = styled.div`
   }
 `
 
-const ControlButton = styled.div`
+const controlButtonStyle = css`
   width: 1.9rem;
   height: 1.9rem;
   margin-right: 0.25rem;
@@ -258,72 +243,91 @@ const _TrackListItem: FC<TrackListItemProps> = ({ trackId }) => {
 
   return (
     <>
-      <Container
+      <div
+        css={containerStyle}
         data-selected={selected}
         onMouseDown={onSelectTrack}
         onContextMenu={onContextMenu}
         tabIndex={-1}
       >
-        <MIDIActivityDot ref={midiIndicatorRef} />
-        <Icon
+        <div css={midiActivityDotStyle} ref={midiIndicatorRef} />
+        <div
+          css={iconStyle}
           data-selected={selected}
           style={{
             borderColor: color,
           }}
           onDoubleClick={onDoubleClickIcon}
         >
-          <IconInner data-selected={selected}>
+          <div css={iconInnerStyle} data-selected={selected}>
             <InstrumentIcon
               size={20}
               isRhythmTrack={isRhythmTrack}
               programNumber={programNumber}
             />
-          </IconInner>
-        </Icon>
+          </div>
+        </div>
         <div>
-          <Label>
-            <Name data-selected={selected}>
+          <div
+            style={{
+              display: "flex",
+              paddingBottom: "0.3em",
+              alignItems: "baseline",
+            }}
+          >
+            <div css={nameStyle} data-selected={selected}>
               <TrackName trackId={trackId} />
-            </Name>
-            <Instrument>
+            </div>
+            <div
+              style={{
+                color: "var(--color-text-secondary)",
+                fontSize: "0.75rem",
+                overflow: "hidden",
+                whiteSpace: "nowrap",
+                textOverflow: "ellipsis",
+              }}
+            >
               <InstrumentName
                 programNumber={programNumber}
                 bankMSB={bankMSB}
                 bankLSB={bankLSB}
                 isRhythmTrack={isRhythmTrack}
               />
-            </Instrument>
-          </Label>
+            </div>
+          </div>
           <div style={{ display: "flex", alignItems: "center" }}>
-            <ControlButton
+            <div
+              css={controlButtonStyle}
               data-active={isSolo}
               onMouseDown={onClickSolo}
               tabIndex={-1}
             >
               <Headset />
-            </ControlButton>
-            <ControlButton
+            </div>
+            <div
+              css={controlButtonStyle}
               data-active={isMuted}
               onMouseDown={onClickMute}
               tabIndex={-1}
             >
               {isMuted ? <VolumeOff /> : <VolumeUp />}
-            </ControlButton>
-            <ControlButton
+            </div>
+            <div
+              css={controlButtonStyle}
               data-active={ghostTrack}
               onMouseDown={onClickGhostTrack}
               tabIndex={-1}
             >
               <Layers />
-            </ControlButton>
+            </div>
             {channel !== undefined && (
-              <ChannelName onMouseDown={onClickChannel}>
+              <div css={channelNameStyle} onMouseDown={onClickChannel}>
                 {`CH ${channel + 1}`}
-              </ChannelName>
+              </div>
             )}
           </div>
         </div>
-      </Container>
+      </div>
       <TrackListContextMenu {...menuProps} trackId={trackId} />
       <TrackDialog
         trackId={trackId}

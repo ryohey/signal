@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import {
   Checkbox,
   DialogContent,
@@ -85,11 +84,6 @@ const ShowNoteLabelCheckbox: FC = () => {
   )
 }
 
-const SectionTitle = styled.div`
-  font-weight: bold;
-  margin: 1rem 0;
-`
-
 export const GeneralSettingsView: FC = () => {
   return (
     <>
@@ -101,9 +95,9 @@ export const GeneralSettingsView: FC = () => {
           <LanguageSelect />
           <ThemeSelect />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <SectionTitle>
+            <div style={{ fontWeight: "bold", margin: "1rem 0" }}>
               <Localized name="appearance" />
-            </SectionTitle>
+            </div>
             <ShowNoteLabelCheckbox />
           </div>
         </div>

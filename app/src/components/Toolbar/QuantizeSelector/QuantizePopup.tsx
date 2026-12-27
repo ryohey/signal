@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { composeEventHandlers } from "@radix-ui/primitive"
 import * as Popover from "@radix-ui/react-popover"
 import { Checkbox } from "@signal-app/ui"
@@ -17,7 +17,7 @@ export interface QuantizePopupProps {
   onChangeDotted: (value: boolean) => void
 }
 
-const Container = styled.div`
+const containerStyle = css`
   background: var(--color-background-secondary);
   border: 1px solid var(--color-popup-border);
   box-shadow: 0 1rem 3rem var(--color-shadow);
@@ -48,13 +48,6 @@ const Container = styled.div`
   }
 `
 
-const Right = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin-left: 1rem;
-`
-
 export function QuantizePopup({
   value = 8,
   values,
@@ -79,14 +72,21 @@ export function QuantizePopup({
       <Popover.Trigger asChild>{trigger}</Popover.Trigger>
       <Popover.Portal>
         <FocusFixedContent>
-          <Container>
+          <div css={containerStyle}>
             <NumberPicker
               value={value}
               prevValue={prevValue}
               nextValue={nextValue}
               onChange={onChangeValue}
             />
-            <Right>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                marginLeft: "1rem",
+              }}
+            >
               <Checkbox
                 onCheckedChange={(state) => onChangeTriplet(state === true)}
                 checked={triplet}
@@ -98,8 +98,8 @@ export function QuantizePopup({
                 checked={dotted}
                 label={<Localized name="dotted" />}
               />
-            </Right>
-          </Container>
+            </div>
+          </div>
         </FocusFixedContent>
       </Popover.Portal>
     </Popover.Root>

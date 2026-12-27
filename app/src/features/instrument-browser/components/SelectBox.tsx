@@ -1,5 +1,5 @@
-import styled from "@emotion/styled"
-import type { FC, PropsWithChildren, ReactNode } from "react"
+import { css } from "@emotion/react"
+import type { ReactNode } from "react"
 
 export interface SelectBoxProps<T> {
   items: { label: ReactNode; value: T }[]
@@ -7,7 +7,7 @@ export interface SelectBoxProps<T> {
   onChange: (value: T) => void
 }
 
-const Select = styled.div`
+const selectStyle = css`
   overflow: auto;
   background-color: var(--color-background-dark);
   border: 1px solid var(--color-divider);
@@ -21,7 +21,7 @@ const Select = styled.div`
   }
 `
 
-const _Option = styled.div`
+const optionStyle = css`
   padding: 0.5em 1em;
   flex-shrink: 0;
   font-size: 0.9rem;
@@ -36,16 +36,6 @@ const _Option = styled.div`
     background: var(--color-theme);
   }
 `
-
-const Option: FC<
-  PropsWithChildren<{ checked: boolean; onClick: () => void }>
-> = ({ checked, onClick, children }) => {
-  return (
-    <_Option className={checked ? "checked" : ""} onClick={onClick}>
-      {children}
-    </_Option>
-  )
-}
 
 export const SelectBox = <T,>({
   items,
@@ -74,16 +64,22 @@ export const SelectBox = <T,>({
   }
 
   return (
-    <Select onKeyDown={onKeyDown} tabIndex={0}>
+    <div
+      css={selectStyle}
+      onKeyDown={onKeyDown}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: Arrow keys navigate the focused instrument list.
+      tabIndex={0}
+    >
       {items.map((item) => (
-        <Option
+        <div
+          css={optionStyle}
           key={String(item.value)}
-          checked={item.value === selectedValue}
+          className={item.value === selectedValue ? "checked" : ""}
           onClick={() => onChange(item.value)}
         >
           {item.label}
-        </Option>
+        </div>
       ))}
-    </Select>
+    </div>
   )
 }

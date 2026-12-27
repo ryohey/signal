@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { Button } from "@signal-app/ui"
 import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
@@ -6,7 +6,7 @@ import { Localized } from "../../../localize/useLocalization"
 export type SettingRoute = "general" | "midi" | "soundfont" | "effects"
 const routes: SettingRoute[] = ["general", "midi", "soundfont", "effects"]
 
-const RouteItem = styled(Button)`
+const routeItemStyle = css`
   display: flex;
   font-size: 0.875rem;
   align-items: center;
@@ -15,13 +15,6 @@ const RouteItem = styled(Button)`
   &[data-selected="true"] {
     background: var(--color-highlight);
   }
-`
-
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  min-width: 12em;
-  margin-right: 2rem;
 `
 
 const RouteName: FC<{ route: SettingRoute }> = ({ route }) => {
@@ -42,16 +35,24 @@ export const SettingNavigation: FC<{
   onChange: (route: SettingRoute) => void
 }> = ({ route, onChange }) => {
   return (
-    <Container>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        minWidth: "12em",
+        marginRight: "2rem",
+      }}
+    >
       {routes.map((r) => (
-        <RouteItem
+        <Button
+          css={routeItemStyle}
           key={r}
           data-selected={route === r}
           onClick={() => onChange(r)}
         >
           <RouteName key={r} route={r} />
-        </RouteItem>
+        </Button>
       ))}
-    </Container>
+    </div>
   )
 }

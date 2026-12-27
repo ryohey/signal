@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { SplitPaneProps } from "@ryohey/react-split-pane"
 import { type FC, type ReactNode, useEffect } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
@@ -19,13 +18,6 @@ import PianoRoll from "./PianoRoll"
 import { StyledSplitPane } from "./StyledSplitPane"
 import { PianoRollToolbar } from "./toolbar/PianoRollToolbar"
 
-const ColumnContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  outline: none;
-`
-
 // Always render the split pane and hide the side pane instead of unmounting
 // it, so that toggling it does not remount the children (which would drop
 // the keyboard focus to document.body)
@@ -33,7 +25,7 @@ const PaneLayout: FC<SplitPaneProps & { isShow: boolean; pane: ReactNode }> = ({
   isShow,
   pane,
   children,
-  pane1Style,
+  pane1Style = {},
   ...props
 }) => (
   <StyledSplitPane
@@ -100,10 +92,21 @@ export const PianoRollEditor: FC = () => {
   return (
     <PianoRollScope>
       <PianoRollEditMenu />
-      <ColumnContainer {...keyboardShortcutProps} tabIndex={0} ref={ref}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          flexGrow: 1,
+          outline: "none",
+        }}
+        {...keyboardShortcutProps}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
+        tabIndex={0}
+        ref={ref}
+      >
         <PianoRollToolbar />
         <PianoRollPanes />
-      </ColumnContainer>
+      </div>
       <PianoRollTransposeDialog />
       <PianoRollVelocityDialog />
       <PianoRollHumanizeDialog />

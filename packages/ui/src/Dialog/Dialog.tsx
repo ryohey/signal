@@ -1,5 +1,4 @@
 import { css, keyframes } from "@emotion/react"
-import styled from "@emotion/styled"
 import {
   Content,
   Description,
@@ -9,6 +8,7 @@ import {
   Root,
   Title,
 } from "@radix-ui/react-dialog"
+import type { ComponentProps } from "react"
 import { type FC, useRef } from "react"
 
 const overlayShow = keyframes`
@@ -31,14 +31,14 @@ const contentShow = keyframes`
   }
 `
 
-const StyledOverlay = styled(Overlay)`
+const overlayStyle = css`
   background-color: rgba(0, 0, 0, 0.3);
   position: fixed;
   inset: 0;
   animation: ${overlayShow} 150ms cubic-bezier(0.16, 1, 0.3, 1);
 `
 
-const StyledContent = styled(Content)`
+const contentStyle = css`
   background-color: var(--color-background);
   border-radius: 0.5rem;
   box-shadow: 0 0.5rem 3rem var(--color-shadow);
@@ -73,8 +73,9 @@ export const Dialog: FC<DialogProps> = ({ children, style, ...props }) => {
   return (
     <Root {...props}>
       <Portal>
-        <StyledOverlay />
-        <StyledContent
+        <Overlay css={overlayStyle} />
+        <Content
+          css={contentStyle}
           style={style}
           onOpenAutoFocus={() => {
             previousActiveElement.current =
@@ -90,40 +91,55 @@ export const Dialog: FC<DialogProps> = ({ children, style, ...props }) => {
             : {})}
         >
           {children}
-        </StyledContent>
+        </Content>
       </Portal>
     </Root>
   )
 }
 
-const titleStyle = css`
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--color-text);
-  margin: 0 0 1.5rem 0;
-`
+const titleStyle = {
+  fontSize: "1.25rem",
+  fontWeight: 600,
+  color: "var(--color-text)",
+  margin: "0 0 1.5rem 0",
+}
 
 // Every dialog needs a DialogTitle so screen readers can announce it
-export const DialogTitle = styled(Title)`
-  ${titleStyle}
-`
+export const DialogTitle = ({
+  style,
+  ...props
+}: ComponentProps<typeof Title>) => (
+  <Title style={{ ...titleStyle, ...style }} {...props} />
+)
 
 // Looks like DialogTitle, for headings inside a dialog that already has one
-export const DialogSectionTitle = styled.div`
-  ${titleStyle}
-`
+export const DialogSectionTitle = ({
+  style,
+  ...props
+}: ComponentProps<"div">) => (
+  <div style={{ ...titleStyle, ...style }} {...props} />
+)
 
-export const DialogDescription = styled(Description)`
-  margin: 0;
-`
+export const DialogDescription = ({
+  style,
+  ...props
+}: ComponentProps<typeof Description>) => (
+  <Description {...props} style={{ margin: 0, ...style }} />
+)
 
-export const DialogContent = styled.div`
-  overflow-x: hidden;
-  overflow-y: auto;
-  margin-bottom: 1rem;
-`
+export const DialogContent = ({ style, ...props }: ComponentProps<"div">) => (
+  <div
+    {...props}
+    style={{
+      overflowX: "hidden",
+      overflowY: "auto",
+      marginBottom: "1rem",
+      ...style,
+    }}
+  />
+)
 
-export const DialogActions = styled.div`
+const dialogActionsStyle = css`
   display: flex;
   justify-content: flex-end;
 
@@ -131,3 +147,7 @@ export const DialogActions = styled.div`
     margin-right: 1rem;
   }
 `
+
+export const DialogActions = (props: ComponentProps<"div">) => (
+  <div css={dialogActionsStyle} {...props} />
+)

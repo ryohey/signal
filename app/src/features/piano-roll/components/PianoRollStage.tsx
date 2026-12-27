@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { FC } from "react"
 import { Layout } from "../../../Constants"
 import { Ruler } from "../../ruler"
@@ -13,16 +12,12 @@ export interface PianoRollStageProps {
   keyWidth: number
 }
 
-const Container = styled.div``
-
-const RulerPosition = styled.div`
-  position: absolute;
-  height: var(--size-ruler-height);
-  background: var(--color-background);
-  border-bottom: 1px solid var(--color-divider);
-`
-
-const LeftTopSpace = styled(RulerPosition)``
+const rulerPositionStyle = {
+  position: "absolute",
+  height: "var(--size-ruler-height)",
+  background: "var(--color-background)",
+  borderBottom: "1px solid var(--color-divider)",
+} as const
 
 export const PianoRollStage: FC<PianoRollStageProps> = ({
   width,
@@ -32,7 +27,7 @@ export const PianoRollStage: FC<PianoRollStageProps> = ({
   const { scrollTop } = useKeyScroll()
 
   return (
-    <Container>
+    <div>
       <div
         style={{
           position: "absolute",
@@ -47,10 +42,10 @@ export const PianoRollStage: FC<PianoRollStageProps> = ({
       >
         <PianoKeys width={keyWidth} />
       </div>
-      <LeftTopSpace style={{ width: keyWidth }} />
-      <RulerPosition style={{ left: keyWidth }}>
+      <div style={{ ...rulerPositionStyle, width: keyWidth }} />
+      <div style={{ ...rulerPositionStyle, left: keyWidth }}>
         <Ruler />
-      </RulerPosition>
+      </div>
       <div
         style={{
           position: "absolute",
@@ -60,6 +55,6 @@ export const PianoRollStage: FC<PianoRollStageProps> = ({
       >
         <InstrumentLane width={width} />
       </div>
-    </Container>
+    </div>
   )
 }

@@ -1,7 +1,7 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import type { ComponentProps } from "react"
 
-const _ToolbarButton = styled.button`
+const toolbarButtonStyle = css`
   -webkit-appearance: none;
   min-width: auto;
   padding: 0 0.8rem;
@@ -34,10 +34,12 @@ export const ToolbarButton = ({
   onMouseDown,
   selected = false,
   ...props
-}: React.PropsWithChildren<
-  Omit<ComponentProps<typeof _ToolbarButton>, "tabIndex">
-> & { selected?: boolean }) => (
-  <_ToolbarButton
+}: Omit<ComponentProps<"button">, "tabIndex"> & {
+  selected?: boolean
+}) => (
+  <button
+    type="button"
+    css={toolbarButtonStyle}
     {...props}
     data-selected={selected}
     onMouseDown={(e) => {
@@ -47,5 +49,5 @@ export const ToolbarButton = ({
     tabIndex={-1}
   >
     {children}
-  </_ToolbarButton>
+  </button>
 )

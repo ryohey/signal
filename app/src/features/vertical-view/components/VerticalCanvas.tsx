@@ -1,5 +1,4 @@
-import { useTheme } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, useTheme } from "@emotion/react"
 import useComponentSize from "@rehooks/component-size"
 import { type FC, useRef } from "react"
 import { useHeardTickEffect } from "../../../hooks/usePlayer"
@@ -19,7 +18,7 @@ const KEY_ASPECT_RATIO = 6
 const MAX_KEYBOARD_HEIGHT = 0.3
 const MIN_KEYBOARD_HEIGHT = 64
 
-const Container = styled.div`
+const containerStyle = css`
   position: relative;
   flex-grow: 1;
   min-height: 0;
@@ -106,12 +105,12 @@ export const VerticalCanvas: FC = () => {
   })
 
   return (
-    <Container ref={containerRef} onPointerDown={onPointerDown}>
+    <div css={containerStyle} ref={containerRef} onPointerDown={onPointerDown}>
       <canvas
         ref={canvasRef}
         style={{ width, height }}
         data-testid="vertical-view"
       />
-    </Container>
+    </div>
   )
 }

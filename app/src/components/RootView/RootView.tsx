@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { FC } from "react"
 import { ArrangeEditor } from "../../features/arrange/components/ArrangeEditor"
 import { CloudFileDialog } from "../../features/cloud-file/components/CloudFileDialog"
@@ -27,14 +26,6 @@ import { DeleteAccountDialog } from "../UserSettingsDialog/DeleteAccountDialog"
 import { UserSettingsDialog } from "../UserSettingsDialog/UserSettingsDialog"
 import { DropZone } from "./DropZone"
 
-const Column = styled.div`
-  height: 100%;
-  display: flex;
-  flex-grow: 1;
-  flex-direction: column;
-  outline: none;
-`
-
 const Routes: FC = () => {
   const { path } = useRouter()
   return (
@@ -57,7 +48,18 @@ export const RootView: FC = () => {
     <>
       <EditMenuChildrenProvider>
         <DropZone>
-          <Column {...keyboardShortcutProps} tabIndex={0}>
+          <div
+            style={{
+              height: "100%",
+              display: "flex",
+              flexGrow: 1,
+              flexDirection: "column",
+              outline: "none",
+            }}
+            {...keyboardShortcutProps}
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
+            tabIndex={0}
+          >
             <Navigation />
             <div
               style={{
@@ -72,7 +74,7 @@ export const RootView: FC = () => {
               <TransportPanel />
               <BuildInfo />
             </div>
-          </Column>
+          </div>
         </DropZone>
       </EditMenuChildrenProvider>
       <HelpDialog />

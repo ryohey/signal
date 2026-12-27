@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import type { CheckedState } from "@radix-ui/react-checkbox"
 import type { TrackEventOf, TrackId } from "@signal-app/core"
 import {
@@ -22,22 +22,22 @@ import { CategoryName } from "./CategoryName"
 import { InstrumentLabel } from "./InstrumentLabel"
 import { SelectBox } from "./SelectBox"
 
-const Bank = styled.div`
-  width: 13rem;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-`
+const bankStyle = {
+  width: "13rem",
+  display: "flex",
+  flexDirection: "column",
+  overflow: "hidden",
+} as const
 
-const Header = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 1.5rem;
-  margin-bottom: 0.5rem;
-`
+const headerStyle = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  height: "1.5rem",
+  marginBottom: "0.5rem",
+} as const
 
-const TextButton = styled(Button)`
+const textButtonStyle = css`
   height: auto;
   padding: 0;
   color: var(--color-text-secondary);
@@ -52,10 +52,6 @@ const TextButton = styled(Button)`
     outline: 1px solid var(--color-text);
     outline-offset: 0.2rem;
   }
-`
-
-const Footer = styled.div`
-  margin-top: 1rem;
 `
 
 export interface InstrumentBrowserProps {
@@ -184,11 +180,11 @@ const InstrumentBrowserContent: FC<
           <div
             style={{ width: "13rem", display: "flex", flexDirection: "column" }}
           >
-            <Header>
+            <div style={headerStyle}>
               <Label>
                 <Localized name="categories" />
               </Label>
-            </Header>
+            </div>
             <SelectBox
               items={categoryOptions}
               selectedValue={selectedCategoryIndex}
@@ -203,16 +199,20 @@ const InstrumentBrowserContent: FC<
               overflow: "hidden",
             }}
           >
-            <Header>
+            <div style={headerStyle}>
               <Label>
                 <Localized name="instruments" />
               </Label>
               {!showBank && (
-                <TextButton type="button" onClick={() => setShowBank(true)}>
+                <Button
+                  css={textButtonStyle}
+                  type="button"
+                  onClick={() => setShowBank(true)}
+                >
                   <Localized name="show-bank-msb" />
-                </TextButton>
+                </Button>
               )}
-            </Header>
+            </div>
             <SelectBox
               items={instrumentOptions}
               selectedValue={patch.programNumber}
@@ -220,44 +220,48 @@ const InstrumentBrowserContent: FC<
             />
           </div>
           {showBank && (
-            <Bank>
-              <Header>
+            <div style={bankStyle}>
+              <div style={headerStyle}>
                 <Label>
                   <Localized name="bank-msb" />
                 </Label>
-                <TextButton type="button" onClick={() => setShowBank(false)}>
+                <Button
+                  css={textButtonStyle}
+                  type="button"
+                  onClick={() => setShowBank(false)}
+                >
                   <Localized name="hide" />
-                </TextButton>
-              </Header>
+                </Button>
+              </div>
               <SelectBox
                 items={bankMSBOptions}
                 selectedValue={patch.bankMSB}
                 onChange={selectBankMSB}
               />
-            </Bank>
+            </div>
           )}
           {showBank && bankLSBOptions.length > 0 && (
-            <Bank>
-              <Header>
+            <div style={bankStyle}>
+              <div style={headerStyle}>
                 <Label>
                   <Localized name="bank-lsb" />
                 </Label>
-              </Header>
+              </div>
               <SelectBox
                 items={bankLSBOptions}
                 selectedValue={patch.bankLSB}
                 onChange={selectBankLSB}
               />
-            </Bank>
+            </div>
           )}
         </div>
-        <Footer>
+        <div style={{ marginTop: "1rem" }}>
           <Checkbox
             checked={isRhythmTrack}
             onCheckedChange={handleChangeRhythmTrack}
             label={<Localized name="rhythm-track" />}
           />
-        </Footer>
+        </div>
       </DialogContent>
       <DialogActions>
         {targetEvent && (

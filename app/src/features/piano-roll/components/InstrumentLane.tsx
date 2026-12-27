@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { FC } from "react"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useProgramChangeEvents } from "../hooks/useEventView"
@@ -8,27 +7,17 @@ export interface InstrumentLaneProps {
   width: number
 }
 
-const Container = styled.div`
-  position: absolute;
-  top: 0.25rem;
-  left: 0;
-`
-
 export const InstrumentLane: FC<InstrumentLaneProps> = ({ width }) => {
   const { scrollLeft, transform } = useTickScroll()
   const programChangeEvents = useProgramChangeEvents()
 
   return (
-    <Container
-      style={{
-        width,
-      }}
-    >
+    <div style={{ position: "absolute", top: "0.25rem", left: 0, width }}>
       <div style={{ position: "absolute", left: -scrollLeft }}>
         {programChangeEvents.map((e) => (
           <InstrumentMark key={e.id} event={e} transform={transform} />
         ))}
       </div>
-    </Container>
+    </div>
   )
 }

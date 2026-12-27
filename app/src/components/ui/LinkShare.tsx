@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 
 import type { FC } from "react"
 import {
@@ -22,7 +22,7 @@ export interface LinkShareProps {
   text: string
 }
 
-const Buttons = styled.div`
+const buttonsStyle = css`
   margin-top: 1rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
@@ -37,7 +37,7 @@ export const LinkShare: FC<LinkShareProps> = ({ url, text }) => {
   return (
     <>
       <CopyTextForm text={url} />
-      <Buttons>
+      <div css={buttonsStyle}>
         <XShareButton url={url} text={text}>
           <XLegacyIcon size={32} round />
         </XShareButton>
@@ -56,7 +56,7 @@ export const LinkShare: FC<LinkShareProps> = ({ url, text }) => {
         <EmailShareButton url={url} subject="Check out this song on signal">
           <EmailLegacyIcon size={32} round />
         </EmailShareButton>
-      </Buttons>
+      </div>
     </>
   )
 }

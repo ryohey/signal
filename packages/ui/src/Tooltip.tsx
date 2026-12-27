@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { useTheme } from "@emotion/react"
 import {
   Content,
   Portal,
@@ -16,28 +16,31 @@ export type TooltipProps = TooltipProviderProps & {
   side?: TooltipContentProps["side"]
 }
 
-const StyledContent = styled(Content)`
-  background: ${({ theme }) => Color(theme.backgroundColor).darken(0.2).hex()};
-  color: var(--color-text-secondary);
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 1rem 3rem var(--color-shadow);
-`
-
 export const Tooltip: FC<TooltipProps> = ({
   children,
   title,
   side = "bottom",
   ...props
 }) => {
+  const theme = useTheme()
   return (
     <Provider {...props}>
       <Root>
         <Trigger asChild>{children}</Trigger>
         <Portal>
-          <StyledContent side={side} sideOffset={5}>
+          <Content
+            style={{
+              background: Color(theme.backgroundColor).darken(0.2).hex(),
+              color: "var(--color-text-secondary)",
+              padding: "0.5rem",
+              borderRadius: "0.5rem",
+              boxShadow: "0 1rem 3rem var(--color-shadow)",
+            }}
+            side={side}
+            sideOffset={5}
+          >
             {title}
-          </StyledContent>
+          </Content>
         </Portal>
       </Root>
     </Provider>

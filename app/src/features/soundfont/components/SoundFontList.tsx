@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { useTheme } from "@emotion/react"
 import type { SoundFontFile } from "@signal-app/core"
 import { Button, CircularProgress, RadioButton } from "@signal-app/ui"
 import Color from "color"
@@ -7,35 +7,21 @@ import RemoveIcon from "mdi-react/RemoveIcon"
 import { type FC, useState } from "react"
 import { useSoundFont } from "../hooks/useSoundFont"
 
-const List = styled.div`
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1rem;
-  overflow-y: auto;
-`
-
-const Overlay = styled.div`
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  top: 0;
-  left: 0;
-  background-color: ${({ theme }) =>
-    Color(theme.backgroundColor).alpha(0.5).toString()};
-  color: var(--color-text);
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-`
-
 export const SoundFontList: FC = () => {
   const { files, selectedSoundFontId, load, removeSoundFont } = useSoundFont()
   const [isLoading, setIsLoading] = useState(false)
+  const theme = useTheme()
   const toast = useToast()
 
   return (
-    <List>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        marginBottom: "1rem",
+        overflowY: "auto",
+      }}
+    >
       {files.map((file) => (
         <SoundFontRow
           key={file.id}
@@ -56,11 +42,25 @@ export const SoundFontList: FC = () => {
         />
       ))}
       {isLoading && (
-        <Overlay>
+        <div
+          style={{
+            position: "absolute",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            top: 0,
+            left: 0,
+            backgroundColor: Color(theme.backgroundColor).alpha(0.5).toString(),
+            color: "var(--color-text)",
+            width: "100%",
+            height: "100%",
+            zIndex: 1,
+          }}
+        >
           <CircularProgress />
-        </Overlay>
+        </div>
       )}
-    </List>
+    </div>
   )
 }
 
@@ -70,11 +70,6 @@ interface SoundFontRowProps {
   onClick: () => void
   onClickDelete: () => void
 }
-
-const Remove = styled(RemoveIcon)`
-  width: 1rem;
-  color: var(--color-text-secondary);
-`
 
 const SoundFontRow: FC<SoundFontRowProps> = ({
   item,
@@ -94,7 +89,9 @@ const SoundFontRow: FC<SoundFontRowProps> = ({
           style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}
           onClick={onClickDelete}
         >
-          <Remove />
+          <RemoveIcon
+            style={{ width: "1rem", color: "var(--color-text-secondary)" }}
+          />
         </Button>
       )}
     </div>

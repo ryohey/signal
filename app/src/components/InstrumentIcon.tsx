@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { FC } from "react"
 import bass from "../assets/instruments/bass.png"
 import brass from "../assets/instruments/brass.png"
@@ -46,17 +45,13 @@ export const getInstrumentCategory = (
   isRhythmTrack: boolean,
 ) => (isRhythmTrack ? drums : categories[getCategoryIndex(programNumber)])
 
-const Icon = styled.img`
-  vertical-align: middle;
-  flex-shrink: 0;
-`
-
 export const InstrumentIcon: FC<{
   programNumber?: number
   isRhythmTrack?: boolean
   size?: number
 }> = ({ programNumber = 0, isRhythmTrack = false, size = 18 }) => (
-  <Icon
+  <img
+    style={{ verticalAlign: "middle", flexShrink: 0 }}
     src={getInstrumentCategory(programNumber, isRhythmTrack)?.icon}
     width={size}
     height={size}

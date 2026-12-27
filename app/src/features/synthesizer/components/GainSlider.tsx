@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import { Label, Slider } from "@signal-app/ui"
 import type { FC } from "react"
 import {
@@ -15,12 +14,6 @@ export type GainKey = keyof Pick<
   SynthesizerParameters,
   "gain" | "reverbGain" | "chorusGain" | "gsDelayGain" | "xgVariationGain"
 >
-
-const SliderValue = styled.span`
-  min-width: 3rem;
-  text-align: right;
-  color: var(--color-text);
-`
 
 export const GainSlider: FC<{ parameter: GainKey; name: LocalizationKey }> = ({
   parameter,
@@ -40,7 +33,13 @@ export const GainSlider: FC<{ parameter: GainKey; name: LocalizationKey }> = ({
           max={maxGain * 100}
           step={1}
         />
-        <SliderValue>{`${percent}%`}</SliderValue>
+        <span
+          style={{
+            minWidth: "3rem",
+            textAlign: "right",
+            color: "var(--color-text)",
+          }}
+        >{`${percent}%`}</span>
       </div>
     </Label>
   )

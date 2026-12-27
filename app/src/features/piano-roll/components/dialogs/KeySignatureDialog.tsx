@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import {
   Button,
   Dialog,
@@ -37,15 +36,7 @@ const keyNames = Array.from({ length: 12 }, (_, i) => {
   return names[i]
 })
 
-const Row = styled.div`
-  display: flex;
-  flex-direction: row;
-`
-
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-`
+const columnStyle = { display: "flex", flexDirection: "column" } as const
 
 export const KeySignatureDialog: FC<KeySignatureDialogProps> = ({
   open,
@@ -65,8 +56,8 @@ export const KeySignatureDialog: FC<KeySignatureDialogProps> = ({
         <Localized name="scale" />
       </DialogTitle>
       <DialogContent>
-        <Row style={{ gap: "1rem" }}>
-          <Column style={{ gap: "0.5rem", minWidth: "5rem" }}>
+        <div style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
+          <div style={{ ...columnStyle, gap: "0.5rem", minWidth: "5rem" }}>
             <Label>
               <Localized name="key" />
             </Label>
@@ -86,8 +77,8 @@ export const KeySignatureDialog: FC<KeySignatureDialogProps> = ({
                 </option>
               ))}
             </Select>
-          </Column>
-          <Column style={{ gap: "0.5rem", minWidth: "5rem" }}>
+          </div>
+          <div style={{ ...columnStyle, gap: "0.5rem", minWidth: "5rem" }}>
             <Label>
               <Localized name="scale" />
             </Label>
@@ -107,8 +98,8 @@ export const KeySignatureDialog: FC<KeySignatureDialogProps> = ({
                 </option>
               ))}
             </Select>
-          </Column>
-        </Row>
+          </div>
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>

@@ -4,6 +4,7 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "jsx": "react-jsx",
+    "jsxImportSource": "@emotion/react",
     "skipLibCheck": true
   },
   "include": ["src/**/*"]

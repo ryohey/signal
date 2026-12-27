@@ -1,7 +1,8 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
+import type { ComponentProps } from "react"
 import { NumberInput } from "../inputs/NumberInput"
 
-export const StyledNumberInput = styled(NumberInput)`
+const numberInputStyle = css`
   display: block;
   appearance: none;
   border: none;
@@ -22,3 +23,7 @@ export const StyledNumberInput = styled(NumberInput)`
     border-color: var(--color-theme);
   }
 `
+
+export const StyledNumberInput = (
+  props: ComponentProps<typeof NumberInput>,
+) => <NumberInput css={numberInputStyle} {...props} />

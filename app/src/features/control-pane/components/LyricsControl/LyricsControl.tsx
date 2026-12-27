@@ -1,5 +1,4 @@
 import { useTheme } from "@emotion/react"
-import styled from "@emotion/styled"
 import { GLCanvas, Transform } from "@ryohey/webgl-react"
 import type { FC } from "react"
 import { Beats } from "../../../../components/GLNodes/Beats"
@@ -9,11 +8,6 @@ import { useBeats } from "../../../../hooks/useBeats"
 import { useTickScroll } from "../../../../hooks/useTickScroll"
 import type { ControlContentProps } from "../ControlLayout"
 import { LyricCells } from "./LyricCells"
-
-const Parent = styled.div`
-  position: absolute;
-  top: 0;
-`
 
 const LyricsBeats: FC<{ width: number; height: number }> = ({
   width,
@@ -42,10 +36,12 @@ export const LyricsControl: FC<ControlContentProps> = ({
   axisWidth,
 }) => {
   return (
-    <Parent style={{ left: axisWidth, width, height }}>
+    <div
+      style={{ position: "absolute", top: 0, left: axisWidth, width, height }}
+    >
       <LyricsBeats width={width} height={height} />
       <LyricCells width={width} height={height} />
       <PlaybackCursor width={width} height={height} />
-    </Parent>
+    </div>
   )
 }

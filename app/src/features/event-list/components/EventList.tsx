@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
 import { type FC, useEffect, useRef, useState } from "react"
 import { List, type RowComponentProps, useListRef } from "react-window"
@@ -22,27 +21,6 @@ import { EventListPlayhead } from "./EventListPlayhead"
 import { Cell, Row } from "./EventListRow"
 
 const ROW_HEIGHT = 35
-
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  outline: none;
-`
-
-const Header = styled.div`
-  height: var(--size-ruler-height);
-  border-bottom: 1px solid var(--color-divider);
-  /* scroll bar width */
-  padding-right: 14px;
-`
-
-const EventHeaderCell = styled.div`
-  display: flex;
-  align-items: center;
-  padding-left: 0.5rem;
-`
 
 const EventList: FC = () => {
   return (
@@ -156,7 +134,14 @@ const EventListContent: FC = () => {
   }
 
   return (
-    <Container
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100%",
+        outline: "none",
+      }}
       ref={containerRef}
       tabIndex={-1}
       onFocus={onFocus}
@@ -164,18 +149,30 @@ const EventListContent: FC = () => {
       onKeyDown={onKeyDown}
       {...{ [EVENT_LIST_ATTRIBUTE]: true }}
     >
-      <Header>
+      <div
+        style={{
+          height: "var(--size-ruler-height)",
+          borderBottom: "1px solid var(--color-divider)",
+          /* scroll bar width */ paddingRight: 14,
+        }}
+      >
         <Row>
           <Cell>
             <Localized name="tick" />
           </Cell>
-          <EventHeaderCell>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              paddingLeft: "0.5rem",
+            }}
+          >
             <Localized name="event" />
             <AddEventMenu
               addEvent={actions.addEvent}
               selectedEventId={selectedIds[0] ?? null}
             />
-          </EventHeaderCell>
+          </div>
           <Cell>
             <Localized name="event-number" />
           </Cell>
@@ -186,7 +183,7 @@ const EventListContent: FC = () => {
             <Localized name="value" />
           </Cell>
         </Row>
-      </Header>
+      </div>
       <List
         listRef={listRef}
         rowComponent={ItemRenderer}
@@ -212,7 +209,7 @@ const EventListContent: FC = () => {
         onDuplicate={() => actions.duplicateEvents(selectedIds)}
         onDelete={() => actions.removeEvents(selectedIds)}
       />
-    </Container>
+    </div>
   )
 }
 
