@@ -10,8 +10,7 @@ import { useLocalization } from "../../../localize/useLocalization"
 import { chosenSampleRate, synth } from "../../../services/services"
 import { encodeMp3, encodeWAV } from "../lib/encodeAudio"
 
-// private: read by the running export to stop rendering
-const isCanceledAtom = atom(false)
+const activeExportAtom = atom<symbol | null>(null)
 
 const exportSlice = atomSlice({
   state: {
@@ -20,7 +19,7 @@ const exportSlice = atomSlice({
   },
   actions: {
     cancelExport: atom(null, (_get, set) => {
-      set(isCanceledAtom, true)
+      set(activeExportAtom, null)
     }),
   },
 })
@@ -60,7 +59,9 @@ export const useExportSong = () => {
 
     const sampleRate = chosenSampleRate === null ? 44100 : synth.sampleRate
 
-    store.set(isCanceledAtom, false)
+    const job = Symbol()
+    store.set(activeExportAtom, job)
+    const canceled = () => store.get(activeExportAtom) !== job
     setOpenDialog(true)
     setProgress(0)
 
@@ -71,10 +72,13 @@ export const useExportSong = () => {
         timebase,
         sampleRate,
         {
-          cancel: () => store.get(isCanceledAtom),
+          cancel: canceled,
           waitForEventLoop: waitForAnimationFrame,
-          onProgress: (numFrames, totalFrames) =>
-            setProgress(numFrames / totalFrames),
+          onProgress: (numFrames, totalFrames) => {
+            if (!canceled()) {
+              setProgress(numFrames / totalFrames)
+            }
+          },
           // The live values, a slider drag only saves when released.
           // MP3 encoding normalizes to the peak, so master
           // volume only changes the level of WAV exports.
@@ -82,16 +86,27 @@ export const useExportSong = () => {
         },
       )
 
+      if (canceled()) {
+        return
+      }
       setProgress(1)
 
       const encoder = getEncoder(format)
       const audioData = await encoder.encode(audioBuffer)
 
+      if (canceled()) {
+        return
+      }
       const blob = new Blob([audioData as BlobPart], { type: encoder.mimeType })
-      setOpenDialog(false)
       downloadBlob(blob, "song." + encoder.ext)
     } catch (e) {
-      console.warn(e)
+      if (!canceled()) {
+        console.warn(e)
+      }
+    }
+    if (!canceled()) {
+      store.set(activeExportAtom, null)
+      setOpenDialog(false)
     }
   }
 }
