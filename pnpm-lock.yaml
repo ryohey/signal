@@ -72,9 +72,6 @@ catalogs:
     '@sentry/browser':
       specifier: 11.29.0
       version: 11.29.0
-    '@sentry/react':
-      specifier: 11.29.0
-      version: 11.29.0
     '@signal-app/api':
       specifier: 0.4.0
       version: 0.4.0
@@ -99,9 +96,6 @@ catalogs:
     '@types/babel__core':
       specifier: 7.20.5
       version: 7.20.5
-    '@types/color':
-      specifier: 4.2.1
-      version: 4.2.1
     '@types/lodash-es':
       specifier: 4.17.12
       version: 4.17.12
@@ -314,9 +308,6 @@ importers:
       '@sentry/browser':
         specifier: 'catalog:'
         version: 11.29.0
-      '@sentry/react':
-        specifier: 'catalog:'
-        version: 11.29.0(react@19.3.1)
       '@signal-app/api':
         specifier: 'catalog:'
         version: 0.4.0(@types/react@19.3.4)(react@19.3.1)
@@ -441,9 +432,6 @@ importers:
       '@types/babel__core':
         specifier: 'catalog:'
         version: 7.20.5
-      '@types/color':
-        specifier: 'catalog:'
-        version: 4.2.1
       '@types/lodash-es':
         specifier: 'catalog:'
         version: 4.17.12
@@ -471,9 +459,6 @@ importers:
       babel-plugin-react-compiler:
         specifier: 'catalog:'
         version: 1.0.0
-      concurrently:
-        specifier: 'catalog:'
-        version: 10.1.0
       jsdom:
         specifier: 'catalog:'
         version: 31.3.0
@@ -751,9 +736,6 @@ importers:
       '@signal-app/core':
         specifier: workspace:*
         version: link:../core
-      '@signal-app/observable':
-        specifier: workspace:*
-        version: link:../observable
       lodash-es:
         specifier: 'catalog:'
         version: 4.18.1
@@ -3304,16 +3286,6 @@ packages:
     resolution: {integrity: sha512-co+iHnZnAwru5kTi190DrTczfTJo9bnKZHFn6XLcNY8vK6DhNHRKLy9sQ7l7EYKoxXBcT5G/wWDLs12WJbz8wA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/react@11.29.0':
-    resolution: {integrity: sha512-hYu4UDodvYi+64b+JmvUyR8Ybjq9Zkkq0QVEJqhDxF3GuBxvmS0k7DMYa1MyU+J7vMa6BcOfLEKVVd7J556s/w==}
-    engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
-    peerDependencies:
-      react: 17.x || 18.x || 19.x
-      react-router: 6.x || 7.x || 8.x
-    peerDependenciesMeta:
-      react-router:
-        optional: true
-
   '@sentry/replay-canvas@11.29.0':
     resolution: {integrity: sha512-NCOzTPBT/teWy4MN6mWsQ+HolfvffGAACl0h/fIctNlRVPzpQjJnOJ2E9ivDUTZH3ZXJPk0oaYHnWfgzUy1KKA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
@@ -3491,15 +3463,6 @@ packages:
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
-
-  '@types/color-convert@2.0.4':
-    resolution: {integrity: sha512-Ub1MmDdyZ7mX//g25uBAoH/mWGd9swVbt8BseymnaE18SU4po/PjmCrHxqIIRjBo3hV/vh1KGr0eMxUhp+t+dQ==}
-
-  '@types/color-name@1.1.5':
-    resolution: {integrity: sha512-j2K5UJqGTxeesj6oQuGpMgifpT5k9HprgQd8D1Y0lOFqKHl3PJu5GMeS4Y5EgjS55AE6OQxf8mPED9uaGbf4Cg==}
-
-  '@types/color@4.2.1':
-    resolution: {integrity: sha512-ResWeDLy1vozIMbD6JLRKuNBbIcIlBkjTIxVHHd5Cqtm77T+ahH3BWE/PWv1OhFd1HAwcn8no4ig2uTaRXpYQQ==}
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
@@ -8747,13 +8710,6 @@ snapshots:
     dependencies:
       '@sentry/core': 11.29.0
 
-  '@sentry/react@11.29.0(react@19.3.1)':
-    dependencies:
-      '@sentry/browser': 11.29.0
-      '@sentry/conventions': 0.38.0
-      '@sentry/core': 11.29.0
-      react: 19.3.1
-
   '@sentry/replay-canvas@11.29.0':
     dependencies:
       '@sentry/browser-utils': 11.29.0
@@ -8953,16 +8909,6 @@ snapshots:
     dependencies:
       '@types/deep-eql': 4.0.2
       assertion-error: 2.0.1
-
-  '@types/color-convert@2.0.4':
-    dependencies:
-      '@types/color-name': 1.1.5
-
-  '@types/color-name@1.1.5': {}
-
-  '@types/color@4.2.1':
-    dependencies:
-      '@types/color-convert': 2.0.4
 
   '@types/deep-eql@4.0.2': {}
 
