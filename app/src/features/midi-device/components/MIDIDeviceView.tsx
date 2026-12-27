@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import {
   Alert,
   Checkbox,
@@ -42,21 +42,15 @@ const DeviceRow: FC<ListItem> = ({ device, onCheck }) => {
   )
 }
 
-const DeviceList = styled.div``
+const sectionTitleStyle = {
+  fontWeight: "bold",
+  margin: "2rem 0 0.75rem 0",
+  display: "flex",
+  alignItems: "center",
+  gap: "0.5rem",
+} as const
 
-const Notice = styled.div`
-  color: var(--color-text-secondary);
-`
-
-const SectionTitle = styled.div`
-  font-weight: bold;
-  margin: 2rem 0 0.75rem 0;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-`
-
-const IconButton = styled.button`
+const iconButtonStyle = css`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,12 +72,6 @@ const IconButton = styled.button`
     width: 1rem;
     height: 1rem;
   }
-`
-
-const Divider = styled.div`
-  height: 1px;
-  background: var(--color-divider);
-  margin: 1rem 0;
 `
 
 export const MIDIDeviceView: FC = () => {
@@ -133,22 +121,24 @@ export const MIDIDeviceView: FC = () => {
         )}
         {!isLoading && (
           <>
-            <SectionTitle>
+            <div style={sectionTitleStyle}>
               <Localized name="inputs" />
               {isBluetoothSupported && (
-                <IconButton
+                <button
+                  type="button"
+                  css={iconButtonStyle}
                   onClick={requestBluetoothMIDIDevice}
                   title={localized["connect-bluetooth-midi"]}
                 >
                   <BluetoothIcon />
-                </IconButton>
+                </button>
               )}
-            </SectionTitle>
-            <DeviceList>
+            </div>
+            <div>
               {inputDevices.length === 0 && (
-                <Notice>
+                <div style={{ color: "var(--color-text-secondary)" }}>
                   <Localized name="no-inputs" />
-                </Notice>
+                </div>
               )}
               {inputDevices.map((device) => (
                 <DeviceRow
@@ -159,10 +149,10 @@ export const MIDIDeviceView: FC = () => {
                   }}
                 />
               ))}
-            </DeviceList>
-            <SectionTitle>
+            </div>
+            <div style={sectionTitleStyle}>
               <Localized name="midi-routing" />
-            </SectionTitle>
+            </div>
             <RadioButton
               label={<Localized name="midi-routing-selected-track" />}
               description={
@@ -179,11 +169,17 @@ export const MIDIDeviceView: FC = () => {
               isSelected={midiInputRouting === "channelRouting"}
               onClick={() => setMidiInputRouting("channelRouting")}
             />
-            <Divider />
-            <SectionTitle>
+            <div
+              style={{
+                height: 1,
+                background: "var(--color-divider)",
+                margin: "1rem 0",
+              }}
+            />
+            <div style={sectionTitleStyle}>
               <Localized name="outputs" />
-            </SectionTitle>
-            <DeviceList>
+            </div>
+            <div>
               {outputDevices.map((device) => (
                 <DeviceRow
                   key={device.id}
@@ -191,7 +187,7 @@ export const MIDIDeviceView: FC = () => {
                   onCheck={(checked) => setOutputEnable(device.id, checked)}
                 />
               ))}
-            </DeviceList>
+            </div>
           </>
         )}
       </DialogContent>

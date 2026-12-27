@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import { type InterpolationType, InterpolationTypes } from "@signal-app/player"
 import {
   Button,
@@ -49,11 +48,6 @@ const switches: { key: SwitchKey; name: LocalizationKey }[] = [
   { key: "customVibrato", name: "custom-vibrato" },
   { key: "pitchBasedKeyShift", name: "pitch-based-key-shift" },
 ]
-
-const SectionTitle = styled.div`
-  font-weight: bold;
-  margin-top: 0.5rem;
-`
 
 const SampleRateSelect: FC = () => {
   const { sampleRate, setSampleRate } = useSynthesizerSettings()
@@ -189,9 +183,9 @@ export const SynthesizerSettingsDialog: FC<{
           <GainSlider parameter="gain" name="master-volume" />
           <InterpolationSelect />
           <VoiceCapField />
-          <SectionTitle>
+          <div style={{ fontWeight: "bold", marginTop: "0.5rem" }}>
             <Localized name="behavior" />
-          </SectionTitle>
+          </div>
           {switches.map((item) => (
             <ParameterCheckbox
               key={item.key}

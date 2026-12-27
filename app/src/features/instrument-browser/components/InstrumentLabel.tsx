@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import type { Patch } from "@signal-app/core"
 import { Tooltip } from "@signal-app/ui"
 import AlertIcon from "mdi-react/AlertIcon"
@@ -7,18 +7,7 @@ import { Localized } from "../../../localize/useLocalization"
 import { useLoadedSoundFont } from "../../soundfont/hooks/useSoundFont"
 import { InstrumentName } from "../../track-list/components/InstrumentName"
 
-const BankNumber = styled.span`
-  flex-shrink: 0;
-  min-width: 2rem;
-  color: var(--color-text-secondary);
-`
-
-const Name = styled.span`
-  overflow: hidden;
-  text-overflow: ellipsis;
-`
-
-const WarningIcon = styled.span`
+const warningIconStyle = css`
   display: inline-flex;
   flex-shrink: 0;
   margin-left: 0.4rem;
@@ -29,10 +18,6 @@ const WarningIcon = styled.span`
     height: 1rem;
     fill: currentColor;
   }
-`
-
-const TooltipText = styled.div`
-  max-width: 16rem;
 `
 
 export interface InstrumentLabelProps {
@@ -59,19 +44,29 @@ export const InstrumentLabel: FC<InstrumentLabelProps> = ({
 
   return (
     <span style={{ display: "flex", alignItems: "center" }}>
-      {bankNumber !== undefined && <BankNumber>{bankNumber}</BankNumber>}
-      <Name>
+      {bankNumber !== undefined && (
+        <span
+          style={{
+            flexShrink: 0,
+            minWidth: "2rem",
+            color: "var(--color-text-secondary)",
+          }}
+        >
+          {bankNumber}
+        </span>
+      )}
+      <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
         <InstrumentName
           {...patch}
           isRhythmTrack={isRhythmTrack}
           localized={bankNumber === undefined}
         />
-      </Name>
+      </span>
       {substitute !== undefined && (
         <Tooltip
           delayDuration={200}
           title={
-            <TooltipText>
+            <div style={{ maxWidth: "16rem" }}>
               <Localized name="instrument-not-in-soundfont" />{" "}
               <InstrumentName
                 programNumber={substitute.programNumber}
@@ -80,12 +75,12 @@ export const InstrumentLabel: FC<InstrumentLabelProps> = ({
                 isRhythmTrack={substitute.isDrum}
                 localized={bankNumber === undefined}
               />
-            </TooltipText>
+            </div>
           }
         >
-          <WarningIcon data-testid="instrument-warning">
+          <span css={warningIconStyle} data-testid="instrument-warning">
             <AlertIcon />
-          </WarningIcon>
+          </span>
         </Tooltip>
       )}
     </span>
