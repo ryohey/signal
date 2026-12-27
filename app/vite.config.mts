@@ -18,7 +18,7 @@ const webConfig: UserConfig = {
           }
           // These pages are in the signal-community repository. This is the
           // address of its dev server.
-          if (/^\/(home|profile|users\/|songs\/|embed\/)/.test(req.url ?? "")) {
+          if (/^\/(home|profile|reports|users\/|songs\/|embed\/)/.test(req.url ?? "")) {
             res.writeHead(302, {
               Location: `http://localhost:5173${req.url}`,
             })
