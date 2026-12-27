@@ -20,6 +20,7 @@ Sets the step that new notes snap to, from a whole note down to a 128th note, pl
 - [observed] Triplet fits three steps into the time of two. `triplet`
 - [observed] Dotted makes the step one and a half times as long. `dotted`
 - [observed] Triplet and Dotted cannot both be on: choosing Dotted replaces Triplet. `triplet-or-dotted`
+- [observed] Escape closes the grid popup and returns keyboard shortcuts to the piano roll. `return-focus`
 - [observed] With the grid at 1, a note starts at the start of its bar, also where bars are in 3/4. Its length is still that of a whole note. `new-bar`
 
 ## Pitfalls

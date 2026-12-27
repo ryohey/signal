@@ -1,8 +1,5 @@
 import { css } from "@emotion/react"
-import { composeEventHandlers } from "@radix-ui/primitive"
-import * as Popover from "@radix-ui/react-popover"
 import { Checkbox } from "@signal-app/ui"
-import { type ComponentProps, type ReactNode, useRef } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { NumberPicker } from "./NumberPicker"
 
@@ -11,7 +8,7 @@ export interface QuantizePopupProps {
   values: number[]
   triplet: boolean
   dotted: boolean
-  trigger: ReactNode
+  id: string
   onChangeValue: (value: number) => void
   onChangeTriplet: (value: boolean) => void
   onChangeDotted: (value: boolean) => void
@@ -23,10 +20,21 @@ const containerStyle = css`
   box-shadow: 0 1rem 3rem var(--color-shadow);
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
-  display: flex;
-  position: relative;
-  top: 1rem;
-  left: 0.25rem;
+  color: inherit;
+  overflow: visible;
+
+  &:popover-open {
+    display: flex;
+  }
+
+  @supports (top: anchor(bottom)) {
+    position-anchor: --quantize;
+    inset: auto;
+    top: calc(anchor(bottom) + 1rem);
+    left: clamp(6rem, anchor(center), 100vw - 6rem);
+    margin: 0;
+    translate: -50% 0;
+  }
 
   &::before {
     content: "";
@@ -35,7 +43,7 @@ const containerStyle = css`
     background: var(--color-background-secondary);
     position: absolute;
     top: -0.5rem;
-    left: calc(50% - 1rem);
+    left: calc(50% - 0.5rem);
     transform: rotate(45deg);
   }
 
@@ -56,7 +64,7 @@ export function QuantizePopup({
   onChangeValue,
   onChangeTriplet,
   onChangeDotted,
-  trigger,
+  id,
 }: QuantizePopupProps) {
   const prevValue = () => {
     const index = Math.max(values.indexOf(value) - 1, 0)
@@ -68,64 +76,33 @@ export function QuantizePopup({
   }
 
   return (
-    <Popover.Root>
-      <Popover.Trigger asChild>{trigger}</Popover.Trigger>
-      <Popover.Portal>
-        <FocusFixedContent>
-          <div css={containerStyle}>
-            <NumberPicker
-              value={value}
-              prevValue={prevValue}
-              nextValue={nextValue}
-              onChange={onChangeValue}
-            />
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                marginLeft: "1rem",
-              }}
-            >
-              <Checkbox
-                onChange={onChangeTriplet}
-                checked={triplet}
-                label={<Localized name="triplet" />}
-                style={{ marginBottom: "0.5rem" }}
-              />
-              <Checkbox
-                onChange={onChangeDotted}
-                checked={dotted}
-                label={<Localized name="dotted" />}
-              />
-            </div>
-          </div>
-        </FocusFixedContent>
-      </Popover.Portal>
-    </Popover.Root>
-  )
-}
-
-// https://github.com/radix-ui/primitives/discussions/3319#discussioncomment-11844283
-const FocusFixedContent = ({
-  ref,
-  ...props
-}: ComponentProps<typeof Popover.Content>) => {
-  "use no memo"
-  const previousActiveElement = useRef<HTMLElement | null>(null)
-
-  return (
-    <Popover.Content
-      onOpenAutoFocus={composeEventHandlers(props.onOpenAutoFocus, () => {
-        previousActiveElement.current = document.activeElement as HTMLElement
-      })}
-      onCloseAutoFocus={composeEventHandlers(props.onCloseAutoFocus, () => {
-        // Return focus to the previously active element
-        // Radix will immediately follow this callback and attempt to focus the DialogTrigger if it's provided
-        previousActiveElement.current?.focus()
-      })}
-      ref={ref}
-      {...props}
-    />
+    <div id={id} popover="auto" css={containerStyle}>
+      <NumberPicker
+        value={value}
+        prevValue={prevValue}
+        nextValue={nextValue}
+        onChange={onChangeValue}
+      />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          marginLeft: "1rem",
+        }}
+      >
+        <Checkbox
+          onChange={onChangeTriplet}
+          checked={triplet}
+          label={<Localized name="triplet" />}
+          style={{ marginBottom: "0.5rem" }}
+        />
+        <Checkbox
+          onChange={onChangeDotted}
+          checked={dotted}
+          label={<Localized name="dotted" />}
+        />
+      </div>
+    </div>
   )
 }
