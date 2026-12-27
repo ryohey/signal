@@ -105,3 +105,18 @@ it("collects the half-open range directly and keeps empty tracks", () => {
   ).toEqual({ 0: [start], 1: [] })
   expect(lookup).not.toHaveBeenCalled()
 })
+
+it("projects IDs and clipboard ticks without changing the selected events", () => {
+  const { editor, tracks } = createSongArrangeEditor(2)
+  const controller = addControllerToTrack(tracks[0], { tick: 30 })
+  const range = { ...selection, fromTick: 20, toTrackIndex: 2 }
+  expect(getEventIdsInSelection(range)(editor)).toEqual({
+    0: [controller.id],
+    1: [],
+  })
+  expect(getEventsClipboardData(range)(editor).events).toEqual({
+    0: [{ ...controller, tick: 10 }],
+    1: [],
+  })
+  expect(getEventsInSelection(range)(editor)[0][0].tick).toBe(30)
+})

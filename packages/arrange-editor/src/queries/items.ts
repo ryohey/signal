@@ -27,32 +27,29 @@ const selectionPredicate = (selection: ArrangeSelection) => {
   return (event: TrackEvent) => inRange(event) && !isTrackAttribute(event)
 }
 
-// Controllers and other non-note events travel with the selection too.
-const collectSelection =
-  <T>(
+export const getEventsInSelection =
+  (
     selection: ArrangeSelection,
-    project: (event: TrackEvent) => T,
-  ): ArrangeEditorQuery<Record<number, T[]>> =>
+  ): ArrangeEditorQuery<Record<number, TrackEvent[]>> =>
   (editor) => {
     const matches = selectionPredicate(selection)
-    const result: Record<number, T[]> = {}
+    const result: Record<number, TrackEvent[]> = {}
     for (let i = selection.fromTrackIndex; i < selection.toTrackIndex; i++) {
-      const items: T[] = []
-      for (const event of editor.getEvents(i)) {
-        if (matches(event)) {
-          items.push(project(event))
-        }
-      }
-      result[i] = items
+      result[i] = editor.getEvents(i).filter(matches)
     }
     return result
   }
 
-export const getEventIdsInSelection = (selection: ArrangeSelection) =>
-  collectSelection(selection, (event) => event.id)
-
-export const getEventsInSelection = (selection: ArrangeSelection) =>
-  collectSelection(selection, (event) => event)
+export const getEventIdsInSelection =
+  (selection: ArrangeSelection): ArrangeEditorQuery<Record<number, number[]>> =>
+  (editor) => {
+    const events = getEventsInSelection(selection)(editor)
+    const ids: Record<number, number[]> = {}
+    for (let i = selection.fromTrackIndex; i < selection.toTrackIndex; i++) {
+      ids[i] = events[i].map((e) => e.id)
+    }
+    return ids
+  }
 
 export const hasEventsInSelection =
   (selection: ArrangeSelection): ArrangeEditorQuery<boolean> =>
@@ -71,10 +68,15 @@ export const getEventsClipboardData =
     selection: ArrangeSelection,
   ): ArrangeEditorQuery<ArrangeEventsClipboardData> =>
   (editor) => {
-    const events = collectSelection(selection, (event) => ({
-      ...event,
-      tick: event.tick - selection.fromTick,
-    }))(editor)
+    const eventsByTrackIndex = getEventsInSelection(selection)(editor)
+    const events: { [trackIndex: number]: TrackEvent[] } = {}
+    for (const trackIndexStr in eventsByTrackIndex) {
+      const trackIndex = parseInt(trackIndexStr, 10)
+      events[trackIndex] = eventsByTrackIndex[trackIndex].map((e) => ({
+        ...e,
+        tick: e.tick - selection.fromTick,
+      }))
+    }
     return {
       type: "arrange_events",
       events,
