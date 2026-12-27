@@ -198,37 +198,57 @@ export const installCloud = () => {
       openedPages.push(withoutIds(decodeURIComponent(e.destination.url)))
     }
   })
+  const openSignInWindow = () => {
+    const popup = {
+      closed: false,
+      focus: () => {},
+      close: () => {
+        popup.closed = true
+      },
+      document: { title: "", body: { textContent: "" } },
+      location: {
+        replace: (address: string) => {
+          const { searchParams } = new URL(address, window.location.href)
+          const name = takeAccount()
+          setTimeout(() => {
+            if (name !== null) {
+              notify({
+                type: "authEvent",
+                authEvent: {
+                  type: searchParams.get("authType"),
+                  eventId: searchParams.get("eventId"),
+                  urlResponse: "http://localhost",
+                  postBody: new URLSearchParams({
+                    id_token: createToken(name),
+                    providerId: searchParams.get("providerId") ?? "",
+                  }).toString(),
+                  sessionId: "replay",
+                  tenantId: null,
+                  error: null,
+                },
+              })
+            }
+            popup.close()
+          }, 0)
+        },
+      },
+    }
+    return popup
+  }
+
   window.open = (address) => {
+    // It opens empty and gets its address later, or has it from the start in
+    // versions before that
+    const isEmpty = String(address ?? "") === ""
     const url = new URL(String(address ?? ""), window.location.href)
-    if (!url.pathname.endsWith("/__/auth/handler")) {
+    if (!isEmpty && !url.pathname.endsWith("/__/auth/handler")) {
       openedPages.push(withoutIds(decodeURIComponent(url.href)))
       return null
     }
-    const popup = { closed: false, focus: () => {}, close: () => {} }
-    popup.close = () => {
-      popup.closed = true
+    const popup = openSignInWindow()
+    if (!isEmpty) {
+      popup.location.replace(url.href)
     }
-    const name = takeAccount()
-    setTimeout(() => {
-      if (name !== null) {
-        notify({
-          type: "authEvent",
-          authEvent: {
-            type: url.searchParams.get("authType"),
-            eventId: url.searchParams.get("eventId"),
-            urlResponse: "http://localhost",
-            postBody: new URLSearchParams({
-              id_token: createToken(name),
-              providerId: url.searchParams.get("providerId") ?? "",
-            }).toString(),
-            sessionId: "replay",
-            tenantId: null,
-            error: null,
-          },
-        })
-      }
-      popup.close()
-    }, 0)
     return popup as unknown as Window
   }
 

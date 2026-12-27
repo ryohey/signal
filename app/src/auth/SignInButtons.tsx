@@ -50,14 +50,13 @@ export interface SignInButtonsProps {
 }
 
 export const SignInButtons: FC<SignInButtonsProps> = ({ onClick }) => {
-  const [isReady, setIsReady] = useState(false)
   const [error, setError] = useState<
     "popup-blocked" | "other-provider" | "sign-in-failed" | null
   >(null)
 
   useEffect(() => {
-    // Safari blocks the window when this is not done before the click
-    cloud?.auth.prepareSignIn().then(() => setIsReady(true))
+    // Otherwise the window stays empty for longer after the click
+    cloud?.auth.prepareSignIn()
   }, [])
 
   const signIn = async (provider: SignInProvider) => {
@@ -88,7 +87,7 @@ export const SignInButtons: FC<SignInButtonsProps> = ({ onClick }) => {
           css={providerButtonStyle}
           key={id}
           type="button"
-          disabled={!isReady}
+          disabled={cloud === null}
           onClick={() => signIn(id)}
         >
           <Icon />
