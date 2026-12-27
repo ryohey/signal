@@ -152,6 +152,59 @@ export interface SheetProps {
   children?: ReactNode
 }
 
+const move = (
+  { content, overlay }: { content: HTMLElement; overlay: HTMLElement },
+  {
+    transition,
+    transform,
+    opacity,
+  }: { transition: string; transform: string; opacity: string },
+) => {
+  content.style.transition = transition
+  content.style.transform = transform
+  overlay.style.transition = transition
+  overlay.style.opacity = opacity
+}
+
+const followFinger = (
+  content: HTMLElement,
+  overlay: HTMLElement,
+  onClose: () => void,
+) => {
+  const elements = { content, overlay }
+  return observeSwipe(content, {
+    getDirection: () =>
+      window.matchMedia(LANDSCAPE).matches ? "left" : "down",
+    onMove: (distance, size, direction) => {
+      // It may still be on its way in
+      for (const element of [content, overlay]) {
+        for (const animation of element.getAnimations()) {
+          animation.finish()
+        }
+      }
+      move(elements, {
+        transition: "none",
+        transform:
+          direction === "down"
+            ? `translateY(${distance}px)`
+            : `translateX(${-distance}px)`,
+        opacity: `${1 - distance / size}`,
+      })
+    },
+    onEnd: (isClosed) => {
+      if (isClosed) {
+        onClose()
+      } else {
+        move(elements, {
+          transition: `all ${EASING}`,
+          transform: "",
+          opacity: "",
+        })
+      }
+    },
+  })
+}
+
 /** Lets a finger move the sheet back to the edge it came from. */
 const useSwipeToClose = (open: boolean, onClose: () => void) => {
   const [content, setContent] = useState<HTMLElement | null>(null)
@@ -162,41 +215,13 @@ const useSwipeToClose = (open: boolean, onClose: () => void) => {
     if (content === null || overlay === null) {
       return
     }
-    return observeSwipe(content, {
-      getDirection: () =>
-        window.matchMedia(LANDSCAPE).matches ? "left" : "down",
-      onMove: (distance, size, direction) => {
-        for (const element of [content, overlay]) {
-          element.style.transition = "none"
-          // It may still be on its way in
-          for (const animation of element.getAnimations()) {
-            animation.finish()
-          }
-        }
-        content.style.transform =
-          direction === "down"
-            ? `translateY(${distance}px)`
-            : `translateX(${-distance}px)`
-        overlay.style.opacity = `${1 - distance / size}`
-      },
-      onEnd: (isClosed) => {
-        if (isClosed) {
-          close()
-          return
-        }
-        content.style.transition = `transform ${EASING}`
-        content.style.transform = ""
-        overlay.style.transition = `opacity ${EASING}`
-        overlay.style.opacity = ""
-      },
-    })
+    return followFinger(content, overlay, () => close())
   }, [content, overlay])
 
   // Opened again before it was gone
   useLayoutEffect(() => {
     if (open && content !== null && overlay !== null) {
-      content.style.transform = ""
-      overlay.style.opacity = ""
+      move({ content, overlay }, { transition: "", transform: "", opacity: "" })
     }
   }, [open, content, overlay])
 
