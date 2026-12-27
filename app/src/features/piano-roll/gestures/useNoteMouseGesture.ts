@@ -18,7 +18,8 @@ export const useNoteMouseGesture = (): PointerDownHandler<
   return (ev) => {
     const e = ev.nativeEvent
     // wheel drag to start scrolling
-    const gesture = e.button === 1 ? dragScrollAction : currentGesture
+    const gesture =
+      e.button === 1 || mouseMode === "hand" ? dragScrollAction : currentGesture
     gesture(e)
   }
 }

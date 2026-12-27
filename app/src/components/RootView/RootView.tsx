@@ -4,6 +4,7 @@ import { CloudFileDialog } from "../../features/cloud-file/components/CloudFileD
 import { ControlSettingDialog } from "../../features/control-pane/components/dialogs/ControlSettingDialog"
 import { ExportProgressDialog } from "../../features/export/components/ExportProgressDialog"
 import { PianoRollEditor } from "../../features/piano-roll/components/PianoRollEditor"
+import { PianoRollScope } from "../../features/piano-roll/context/PianoRollScope"
 import { SettingDialog } from "../../features/setting/components/SettingDialog"
 import { TempoEditor } from "../../features/tempo-editor/components/TempoEditor"
 import { TransportPanel } from "../../features/transport-panel/components/TransportPanel"
@@ -12,8 +13,12 @@ import { useKeyboardFocusFallback } from "../../hooks/useAutoFocus"
 import { useDisableBrowserContextMenu } from "../../hooks/useDisableBrowserContextMenu"
 import { useDisableZoom } from "../../hooks/useDisableZoom"
 import { useGlobalKeyboardShortcut } from "../../hooks/useGlobalKeyboardShortcut"
+import { useIsCompact, useIsLandscape } from "../../hooks/useIsCompact"
 import { useRouter } from "../../hooks/useRouter"
 import { BuildInfo } from "../BuildInfo"
+import { CompactBar } from "../Compact/CompactBar"
+import { CompactPianoRollTools } from "../Compact/CompactPianoRollTools"
+import { CompactTransport } from "../Compact/CompactTransport"
 import { Head } from "../Head/Head"
 import { HelpDialog } from "../Help/HelpDialog"
 import { EditMenuChildrenProvider } from "../Navigation/EditMenuPortal"
@@ -41,6 +46,9 @@ const Routes: FC = () => {
 export const RootView: FC = () => {
   const keyboardShortcutProps = useGlobalKeyboardShortcut()
   useKeyboardFocusFallback()
+  const isCompact = useIsCompact()
+  const isLandscape = useIsLandscape()
+  const { path } = useRouter()
   useDisableZoom()
   useDisableBrowserContextMenu()
 
@@ -60,7 +68,19 @@ export const RootView: FC = () => {
             // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
             tabIndex={0}
           >
-            <Navigation />
+            {isCompact ? (
+              <CompactBar
+                tools={
+                  path === "/track" && (
+                    <PianoRollScope>
+                      <CompactPianoRollTools />
+                    </PianoRollScope>
+                  )
+                }
+              />
+            ) : (
+              <Navigation />
+            )}
             <div
               style={{
                 height: "100%",
@@ -71,7 +91,13 @@ export const RootView: FC = () => {
               }}
             >
               <Routes />
-              <TransportPanel />
+              {!isCompact && <TransportPanel />}
+              {isCompact && !isLandscape && path === "/track" && (
+                <PianoRollScope>
+                  <CompactPianoRollTools />
+                </PianoRollScope>
+              )}
+              {isCompact && !isLandscape && <CompactTransport />}
               <BuildInfo />
             </div>
           </div>

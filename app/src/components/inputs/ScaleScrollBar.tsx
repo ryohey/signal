@@ -4,6 +4,7 @@ import Add from "mdi-react/AddIcon"
 import FiberManualRecord from "mdi-react/FiberManualRecordIcon"
 import Minus from "mdi-react/MinusIcon"
 import React, { type FC, useRef } from "react"
+import { useIsCompact } from "../../hooks/useIsCompact"
 import { BAR_WIDTH, ScrollBar, type ScrollBarProps } from "./ScrollBar"
 
 const scaleButtonStyle = css`
@@ -34,6 +35,9 @@ export const HorizontalScaleScrollBar: FC<ScaleScrollBarProps> = (props) => {
   const size = useComponentSize(ref)
 
   const barLength = size.width - BAR_WIDTH * 3
+  if (useIsCompact()) {
+    return null
+  }
   return (
     <ScrollBar ref={ref} isVertical={false} {...props} barLength={barLength}>
       <div css={scaleButtonStyle} onClick={props.onClickScaleDown}>
@@ -56,6 +60,9 @@ export const VerticalScaleScrollBar: FC<
   const size = useComponentSize(ref)
 
   const barLength = size.height - BAR_WIDTH * 3
+  if (useIsCompact()) {
+    return null
+  }
   return (
     <ScrollBar ref={ref} isVertical={true} {...props} barLength={barLength}>
       <div css={scaleButtonStyle} onClick={props.onClickScaleUp}>

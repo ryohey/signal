@@ -28,6 +28,11 @@ import { ArrangeViewCanvas } from "./canvas/ArrangeViewCanvas"
 
 const trackHeaderStyle = css`
   width: 8rem;
+
+  @media (max-width: 599px), (max-height: 479px) {
+    width: 5.5rem;
+    font-size: 0.8125rem;
+  }
   padding: 0 0.5rem;
   box-sizing: border-box;
   display: flex;

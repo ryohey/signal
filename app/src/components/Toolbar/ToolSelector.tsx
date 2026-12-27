@@ -4,14 +4,16 @@ import {
   ToolbarButtonGroupItem,
   Tooltip,
 } from "@signal-app/ui"
+import HandIcon from "mdi-react/CursorMoveIcon"
 import type { FC } from "react"
 import PencilIcon from "../../images/icons/pencil.svg"
 import SelectionIcon from "../../images/icons/selection.svg"
 import { Localized } from "../../localize/useLocalization"
 
 export interface ToolSelectorProps {
-  mouseMode: "pencil" | "selection"
-  onSelect: (mouseMode: "pencil" | "selection") => void
+  mouseMode: "pencil" | "selection" | "hand"
+  showHand?: boolean
+  onSelect: (mouseMode: "pencil" | "selection" | "hand") => void
 }
 
 const iconWrapperStyle = css`
@@ -26,12 +28,24 @@ const iconWrapperStyle = css`
 
 export const ToolSelector: FC<ToolSelectorProps> = ({
   mouseMode,
+  showHand = false,
   onSelect,
 }) => {
   return (
     <ToolbarButtonGroup
       style={{ backgroundColor: "transparent", marginRight: "1rem" }}
     >
+      {showHand && (
+        <ToolbarButtonGroupItem
+          data-toolbar-action="hand"
+          onMouseDown={() => onSelect("hand")}
+          selected={mouseMode === "hand"}
+        >
+          <div css={iconWrapperStyle}>
+            <HandIcon />
+          </div>
+        </ToolbarButtonGroupItem>
+      )}
       <ToolbarButtonGroupItem
         data-toolbar-action="pencil"
         onMouseDown={() => onSelect("pencil")}

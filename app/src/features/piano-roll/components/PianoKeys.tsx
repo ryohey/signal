@@ -10,6 +10,7 @@ import { KeySignature } from "../../../entities/scale/KeySignature"
 import { getOffsetPos } from "../../../helpers/mouseEvent"
 import { observeDrag } from "../../../helpers/observeDrag"
 import { useContextMenu } from "../../../hooks/useContextMenu"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import type { Theme } from "../../../theme/Theme"
 import { useKeyScroll } from "../hooks/useKeyScroll"
 import { usePianoKeys } from "../hooks/usePianoKeys"
@@ -211,7 +212,10 @@ function drawKeys(
 const drumKeyLabelBodyStyle = css`
   position: absolute;
   left: 0;
-  width: ${Layout.drumKeysWidth}px;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   color: var(--color-text-secondary);
@@ -267,9 +271,13 @@ const DrumKeys: FC<{ width: number; keyNames: Map<number, string> }> = ({
   )
 }
 
+const useKeyWidth = () =>
+  useIsCompact() ? Layout.compactKeyWidth : Layout.keyWidth
+
 const PianoKeysCanvas: FC<{ style: React.CSSProperties }> = ({ style }) => {
   const theme = useTheme()
-  const blackKeyWidth = Layout.keyWidth * Layout.blackKeyWidthRatio
+  const keyWidth = useKeyWidth()
+  const blackKeyWidth = keyWidth * Layout.blackKeyWidthRatio
   const { keySignature, keyHeight, numberOfKeys, selectedKeys } = usePianoKeys()
 
   const draw = (ctx: CanvasRenderingContext2D) => {
@@ -278,7 +286,7 @@ const PianoKeysCanvas: FC<{ style: React.CSSProperties }> = ({ style }) => {
     drawKeys(
       ctx,
       blackKeyWidth,
-      Layout.keyWidth,
+      keyWidth,
       keyHeight,
       numberOfKeys,
       theme,
@@ -290,7 +298,7 @@ const PianoKeysCanvas: FC<{ style: React.CSSProperties }> = ({ style }) => {
   return (
     <DrawCanvas
       draw={draw}
-      width={Layout.keyWidth}
+      width={keyWidth}
       height={keyHeight * numberOfKeys}
       style={style}
     />
@@ -302,7 +310,8 @@ export interface PianoKeysProps {
 }
 
 export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
-  const blackKeyWidth = Layout.keyWidth * Layout.blackKeyWidthRatio
+  const isCompact = useIsCompact()
+  const blackKeyWidth = useKeyWidth() * Layout.blackKeyWidthRatio
   const { onContextMenu, menuProps } = useContextMenu()
   const [menuNoteNumber, setMenuNoteNumber] = useState(0)
   const {
@@ -372,16 +381,21 @@ export const PianoKeys: FC<PianoKeysProps> = ({ width }) => {
         style={{ width, height: keyHeight * numberOfKeys }}
       >
         {keyNames && (
-          <DrumKeys width={Layout.drumKeysWidth} keyNames={keyNames} />
+          <DrumKeys
+            width={isCompact ? width : Layout.drumKeysWidth}
+            keyNames={keyNames}
+          />
         )}
-        <PianoKeysCanvas
-          style={{
-            position: "absolute",
-            top: 0,
-            left: keyNames ? Layout.drumKeysWidth : 0,
-            pointerEvents: "none",
-          }}
-        />
+        {!(isCompact && keyNames) && (
+          <PianoKeysCanvas
+            style={{
+              position: "absolute",
+              top: 0,
+              left: keyNames ? Layout.drumKeysWidth : 0,
+              pointerEvents: "none",
+            }}
+          />
+        )}
       </div>
       <PianoKeysContextMenu {...menuProps} noteNumber={menuNoteNumber} />
     </>

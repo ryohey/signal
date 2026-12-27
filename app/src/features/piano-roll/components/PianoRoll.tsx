@@ -1,12 +1,18 @@
 import useComponentSize from "@rehooks/component-size"
+import { useAtomValue } from "jotai"
 import { clamp } from "lodash-es"
 import { type FC, useEffect, useRef } from "react"
 import { Layout, WHEEL_SCROLL_RATE } from "../../../Constants"
+import {
+  CompactSelectionActions,
+  isLaneOpenAtom,
+} from "../../../components/Compact/CompactPianoRollTools"
 import {
   HorizontalScaleScrollBar,
   VerticalScaleScrollBar,
 } from "../../../components/inputs/ScaleScrollBar"
 import { isTouchPadEvent } from "../../../helpers/touchpad"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useTouch } from "../../../hooks/useTouch"
 import ControlPane from "../../control-pane/components/ControlPane"
@@ -45,9 +51,20 @@ const PianoRollWrapper: FC = () => {
 
   const alphaRef = useRef<HTMLDivElement>(null)
   const { height: alphaHeight = 0 } = useComponentSize(alphaRef)
-  const keyWidth = isRhythmTrack
-    ? Layout.keyWidth + Layout.drumKeysWidth
-    : Layout.keyWidth
+  const isCompact = useIsCompact()
+  const isLaneOpen = useAtomValue(isLaneOpenAtom)
+  const keyWidth = isCompact
+    ? isRhythmTrack
+      ? Layout.compactDrumKeysWidth
+      : Layout.compactKeyWidth
+    : isRhythmTrack
+      ? Layout.keyWidth + Layout.drumKeysWidth
+      : Layout.keyWidth
+
+  // keys as high as a finger can hit
+  useEffect(() => {
+    setScaleY(isCompact ? 1.4 : 1)
+  }, [isCompact, setScaleY])
 
   const onClickScaleUpHorizontal = () => scaleAroundPointX(0.2, 0)
   const onClickScaleDownHorizontal = () => scaleAroundPointX(-0.2, 0)
@@ -112,6 +129,57 @@ const PianoRollWrapper: FC = () => {
     },
     [setActivePane],
   )
+
+  if (isCompact) {
+    return (
+      <div
+        style={{
+          flexGrow: 1,
+          minWidth: 0,
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+          background: "var(--color-background)",
+        }}
+        ref={ref}
+      >
+        <div
+          style={{
+            flexGrow: 1,
+            position: "relative",
+            outline: "none",
+            overflow: "hidden",
+            isolation: "isolate",
+          }}
+          onWheel={onWheel}
+          ref={alphaRef}
+          {...keyboardShortcutProps}
+          onFocus={onFocusNotes}
+          onBlur={onBlurNotes}
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
+          tabIndex={0}
+        >
+          <PianoRollStage
+            width={size.width}
+            height={alphaHeight}
+            keyWidth={keyWidth}
+          />
+          <CompactSelectionActions />
+        </div>
+        {isLaneOpen && (
+          <div
+            style={{
+              height: "36%",
+              flexShrink: 0,
+              borderTop: "1px solid var(--color-divider)",
+            }}
+          >
+            <ControlPane axisWidth={keyWidth} />
+          </div>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div

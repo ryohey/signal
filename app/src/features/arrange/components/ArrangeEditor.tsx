@@ -1,5 +1,6 @@
 import type { FC } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
+import { useIsCompact, useIsLandscape } from "../../../hooks/useIsCompact"
 import { ArrangeEditorProvider } from "../context/ArrangeEditorProvider"
 import { ArrangeViewScope } from "../hooks/useArrangeView"
 import { useArrangeViewGlobalKeyboardShortcut } from "../hooks/useArrangeViewGlobalKeyboardShortcut"
@@ -16,6 +17,8 @@ const Content: FC = () => {
   const ref = useAutoFocus<HTMLDivElement>()
 
   useArrangeViewGlobalKeyboardShortcut()
+  const isCompact = useIsCompact()
+  const isLandscape = useIsLandscape()
 
   return (
     <>
@@ -34,8 +37,9 @@ const Content: FC = () => {
         tabIndex={0}
         ref={ref}
       >
-        <ArrangeToolbar />
+        {!isCompact && <ArrangeToolbar />}
         <ArrangeView />
+        {isCompact && !isLandscape && <ArrangeToolbar />}
       </div>
       <ArrangeTransposeDialog />
       <ArrangeVelocityDialog />
