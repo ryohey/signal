@@ -8,4 +8,4 @@
 {"see":"dialog","is":null}
 {"see":"visible","text":"Alice","is":true}
 {"do":"click","on":"text","at":{"name":"File"}}
-{"see":"menu","is":["New","Open","Import MIDI","Export MIDI","Export"]}
+{"see":"menu","is":["New","Open","Save","Import MIDI","Export MIDI","Export"]}

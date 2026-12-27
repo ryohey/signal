@@ -32,7 +32,7 @@ export const CloudFileMenu: FC = () => {
         <Localized name="open-song" />
       </MenuItem>
 
-      <MenuItem onClick={saveSong} disabled={isSaved}>
+      <MenuItem onClick={saveSong} disabled={isSaved && isCloudSaved}>
         <Localized name="save-song" />
       </MenuItem>
 
