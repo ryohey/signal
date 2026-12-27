@@ -6,6 +6,7 @@ const rootViewSlice = atomSlice({
     openHelpDialog: atom(false),
     openSignInDialog: atom(false),
     openCloudFileDialog: atom(false),
+    openVersionHistory: atom(false),
     openSettingDialog: atom(false),
     openControlSettingDialog: atom(false),
     initializeError: atom<Error | null>(null),

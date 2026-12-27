@@ -1,6 +1,7 @@
 import type { FC } from "react"
 import { ArrangeEditor } from "../../features/arrange/components/ArrangeEditor"
 import { CloudFileDialog } from "../../features/cloud-file/components/CloudFileDialog"
+import { VersionHistoryDialog } from "../../features/cloud-file/components/VersionHistoryDialog"
 import { ControlSettingDialog } from "../../features/control-pane/components/dialogs/ControlSettingDialog"
 import { ExportProgressDialog } from "../../features/export/components/ExportProgressDialog"
 import { PianoRollEditor } from "../../features/piano-roll/components/PianoRollEditor"
@@ -82,6 +83,7 @@ export const RootView: FC = () => {
       <Head />
       <SignInDialog />
       <CloudFileDialog />
+      <VersionHistoryDialog />
       <SettingDialog />
       <ControlSettingDialog />
       <OnInit />

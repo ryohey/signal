@@ -95,3 +95,48 @@ it("releases the snapshot listener on replacement and stop", () => {
   service.stopAutoSave()
   expect(second).toHaveBeenCalledTimes(1)
 })
+
+it("keeps local recovery and uploads only changed cloud drafts", async () => {
+  const store = new SongStore()
+  const upload = vi.fn().mockResolvedValue(undefined)
+  const service = new AutoSaveService(store, upload)
+  service.startAutoSave()
+  store.song.isSaved = false
+  await vi.advanceTimersByTimeAsync(10000)
+  expect(service.hasAutoSavedSong()).toBe(true)
+  expect(upload).not.toHaveBeenCalled()
+  store.song.cloudSongId = "cloud"
+  await vi.advanceTimersByTimeAsync(90000)
+  expect(upload).toHaveBeenCalledTimes(1)
+  store.song.name = "Take two"
+  await vi.advanceTimersByTimeAsync(10000)
+  expect(upload).toHaveBeenLastCalledWith(
+    "cloud",
+    "Take two",
+    expect.anything(),
+  )
+  store.song.name = "Take three"
+  await vi.advanceTimersByTimeAsync(20000)
+  expect(upload).toHaveBeenCalledTimes(2)
+  await vi.advanceTimersByTimeAsync(40000)
+  expect(upload).toHaveBeenCalledTimes(3)
+  expect(store.song.isSaved).toBe(false)
+  service.stopAutoSave()
+})
+
+it("retries failed uploads without clearing the local copy", async () => {
+  vi.spyOn(console, "warn").mockImplementation(() => {})
+  const store = new SongStore()
+  store.song.cloudSongId = "cloud"
+  store.song.isSaved = false
+  const upload = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("offline"))
+    .mockResolvedValue(undefined)
+  const service = new AutoSaveService(store, upload)
+  service.startAutoSave()
+  await vi.advanceTimersByTimeAsync(20000)
+  expect(upload).toHaveBeenCalledTimes(2)
+  expect(service.hasAutoSavedSong()).toBe(true)
+  service.stopAutoSave()
+})
