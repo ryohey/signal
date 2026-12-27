@@ -5,6 +5,7 @@ import localization from "./localization"
 export const { LocalizationContext, useLocalization, useCurrentLanguage } =
   createLocalization(localization, "en", [
     [/^fr/, "fr"],
+    [/^ja/, "ja"],
     [/^sk/, "sk"],
     [/^zh-Hans/, "zh-Hans"],
     [/^zh-Hant/, "zh-Hant"],
