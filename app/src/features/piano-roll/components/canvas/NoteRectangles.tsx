@@ -28,6 +28,7 @@ export const NoteRectangles: FC<NoteRectanglesProps> = ({
       shader={NoteShader}
       uniforms={{
         projectionMatrix,
+        pixelRatio: window.devicePixelRatio,
         strokeColor,
         selectedColor,
         inactiveColor,

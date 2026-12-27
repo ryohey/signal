@@ -1,6 +1,7 @@
 import { GLNode, useTransform } from "@ryohey/webgl-react"
 import type { vec4 } from "gl-matrix"
 import type { FC } from "react"
+import { LegacyVerticalLinesShader } from "./legacy/LegacyVerticalLinesShader"
 import { VerticalLinesShader } from "./VerticalLinesShader"
 
 export interface VerticalLinesProps {
@@ -23,8 +24,10 @@ export const VerticalLines: FC<VerticalLinesProps> = ({
   return (
     <GLNode
       shader={VerticalLinesShader}
+      shaderFallback={LegacyVerticalLinesShader}
       uniforms={{
         projectionMatrix,
+        pixelRatio: window.devicePixelRatio,
         color,
         height,
         lineWidth,

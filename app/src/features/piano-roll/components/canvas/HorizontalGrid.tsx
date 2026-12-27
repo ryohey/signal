@@ -30,6 +30,7 @@ export const HorizontalGrid: FC<HorizontalGridProps> = ({
       shaderFallback={LegacyHorizontalGridShader}
       uniforms={{
         projectionMatrix,
+        pixelRatio: window.devicePixelRatio,
         color,
         highlightedColor,
         laneColors,

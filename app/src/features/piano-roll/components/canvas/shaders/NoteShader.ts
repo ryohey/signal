@@ -7,6 +7,7 @@ import {
   type VertexArray,
 } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
+import { pixelCoordinates, pixelRatioUniform } from "../../../../../gl/pixels"
 
 export interface INoteData {
   velocity: number
@@ -76,7 +77,7 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
   new Shader(
     gl,
     `#version 300 es
-      precision lowp float;
+      precision highp float;
 
       uniform mat4 projectionMatrix;
 
@@ -84,46 +85,38 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
       in vec4 bounds;  // [x, y, width, height]
       in vec2 state; // [velocity, isSelected]
 
-      out vec4 vBounds;
-      out vec2 vPosition;
+      flat out vec4 vBounds;
       out vec2 vState;
 
+      ${pixelCoordinates}
+
       void main() {
-        vec4 transformedPosition = vec4((position.xy * bounds.zw + bounds.xy), position.zw);
-        gl_Position = projectionMatrix * transformedPosition;
-        vBounds = bounds;
-        vPosition = transformedPosition.xy;
+        vec2 start = floor(toPixels(projectionMatrix * vec4(bounds.xy, 0.0, 1.0)) + 0.5);
+        vec2 end = floor(toPixels(projectionMatrix * vec4(bounds.xy + bounds.zw, 0.0, 1.0)) + 0.5);
+        vBounds = vec4(start, end);
+        gl_Position = vec4(toClip(mix(start, end, position.xy)), 0.0, 1.0);
         vState = state;
       }
     `,
     `#version 300 es
-      precision lowp float;
+      precision highp float;
 
       uniform vec4 strokeColor;
       uniform vec4 selectedColor;
       uniform vec4 inactiveColor;
       uniform vec4 activeColor;
 
-      in vec4 vBounds;
-      in vec2 vPosition;
+      flat in vec4 vBounds;
       in vec2 vState;
 
       out vec4 outColor;
 
-      void main() {
-        float border = 1.0;
-        float localX = vPosition.x - vBounds.x;
-        float localY = vPosition.y - vBounds.y;
+      ${pixelCoordinates}
 
-        float outlineTop = step(border, localY);
-        float outlineBottom = step(localY, vBounds.w - border);
-        float outlineLeft = step(border, localX);
-        float outlineRight = step(localX, vBounds.z - border);
-        
-        float isOutline = outlineTop * outlineBottom * outlineLeft * outlineRight;
-    
-        if (isOutline < 1.0) {
-          // draw outline
+      void main() {
+        vec2 pixel = vec2(gl_FragCoord.x, pixelRatio.y - gl_FragCoord.y);
+        vec2 distanceToEdge = min(pixel - vBounds.xy, vBounds.zw - pixel);
+        if (min(distanceToEdge.x, distanceToEdge.y) < strokeWidth(1.0)) {
           outColor = strokeColor;
         } else {
           // if selected, draw selected color
@@ -138,6 +131,7 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
       state: { size: 2, type: gl.FLOAT, divisor: 1 },
     },
     {
+      pixelRatio: pixelRatioUniform,
       projectionMatrix: uniformMat4(),
       strokeColor: uniformVec4(),
       inactiveColor: uniformVec4(),

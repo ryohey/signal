@@ -7,6 +7,7 @@ import {
   uniformVec4,
   type VertexArray,
 } from "@ryohey/webgl-react"
+import { pixelCoordinates, pixelRatioUniform } from "../../gl/pixels"
 
 class VerticalLinesBuffer
   implements InstancedBuffer<number[], "position" | "x">
@@ -34,24 +35,35 @@ class VerticalLinesBuffer
   }
 }
 
-export const VerticalLinesShader = (gl: WebGL2RenderingContext) =>
-  new Shader(
-    gl,
-    `#version 300 es
-    precision lowp float;
-    layout (location = 0) in vec4 position;
-    layout (location = 1) in float x;
+export const verticalLineVertex = `
     uniform mat4 projectionMatrix;
     uniform float height;
     uniform float lineWidth;
 
+    ${pixelCoordinates}
+
+    void setLinePosition(vec2 corner, float lineX) {
+      gl_Position = projectionMatrix * vec4(lineX, corner.y * height, 0.0, 1.0);
+      vec2 pixel = toPixels(gl_Position);
+      pixel.x = floor(pixel.x + 0.5) + corner.x * strokeWidth(lineWidth);
+      gl_Position.xy = toClip(pixel);
+    }
+`
+
+export const VerticalLinesShader = (gl: WebGL2RenderingContext) =>
+  new Shader(
+    gl,
+    `#version 300 es
+    precision highp float;
+    layout (location = 0) in vec4 position;
+    layout (location = 1) in float x;
+    ${verticalLineVertex}
     void main() {
-      vec4 screenPosition = vec4(position.xy * vec2(lineWidth, height) + vec2(x, 0.0), position.zw);
-      gl_Position = projectionMatrix * screenPosition;
+      setLinePosition(position.xy, x);
     }
     `,
     `#version 300 es
-    precision lowp float;
+    precision highp float;
     uniform vec4 color;
     out vec4 outColor;
 
@@ -64,6 +76,7 @@ export const VerticalLinesShader = (gl: WebGL2RenderingContext) =>
       x: { size: 1, type: gl.FLOAT, divisor: 1 },
     },
     {
+      pixelRatio: pixelRatioUniform,
       projectionMatrix: uniformMat4(),
       color: uniformVec4(),
       height: uniformFloat(),

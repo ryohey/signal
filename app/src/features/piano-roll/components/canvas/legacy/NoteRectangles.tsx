@@ -22,7 +22,11 @@ export const NoteRectangles: FC<NoteRectanglesProps> = ({
       // biome-ignore lint/suspicious/noExplicitAny: not used in WebGL2 disabled environment
       shader={null as any}
       shaderFallback={NoteShader}
-      uniforms={{ projectionMatrix, strokeColor }}
+      uniforms={{
+        projectionMatrix,
+        strokeColor,
+        pixelRatio: window.devicePixelRatio,
+      }}
       buffer={rects}
       zIndex={zIndex}
     />

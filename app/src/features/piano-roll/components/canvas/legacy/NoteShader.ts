@@ -7,6 +7,8 @@ import {
 } from "@ryohey/webgl-react/legacy"
 import type { Rect } from "@signal-app/geometry"
 import type { vec4 } from "gl-matrix"
+import { uniform } from "../../../../../gl/legacyUniform"
+import { pixelCoordinates, pixelRatioUniform } from "../../../../../gl/pixels"
 
 export interface IColorData {
   color: vec4
@@ -57,7 +59,7 @@ export const NoteShader = (gl: WebGLRenderingContext) =>
   new Shader(
     gl,
     `
-      precision lowp float;
+      precision highp float;
       attribute vec4 aVertexPosition;
 
       // XYZW -> X, Y, Width, Height
@@ -66,31 +68,31 @@ export const NoteShader = (gl: WebGLRenderingContext) =>
 
       uniform mat4 uProjectionMatrix;
       varying vec4 vBounds;
-      varying vec2 vPosition;
       varying vec4 vColor;
 
+      ${pixelCoordinates}
+
       void main() {
-        gl_Position = uProjectionMatrix * aVertexPosition;
-        vBounds = aBounds;
-        vPosition = aVertexPosition.xy;
+        vec2 start = floor(toPixels(uProjectionMatrix * vec4(aBounds.xy, 0.0, 1.0)) + 0.5);
+        vec2 end = floor(toPixels(uProjectionMatrix * vec4(aBounds.xy + aBounds.zw, 0.0, 1.0)) + 0.5);
+        vBounds = vec4(start, end);
+        gl_Position = vec4(toClip(mix(start, end, step(aBounds.xy + aBounds.zw * 0.5, aVertexPosition.xy))), 0.0, 1.0);
         vColor = aColor;
       }
     `,
     `
-      precision lowp float;
+      precision highp float;
 
       uniform vec4 uStrokeColor;
       varying vec4 vBounds;
-      varying vec2 vPosition;
       varying vec4 vColor;
 
-      void main() {
-        float border = 1.0;
-        float localX = vPosition.x - vBounds.x;
-        float localY = vPosition.y - vBounds.y;
+      ${pixelCoordinates}
 
-        if ((localX < border) || (localX >= (vBounds.z - border)) || (localY < border) || (localY > (vBounds.w - border))) {
-          // draw outline
+      void main() {
+        vec2 pixel = vec2(gl_FragCoord.x, pixelRatio.y - gl_FragCoord.y);
+        vec2 distanceToEdge = min(pixel - vBounds.xy, vBounds.zw - pixel);
+        if (min(distanceToEdge.x, distanceToEdge.y) < strokeWidth(1.0)) {
           gl_FragColor = uStrokeColor;
         } else {
           gl_FragColor = vColor;
@@ -103,6 +105,13 @@ export const NoteShader = (gl: WebGLRenderingContext) =>
       color: new Attrib(gl, program, "aColor", 4),
     }),
     (program) => ({
+      pixelRatio: uniform(
+        gl,
+        program,
+        "pixelRatio",
+        1,
+        pixelRatioUniform.upload,
+      ),
       projectionMatrix: uniformMat4(gl, program, "uProjectionMatrix"),
       strokeColor: uniformVec4(gl, program, "uStrokeColor"),
     }),
