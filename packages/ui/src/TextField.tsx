@@ -1,6 +1,7 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
+import type { ComponentProps } from "react"
 
-export const TextField = styled.input`
+const textFieldStyle = css`
   display: block;
   appearance: none;
   border: none;
@@ -21,3 +22,7 @@ export const TextField = styled.input`
     border-color: var(--color-theme);
   }
 `
+
+export const TextField = (props: ComponentProps<"input">) => (
+  <input css={textFieldStyle} {...props} />
+)

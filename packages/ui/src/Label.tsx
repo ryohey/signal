@@ -1,6 +1,7 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
+import type { ComponentProps } from "react"
 
-export const Label = styled.label`
+const labelStyle = css`
   display: block;
   color: var(--color-text-secondary);
   font-size: 0.8rem;
@@ -10,3 +11,13 @@ export const Label = styled.label`
     margin-top: 0.2rem;
   }
 `
+
+export const Label = ({
+  children,
+  htmlFor,
+  ...props
+}: ComponentProps<"label">) => (
+  <label htmlFor={htmlFor} css={labelStyle} {...props}>
+    {children}
+  </label>
+)

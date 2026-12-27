@@ -1,6 +1,7 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
+import type { ComponentProps } from "react"
 
-export const IconButton = styled.button`
+const iconButtonStyle = css`
   width: 2rem;
   height: 2rem;
   display: flex;
@@ -16,3 +17,7 @@ export const IconButton = styled.button`
     background: var(--color-highlight);
   }
 `
+
+export const IconButton = (props: ComponentProps<"button">) => (
+  <button type="button" css={iconButtonStyle} {...props} />
+)

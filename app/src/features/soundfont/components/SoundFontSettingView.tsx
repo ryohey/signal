@@ -1,8 +1,7 @@
-import styled from "@emotion/styled"
 import { isRunningInElectron } from "@signal-app/core"
 import {
   Alert,
-  Button,
+  buttonStyle,
   DialogContent,
   DialogSectionTitle,
 } from "@signal-app/ui"
@@ -16,16 +15,6 @@ import { SoundFontScanPathList } from "./SoundFontScanPathList"
 
 // Not used on iOS, where these keep .sf2 files from being picked
 const SOUND_FONT_EXTENSIONS = ".sf2,.sf3,.sf4,.dls,.sfogg"
-
-const OpenFileButton = styled(Button)`
-  display: inline-flex;
-  align-items: center;
-`
-
-const SectionTitle = styled.div`
-  font-weight: bold;
-  margin: 1rem 0;
-`
 
 export const SoundFontSettingsView: FC = () => {
   const { addSoundFont } = useSoundFont()
@@ -53,9 +42,12 @@ export const SoundFontSettingsView: FC = () => {
               onChange={onOpenSoundFont}
               {...(isIOS() ? {} : { accept: SOUND_FONT_EXTENSIONS })}
             >
-              <OpenFileButton as="div">
+              <div
+                css={buttonStyle}
+                style={{ display: "inline-flex", alignItems: "center" }}
+              >
                 <Localized name="add" />
-              </OpenFileButton>
+              </div>
             </FileInput>
             <Alert severity="info" style={{ marginTop: "1rem" }}>
               <Localized name="soundfont-save-notice" />
@@ -64,9 +56,9 @@ export const SoundFontSettingsView: FC = () => {
         )}
         {isRunningInElectron() && (
           <>
-            <SectionTitle>
+            <div style={{ fontWeight: "bold", margin: "1rem 0" }}>
               <Localized name="soundfont-location" />
-            </SectionTitle>
+            </div>
             <SoundFontScanPathList />
           </>
         )}

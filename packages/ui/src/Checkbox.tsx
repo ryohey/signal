@@ -1,10 +1,10 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { type CheckboxProps, Indicator, Root } from "@radix-ui/react-checkbox"
 import Check from "mdi-react/CheckIcon"
 import type { FC, ReactNode } from "react"
 import { Label } from "./Label"
 
-const StyledRoot = styled(Root)`
+const rootStyle = css`
   border: 1px solid var(--color-divider);
   background-color: var(--color-background);
   width: 1.5rem;
@@ -19,33 +19,25 @@ const StyledRoot = styled(Root)`
   }
 `
 
-const StyledIndicator = styled(Indicator)`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`
-
-const CheckIcon = styled(Check)`
-  fill: var(--color-text);
-  width: 1rem;
-  height: 1rem;
-`
-
-const Title = styled.span`
-  margin-left: 0.5rem;
-`
-
 export const Checkbox: FC<CheckboxProps & { label?: ReactNode }> = ({
   label,
   style,
   ...props
 }) => (
   <Label style={{ display: "flex", alignItems: "center", ...style }}>
-    <StyledRoot {...props}>
-      <StyledIndicator>
-        <CheckIcon />
-      </StyledIndicator>
-    </StyledRoot>
-    <Title>{label}</Title>
+    <Root css={rootStyle} {...props}>
+      <Indicator
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Check
+          style={{ fill: "var(--color-text)", width: "1rem", height: "1rem" }}
+        />
+      </Indicator>
+    </Root>
+    <span style={{ marginLeft: "0.5rem" }}>{label}</span>
   </Label>
 )

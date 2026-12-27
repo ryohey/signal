@@ -1,8 +1,8 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import ArrowDropDown from "mdi-react/ArrowDropDownIcon"
 import type { DetailedHTMLProps, FC } from "react"
 
-const StyledSelect = styled.select`
+const selectStyle = css`
   display: block;
   width: 100%;
   appearance: none;
@@ -31,25 +31,21 @@ const StyledSelect = styled.select`
   }
 `
 
-const Arrow = styled(ArrowDropDown)`
-  position: absolute;
-  right: 0.5rem;
-  top: 0.8rem;
-  pointer-events: none;
-`
-
-const Wrapper = styled.div`
-  position: relative;
-`
-
 export const Select: FC<
   DetailedHTMLProps<
     React.SelectHTMLAttributes<HTMLSelectElement>,
     HTMLSelectElement
   >
 > = (props) => (
-  <Wrapper>
-    <StyledSelect {...props} />
-    <Arrow />
-  </Wrapper>
+  <div style={{ position: "relative" }}>
+    <select css={selectStyle} {...props} />
+    <ArrowDropDown
+      style={{
+        position: "absolute",
+        right: "0.5rem",
+        top: "0.8rem",
+        pointerEvents: "none",
+      }}
+    />
+  </div>
 )

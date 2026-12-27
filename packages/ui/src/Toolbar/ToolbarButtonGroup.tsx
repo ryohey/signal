@@ -1,17 +1,27 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
+import type { ComponentProps } from "react"
 import { ToolbarButton } from "./ToolbarButton"
 
-export const ToolbarButtonGroup = styled.div`
-  min-width: auto;
-  overflow: hidden;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  flex-shrink: 0;
-`
+export const ToolbarButtonGroup = ({
+  style,
+  ...props
+}: ComponentProps<"div">) => (
+  <div
+    {...props}
+    style={{
+      minWidth: "auto",
+      overflow: "hidden",
+      whiteSpace: "nowrap",
+      display: "flex",
+      alignItems: "center",
+      cursor: "pointer",
+      flexShrink: 0,
+      ...style,
+    }}
+  />
+)
 
-export const ToolbarButtonGroupItem = styled(ToolbarButton)`
+const toolbarButtonGroupItemStyle = css`
   padding: 0 0.5rem;
   margin: 0;
   flex-shrink: 1;
@@ -25,3 +35,7 @@ export const ToolbarButtonGroupItem = styled(ToolbarButton)`
     border-radius: 0 4px 4px 0;
   }
 `
+
+export const ToolbarButtonGroupItem = (
+  props: ComponentProps<typeof ToolbarButton>,
+) => <ToolbarButton css={toolbarButtonGroupItemStyle} {...props} />

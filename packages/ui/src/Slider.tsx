@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import {
   type SliderProps as Props,
   Range,
@@ -18,32 +18,7 @@ export type SliderProps = Omit<
   marks?: number[]
 }
 
-const StyledRoot = styled(Root)`
-  position: relative;
-  display: flex;
-  flex-grow: 1;
-  align-items: center;
-  user-select: none;
-  touch-action: none;
-  height: 2rem;
-`
-
-const StyledTrack = styled(Track)`
-  background-color: var(--color-text-tertiary);
-  position: relative;
-  flex-grow: 1;
-  border-radius: 9999px;
-  height: 0.1rem;
-`
-
-const StyledRange = styled(Range)`
-  position: absolute;
-  background-color: var(--color-text);
-  border-radius: 9999px;
-  height: 100%;
-`
-
-const StyledThumb = styled(Thumb)`
+const thumbStyle = css`
   display: block;
   width: 0.75rem;
   height: 0.75rem;
@@ -60,37 +35,60 @@ const StyledThumb = styled(Thumb)`
   }
 `
 
-const Mark = styled.div`
-  width: 0.1rem;
-  height: 100%;
-  position: absolute;
-  background-color: var(--color-text);
-`
-
 export const Slider: FC<SliderProps> = ({
   value,
   onChange,
   defaultValue,
   marks,
+  style,
   ...props
 }) => (
-  <StyledRoot
+  <Root
+    style={{
+      position: "relative",
+      display: "flex",
+      flexGrow: 1,
+      alignItems: "center",
+      userSelect: "none",
+      touchAction: "none",
+      height: "2rem",
+      ...style,
+    }}
     value={[value]}
     {...(defaultValue !== undefined && { defaultValue: [defaultValue] })}
     onValueChange={(value) => onChange(value[0])}
     {...props}
   >
-    <StyledTrack>
-      <StyledRange />
+    <Track
+      style={{
+        backgroundColor: "var(--color-text-tertiary)",
+        position: "relative",
+        flexGrow: 1,
+        borderRadius: 9999,
+        height: "0.1rem",
+      }}
+    >
+      <Range
+        style={{
+          position: "absolute",
+          backgroundColor: "var(--color-text)",
+          borderRadius: 9999,
+          height: "100%",
+        }}
+      />
       {marks?.map((value, index) => (
-        <Mark
+        <div
           key={index}
           style={{
+            width: "0.1rem",
+            height: "100%",
+            position: "absolute",
+            backgroundColor: "var(--color-text)",
             left: `${(value / (props.max ?? 100)) * 100}%`,
           }}
         />
       ))}
-    </StyledTrack>
-    <StyledThumb tabIndex={-1} />
-  </StyledRoot>
+    </Track>
+    <Thumb css={thumbStyle} tabIndex={-1} />
+  </Root>
 )

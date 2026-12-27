@@ -1,15 +1,6 @@
-import styled from "@emotion/styled"
 import Warning from "mdi-react/AlertIcon"
 import Info from "mdi-react/InformationIcon"
 import type { CSSProperties, FC } from "react"
-
-const Wrapper = styled.div`
-  background: var(--color-background-secondary);
-  display: flex;
-  padding: 1rem;
-  border-radius: 0.5rem;
-  line-height: 1.5;
-`
 
 export type Severity = "info" | "warning"
 
@@ -30,9 +21,19 @@ export const Alert: FC<
     React.HTMLAttributes<HTMLDivElement>,
     HTMLDivElement
   > & { severity: Severity }
-> = ({ children, severity, ...props }) => {
+> = ({ children, severity, style, ...props }) => {
   return (
-    <Wrapper {...props}>
+    <div
+      style={{
+        background: "var(--color-background-secondary)",
+        display: "flex",
+        padding: "1rem",
+        borderRadius: "0.5rem",
+        lineHeight: 1.5,
+        ...style,
+      }}
+      {...props}
+    >
       <SeverityIcon
         severity={severity}
         style={{ marginRight: "1rem", flexShrink: "0" }}
@@ -40,6 +41,6 @@ export const Alert: FC<
       <div style={{ flexGrow: "1", display: "flex", alignItems: "center" }}>
         {children}
       </div>
-    </Wrapper>
+    </div>
   )
 }

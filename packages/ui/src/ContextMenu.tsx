@@ -1,39 +1,25 @@
-import styled from "@emotion/styled"
 import { FocusScope } from "@radix-ui/react-focus-scope"
+import type { ComponentProps } from "react"
 import { type FC, type ReactNode, useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { CloseMenuContext } from "./Menu"
 
-export const ContextMenuHotKey = styled.div`
-  font-size: 0.9em;
-  flex-grow: 1;
-  text-align: right;
-  color: var(--color-text-secondary);
-  margin-left: 2em;
-`
-
-const Wrapper = styled.div`
-  position: fixed;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-`
-
-const Content = styled.div`
-  position: absolute;
-  background: var(--color-background-secondary);
-  border-radius: 0.5rem;
-  box-shadow: 0 1rem 3rem var(--color-shadow);
-  border: 1px solid var(--color-popup-border);
-  padding: 0.5rem 0;
-`
-
-const List = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
-`
+export const ContextMenuHotKey = ({
+  style,
+  ...props
+}: ComponentProps<"div">) => (
+  <div
+    {...props}
+    style={{
+      fontSize: "0.9em",
+      flexGrow: "1",
+      textAlign: "right",
+      color: "var(--color-text-secondary)",
+      marginLeft: "2em",
+      ...style,
+    }}
+  />
+)
 
 export interface ContextMenuProps {
   isOpen: boolean
@@ -89,15 +75,35 @@ export const ContextMenu: FC<ContextMenuProps> = ({
   )
 
   return createPortal(
-    <Wrapper onClick={handleClose}>
+    <div
+      style={{ position: "fixed", left: 0, top: 0, right: 0, bottom: 0 }}
+      onClick={handleClose}
+    >
       <FocusScope onUnmountAutoFocus={(e) => onCloseAutoFocus?.(e)}>
-        <Content style={{ left: fixedX, top: fixedY }} onClick={onClickContent}>
+        <div
+          style={{
+            position: "absolute",
+            background: "var(--color-background-secondary)",
+            borderRadius: "0.5rem",
+            boxShadow: "0 1rem 3rem var(--color-shadow)",
+            border: "1px solid var(--color-popup-border)",
+            padding: "0.5rem 0",
+            left: fixedX,
+            top: fixedY,
+          }}
+          onClick={onClickContent}
+        >
           <CloseMenuContext value={handleClose}>
-            <List ref={listRef}>{children}</List>
+            <ul
+              style={{ listStyle: "none", padding: 0, margin: 0 }}
+              ref={listRef}
+            >
+              {children}
+            </ul>
           </CloseMenuContext>
-        </Content>
+        </div>
       </FocusScope>
-    </Wrapper>,
+    </div>,
     document.body,
   )
 }
