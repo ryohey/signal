@@ -1,27 +1,26 @@
-import styled from "@emotion/styled"
 import { Toolbar } from "@signal-app/ui"
 import type { FC } from "react"
 import { AutoScrollButton } from "../../../components/Toolbar/AutoScrollButton"
 import { QuantizeSelector } from "../../../components/Toolbar/QuantizeSelector/QuantizeSelector"
 import { Localized } from "../../../localize/useLocalization"
 
-const Title = styled.div`
-  font-weight: bold;
-  font-size: 1rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 14rem;
-  min-width: 3em;
-  margin-left: 0.5rem;
-`
-
 export const ArrangeToolbar: FC = () => {
   return (
     <Toolbar>
-      <Title>
+      <div
+        style={{
+          fontWeight: "bold",
+          fontSize: "1rem",
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          maxWidth: "14rem",
+          minWidth: "3em",
+          marginLeft: "0.5rem",
+        }}
+      >
         <Localized name="arrangement-view" />
-      </Title>
+      </div>
 
       <div style={{ flexGrow: "1" }} />
 

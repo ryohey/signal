@@ -1,18 +1,7 @@
-import styled from "@emotion/styled"
 import type { EventListItem } from "@signal-app/event-list-editor"
 import { sortedIndexBy } from "lodash-es"
 import { type FC, useRef } from "react"
 import { useHeardTickEffect } from "../../../hooks/usePlayer"
-
-const Line = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: rgb(255, 0, 0);
-  pointer-events: none;
-`
 
 /**
  * The line at the tick that is heard now, between the events before it and the
@@ -34,5 +23,19 @@ export const EventListPlayhead: FC<{
     ref.current.style.transform = `translateY(${y}px)`
   })
 
-  return <Line ref={ref} data-testid="event-list-playhead" />
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: 1,
+        background: "rgb(255, 0, 0)",
+        pointerEvents: "none",
+      }}
+      ref={ref}
+      data-testid="event-list-playhead"
+    />
+  )
 }

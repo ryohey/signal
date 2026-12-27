@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { FC } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
 import { TempoEditorScope } from "../hooks/useTempoEditor"
@@ -7,14 +6,6 @@ import { useTempoEditorKeyboardShortcut } from "../hooks/useTempoEditorKeyboardS
 import { TempoEditMenu } from "./TempoEditMenu"
 import { TempoGraph } from "./TempoGraph"
 import { TempoGraphToolbar } from "./toolbar/TempoGraphToolbar"
-
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  overflow: hidden;
-  outline: none;
-`
 
 const Content: FC = () => {
   const keyboardShortcutProps = useTempoEditorKeyboardShortcut()
@@ -25,10 +16,22 @@ const Content: FC = () => {
   return (
     <>
       <TempoEditMenu />
-      <Container {...keyboardShortcutProps} tabIndex={0} ref={ref}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          flexGrow: 1,
+          overflow: "hidden",
+          outline: "none",
+        }}
+        {...keyboardShortcutProps}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
+        tabIndex={0}
+        ref={ref}
+      >
         <TempoGraphToolbar />
         <TempoGraph />
-      </Container>
+      </div>
     </>
   )
 }

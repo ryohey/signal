@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import type { EventInputProp } from "@signal-app/event-list-editor"
 import { type FC, useEffect, useRef, useState } from "react"
 
@@ -9,7 +9,7 @@ type EventListInputProps = EventInputProp & {
   onAutoFocus?: (() => void) | undefined
 }
 
-export const StyledInput = styled.input`
+const inputStyle = css`
   width: 100%;
   display: block;
   background: transparent;
@@ -81,7 +81,8 @@ export const EventListInput: FC<EventListInputProps> = ({
   }
 
   return (
-    <StyledInput
+    <input
+      css={inputStyle}
       ref={ref}
       type={type}
       value={isFocus ? inputValue : value}

@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
 import { type FC, useEffect, useRef } from "react"
 import { Layout } from "../../../Constants"
@@ -13,30 +12,7 @@ import { useTempoTransform } from "../hooks/useTempoTransform"
 import { TempoGraphCanvas } from "./canvas/TempoGraphCanvas"
 import { TempoGraphAxis } from "./TempoGraphAxis"
 
-const Wrapper = styled.div`
-  position: relative;
-  flex-grow: 1;
-  background: var(--color-background);
-  color: var(--color-text-secondary);
-`
-
 const AXIS_WIDTH = 64
-
-const StyledRuler = styled(Ruler)`
-  position: absolute;
-  left: ${AXIS_WIDTH}px;
-  top: 0;
-  background: var(--color-background);
-  border-bottom: 1px solid var(--color-divider);
-  box-sizing: border-box;
-`
-
-const StyledGraphCanvas = styled(TempoGraphCanvas)`
-  position: absolute;
-  top: ${Layout.rulerHeight}px;
-  left: ${AXIS_WIDTH}px;
-  background-color: var(--color-editor-background);
-`
 
 export const TempoGraph: FC = () => {
   const { transform, setCanvasHeight } = useTempoTransform()
@@ -86,9 +62,36 @@ export const TempoGraph: FC = () => {
   }, [containerWidth, contentHeight, setCanvasWidth, setCanvasHeight])
 
   return (
-    <Wrapper ref={ref} onWheel={onWheel}>
-      <StyledRuler />
-      <StyledGraphCanvas width={containerWidth} height={contentHeight} />
+    <div
+      style={{
+        position: "relative",
+        flexGrow: 1,
+        background: "var(--color-background)",
+        color: "var(--color-text-secondary)",
+      }}
+      ref={ref}
+      onWheel={onWheel}
+    >
+      <Ruler
+        style={{
+          position: "absolute",
+          left: AXIS_WIDTH,
+          top: 0,
+          background: "var(--color-background)",
+          borderBottom: "1px solid var(--color-divider)",
+          boxSizing: "border-box",
+        }}
+      />
+      <TempoGraphCanvas
+        style={{
+          position: "absolute",
+          top: Layout.rulerHeight,
+          left: AXIS_WIDTH,
+          backgroundColor: "var(--color-editor-background)",
+        }}
+        width={containerWidth}
+        height={contentHeight}
+      />
       <TempoGraphAxis
         width={AXIS_WIDTH}
         offset={Layout.rulerHeight}
@@ -99,6 +102,6 @@ export const TempoGraph: FC = () => {
         contentLength={contentWidth}
         onScroll={setScrollLeft}
       />
-    </Wrapper>
+    </div>
   )
 }

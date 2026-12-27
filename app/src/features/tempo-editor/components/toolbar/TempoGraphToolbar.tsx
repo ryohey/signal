@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import { Toolbar } from "@signal-app/ui"
 import type { FC } from "react"
 import { AutoScrollButton } from "../../../../components/Toolbar/AutoScrollButton"
@@ -6,19 +5,19 @@ import { QuantizeSelector } from "../../../../components/Toolbar/QuantizeSelecto
 import { Localized } from "../../../../localize/useLocalization"
 import { TempoGraphToolSelector } from "./TempoGraphToolSelector"
 
-const Title = styled.span`
-  font-weight: bold;
-  margin-right: 2em;
-  font-size: 1rem;
-  margin-left: 0.5rem;
-`
-
 export const TempoGraphToolbar: FC = () => {
   return (
     <Toolbar>
-      <Title>
+      <span
+        style={{
+          fontWeight: "bold",
+          marginRight: "2em",
+          fontSize: "1rem",
+          marginLeft: "0.5rem",
+        }}
+      >
         <Localized name="tempo" />
-      </Title>
+      </span>
 
       <div style={{ flexGrow: "1" }} />
 

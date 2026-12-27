@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import { Menu, MenuItem, Slider, Toolbar, ToolbarButton } from "@signal-app/ui"
 import ArrowDropDown from "mdi-react/ArrowDropDownIcon"
 import Magnify from "mdi-react/MagnifyIcon"
@@ -14,23 +14,7 @@ import {
   useVerticalZoom,
 } from "../hooks/useVerticalView"
 
-const Title = styled.span`
-  font-weight: bold;
-  margin-right: 2em;
-  font-size: 1rem;
-  margin-left: 0.5rem;
-  white-space: nowrap;
-`
-
-const TrackColorMark = styled.span`
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 999px;
-  margin-right: 0.5rem;
-  flex-shrink: 0;
-`
-
-const Zoom = styled.div`
+const zoomStyle = css`
   display: flex;
   align-items: center;
   width: 9rem;
@@ -53,7 +37,16 @@ const TrackSelector: FC = () => {
     id: track.id,
     content: (
       <>
-        <TrackColorMark style={{ background: getColors(track, i).whiteKey }} />
+        <span
+          style={{
+            width: "0.7rem",
+            height: "0.7rem",
+            borderRadius: 999,
+            marginRight: "0.5rem",
+            flexShrink: 0,
+            background: getColors(track, i).whiteKey,
+          }}
+        />
         <TrackName trackId={track.id} />
       </>
     ),
@@ -85,7 +78,7 @@ const TrackSelector: FC = () => {
 const ZoomSlider: FC = () => {
   const { pixelsPerQuarter, setPixelsPerQuarter } = useVerticalZoom()
   return (
-    <Zoom>
+    <div css={zoomStyle}>
       <Magnify />
       {/* Every step of the slider is the same ratio */}
       <Slider
@@ -95,15 +88,23 @@ const ZoomSlider: FC = () => {
         max={Math.log2(MAX_PIXELS_PER_QUARTER)}
         step={0.01}
       />
-    </Zoom>
+    </div>
   )
 }
 
 export const VerticalViewToolbar: FC = () => (
   <Toolbar>
-    <Title>
+    <span
+      style={{
+        fontWeight: "bold",
+        marginRight: "2em",
+        fontSize: "1rem",
+        marginLeft: "0.5rem",
+        whiteSpace: "nowrap",
+      }}
+    >
       <Localized name="vertical-view" />
-    </Title>
+    </span>
     <div style={{ flexGrow: "1" }} />
     <TrackSelector />
     <ZoomSlider />
