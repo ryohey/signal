@@ -19,19 +19,17 @@ export class AutoSaveService {
   private intervalId: NodeJS.Timeout | null = null
   private shouldOfferRestore = false
 
-  private snapshotSong: Song | null = null
-  private unsubscribe: (() => void) | undefined
+  // The stored copy stays current until the first edit.
+  private snapshot: { song: Song; unsubscribe: () => void } | null = null
 
-  private forgetSnapshot = () => {
-    this.unsubscribe?.()
-    this.unsubscribe = undefined
-    this.snapshotSong = null
-  }
-
-  private rememberSnapshot(song: Song) {
-    this.forgetSnapshot()
-    this.snapshotSong = song
-    this.unsubscribe = song.onContentChanged.subscribe(this.forgetSnapshot)
+  private setSnapshot(song: Song | null) {
+    this.snapshot?.unsubscribe()
+    this.snapshot = song && {
+      song,
+      unsubscribe: song.onContentChanged.subscribe(() =>
+        this.setSnapshot(null),
+      ),
+    }
   }
 
   constructor(private readonly songStore: SongStore) {
@@ -49,11 +47,11 @@ export class AutoSaveService {
     this.intervalId = setInterval(() => {
       try {
         const song = this.songStore.song
-        if (song === this.snapshotSong) {
+        if (song === this.snapshot?.song) {
           return
         }
-        this.forgetSnapshot()
-        if (song && !song.isSaved) {
+        this.setSnapshot(null)
+        if (!song.isSaved) {
           this.save(song)
         }
       } catch (error) {
@@ -66,7 +64,7 @@ export class AutoSaveService {
    * Stop auto save
    */
   stopAutoSave = () => {
-    this.forgetSnapshot()
+    this.setSnapshot(null)
     if (this.intervalId) {
       clearInterval(this.intervalId)
       this.intervalId = null
@@ -85,7 +83,7 @@ export class AutoSaveService {
         timestamp: Date.now(),
       }
       localStorage.setItem(AUTO_SAVE_KEY, JSON.stringify(autoSaveData))
-      this.rememberSnapshot(song)
+      this.setSnapshot(song)
       console.debug("Auto saved song")
     } catch (error) {
       console.warn("Failed to auto save song:", error)
@@ -113,7 +111,7 @@ export class AutoSaveService {
       const autoSaveData: AutoSaveData = JSON.parse(data)
       const midiBytes = base64ToUint8Array(autoSaveData.midiData)
       const song = songFromMidi(midiBytes)
-      this.rememberSnapshot(song)
+      this.setSnapshot(song)
       return song
     } catch (error) {
       console.warn("Failed to restore auto saved song:", error)
@@ -142,7 +140,7 @@ export class AutoSaveService {
    * Clear auto save data
    */
   clearAutoSave = () => {
-    this.forgetSnapshot()
+    this.setSnapshot(null)
     localStorage.removeItem(AUTO_SAVE_KEY)
   }
 

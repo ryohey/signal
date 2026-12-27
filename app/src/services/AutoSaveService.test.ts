@@ -77,3 +77,21 @@ it("captures edits made while stopped and replaces cleared data", () => {
   tick()
   expect(service.hasAutoSavedSong()).toBe(true)
 })
+
+it("releases the snapshot listener on replacement and stop", () => {
+  const { store, service } = setup()
+  const first = vi.fn()
+  vi.spyOn(store.song.onContentChanged, "subscribe").mockReturnValue(first)
+  tick()
+  tick()
+  expect(first).not.toHaveBeenCalled()
+
+  store.song = emptySong()
+  store.song.isSaved = false
+  const second = vi.fn()
+  vi.spyOn(store.song.onContentChanged, "subscribe").mockReturnValue(second)
+  tick()
+  expect(first).toHaveBeenCalledTimes(1)
+  service.stopAutoSave()
+  expect(second).toHaveBeenCalledTimes(1)
+})
