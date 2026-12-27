@@ -1,9 +1,9 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import ArrowLeft from "mdi-react/MenuLeftIcon"
 import { type FC, useRef } from "react"
 import { useTrackList } from "../hooks/useTrackList"
 
-const NavBackButton = styled.button`
+const navBackButtonStyle = css`
   -webkit-appearance: none;
   border: none;
   outline: none;
@@ -37,18 +37,18 @@ export const TrackListMenuButton: FC = () => {
   const ref = useRef<HTMLButtonElement>(null)
 
   return (
-    <>
-      <NavBackButton
-        data-toolbar-action="trackList"
-        ref={ref}
-        tabIndex={-1}
-        onMouseDown={(e) => {
-          e.preventDefault()
-          onClickNavBack()
-        }}
-      >
-        <ArrowIcon isOpen={isOpen} />
-      </NavBackButton>
-    </>
+    <button
+      type="button"
+      css={navBackButtonStyle}
+      data-toolbar-action="trackList"
+      ref={ref}
+      tabIndex={-1}
+      onMouseDown={(e) => {
+        e.preventDefault()
+        onClickNavBack()
+      }}
+    >
+      <ArrowIcon isOpen={isOpen} />
+    </button>
   )
 }

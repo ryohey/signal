@@ -1,4 +1,4 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import {
   Button,
   Dialog,
@@ -21,7 +21,7 @@ export interface TimeSignatureDialogProps {
   onClickOK: (timeSignature: { numerator: number; denominator: number }) => void
 }
 
-const NumberInput = styled(TextField)`
+const numberInputStyle = css`
   width: 3em;
   text-align: center;
   font-size: 1rem;
@@ -64,7 +64,8 @@ export const TimeSignatureDialog: FC<TimeSignatureDialogProps> = ({
             justifyContent: "center",
           }}
         >
-          <NumberInput
+          <TextField
+            css={numberInputStyle}
             value={numerator}
             type="number"
             min={1}

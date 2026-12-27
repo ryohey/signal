@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { NewEventKind } from "@signal-app/event-list-editor"
 import { IconButton, Menu, MenuItem } from "@signal-app/ui"
 import AddIcon from "mdi-react/AddIcon"
@@ -8,13 +7,6 @@ import type { LocalizationKey } from "../../../localize/useLocalization"
 import { Localized, useLocalization } from "../../../localize/useLocalization"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import { getFocusedEventId } from "../helpers/focus"
-
-const AddButton = styled(IconButton)`
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-left: 0.25rem;
-  flex-shrink: 0;
-`
 
 type KindItem = { kind: NewEventKind; name: LocalizationKey }
 
@@ -60,12 +52,18 @@ export const AddEventMenu: FC<{
         }
       }}
       trigger={
-        <AddButton
+        <IconButton
+          style={{
+            width: "1.5rem",
+            height: "1.5rem",
+            marginLeft: "0.25rem",
+            flexShrink: 0,
+          }}
           title={localized["add-event"]}
           aria-label={localized["add-event"]}
         >
           <AddIcon size="1rem" />
-        </AddButton>
+        </IconButton>
       }
     >
       {(isConductorTrack ? CONDUCTOR_KINDS : CHANNEL_KINDS).map(

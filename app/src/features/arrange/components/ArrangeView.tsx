@@ -1,5 +1,4 @@
-import { useTheme } from "@emotion/react"
-import styled from "@emotion/styled"
+import { css, useTheme } from "@emotion/react"
 import useComponentSize from "@rehooks/component-size"
 import type { TrackId } from "@signal-app/core"
 import { clamp } from "lodash-es"
@@ -27,35 +26,7 @@ import { ArrangeContextMenu } from "./ArrangeContextMenu"
 import { ArrangeTrackContextMenu } from "./ArrangeTrackContextMenu"
 import { ArrangeViewCanvas } from "./canvas/ArrangeViewCanvas"
 
-const Wrapper = styled.div`
-  flex-grow: 1;
-  display: flex;
-  flex-direction: row;
-  position: relative;
-  background: var(--color-background);
-  overflow: hidden;
-`
-
-const LeftTopSpace = styled.div`
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: var(--size-ruler-height);
-  box-sizing: border-box;
-  border-bottom: 1px solid var(--color-divider);
-  background: var(--color-background);
-`
-
-const LeftBottomSpace = styled.div`
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  background: var(--color-background);
-`
-
-const TrackHeader = styled.div`
+const trackHeaderStyle = css`
   width: 8rem;
   padding: 0 0.5rem;
   box-sizing: border-box;
@@ -70,11 +41,6 @@ const TrackHeader = styled.div`
   &[data-selected="true"] {
     background-color: var(--color-background-secondary);
   }
-`
-
-const HeaderList = styled.div`
-  position: relative;
-  border-right: 1px solid var(--color-divider);
 `
 
 export const ArrangeView: FC = () => {
@@ -182,8 +148,22 @@ export const ArrangeView: FC = () => {
   }
 
   return (
-    <Wrapper>
-      <HeaderList>
+    <div
+      style={{
+        flexGrow: 1,
+        display: "flex",
+        flexDirection: "row",
+        position: "relative",
+        background: "var(--color-background)",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          position: "relative",
+          borderRight: "1px solid var(--color-divider)",
+        }}
+      >
         <div
           style={{
             marginTop: Layout.rulerHeight,
@@ -191,7 +171,8 @@ export const ArrangeView: FC = () => {
           }}
         >
           {trackIds.map((trackId, i) => (
-            <TrackHeader
+            <div
+              css={trackHeaderStyle}
               style={{ height: trackHeight }}
               key={trackId}
               data-selected={i === selectedTrackIndex}
@@ -203,12 +184,32 @@ export const ArrangeView: FC = () => {
               }}
             >
               <TrackName trackId={trackId} />
-            </TrackHeader>
+            </div>
           ))}
         </div>
-        <LeftBottomSpace style={{ height: BAR_WIDTH }} />
-      </HeaderList>
-      <LeftTopSpace />
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            bottom: 0,
+            width: "100%",
+            background: "var(--color-background)",
+            height: BAR_WIDTH,
+          }}
+        />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: "100%",
+          height: "var(--size-ruler-height)",
+          boxSizing: "border-box",
+          borderBottom: "1px solid var(--color-divider)",
+          background: "var(--color-background)",
+        }}
+      />
       <div
         style={{
           display: "flex",
@@ -290,6 +291,6 @@ export const ArrangeView: FC = () => {
       />
       <ArrangeContextMenu {...menuProps} />
       <ArrangeTrackContextMenu {...trackMenuProps} />
-    </Wrapper>
+    </div>
   )
 }

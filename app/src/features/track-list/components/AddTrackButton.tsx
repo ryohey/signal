@@ -1,10 +1,10 @@
-import styled from "@emotion/styled"
+import { css } from "@emotion/react"
 import Add from "mdi-react/AddIcon"
 import type { FC } from "react"
 import { Localized } from "../../../localize/useLocalization"
 import { useAddTrack } from "../hooks/useAddTrack"
 
-const Wrapper = styled.div`
+const wrapperStyle = css`
   display: flex;
   padding: 0.5rem 1rem;
   align-items: center;
@@ -18,25 +18,17 @@ const Wrapper = styled.div`
   }
 `
 
-const AddIcon = styled(Add)`
-  min-width: auto;
-  margin-right: 0.5em;
-  color: inherit;
-`
-
-const Label = styled.div`
-  font-size: 0.875rem;
-`
-
 export const AddTrackButton: FC = () => {
   const addTrack = useAddTrack()
 
   return (
-    <Wrapper onClick={addTrack}>
-      <AddIcon />
-      <Label>
+    <div css={wrapperStyle} onClick={addTrack}>
+      <Add
+        style={{ minWidth: "auto", marginRight: "0.5em", color: "inherit" }}
+      />
+      <div style={{ fontSize: "0.875rem" }}>
         <Localized name="add-track" />
-      </Label>
-    </Wrapper>
+      </div>
+    </div>
   )
 }

@@ -1,30 +1,6 @@
-import styled from "@emotion/styled"
 import { range } from "lodash-es"
 import type { FC } from "react"
 import type { TempoCoordTransform } from "../entities/TempoCoordTransform"
-
-const Container = styled.div`
-  position: absolute;
-  height: 100%;
-  background: var(--color-background);
-  pointer-events: none;
-  border-right: 1px solid var(--color-divider);
-  box-shadow: 0px 0px 5px 0 rgba(0, 0, 0, 0.1);
-`
-
-const Values = styled.div`
-  position: relative;
-`
-
-const Value = styled.div`
-  position: absolute;
-  text-align: right;
-  width: 100%;
-  padding-right: 1em;
-  box-sizing: border-box;
-  font-size: 90%;
-  margin-top: -0.5em;
-`
 
 interface TempoGraphAxisProps {
   width: number
@@ -38,17 +14,40 @@ export const TempoGraphAxis: FC<TempoGraphAxisProps> = ({
   offset,
 }) => {
   return (
-    <Container style={{ width, top: offset }}>
-      <Values>
+    <div
+      style={{
+        position: "absolute",
+        height: "100%",
+        background: "var(--color-background)",
+        pointerEvents: "none",
+        borderRight: "1px solid var(--color-divider)",
+        boxShadow: "0px 0px 5px 0 rgba(0, 0, 0, 0.1)",
+        width,
+        top: offset,
+      }}
+    >
+      <div style={{ position: "relative" }}>
         {range(30, transform.maxBPM, 30).map((t) => {
           const top = Math.round(transform.getY(t))
           return (
-            <Value key={t} style={{ top }}>
+            <div
+              key={t}
+              style={{
+                position: "absolute",
+                textAlign: "right",
+                width: "100%",
+                paddingRight: "1em",
+                boxSizing: "border-box",
+                fontSize: "90%",
+                marginTop: "-0.5em",
+                top,
+              }}
+            >
               {t}
-            </Value>
+            </div>
           )
         })}
-      </Values>
-    </Container>
+      </div>
+    </div>
   )
 }

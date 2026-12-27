@@ -1,4 +1,3 @@
-import styled from "@emotion/styled"
 import type { FC } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
 import { ArrangeEditorProvider } from "../context/ArrangeEditorProvider"
@@ -12,15 +11,6 @@ import { ArrangeTransposeDialog } from "./ArrangeTransposeDialog"
 import { ArrangeVelocityDialog } from "./ArrangeVelocityDialog"
 import { ArrangeView } from "./ArrangeView"
 
-const Container = styled.div`
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  position: relative;
-  outline: none;
-`
-
 const Content: FC = () => {
   const keyboardShortcutProps = useArrangeViewKeyboardShortcut()
   const ref = useAutoFocus<HTMLDivElement>()
@@ -30,10 +20,23 @@ const Content: FC = () => {
   return (
     <>
       <ArrangeEditMenu />
-      <Container {...keyboardShortcutProps} tabIndex={0} ref={ref}>
+      <div
+        style={{
+          overflow: "hidden",
+          display: "flex",
+          flexDirection: "column",
+          flexGrow: 1,
+          position: "relative",
+          outline: "none",
+        }}
+        {...keyboardShortcutProps}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
+        tabIndex={0}
+        ref={ref}
+      >
         <ArrangeToolbar />
         <ArrangeView />
-      </Container>
+      </div>
       <ArrangeTransposeDialog />
       <ArrangeVelocityDialog />
       <ArrangeHumanizeDialog />
