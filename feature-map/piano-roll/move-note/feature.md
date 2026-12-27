@@ -11,7 +11,7 @@ Moves notes in the piano roll to another time or pitch. Length and velocity stay
 - Select a note and press the up or down arrow key (pitch only): `arrow-keys-change-pitch`
 - Type a new Tick for the note in the event list (time only): `event-list`
 - On a touch screen, drag a note with one finger: `finger`
-- On a phone, drag a note up or down with the pencil (pitch only): `phone-pitch`, `phone-drums`
+- On a phone, touch any part of a note with the pencil and drag it: `phone-pencil`, `phone-pitch`, `phone-drums`
 
 ## Rules
 
@@ -22,7 +22,7 @@ Moves notes in the piano roll to another time or pitch. Length and velocity stay
 - [observed] When notes moved together would pass the start of the song, all of them stop as soon as the first one reaches it. `stop-at-song-start`
 - [observed] The up and down arrow keys move by a semitone, or by an octave with Shift. Unselected notes stay where they are. `arrow-keys-change-pitch`
 - [observed] One undo takes back one whole drag, and one redo repeats it. `undo-and-redo`
-- [observed] On a phone, the pencil never moves a note to another time, on a rhythm track neither. `phone-drums`
+- [observed] On a phone, a drag straight up or down changes only the pitch, even of a note between grid lines. `phone-pitch`, `phone-off-grid`
 
 ## Pitfalls
 

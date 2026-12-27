@@ -6,7 +6,11 @@ import { observeDrag } from "../../../helpers/observeDrag"
 import { useHistory } from "../../../hooks/useHistory"
 import { usePreviewNote } from "../../../hooks/usePreviewNote"
 import { useQuantizer } from "../../../hooks/useQuantizer"
-import { getDraggedKeys, withMovedEnd } from "../helpers/noteLength"
+import {
+  getDraggedKeys,
+  withMovedEnd,
+  withMovedStart,
+} from "../helpers/noteLength"
 import { useSelectNote } from "../hooks/selection"
 import { useFindNote } from "../hooks/useFindNote"
 import { useIsRhythmTrack } from "../hooks/useIsRhythmTrack"
@@ -28,9 +32,9 @@ export const useMinDuration = () => {
 }
 
 /**
- * The pencil of the phone layout. A finger puts a note down, or takes the one
- * under it, and then drags its length and its pitch until it lets go. The start
- * of a note stays where it is. A double tap removes a note.
+ * The pencil of the phone layout. A finger puts a note down, and then drags its
+ * length and its pitch until it lets go. A note that is already there moves, and
+ * keeps its length. A double tap removes it.
  */
 export const useDrawNoteGesture = (): PointerDownHandler => {
   const { selectedTrackId, setLastNoteDuration, resetSelection } =
@@ -56,19 +60,18 @@ export const useDrawNoteGesture = (): PointerDownHandler => {
     let current = note
     let isInHistory = isNew
     let draggedKeys = 0
+    // Notes of drums have no visible length
+    const dragTime = isNew && !isRhythmTrack ? withMovedEnd : withMovedStart
 
     selectNote(note.id)
     previewNoteOn(note.noteNumber)
 
     observeDrag(e, {
       onMouseMove: (_e, delta) => {
-        // Notes of drums have no visible length
-        const { duration } = isRhythmTrack
-          ? note
-          : withMovedEnd(note, transform.getTick(delta.x), {
-              quantizeRound,
-              minDuration,
-            })
+        const { tick, duration } = dragTime(note, transform.getTick(delta.x), {
+          quantizeRound,
+          minDuration,
+        })
         draggedKeys = getDraggedKeys(
           draggedKeys,
           transform.getDeltaNoteNumber(delta.y),
@@ -76,14 +79,18 @@ export const useDrawNoteGesture = (): PointerDownHandler => {
         const noteNumber = NoteNumber.clamp(note.noteNumber + draggedKeys)
         const isPitchChanged = noteNumber !== current.noteNumber
 
-        if (!isPitchChanged && duration === current.duration) {
+        if (
+          !isPitchChanged &&
+          tick === current.tick &&
+          duration === current.duration
+        ) {
           return
         }
         if (!isInHistory) {
           isInHistory = true
           pushHistory()
         }
-        current = { ...note, duration, noteNumber }
+        current = { ...note, tick, duration, noteNumber }
         pianoRollEditor.updateNote(current)
         if (isPitchChanged) {
           previewNoteOn(noteNumber)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { getDraggedKeys, withMovedEnd } from "./noteLength"
+import { getDraggedKeys, withMovedEnd, withMovedStart } from "./noteLength"
 
 const grid = {
   quantizeRound: (tick: number) => Math.round(tick / 100) * 100,
@@ -25,6 +25,28 @@ describe("withMovedEnd", () => {
   it("leaves an end off the grid for a small movement", () => {
     const offGrid = { tick: 200, duration: 230 }
     expect(withMovedEnd(offGrid, 20, grid)).toEqual(offGrid)
+  })
+})
+
+describe("withMovedStart", () => {
+  it("moves a note along the grid and keeps its length", () => {
+    expect(withMovedStart(note, 110, grid)).toEqual({
+      tick: 300,
+      duration: 200,
+    })
+    expect(withMovedStart(note, -90, grid)).toEqual({
+      tick: 100,
+      duration: 200,
+    })
+  })
+
+  it("stops at the start of the song", () => {
+    expect(withMovedStart(note, -900, grid)).toEqual({ tick: 0, duration: 200 })
+  })
+
+  it("leaves a note off the grid for a small movement", () => {
+    const offGrid = { tick: 230, duration: 200 }
+    expect(withMovedStart(offGrid, 20, grid)).toEqual(offGrid)
   })
 })
 
