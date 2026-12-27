@@ -1,5 +1,6 @@
 import { type Song, songToMidi } from "@signal-app/core"
 import { getCloud } from "../../services/cloud"
+import { reportFailure } from "../../services/reportFailure"
 
 /** An entry of the list of the user's songs */
 export interface CloudSong {
@@ -35,10 +36,11 @@ export const listOwnSongs = async (): Promise<CloudSong[]> => {
   const result: CloudSong[] = []
   let cursor: string | null = null
   do {
-    const res = await api.users[":id"].songs.$get({
+    const request = api.users[":id"].songs.$get({
       param: { id: account.id },
       query: { limit: "100", ...(cursor !== null && { cursor }) },
     })
+    const res = await reportFailure(request)
     if (!res.ok) {
       throw await toError(res)
     }
@@ -58,7 +60,7 @@ export const listOwnSongs = async (): Promise<CloudSong[]> => {
 
 /** null: there is no such song, or it is private and belongs to somebody else */
 export const getCloudSong = async (id: string) => {
-  const res = await songs()[":id"].$get({ param: { id } })
+  const res = await reportFailure(songs()[":id"].$get({ param: { id } }))
   if (res.status === 404) {
     return null
   }
@@ -69,7 +71,7 @@ export const getCloudSong = async (id: string) => {
 }
 
 export const getCloudSongMidi = async (id: string): Promise<Uint8Array> => {
-  const res = await songs()[":id"].midi.$get({ param: { id } })
+  const res = await reportFailure(songs()[":id"].midi.$get({ param: { id } }))
   await assertOk(res)
   return new Uint8Array(await res.arrayBuffer())
 }
@@ -82,7 +84,7 @@ const toForm = (song: Song) => ({
 })
 
 export const createCloudSong = async (song: Song): Promise<string> => {
-  const res = await songs().$post({ form: toForm(song) })
+  const res = await reportFailure(songs().$post({ form: toForm(song) }))
   if (!res.ok) {
     throw await toError(res)
   }
@@ -90,20 +92,26 @@ export const createCloudSong = async (song: Song): Promise<string> => {
 }
 
 export const updateCloudSong = async (id: string, song: Song) =>
-  assertOk(await songs()[":id"].$put({ param: { id }, form: toForm(song) }))
+  assertOk(
+    await reportFailure(
+      songs()[":id"].$put({ param: { id }, form: toForm(song) }),
+    ),
+  )
 
 export const deleteCloudSong = async (id: string) =>
-  assertOk(await songs()[":id"].$delete({ param: { id } }))
+  assertOk(await reportFailure(songs()[":id"].$delete({ param: { id } })))
 
 export const publishCloudSong = async (id: string) =>
-  assertOk(await songs()[":id"].publish.$post({ param: { id } }))
+  assertOk(await reportFailure(songs()[":id"].publish.$post({ param: { id } })))
 
 export const unpublishCloudSong = async (id: string) =>
-  assertOk(await songs()[":id"].unpublish.$post({ param: { id } }))
+  assertOk(
+    await reportFailure(songs()[":id"].unpublish.$post({ param: { id } })),
+  )
 
 /** Loads a MIDI file of another site, which browsers do not allow themselves */
 export const getExternalMidi = async (url: string): Promise<Uint8Array> => {
-  const res = await getCloud().api.midi.$get({ query: { url } })
+  const res = await reportFailure(getCloud().api.midi.$get({ query: { url } }))
   await assertOk(res)
   return new Uint8Array(await res.arrayBuffer())
 }

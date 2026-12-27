@@ -6,7 +6,8 @@ Sentry.init({
   dsn: process.env["SENTRY_DSN"],
   environment: process.env["VERCEL_ENV"],
   integrations: [Sentry.browserTracingIntegration()],
-  tracesSampleRate: 1.0,
+  // Every visit would be more than the plans of Sentry include
+  tracesSampleRate: 0.01,
   // Do not send personal data. These are on by default.
   dataCollection: { userInfo: false, cookies: false, httpBodies: [] },
 })
