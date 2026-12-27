@@ -38,43 +38,47 @@ export const renderAudio = async (
   const synth = new WorkletSynthesizer(offline, {
     eventsEnabled: false,
   })
-  synth.connect(offline.destination)
-  await synth.startOfflineRender({
-    midiSequence: BasicMIDI.copyFrom(midi),
-    loopCount: 0,
-    soundBankList: [{ soundBankBuffer: soundFontData.slice(0), bankOffset: 0 }],
-    sequencerOptions: {
-      skipToFirstNoteOn: false,
-    },
-  })
-  await synth.isReady
-  if (options.systemParameters !== undefined) {
-    // The lib says not to send anything before startOfflineRender, so the
-    // parameters go after it. getSnapshot is a round trip, which makes sure
-    // the processor has applied them before rendering starts. It can't hang
-    // here, startOfflineRender just waited for a reply on the same port.
-    // The offline render allocates voices as needed. Lowering the cap on top
-    // of that makes it skip new voices, so export would lose notes.
-    const { voiceCap: _voiceCap, ...parameters } = options.systemParameters
-    applySystemParameters(synth, parameters)
-    await synth.getSnapshot()
-  }
-
-  const progressTimer = setInterval(async () => {
-    if (options.cancel?.()) {
-      clearInterval(progressTimer)
-    }
-    options.onProgress?.(offline.currentTime * sampleRate, sampleCount)
-  }, 200)
-
+  let progressTimer: ReturnType<typeof setInterval> | undefined
   try {
+    synth.connect(offline.destination)
+    await synth.startOfflineRender({
+      midiSequence: BasicMIDI.copyFrom(midi),
+      loopCount: 0,
+      soundBankList: [
+        { soundBankBuffer: soundFontData.slice(0), bankOffset: 0 },
+      ],
+      sequencerOptions: {
+        skipToFirstNoteOn: false,
+      },
+    })
+    await synth.isReady
+    if (options.systemParameters !== undefined) {
+      // The lib says not to send anything before startOfflineRender, so the
+      // parameters go after it. getSnapshot is a round trip, which makes sure
+      // the processor has applied them before rendering starts. It can't hang
+      // here, startOfflineRender just waited for a reply on the same port.
+      // The offline render allocates voices as needed. Lowering the cap on top
+      // of that makes it skip new voices, so export would lose notes.
+      const { voiceCap: _voiceCap, ...parameters } = options.systemParameters
+      applySystemParameters(synth, parameters)
+      await synth.getSnapshot()
+    }
+
+    progressTimer = setInterval(() => {
+      if (options.cancel?.()) {
+        clearInterval(progressTimer)
+        return
+      }
+      options.onProgress?.(offline.currentTime * sampleRate, sampleCount)
+    }, 200)
+
     await options.waitForEventLoop?.()
     const buffer = await offline.startRendering()
     await options.waitForEventLoop?.()
-    options.onProgress?.(sampleCount, sampleCount)
     if (options.cancel?.()) {
       throw new DOMException("Audio export cancelled", "AbortError")
     }
+    options.onProgress?.(sampleCount, sampleCount)
     return buffer
   } finally {
     clearInterval(progressTimer)
