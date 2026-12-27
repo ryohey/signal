@@ -17,8 +17,14 @@ import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoKeysLayout } from "../hooks/usePianoKeysLayout"
 import { usePianoNotesKeyboardShortcut } from "../hooks/usePianoNotesKeyboardShortcut"
 import { usePianoRoll } from "../hooks/usePianoRoll"
+import { useRevealNotes } from "../hooks/useRevealNotes"
 import { PianoRollStage } from "./PianoRollStage"
 import { StyledSplitPane } from "./StyledSplitPane"
+
+const RevealNotes: FC = () => {
+  useRevealNotes()
+  return null
+}
 
 const PianoRollWrapper: FC = () => {
   const { transform, scrollBy } = useNoteCoordTransform()
@@ -165,6 +171,7 @@ const PianoRollWrapper: FC = () => {
         }}
         ref={ref}
       >
+        <RevealNotes />
         {notesPane}
       </div>
     )
