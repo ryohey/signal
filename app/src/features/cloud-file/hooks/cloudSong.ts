@@ -24,17 +24,23 @@ export const useLoadSong = () => {
   }
 }
 
-// null: there is no such song, or it belongs to somebody else
-export const useLoadOwnSong = () => {
+// null: there is no such song, or it is private and belongs to somebody else.
+// A public song of somebody else opens as a new song, so that saving it never
+// touches the original.
+export const useLoadSongFromAddress = () => {
   "use memo"
   const loadSong = useLoadSong()
   return async (cloudSongId: string) => {
     const cloudSong = await getCloudSong(cloudSongId)
-    const account = await getCloud().auth.getAccount()
-    if (cloudSong === null || cloudSong.author.id !== account?.id) {
+    if (cloudSong === null) {
       return null
     }
-    return await loadSong(cloudSong)
+    const song = await loadSong(cloudSong)
+    const account = await getCloud().auth.getAccount()
+    if (cloudSong.author.id !== account?.id) {
+      song.cloudSongId = null
+    }
+    return song
   }
 }
 

@@ -12,6 +12,10 @@ export const tabStyle = css`
   cursor: pointer;
   -webkit-app-region: none;
 
+  @media (max-width: 700px) {
+    padding: 0.5rem 0.75rem;
+  }
+
   &.active {
     color: var(--color-text);
     background: var(--color-background);
@@ -37,6 +41,19 @@ const tabTitleStyle = css`
 
 export const TabTitle = (props: ComponentProps<"span">) => (
   <span css={tabTitleStyle} {...props} />
+)
+
+const secondaryTabTitleStyle = css`
+  margin-left: 0.5rem;
+
+  @media (max-width: 1200px) {
+    display: none;
+  }
+`
+
+// For the tabs that give up their title first when the window gets narrow
+export const SecondaryTabTitle = (props: ComponentProps<"span">) => (
+  <span css={secondaryTabTitleStyle} {...props} />
 )
 
 export const IconStyle: CSSProperties = {

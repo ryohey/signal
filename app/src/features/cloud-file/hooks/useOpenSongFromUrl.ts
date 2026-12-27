@@ -9,31 +9,32 @@ import { useRootView } from "../../../hooks/useRootView"
 import { useLocalization } from "../../../localize/useLocalization"
 import { getCloud } from "../../../services/cloud"
 import { songStore } from "../../../services/services"
-import { useLoadOwnSong } from "./cloudSong"
+import { useLoadSongFromAddress } from "./cloudSong"
 
-// Opens the user's own cloud song that the address leads to (/edit?song=<id>).
-// Without a user it asks to sign in, and opens the song after that.
+// Opens the cloud song that the address leads to (/edit?song=<id>).
+// Signed out, a public song opens as a copy. It may still be the user's own, and
+// a private one may be too, so both are opened again after signing in.
 export const useOpenSongFromUrl = (onError: (e: Error) => void) => {
   const setSong = useSetSong()
-  const loadOwnSong = useLoadOwnSong()
+  const loadSong = useLoadSongFromAddress()
   const { isLoggedIn } = useAuth()
   const { shouldShowAutoSaveDialog } = useAutoSave()
   const { setOpenSignInDialog } = useRootView()
   const { show: showProgress } = useProgress()
   const toast = useToast()
   const localized = useLocalization()
-  // currentSong is what was open when the user was asked to sign in
+  // currentSong is what was open while the user was signed out
   const [waiting, setWaiting] = useState<{
     songId: string
     currentSong: Song
+    isCopy: boolean
   } | null>(null)
 
-  const open = async (songId: string) => {
-    const song = await loadOwnSong(songId)
-    if (song === null) {
-      throw new Error(localized["cloud-song-not-found"])
-    }
+  const open = (song: Song) => {
     setSong(song)
+    if (song.cloudSongId === null) {
+      toast.info(localized["cloud-song-copied"])
+    }
   }
 
   const withProgress = async (action: () => Promise<void>) => {
@@ -52,10 +53,21 @@ export const useOpenSongFromUrl = (onError: (e: Error) => void) => {
     }
     setWaiting(null)
     // Do not replace what the user has opened or written in the meantime
-    if (songStore.song !== waiting.currentSong || !songStore.song.isSaved) {
+    const isUntouched = () =>
+      songStore.song === waiting.currentSong && songStore.song.isSaved
+    if (!isUntouched()) {
       return
     }
-    await withProgress(() => open(waiting.songId))
+    await withProgress(async () => {
+      const song = await loadSong(waiting.songId)
+      if (song === null) {
+        throw new Error(localized["cloud-song-not-found"])
+      }
+      const isSameCopy = waiting.isCopy && song.cloudSongId === null
+      if (!isSameCopy && isUntouched()) {
+        open(song)
+      }
+    })
   })
 
   useEffect(() => {
@@ -70,15 +82,27 @@ export const useOpenSongFromUrl = (onError: (e: Error) => void) => {
       return
     }
     await withProgress(async () => {
-      if ((await getCloud().auth.getAccount()) !== null) {
-        await open(songId)
+      const song = await loadSong(songId)
+      const isSignedIn = (await getCloud().auth.getAccount()) !== null
+      if (song !== null) {
+        open(song)
+      } else if (isSignedIn) {
+        throw new Error(localized["cloud-song-not-found"])
+      }
+      if (isSignedIn) {
         return
       }
-      setWaiting({ songId, currentSong: songStore.song })
-      toast.info(localized["sign-in-to-open-song"])
-      // The dialog for unsaved work comes first
-      if (!shouldShowAutoSaveDialog()) {
-        setOpenSignInDialog(true)
+      setWaiting({
+        songId,
+        currentSong: songStore.song,
+        isCopy: song !== null,
+      })
+      if (song === null) {
+        toast.info(localized["sign-in-to-open-song"])
+        // The dialog for unsaved work comes first
+        if (!shouldShowAutoSaveDialog()) {
+          setOpenSignInDialog(true)
+        }
       }
     })
   }

@@ -1,6 +1,7 @@
 import { css } from "@emotion/react"
 import { isRunningInElectron } from "@signal-app/core"
 import { Tooltip } from "@signal-app/ui"
+import HeadphonesIcon from "mdi-react/HeadphonesIcon"
 import type { FC, MouseEvent } from "react"
 import { getPlatform } from "../../helpers/platform"
 import { useRootView } from "../../hooks/useRootView"
@@ -13,10 +14,10 @@ import SettingsIcon from "../../images/icons/settings.svg"
 import TempoIcon from "../../images/icons/tempo.svg"
 import VerticalViewIcon from "../../images/icons/vertical-view.svg"
 import { envString } from "../../localize/envString"
-import { Localized } from "../../localize/useLocalization"
+import { Localized, useLocalization } from "../../localize/useLocalization"
 import { EditMenuButton } from "./EditMenuButton"
 import { FileMenuButton } from "./FileMenuButton"
-import { IconStyle, Tab, TabTitle, tabStyle } from "./Tab"
+import { IconStyle, SecondaryTabTitle, Tab, TabTitle, tabStyle } from "./Tab"
 import { UserButton } from "./UserButton"
 
 const containerStyle = css`
@@ -31,6 +32,7 @@ const containerStyle = css`
 export const Navigation: FC = () => {
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
   const { path, setPath } = useRouter()
+  const localized = useLocalization()
 
   const onClickPianoRollTab = (e: MouseEvent) => {
     e.preventDefault()
@@ -144,18 +146,32 @@ export const Navigation: FC = () => {
 
       {!isRunningInElectron() && (
         <>
-          <Tab onClick={onClickSettings}>
+          <a
+            css={tabStyle}
+            style={{ textDecoration: "none" }}
+            href="/home"
+            target="_blank"
+            rel="noopener"
+            title={localized.community}
+          >
+            <HeadphonesIcon style={IconStyle} />
+            <SecondaryTabTitle>
+              <Localized name="community" />
+            </SecondaryTabTitle>
+          </a>
+
+          <Tab onClick={onClickSettings} title={localized.settings}>
             <SettingsIcon style={IconStyle} viewBox="0 0 128 128" />
-            <TabTitle>
+            <SecondaryTabTitle>
               <Localized name="settings" />
-            </TabTitle>
+            </SecondaryTabTitle>
           </Tab>
 
-          <Tab onClick={onClickHelp}>
+          <Tab onClick={onClickHelp} title={localized.help}>
             <HelpIcon style={IconStyle} viewBox="0 0 128 128" />
-            <TabTitle>
+            <SecondaryTabTitle>
               <Localized name="help" />
-            </TabTitle>
+            </SecondaryTabTitle>
           </Tab>
 
           <a
@@ -164,9 +180,10 @@ export const Navigation: FC = () => {
             href="https://discord.gg/XQxzNdDJse"
             target="_blank"
             rel="noreferrer"
+            title="Discord"
           >
             <DiscordIcon style={IconStyle} viewBox="0 0 128 128" />
-            <TabTitle>Discord</TabTitle>
+            <SecondaryTabTitle>Discord</SecondaryTabTitle>
           </a>
         </>
       )}
