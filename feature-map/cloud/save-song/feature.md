@@ -14,7 +14,7 @@ While signed in, the File menu stores the song in the account of the user instea
 
 ## Rules
 
-- [observed] An opened song with no changes cannot be saved from the menu. Save can be chosen after a change. `menu-save`
+- [observed] A song that is not in the cloud yet can be saved from the menu, also without changes, for example one that a link opened as a new song. A stored song can be saved after a change. `menu-save`
 - [observed] Save As and Rename can only be chosen once the song is stored in the cloud. `menu-save`
 - [observed] The first Save stores the song under its name, here the name of the file it was opened from, and says that the song was created. Later saves update the same song. `menu-save`
 - [observed] Undo does not forget the stored song: saving after an undo still updates it. `save-after-undo`
