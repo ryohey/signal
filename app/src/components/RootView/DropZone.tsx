@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import type { FC, PropsWithChildren } from "react"
 import { useSetSong } from "../../actions"
-import { songFromFile } from "../../actions/file"
+import { songFromFile } from "../../actions/songFromFile"
 import { getDroppedFileHandle } from "../../helpers/getDroppedFileHandle"
 import { useSongCallback } from "../../hooks/useSongCallback"
 import { useLocalization } from "../../localize/useLocalization"

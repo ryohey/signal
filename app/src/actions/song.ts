@@ -6,7 +6,7 @@ import { usePlayer } from "../hooks/usePlayer"
 import { useSongCallback } from "../hooks/useSongCallback"
 import { useTrackMute } from "../hooks/useTrackMute"
 import { songStore } from "../services/services"
-import { songFromFile } from "./file"
+import { songFromFile } from "./songFromFile"
 
 export const useSetSong = () => {
   const { clear: clearHistory } = useHistory()
