@@ -1,9 +1,11 @@
 import type { FC } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { ArrangeEditorProvider } from "../context/ArrangeEditorProvider"
 import { ArrangeViewScope } from "../hooks/useArrangeView"
 import { useArrangeViewGlobalKeyboardShortcut } from "../hooks/useArrangeViewGlobalKeyboardShortcut"
 import { useArrangeViewKeyboardShortcut } from "../hooks/useArrangeViewKeyboardShortcut"
+import { ArrangeCompactTools } from "./ArrangeCompactTools"
 import { ArrangeEditMenu } from "./ArrangeEditMenu"
 import { ArrangeHumanizeDialog } from "./ArrangeHumanizeDialog"
 import { ArrangeToolbar } from "./ArrangeToolbar"
@@ -14,6 +16,7 @@ import { ArrangeView } from "./ArrangeView"
 const Content: FC = () => {
   const keyboardShortcutProps = useArrangeViewKeyboardShortcut()
   const ref = useAutoFocus<HTMLDivElement>()
+  const isCompact = useIsCompact()
 
   useArrangeViewGlobalKeyboardShortcut()
 
@@ -34,7 +37,7 @@ const Content: FC = () => {
         tabIndex={0}
         ref={ref}
       >
-        <ArrangeToolbar />
+        {isCompact ? <ArrangeCompactTools /> : <ArrangeToolbar />}
         <ArrangeView />
       </div>
       <ArrangeTransposeDialog />

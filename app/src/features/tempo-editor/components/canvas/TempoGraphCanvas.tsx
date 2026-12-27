@@ -10,7 +10,7 @@ import { useTickScroll } from "../../../../hooks/useTickScroll"
 import { useCreateSelectionGesture } from "../../hooks/useCreateSelectionGesture"
 import { useDragScrollGesture } from "../../hooks/useDragScrollGesture"
 import { usePencilGesture } from "../../hooks/usePencilGesture"
-import { useTempoEditor } from "../../hooks/useTempoEditor"
+import { useTempoTool } from "../../hooks/useTempoEditor"
 import { useTempoTransform } from "../../hooks/useTempoTransform"
 import { Lines } from "./Lines"
 import { TempoGraphSelection } from "./TempoGraphSelection"
@@ -30,7 +30,7 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   style,
   className,
 }) => {
-  const { mouseMode } = useTempoEditor()
+  const tool = useTempoTool()
   const { transform } = useTempoTransform()
   const beats = useBeats()
   const { scrollLeft: _scrollLeft } = useTickScroll()
@@ -43,8 +43,11 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   const getLocal = (e: PointerEvent) =>
     Point.add(getOffsetPos(e), { x: scrollLeft, y: 0 })
 
-  const currentGesture =
-    mouseMode === "pencil" ? pencilGesture : createSelectionGesture
+  const currentGesture = {
+    hand: dragScrollGesture,
+    pencil: pencilGesture,
+    selection: createSelectionGesture,
+  }[tool]
 
   const onPointerDownGraph = (e: React.PointerEvent) => {
     switch (e.button) {
@@ -62,7 +65,7 @@ export const TempoGraphCanvas: FC<TempoGraphCanvasProps> = ({
   const scrollXMatrix = matrixFromTranslation(-scrollLeft, 0)
 
   const cursor =
-    mouseMode === "pencil" ? `url("./cursor-pencil.svg") 0 20, pointer` : "auto"
+    tool === "pencil" ? `url("./cursor-pencil.svg") 0 20, pointer` : "auto"
 
   return (
     <div style={{ ...style, width, height }} className={className}>

@@ -3,6 +3,7 @@ import { Menu, MenuItem, Slider, Toolbar, ToolbarButton } from "@signal-app/ui"
 import ArrowDropDown from "mdi-react/ArrowDropDownIcon"
 import Magnify from "mdi-react/MagnifyIcon"
 import type { FC } from "react"
+import { CompactTools } from "../../../components/Compact/CompactTools"
 import { Localized } from "../../../localize/useLocalization"
 import { TrackName } from "../../track-list/components/TrackName"
 import { useVerticalNoteColors } from "../hooks/useVerticalNoteColors"
@@ -91,6 +92,14 @@ const ZoomSlider: FC = () => {
     </div>
   )
 }
+
+/** The bar of a phone already has the name of the screen. */
+export const VerticalViewCompactTools: FC = () => (
+  <CompactTools>
+    <TrackSelector />
+    <ZoomSlider />
+  </CompactTools>
+)
 
 export const VerticalViewToolbar: FC = () => (
   <Toolbar>

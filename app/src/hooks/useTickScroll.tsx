@@ -7,6 +7,7 @@ import { type SetStateAction, useEffect } from "react"
 import { Layout } from "../Constants"
 import { TickTransform } from "../entities/transform/TickTransform"
 import { player } from "../services/services"
+import { useIsCompact } from "./useIsCompact"
 import { getHeardTick, useIsPlaying } from "./usePlayer"
 import { useSongSelector } from "./useSongSelector"
 
@@ -44,6 +45,8 @@ export function TickScrollProvider({
   const isPlaying = useIsPlaying()
   const triggerAutoScroll = useSetAtom(triggerAutoScrollAtom, { store: scope })
   const setEndTick = useSetAtom(endTickAtom, { store: scope })
+  const setAutoScroll = useSetAtom(state.autoScroll, { store: scope })
+  const isCompact = useIsCompact()
 
   useHydrateAtoms(
     [
@@ -57,6 +60,13 @@ export function TickScrollProvider({
   useEffect(() => {
     setEndTick(endOfSong)
   }, [setEndTick, endOfSong])
+
+  // There is no button for it on a phone, and every look around turns it off
+  useEffect(() => {
+    if (isCompact && isPlaying) {
+      setAutoScroll(true)
+    }
+  }, [isCompact, isPlaying, setAutoScroll])
 
   useEffect(() => {
     if (!isPlaying) {
