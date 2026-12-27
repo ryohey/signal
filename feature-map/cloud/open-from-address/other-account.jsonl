@@ -10,6 +10,6 @@
 {"do":"reload"}
 {"do":"account","name":"Bob"}
 {"do":"click","on":"text","at":{"name":"Sign in with Google"}}
-{"see":"visible","text":"Song not found, or it belongs to another account","is":true}
+{"see":"visible","text":"Song not found, or it is private","is":true}
 {"do":"click","on":"text","at":{"name":"Close"}}
 {"see":"song.notes","track":"#1","is":[]}

@@ -19,4 +19,4 @@ Work with songs saved in the cloud.
 
 - Long operations confirm when needed and report progress.
 - Cloud access uses the API package. This feature only runs the user flow.
-- `/edit?song=<id>` opens a cloud song of the user. `useOpenSongFromUrl` reads the address at the start, and `services/reactions.ts` keeps it up to date while a cloud song is open.
+- `/edit?song=<id>` opens a cloud song. A public song of somebody else opens as a new song that is not in the cloud, also without signing in. `useOpenSongFromUrl` reads the address at the start, and `services/reactions.ts` keeps it up to date while a cloud song is open.

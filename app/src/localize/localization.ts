@@ -87,6 +87,7 @@ export default {
       "Your edits have not been saved. Do you really want to close the window?",
     "auto-scroll": "Auto Scroll",
     help: "Help",
+    community: "Community",
     close: "Close",
     "keyboard-shortcut": "Keyboard Shortcut",
     "play-pause": "Play/Pause",
@@ -195,7 +196,8 @@ export default {
     "initialize-error": "Error occured in launch process",
     "soundfont-save-notice": "SoundFont will be saved in the browser.",
     "loading-external-midi": "Loading external MIDI file...",
-    "cloud-song-not-found": "Song not found, or it belongs to another account",
+    "cloud-song-not-found": "Song not found, or it is private",
+    "cloud-song-copied": "Opened as a new song. The original stays as it is.",
     "sign-in-to-open-song": "Sign in to open this song",
     "update-required": "Please update signal",
     "update-required-description":
@@ -528,6 +530,7 @@ export default {
       "Vos modifications n'ont pas été enregistrées. Voulez-vous vraiment fermer la fenêtre ?",
     "auto-scroll": "Défilement Automatique",
     help: "Aide",
+    community: "Communauté",
     close: "Fermer",
     "keyboard-shortcut": "Raccourcis Clavier",
     "play-pause": "Lecture/Pause",
@@ -638,8 +641,9 @@ export default {
     "soundfont-save-notice":
       "Les banques de sons seront enregistrées dans le navigateur.",
     "loading-external-midi": "Chargement du fichier MIDI externe...",
-    "cloud-song-not-found":
-      "Musique introuvable, ou elle appartient à un autre compte",
+    "cloud-song-not-found": "Musique introuvable, ou elle est privée",
+    "cloud-song-copied":
+      "Ouverte comme une nouvelle musique. L'originale reste telle quelle.",
     "sign-in-to-open-song": "Connectez-vous pour ouvrir cette musique",
     "update-required": "Veuillez mettre signal à jour",
     "update-required-description":
@@ -969,6 +973,7 @@ export default {
       "編集中の楽曲は保存されていません。保存せずにウィンドウを閉じますか？",
     "auto-scroll": "自動でスクロール",
     help: "ヘルプ",
+    community: "みんなの曲",
     close: "閉じる",
     "keyboard-shortcut": "キーボードショートカット",
     "play-pause": "再生・一時停止",
@@ -1077,7 +1082,8 @@ export default {
     "initialize-error": "起動時の処理でエラーが発生しました",
     "soundfont-save-notice": "サウンドフォントはブラウザー内に保存されます",
     "loading-external-midi": "外部のMIDIファイルを読み込み中...",
-    "cloud-song-not-found": "曲が見つからないか、別のアカウントの曲です",
+    "cloud-song-not-found": "曲が見つからないか、非公開の曲です",
+    "cloud-song-copied": "新しい曲として開きました。元の曲は変わりません。",
     "sign-in-to-open-song": "この曲を開くにはサインインしてください",
     "update-required": "signalをアップデートしてください",
     "update-required-description":
@@ -1401,6 +1407,7 @@ export default {
     "confirm-close-window": "您的编辑尚未保存。确定要关闭窗口吗？",
     "auto-scroll": "自动滚动",
     help: "帮助",
+    community: "大家的歌曲",
     close: "关闭",
     "keyboard-shortcut": "快捷键",
     "play-pause": "播放/暂停",
@@ -1506,7 +1513,8 @@ export default {
     "initialize-error": "启动过程中发生错误",
     "soundfont-save-notice": "SoundFont将保存在浏览器中。",
     "loading-external-midi": "正在加载外部MIDI文件...",
-    "cloud-song-not-found": "找不到该歌曲，或该歌曲属于其他账户",
+    "cloud-song-not-found": "找不到该歌曲，或该歌曲未公开",
+    "cloud-song-copied": "已作为新歌曲打开，原歌曲不会改变。",
     "sign-in-to-open-song": "请登录以打开此歌曲",
     "update-required": "请更新 signal",
     "update-required-description":
@@ -1829,6 +1837,7 @@ export default {
     "confirm-close-window": "您的編輯尚未儲存。確定要關閉視窗嗎？",
     "auto-scroll": "自動滾動",
     help: "說明",
+    community: "大家的歌曲",
     close: "關閉",
     "keyboard-shortcut": "快速鍵",
     "play-pause": "播放/暫停",
@@ -1934,7 +1943,8 @@ export default {
     "initialize-error": "啟動時初始化發生錯誤",
     "soundfont-save-notice": "SoundFont會儲存在瀏覽器中",
     "loading-external-midi": "正在讀取MIDI檔...",
-    "cloud-song-not-found": "找不到該歌曲，或該歌曲屬於其他帳戶",
+    "cloud-song-not-found": "找不到該歌曲，或該歌曲未公開",
+    "cloud-song-copied": "已作為新歌曲開啟，原歌曲不會改變。",
     "sign-in-to-open-song": "請登入以開啟此歌曲",
     "update-required": "請更新 signal",
     "update-required-description":
@@ -2263,6 +2273,7 @@ export default {
       "Vaše úpravy neboli uložené. Naozaj chcete zavrieť okno?",
     "auto-scroll": "Automatické posúvanie",
     help: "Pomoc",
+    community: "Komunita",
     close: "Zatvoriť",
     "keyboard-shortcut": "Klávesové skratky",
     "play-pause": "Prehrať/Pozastaviť",
@@ -2371,7 +2382,9 @@ export default {
     "initialize-error": "Chyba pri spúšťacom procese",
     "soundfont-save-notice": "SoundFont bude uložený v prehliadači.",
     "loading-external-midi": "Načítavanie externého MIDI súboru...",
-    "cloud-song-not-found": "Skladba sa nenašla alebo patrí inému účtu",
+    "cloud-song-not-found": "Skladba sa nenašla alebo je súkromná",
+    "cloud-song-copied":
+      "Otvorené ako nová skladba. Pôvodná zostáva bez zmeny.",
     "sign-in-to-open-song": "Prihláste sa, ak chcete otvoriť túto skladbu",
     "update-required": "Aktualizujte signal",
     "update-required-description":

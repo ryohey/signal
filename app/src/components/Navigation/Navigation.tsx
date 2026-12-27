@@ -1,6 +1,7 @@
 import { css } from "@emotion/react"
 import { isRunningInElectron } from "@signal-app/core"
 import { Tooltip } from "@signal-app/ui"
+import HeadphonesIcon from "mdi-react/HeadphonesIcon"
 import type { FC, MouseEvent } from "react"
 import { getPlatform } from "../../helpers/platform"
 import { useRootView } from "../../hooks/useRootView"
@@ -144,6 +145,19 @@ export const Navigation: FC = () => {
 
       {!isRunningInElectron() && (
         <>
+          <a
+            css={tabStyle}
+            style={{ textDecoration: "none" }}
+            href="/home"
+            target="_blank"
+            rel="noopener"
+          >
+            <HeadphonesIcon style={IconStyle} />
+            <TabTitle>
+              <Localized name="community" />
+            </TabTitle>
+          </a>
+
           <Tab onClick={onClickSettings}>
             <SettingsIcon style={IconStyle} viewBox="0 0 128 128" />
             <TabTitle>
