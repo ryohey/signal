@@ -50,6 +50,10 @@
       "source": "/community-sitemap.xml",
       "destination": "https://signal-community-gamma.vercel.app/community-sitemap.xml"
     },
+    {
+      "source": "/mcp",
+      "destination": "https://us-central1-signal-9546d.cloudfunctions.net/api/mcp"
+    },
     { "source": "/edit", "destination": "/edit.html" },
     { "source": "/auth", "destination": "/auth.html" },
     {

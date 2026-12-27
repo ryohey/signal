@@ -24,4 +24,4 @@ Makes a song that is saved in the cloud available for other people to listen to,
 
 ## Pitfalls
 
-- A song opened from a file is not in the cloud yet. Change something and choose Save before looking for Publish.
+- A song opened from a file is not in the cloud yet. Choose Save before looking for Publish.
