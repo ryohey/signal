@@ -15,88 +15,56 @@ const Wrapper = styled.div`
   border-left: 1px solid var(--color-border);
 `
 
-const ModeButton = styled.button<{ selected: boolean }>`
+const ToolButton = styled.button`
   border: none;
   outline: none;
   -webkit-appearance: none;
-  width: 2rem;
   padding: 0.25rem;
   color: var(--color-text-secondary);
   background: transparent;
-  text-transform: none;
   height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    color: var(--color-text);
+  }
+
+  &:hover {
+    background: var(--color-highlight);
+  }
+`
+
+const ModeButton = styled(ToolButton)`
+  width: 2rem;
+  text-transform: none;
   overflow: hidden;
   white-space: nowrap;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
   border-bottom: 1px solid transparent;
 
-  ${(props) =>
-    props.selected &&
-    `
-      color: var(--color-text);
-      border-bottom: 1px solid var(--color-theme);
-    `}
-
-  &:hover {
-    background: var(--color-highlight);
+  &[aria-pressed="true"] {
+    border-bottom-color: var(--color-theme);
   }
 `
 
-const CurveSplitButton = styled.div<{ selected: boolean }>`
+const CurveSplitButton = styled.div`
   display: flex;
-  flex-direction: row;
-  align-items: stretch;
   border-bottom: 1px solid transparent;
 
-  ${(props) =>
-    props.selected &&
-    `
-      border-bottom: 1px solid var(--color-theme);
-    `}
+  &:has(> [aria-pressed="true"]) {
+    border-bottom-color: var(--color-theme);
+  }
 `
 
-const CurveMainButton = styled.button<{ selected: boolean }>`
-  border: none;
-  outline: none;
-  -webkit-appearance: none;
+const CurveMainButton = styled(ToolButton)`
   width: 1.75rem;
-  padding: 0.25rem 0.25rem 0.25rem 0.25rem;
-  color: ${(props) =>
-    props.selected ? "var(--color-text)" : "var(--color-text-secondary)"};
-  background: transparent;
-  height: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-bottom: none;
-
-  &:hover {
-    background: var(--color-highlight);
-  }
 `
 
-const CurveDropdownButton = styled.button`
-  border: none;
-  outline: none;
-  -webkit-appearance: none;
+const CurveDropdownButton = styled(ToolButton)`
   width: 0.875rem;
   padding: 0;
-  color: var(--color-text-secondary);
-  background: transparent;
-  height: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-bottom: none;
-
-  &:hover {
-    background: var(--color-highlight);
-  }
 `
 
 const CurveMenuItemContent = styled.div`
@@ -198,8 +166,7 @@ export function PencilModeSelector() {
     if (nextIndex < 0 || nextIndex >= curveTypes.length) {
       return
     }
-    setControlCurveType(curveTypes[nextIndex])
-    setControlPencilMode("curve")
+    onSelectCurveType(curveTypes[nextIndex])
   }
 
   return (
@@ -207,7 +174,7 @@ export function PencilModeSelector() {
       <Tooltip title={<Localized name="control-pencil-tool" />}>
         <ModeButton
           onMouseDown={onSelectPencilMode}
-          selected={controlPencilMode === "pencil"}
+          aria-pressed={controlPencilMode === "pencil"}
         >
           <PencilIcon
             style={{
@@ -222,20 +189,17 @@ export function PencilModeSelector() {
       <Tooltip title={<Localized name="control-line-tool" />}>
         <ModeButton
           onMouseDown={onSelectLineMode}
-          selected={controlPencilMode === "line"}
+          aria-pressed={controlPencilMode === "line"}
         >
           <LineIcon />
         </ModeButton>
       </Tooltip>
-      <CurveSplitButton
-        selected={controlPencilMode === "curve"}
-        onWheel={onWheelCurveButton}
-      >
+      <CurveSplitButton onWheel={onWheelCurveButton}>
         {/* The menu stays outside, its events would bring the tooltip back */}
         <Tooltip title={<Localized name="control-curve-tool" />}>
           <CurveMainButton
             onMouseDown={onSelectCurveMode}
-            selected={controlPencilMode === "curve"}
+            aria-pressed={controlPencilMode === "curve"}
           >
             <CurveIcon type={controlCurveType} />
           </CurveMainButton>

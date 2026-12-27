@@ -21,6 +21,12 @@ export interface ToolSelectorProps {
 
 const IconWrapper = styled.div`
   display: flex;
+
+  > svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: currentColor;
+  }
 `
 
 export const ToolSelector: FC<ToolSelectorProps> = ({
@@ -42,14 +48,7 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
           }
         >
           <IconWrapper>
-            <PencilIcon
-              style={{
-                width: "1.3rem",
-                height: "1.3rem",
-                fill: "currentColor",
-              }}
-              viewBox="0 0 128 128"
-            />
+            <PencilIcon viewBox="0 0 128 128" />
           </IconWrapper>
         </Tooltip>
       </ToolbarButtonGroupItem>
@@ -66,14 +65,7 @@ export const ToolSelector: FC<ToolSelectorProps> = ({
           }
         >
           <IconWrapper>
-            <SelectionIcon
-              style={{
-                width: "1.3rem",
-                height: "1.3rem",
-                fill: "currentColor",
-              }}
-              viewBox="0 0 128 128"
-            />
+            <SelectionIcon viewBox="0 0 128 128" />
           </IconWrapper>
         </Tooltip>
       </ToolbarButtonGroupItem>
