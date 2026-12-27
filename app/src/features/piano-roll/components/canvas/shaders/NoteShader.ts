@@ -3,10 +3,12 @@ import {
   rectToTriangles,
   Shader,
   uniformMat4,
+  uniformPixelRatio,
   uniformVec4,
   type VertexArray,
 } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
+import { noteFragment, noteVertex } from "./noteBorder"
 
 export interface INoteData {
   velocity: number
@@ -76,54 +78,39 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
   new Shader(
     gl,
     `#version 300 es
-      precision lowp float;
-
-      uniform mat4 projectionMatrix;
+      precision highp float;
 
       in vec4 position;
       in vec4 bounds;  // [x, y, width, height]
       in vec2 state; // [velocity, isSelected]
 
-      out vec4 vBounds;
-      out vec2 vPosition;
+      flat out vec4 vBounds;
       out vec2 vState;
 
+      ${noteVertex}
+
       void main() {
-        vec4 transformedPosition = vec4((position.xy * bounds.zw + bounds.xy), position.zw);
-        gl_Position = projectionMatrix * transformedPosition;
-        vBounds = bounds;
-        vPosition = transformedPosition.xy;
+        gl_Position = notePosition(bounds, position.xy);
         vState = state;
       }
     `,
     `#version 300 es
-      precision lowp float;
+      precision highp float;
 
       uniform vec4 strokeColor;
       uniform vec4 selectedColor;
       uniform vec4 inactiveColor;
       uniform vec4 activeColor;
 
-      in vec4 vBounds;
-      in vec2 vPosition;
+      flat in vec4 vBounds;
       in vec2 vState;
 
       out vec4 outColor;
 
-      void main() {
-        float border = 1.0;
-        float localX = vPosition.x - vBounds.x;
-        float localY = vPosition.y - vBounds.y;
+      ${noteFragment}
 
-        float outlineTop = step(border, localY);
-        float outlineBottom = step(localY, vBounds.w - border);
-        float outlineLeft = step(border, localX);
-        float outlineRight = step(localX, vBounds.z - border);
-        
-        float isOutline = outlineTop * outlineBottom * outlineLeft * outlineRight;
-    
-        if (isOutline < 1.0) {
-          // draw outline
+      void main() {
+        if (isNoteBorder()) {
           outColor = strokeColor;
         } else {
           // if selected, draw selected color
@@ -138,6 +125,7 @@ export const NoteShader = (gl: WebGL2RenderingContext) =>
       state: { size: 2, type: gl.FLOAT, divisor: 1 },
     },
     {
+      pixelRatio: uniformPixelRatio(),
       projectionMatrix: uniformMat4(),
       strokeColor: uniformVec4(),
       inactiveColor: uniformVec4(),
