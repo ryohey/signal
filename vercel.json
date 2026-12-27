@@ -35,6 +35,10 @@
       "destination": "https://signalmidi.vercel.app/privacy"
     },
     {
+      "source": "/terms",
+      "destination": "https://signalmidi.vercel.app/terms"
+    },
+    {
       "source": "/support",
       "destination": "https://signalmidi.vercel.app/support"
     },
