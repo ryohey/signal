@@ -19,6 +19,21 @@ export class AutoSaveService {
   private intervalId: NodeJS.Timeout | null = null
   private shouldOfferRestore = false
 
+  private snapshotSong: Song | null = null
+  private unsubscribe: (() => void) | undefined
+
+  private forgetSnapshot = () => {
+    this.unsubscribe?.()
+    this.unsubscribe = undefined
+    this.snapshotSong = null
+  }
+
+  private rememberSnapshot(song: Song) {
+    this.forgetSnapshot()
+    this.snapshotSong = song
+    this.unsubscribe = song.onContentChanged.subscribe(this.forgetSnapshot)
+  }
+
   constructor(private readonly songStore: SongStore) {
     this.shouldOfferRestore = this.getShouldOfferRestore()
   }
@@ -34,6 +49,10 @@ export class AutoSaveService {
     this.intervalId = setInterval(() => {
       try {
         const song = this.songStore.song
+        if (song === this.snapshotSong) {
+          return
+        }
+        this.forgetSnapshot()
         if (song && !song.isSaved) {
           this.save(song)
         }
@@ -47,6 +66,7 @@ export class AutoSaveService {
    * Stop auto save
    */
   stopAutoSave = () => {
+    this.forgetSnapshot()
     if (this.intervalId) {
       clearInterval(this.intervalId)
       this.intervalId = null
@@ -65,6 +85,7 @@ export class AutoSaveService {
         timestamp: Date.now(),
       }
       localStorage.setItem(AUTO_SAVE_KEY, JSON.stringify(autoSaveData))
+      this.rememberSnapshot(song)
       console.debug("Auto saved song")
     } catch (error) {
       console.warn("Failed to auto save song:", error)
@@ -92,6 +113,7 @@ export class AutoSaveService {
       const autoSaveData: AutoSaveData = JSON.parse(data)
       const midiBytes = base64ToUint8Array(autoSaveData.midiData)
       const song = songFromMidi(midiBytes)
+      this.rememberSnapshot(song)
       return song
     } catch (error) {
       console.warn("Failed to restore auto saved song:", error)
@@ -120,6 +142,7 @@ export class AutoSaveService {
    * Clear auto save data
    */
   clearAutoSave = () => {
+    this.forgetSnapshot()
     localStorage.removeItem(AUTO_SAVE_KEY)
   }
 
