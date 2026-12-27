@@ -448,6 +448,9 @@ export const installScreen = () => {
   }
 
   const readValue = (element: Element): string | number | boolean => {
+    if (element instanceof HTMLInputElement && element.type === "checkbox") {
+      return element.checked
+    }
     if (
       element instanceof HTMLInputElement ||
       element instanceof HTMLTextAreaElement
@@ -506,7 +509,9 @@ export const installScreen = () => {
     // the label of a check box or a radio button stands for it
     const element =
       (query.on === "text" &&
-        (found.closest("label")?.querySelector("[role=checkbox]") ??
+        (found
+          .closest("label")
+          ?.querySelector("input[type=checkbox], [role=checkbox]") ??
           found.parentElement?.parentElement?.querySelector(
             ":scope > div > [data-radio-button]",
           ))) ||
