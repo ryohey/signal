@@ -50,6 +50,8 @@ export interface AccessRequest {
   isLocal: boolean
   redirectHost: string
   cancelUrl: string
+  /** Reviewers of the stores can sign in with a password at the moment */
+  hasReviewSignIn: boolean
 }
 
 /** null: it is no app that can connect */
@@ -64,6 +66,20 @@ export const describeAccessRequest = async (
   }
   assertOk(res)
   return res.json()
+}
+
+/** false: the password is wrong */
+export const signInForReview = async (password: string): Promise<boolean> => {
+  const { api, auth } = getCloud()
+  const res = await reportFailure(
+    api["review-sign-in"].$post({ json: { password } }),
+  )
+  if (res.status === 403) {
+    return false
+  }
+  assertOk(res)
+  await auth.signInWithToken((await res.json()).token)
+  return true
 }
 
 /** Returns the address that gives the app the access */

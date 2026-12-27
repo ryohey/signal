@@ -221,6 +221,9 @@ export default {
     "connect-sign-in": "Sign in to continue",
     "connect-account": "Your account:",
     "connect-other-account": "Use another account",
+    "review-sign-in": "Sign in for a store review",
+    "review-password": "Password for the review",
+    "review-wrong-password": "The password is wrong",
     "connect-can-end":
       "You can end the access at any time, in the user settings of the editor.",
     "connect-unknown-app":
@@ -695,6 +698,9 @@ export default {
     "connect-sign-in": "Connectez-vous pour continuer",
     "connect-account": "Votre compte :",
     "connect-other-account": "Utiliser un autre compte",
+    "review-sign-in": "Connexion pour l'examen d’un store",
+    "review-password": "Mot de passe pour l'examen",
+    "review-wrong-password": "Le mot de passe est incorrect",
     "connect-can-end":
       "Vous pouvez retirer l'accès à tout moment dans les paramètres utilisateur de l'éditeur.",
     "connect-unknown-app":
@@ -1162,6 +1168,9 @@ export default {
     "connect-sign-in": "続けるにはサインインしてください",
     "connect-account": "アカウント:",
     "connect-other-account": "別のアカウントを使う",
+    "review-sign-in": "ストア審査用のサインイン",
+    "review-password": "審査用のパスワード",
+    "review-wrong-password": "パスワードが違います",
     "connect-can-end":
       "連携は、エディタのユーザー設定からいつでも解除できます。",
     "connect-unknown-app":
@@ -1620,6 +1629,9 @@ export default {
     "connect-sign-in": "请登录以继续",
     "connect-account": "你的账号：",
     "connect-other-account": "使用其他账号",
+    "review-sign-in": "应用商店审核登录",
+    "review-password": "审核用密码",
+    "review-wrong-password": "密码错误",
     "connect-can-end": "你可以随时在编辑器的用户设置中取消访问权限。",
     "connect-unknown-app": "此应用无法连接到 signal。请从应用重新开始。",
     "connect-failed": "出现问题，请重试。",
@@ -2075,6 +2087,9 @@ export default {
     "connect-sign-in": "請登入以繼續",
     "connect-account": "你的帳號：",
     "connect-other-account": "使用其他帳號",
+    "review-sign-in": "應用程式商店審核登入",
+    "review-password": "審核用密碼",
+    "review-wrong-password": "密碼錯誤",
     "connect-can-end": "你可以隨時在編輯器的使用者設定中取消存取權限。",
     "connect-unknown-app":
       "此應用程式無法連接到 signal。請從應用程式重新開始。",
@@ -2541,6 +2556,9 @@ export default {
     "connect-sign-in": "Ak chcete pokračovať, prihláste sa",
     "connect-account": "Váš účet:",
     "connect-other-account": "Použiť iný účet",
+    "review-sign-in": "Prihlásenie na kontrolu pre obchod",
+    "review-password": "Heslo na kontrolu",
+    "review-wrong-password": "Heslo je nesprávne",
     "connect-can-end":
       "Prístup môžete kedykoľvek zrušiť v používateľských nastaveniach editora.",
     "connect-unknown-app":

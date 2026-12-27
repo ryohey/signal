@@ -5,6 +5,7 @@ import { type FC, type ReactNode, useEffect, useState } from "react"
 import { Localized } from "../localize/useLocalization"
 import { getCloud } from "../services/cloud"
 import { type AccessRequest, allowAccess, describeAccessRequest } from "./apps"
+import { ReviewSignIn } from "./ReviewSignIn"
 import { SignInButtons } from "./SignInButtons"
 
 const pageStyle = css`
@@ -85,7 +86,8 @@ export const ConnectPage: FC = () => {
     return <Page>{failure || <CircularProgress />}</Page>
   }
 
-  const { name, host, isLocal, redirectHost, cancelUrl } = request
+  const { name, host, isLocal, redirectHost, cancelUrl, hasReviewSignIn } =
+    request
   return (
     <Page>
       <h1>
@@ -130,6 +132,7 @@ export const ConnectPage: FC = () => {
               <Localized name="cancel" />
             </Button>
           </div>
+          {hasReviewSignIn && <ReviewSignIn />}
         </>
       ) : (
         <>
