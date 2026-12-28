@@ -557,6 +557,7 @@ export class Replayer {
       times: 1,
       modifiers: noModifiers,
       modifiersWhileMoving: noModifiers,
+      restAtEnd: 0,
       ...gesture,
     } satisfies Gesture)
   }
@@ -567,6 +568,7 @@ export class Replayer {
   private async touch(
     paths: readonly (readonly [Point, Point])[],
     restFor = 0,
+    restAtEnd = 0,
   ) {
     const devTools =
       this.devTools ?? (await this.page.context().newCDPSession(this.page))
@@ -600,6 +602,7 @@ export class Replayer {
     for (let i = 1; i <= moves; i++) {
       await send("touchMove", pointsAt(i / moves))
     }
+    await this.advance(restAtEnd)
     await send("touchEnd", [])
     await this.page.waitForTimeout(TAP_TIME)
     await this.advance(0)
@@ -609,12 +612,13 @@ export class Replayer {
     { path, surface }: Location,
     fingers: 1 | 2,
     restFor = 0,
+    restAtEnd = 0,
   ) {
     await this.checkPath(path, surface)
     const from = path[0]
     const to = path[path.length - 1]
     if (fingers === 1) {
-      return this.touch([[from, to]], restFor)
+      return this.touch([[from, to]], restFor, restAtEnd)
     }
     const beside = ({ x, y }: Point, side: number) => ({
       x: x + (side * FINGER_DISTANCE) / 2,
@@ -622,6 +626,8 @@ export class Replayer {
     })
     return this.touch(
       [-1, 1].map((side) => [beside(from, side), beside(to, side)] as const),
+      0,
+      restAtEnd,
     )
   }
 
@@ -814,13 +820,15 @@ export class Replayer {
           times: step.times ?? 1,
           modifiers: toModifiers(step.hold),
         })
-      case "drag":
+      case "drag": {
+        const restAtEnd = (step.restAtEnd ?? 0) * 1000
         if (step.fingers !== undefined) {
           return this.touchPath(
             await this.locateStep(step),
             step.fingers,
             // moving right away scrolls the list
             isElementTarget(step) ? PICK_UP_TIME : 0,
+            restAtEnd,
           )
         }
         return this.point({
@@ -828,7 +836,9 @@ export class Replayer {
           button: step.button ?? "left",
           modifiers: toModifiers(step.hold),
           modifiersWhileMoving: toModifiers(step.holdWhileMoving ?? step.hold),
+          restAtEnd,
         })
+      }
     }
   }
 

@@ -36,6 +36,8 @@ const state = {
 export const keyScrollSlice = atomSlice({
   state,
   actions: {
+    // Read at call time in handlers that scroll while they run
+    getScrollTop: atom(null, (get) => get(state.scrollTop)),
     scaleAroundPointY: atom(
       null,
       (get, set, scaleYDelta: number, pixelY: number) => {

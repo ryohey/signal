@@ -32,6 +32,7 @@ Places in the song are given as ticks (480 per quarter note, 1920 per bar of 4/4
 
 - `click` and `drag` accept `"button":"right"` or `"middle"`. `click` accepts `"times":2` for a double click.
 - `click`, `drag`, and `wheel` accept `"hold":["Shift"]` with `Shift`, `Mod`, and `Alt`. To press the key only after the mouse button is down, give `drag` a `"holdWhileMoving":["Shift"]`.
+- `drag` accepts `"restAtEnd":1` to stay at `to` for that many seconds before letting go.
 - `click` and `drag` accept `"fingers":1` to use a finger on a touch screen instead of the mouse, and `drag` also `"fingers":2`. Keys and buttons of the mouse cannot be combined with fingers. On a list, the finger rests for a moment before it moves, because moving at once scrolls the list.
 - `tool` presses the key 1 or 2, which only works after a click on the piano roll or the tempo graph. In the control pane, click `toolbar.pencil` or `toolbar.selection` instead.
 - A click on `toolbar.volume` or `toolbar.pan` hits the handle of the slider.

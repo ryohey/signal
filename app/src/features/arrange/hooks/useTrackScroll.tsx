@@ -68,4 +68,10 @@ const state = {
   ),
 }
 
-export const trackScrollSlice = atomSlice({ state })
+export const trackScrollSlice = atomSlice({
+  state,
+  actions: {
+    // Read at call time in handlers that scroll while they run
+    getScrollTop: atom(null, (get) => get(state.scrollTop)),
+  },
+})
