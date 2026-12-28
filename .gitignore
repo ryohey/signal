@@ -52,3 +52,6 @@ dist
 
 # Builds and drafts of `pnpm replay`
 .replay
+
+# Cloudflare
+.wrangler/

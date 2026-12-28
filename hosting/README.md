@@ -7,7 +7,8 @@ directory have to agree, which `src/routes.test.ts` checks.
 
 - `wrangler.jsonc`: the settings. The files are the `dist` of `pnpm build:app`.
 - `public/_redirects`, `public/_headers`: the pages of this repository (`/edit`, `/auth`, `/connect`) and their headers.
-- `src/routes.ts`: the paths that other sites answer (signal-landing, signal-community and signal-backend).
+- `src/routes.ts`: the paths that other sites answer: signal-landing (a Worker of its own, called through a
+  service binding), signal-community and signal-backend.
 
 ## Responsibilities
 
@@ -34,5 +35,5 @@ It needs these settings under Settings > Secrets and variables > Actions, and do
 
 ## Before the domain moves
 
-The assets of signal-landing (`/_next`) go through the Worker and count toward the 100,000 requests. Move signal-landing
-to Cloudflare first, with routes of its own on signalmidi.app.
+The assets of signal-landing (`/_next`) go through this Worker and count toward the 100,000 requests. When the domain
+moves, give signal-landing the route `signalmidi.app/_next/*`, so that they do not.
