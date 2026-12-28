@@ -17,14 +17,19 @@ export function useTexture(src: string): WebGLTexture | null {
     let loadedTexture: WebGLTexture | null = null
     let disposed = false
 
-    createTexture(gl, src).then((texture) => {
-      if (disposed) {
-        gl.deleteTexture(texture)
-        return
-      }
-      loadedTexture = texture
-      setTexture(texture)
-    })
+    createTexture(gl, src)
+      .then((texture) => {
+        if (disposed) {
+          gl.deleteTexture(texture)
+          return
+        }
+        loadedTexture = texture
+        setTexture(texture)
+      })
+      .catch((e) => {
+        // Also happens when the page is left while the image loads
+        console.warn("Failed to load a texture:", e)
+      })
 
     return () => {
       disposed = true
@@ -47,13 +52,19 @@ function resizeToPowerOfTwo(image: HTMLImageElement) {
   return canvas
 }
 
+async function loadImage(src: string) {
+  const image = new Image()
+  image.src = src
+  await image.decode()
+  return image
+}
+
 async function createTexture(
   gl: WebGLRenderingContext | WebGL2RenderingContext,
   src: string,
 ) {
-  const image = new Image()
-  image.src = src
-  await image.decode()
+  // Try once more in case the network was interrupted
+  const image = await loadImage(src).catch(() => loadImage(src))
   const source =
     gl instanceof WebGL2RenderingContext ? image : resizeToPowerOfTwo(image)
 

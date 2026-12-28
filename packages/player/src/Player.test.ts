@@ -197,6 +197,16 @@ describe("Player", () => {
     options?: Parameters<typeof createEventSource>[1],
   ) => new Player(output, createEventSource(events, options))
 
+  it("ignores a tempo of 0, which a broken file can have", () => {
+    const player = createPlayer([
+      { ...setTempo(0, 120), microsecondsPerBeat: 0 } as PlayerEvent,
+    ])
+    player.play()
+    timer.advance(500)
+    expect(player.currentTempo).toBe(120)
+    expect(player.position).toBeGreaterThan(0)
+  })
+
   it("is driven by the timer it is given", () => {
     const notes = notesEvery100Ticks(30)
     const callbacks = new Set<() => void>()

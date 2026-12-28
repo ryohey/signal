@@ -12,6 +12,9 @@ Sentry.init({
   tracesSampleRate: 0.01,
   // Do not send personal data. These are on by default.
   dataCollection: { userInfo: false, cookies: false, httpBodies: [] },
+  // The page itself has no scripts of the app, only those that browsers and
+  // extensions inject
+  denyUrls: [/\/edit(\.html)?$/],
 })
 
 // Safari 16 and Firefox before 125

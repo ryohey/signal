@@ -9,6 +9,20 @@ interface MIDIMessageEvent {
   data: Uint8Array
 }
 
+// Returns null for the system messages that have no meaning for the app, such as
+// clock and active sensing, and for undefined ones
+const parseMessage = (data: Uint8Array): AnyEvent | null => {
+  const status = data[0]
+  if (status >= 0x80 && status < 0xf0) {
+    return deserializeSingleEvent(new Stream(data))
+  }
+  if (status === 0xf0) {
+    // Unlike in a file, no length follows the status byte
+    return { deltaTime: 0, type: "sysEx", data: Array.from(data.subarray(1)) }
+  }
+  return null
+}
+
 export class MIDIInput {
   private listeners: ((e: MIDIInputEvent) => void)[] = []
 
@@ -28,8 +42,10 @@ export class MIDIInput {
   }
 
   readonly onMidiMessage = (e: MIDIMessageEvent) => {
-    const stream = new Stream(e.data)
-    const message = deserializeSingleEvent(stream)
+    const message = parseMessage(e.data)
+    if (message === null) {
+      return
+    }
     const event = { data: e.data, message }
     this.listeners.forEach((callback) => callback(event))
   }
