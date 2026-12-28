@@ -20,11 +20,16 @@ export class AutoSaveService {
   private shouldOfferRestore = false
 
   // The stored copy stays current until the first edit.
-  private snapshot: { song: Song; unsubscribe: () => void } | null = null
+  private snapshot: {
+    data: string | undefined
+    song: Song
+    unsubscribe: () => void
+  } | null = null
 
-  private setSnapshot(song: Song | null) {
+  private setSnapshot(song: Song | null, data?: string) {
     this.snapshot?.unsubscribe()
     this.snapshot = song && {
+      data,
       song,
       unsubscribe: song.onContentChanged.subscribe(() =>
         this.setSnapshot(null),
@@ -32,7 +37,14 @@ export class AutoSaveService {
     }
   }
 
-  constructor(private readonly songStore: SongStore) {
+  constructor(
+    private readonly songStore: SongStore,
+    private readonly upload?: (
+      id: string,
+      name: string,
+      bytes: Uint8Array,
+    ) => Promise<void>,
+  ) {
     this.shouldOfferRestore = this.getShouldOfferRestore()
   }
 
@@ -48,6 +60,13 @@ export class AutoSaveService {
       try {
         const song = this.songStore.song
         if (song === this.snapshot?.song) {
+          if (
+            !song.isSaved &&
+            song.cloudSongId !== null &&
+            this.snapshot.data
+          ) {
+            void this.saveCloud(song, song.cloudSongId, this.snapshot.data)
+          }
           return
         }
         this.setSnapshot(null)
@@ -71,19 +90,57 @@ export class AutoSaveService {
     }
   }
 
-  /**
-   * Save song to localStorage
-   */
+  private lastCloudSave:
+    | undefined
+    | {
+        id: string
+        name: string
+        data: string
+        time: number
+      }
+  private uploading = false
+
+  private async saveCloud(
+    song: Song,
+    id: string,
+    data: string,
+    bytes?: Uint8Array,
+  ) {
+    const previous = this.lastCloudSave
+    const name = song.name
+    if (
+      !this.upload ||
+      this.uploading ||
+      (previous?.id === id &&
+        (Date.now() - previous.time < 60000 ||
+          (previous.name === name && previous.data === data)))
+    ) {
+      return
+    }
+    this.uploading = true
+    try {
+      await this.upload(id, name, bytes ?? base64ToUint8Array(data))
+      this.lastCloudSave = { id, name, data, time: Date.now() }
+    } catch (error) {
+      console.warn("Cloud auto save failed:", error)
+    } finally {
+      this.uploading = false
+    }
+  }
+
   private save(song: Song) {
     try {
       const midiBytes = songToMidi(song)
       const base64Data = uint8ArrayToBase64(midiBytes)
+      if (song.cloudSongId !== null) {
+        void this.saveCloud(song, song.cloudSongId, base64Data, midiBytes)
+      }
       const autoSaveData: AutoSaveData = {
         midiData: base64Data,
         timestamp: Date.now(),
       }
       localStorage.setItem(AUTO_SAVE_KEY, JSON.stringify(autoSaveData))
-      this.setSnapshot(song)
+      this.setSnapshot(song, base64Data)
       console.debug("Auto saved song")
     } catch (error) {
       console.warn("Failed to auto save song:", error)
@@ -168,6 +225,7 @@ export class AutoSaveService {
    * Reset restore flag and clear auto save data
    */
   onUserExplicitAction = () => {
+    this.lastCloudSave = undefined
     this.setShouldOfferRestore(false)
     this.clearAutoSave()
   }

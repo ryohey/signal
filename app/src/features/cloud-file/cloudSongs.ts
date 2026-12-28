@@ -156,3 +156,76 @@ export const getExternalMidi = async (url: string): Promise<Uint8Array> => {
   await assertOk(res)
   return new Uint8Array(await res.arrayBuffer())
 }
+
+export interface Version {
+  id: string
+  name: string
+  label: string | null
+  kind: "manual" | "auto" | "named"
+  createdAt: string
+}
+
+// The 0.4 Hono client resolves routes dynamically. Keep the new route types
+// here until the generated API declarations include them.
+type VersionParam = { param: { id: string; version: string } }
+interface VersionRoutes {
+  $get(input: { param: { id: string } }): Promise<Response>
+  $post(input: {
+    param: { id: string }
+    form: { name: string; midi: File; label?: string }
+  }): Promise<Response>
+  ":version": {
+    $get(input: VersionParam): Promise<Response>
+    $put(input: VersionParam & { json: { label: string } }): Promise<Response>
+  }
+}
+const versions = () =>
+  (songs()[":id"] as unknown as { versions: VersionRoutes }).versions
+
+export async function listVersions(id: string): Promise<Version[]> {
+  const res = await reportFailure(versions().$get({ param: { id } }))
+  await assertOk(res)
+  return (await res.json()).versions
+}
+
+export async function saveVersion(
+  id: string,
+  name: string,
+  bytes: Uint8Array,
+  label?: string,
+) {
+  const midi = new File([new Uint8Array(bytes)], "song.mid", {
+    type: "audio/midi",
+  })
+  await assertOk(
+    await reportFailure(
+      versions().$post({
+        param: { id },
+        form: { name, midi, ...(label && { label }) },
+      }),
+    ),
+  )
+}
+
+export async function renameVersion(
+  id: string,
+  version: string,
+  label: string,
+) {
+  await assertOk(
+    await reportFailure(
+      versions()[":version"].$put({
+        param: { id, version },
+        json: { label },
+      }),
+    ),
+  )
+}
+
+export async function getVersionMidi(id: string, version: string) {
+  const res = await reportFailure(
+    versions()[":version"].$get({ param: { id, version } }),
+  )
+  await assertOk(res)
+  return new Uint8Array(await res.arrayBuffer())
+}
