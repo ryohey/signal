@@ -13,4 +13,4 @@ export const addClipboardNotes =
     tick: number,
   ): PianoRollEditorMutator<readonly NoteEvent[]> =>
   (editor) =>
-    addNotes(editor)(data.notes.map((note: NoteCopy) => moveEvent(tick)(note)))
+    addNotes(editor)(data.notes.map((note) => moveEvent(tick)<NoteCopy>(note)))

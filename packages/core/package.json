@@ -19,6 +19,7 @@
   "devDependencies": {
     "@types/lodash-es": "catalog:",
     "@types/node": "catalog:",
+    "fake-indexeddb": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
