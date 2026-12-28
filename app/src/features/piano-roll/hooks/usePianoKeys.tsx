@@ -21,7 +21,8 @@ export function usePianoKeys() {
   const selectedKeys = new Set([
     ...touchingKeys,
     ...previewingNoteNumbers,
-  ]).union(midiInputKeys)
+    ...midiInputKeys,
+  ])
 
   const onMouseDownKey = (noteNumber: number) => {
     previewNoteOn(noteNumber)

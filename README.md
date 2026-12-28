@@ -70,6 +70,7 @@ Use Node.js from `.nvmrc` (run `fnm use --install-if-missing` or `nvm install`).
 
 Run `pnpm verify` for lint, type checking and tests in affected packages.
 Turbo compares against `main` by default. Set `TURBO_SCM_BASE=origin/main` if your local main is behind.
+`pnpm build:app` also checks that all supported browsers have the Web APIs in use.
 Use `pnpm verify:all` for the whole workspace. For a quick test while editing the app,
 run `pnpm --dir app exec vitest run --changed origin/main`.
 

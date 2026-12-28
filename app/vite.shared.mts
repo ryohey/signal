@@ -3,7 +3,13 @@ import react from "@vitejs/plugin-react"
 import { loadEnv, type UserConfig } from "vite"
 import checker from "vite-plugin-checker"
 import svgr from "vite-plugin-svgr"
+import rootPackage from "../package.json" with { type: "json" }
 import { reactCompiler } from "./reactCompiler.mts"
+
+// "safari >= 16.4" to "safari16.4"
+const target = rootPackage.browserslist.map((browser) =>
+  browser.replace("ios_saf", "ios").replace(" >= ", ""),
+)
 
 export const sharedConfig = (mode: string): UserConfig => ({
   plugins: [
@@ -19,6 +25,7 @@ export const sharedConfig = (mode: string): UserConfig => ({
     }),
   ],
   build: {
+    target,
     rolldownOptions: {
       input: { main: path.resolve(import.meta.dirname, "edit.html") },
     },
@@ -35,7 +42,7 @@ export const sharedConfig = (mode: string): UserConfig => ({
       mode,
       path.resolve(import.meta.dirname, ".."),
       // Everyone can read these in the bundle, so not SENTRY_AUTH_TOKEN
-      ["FIREBASE_", "SENTRY_DSN", "VERCEL_ENV"],
+      ["FIREBASE_", "SENTRY_DSN", "VERCEL_ENV", "VERCEL_GIT_COMMIT_SHA"],
     ),
   },
 })
