@@ -5,7 +5,8 @@ interface LocalSoundFont {
 
 interface RemoteSoundFont {
   type: "remote"
-  url: string
+  /** Places with the same file, in the order to try */
+  urls: readonly string[]
 }
 
 // electron only feature

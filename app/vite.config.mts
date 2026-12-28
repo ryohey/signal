@@ -1,12 +1,14 @@
 import { Agent } from "node:http"
 import path from "node:path"
 import { defineConfig, mergeConfig, type UserConfig } from "vite"
+import { factorySoundFonts } from "./factorySoundFonts.mts"
 import { sharedConfig } from "./vite.shared.mts"
 
 const agent = new Agent({ keepAlive: true })
 
 const webConfig: UserConfig = {
   plugins: [
+    factorySoundFonts(),
     {
       name: "rewrite-path",
       configureServer(server) {

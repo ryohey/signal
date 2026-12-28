@@ -1,4 +1,4 @@
-import { isRunningInElectron } from "@signal-app/core"
+import { getFactorySoundFontUrls, isRunningInElectron } from "@signal-app/core"
 import { SoundFont } from "@signal-app/player"
 import { registerReactions } from "./reactions"
 import {
@@ -18,19 +18,21 @@ export async function initServices() {
 }
 
 async function setupMetronomeSynth() {
-  const data = await loadMetronomeSoundFontData()
-  await metronomeSynth.loadSoundFont(await SoundFont.load(data))
+  try {
+    await metronomeSynth.loadSoundFont(await loadMetronomeSoundFont())
+  } catch (e) {
+    // The app works without the metronome
+    console.error(e)
+  }
 }
 
-async function loadMetronomeSoundFontData() {
+async function loadMetronomeSoundFont() {
   if (isRunningInElectron()) {
-    return await window.electronAPI.readFile(
-      "./assets/soundfonts/A320U_drums.sf2",
+    return await SoundFont.load(
+      await window.electronAPI.readFile("./assets/soundfonts/A320U_drums.sf2"),
     )
   }
-  const soundFontURL =
-    "https://cdn.jsdelivr.net/gh/ryohey/signal@6959f35/public/A320U_drums.sf2"
-  const response = await fetch(soundFontURL)
-  const data = await response.arrayBuffer()
-  return data
+  return await SoundFont.loadFromURLs(
+    getFactorySoundFontUrls("A320U_drums.sf2"),
+  )
 }

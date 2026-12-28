@@ -32,7 +32,7 @@ async function loadSoundFont(soundfont: SoundFontItem) {
     case "local":
       return SoundFont.load(soundfont.data)
     case "remote":
-      return await SoundFont.loadFromURL(soundfont.url)
+      return await SoundFont.loadFromURLs(soundfont.urls)
     case "file": {
       const data = await window.electronAPI.readFile(soundfont.path)
       return await SoundFont.load(data)
