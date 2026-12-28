@@ -1,0 +1,6 @@
+{"do":"open","song":"time-signatures"}
+{"do":"drag","on":"ruler","from":{"tick":5200},"to":{"tick":3850}}
+{"do":"click","on":"ruler","at":{"tick":4500},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Delete Time"}}
+{"see":"song.timeSignatures","is":[{"tick":0,"beats":"4/4"}]}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":3840,"pitch":67,"duration":480}]}

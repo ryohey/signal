@@ -10,11 +10,14 @@ Editor facade for the timeline ruler. Edits a song's time signatures.
 
 A time signature can start before the measure in front of it is complete. `getIncompleteMeasureAt` finds such a measure, `completeMeasureAt` adds the missing time to its end, and `deleteIncompleteMeasureAt` cuts it out. Both change every track of the song.
 
+`insertTime` adds a number of measures or beats at a tick, and `deleteTime` cuts out a range with every event in it, also settings such as the tempo. Notes that start earlier keep their length. This differs from `deleteIncompleteMeasureAt`, which keeps settings in effect and shortens notes that reach into the measure.
+
 ## Responsibilities
 
 - Read and observe time signatures.
 - Add, update, move, and remove time signatures.
 - Complete or delete measures that a time signature cuts short.
+- Insert and delete time in every track.
 - Find the start tick of the measure that contains a tick.
 
 ## Design Notes

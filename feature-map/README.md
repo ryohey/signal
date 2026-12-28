@@ -83,6 +83,7 @@ An ID is also the path of the folder. Once given, an ID never changes.
 | [`playback/record`](playback/record/feature.md) | Record from a MIDI keyboard | Transport bar |
 | [`playback/vertical-view`](playback/vertical-view/feature.md) | Watch the notes fall on a keyboard | Vertical view |
 | [`song/edit-time-signature`](song/edit-time-signature/feature.md) | Add, change, move and remove time signatures | Ruler |
+| [`song/insert-and-delete-time`](song/insert-and-delete-time/feature.md) | Insert and delete time | Ruler |
 | [`song/undo-and-redo`](song/undo-and-redo/feature.md) | Undo and redo | Edit menu |
 | [`file/new-song`](file/new-song/feature.md) | Start a new song | File menu |
 | [`file/open-song`](file/open-song/feature.md) | Open a MIDI file | File menu, drag and drop |

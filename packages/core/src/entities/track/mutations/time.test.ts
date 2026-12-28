@@ -52,6 +52,22 @@ describe("insertTime", () => {
     ])
     expect(othersOf(track)).toEqual([[140, 7, 90]])
   })
+
+  it("leaves the settings at the start of the song", () => {
+    const track = trackOf(
+      note(0, 50),
+      { ...programChangeMidiEvent(0, 0, 5), tick: 0 },
+      { ...controllerMidiEvent(0, 0, 7, 90), tick: 0 },
+      { ...controllerMidiEvent(0, 0, 7, 80), tick: 10 },
+    )
+    track.insertTime(0, 40)
+    expect(notesOf(track)).toEqual([[40, 50]])
+    expect(othersOf(track)).toEqual([
+      [0, "programChange", 5],
+      [0, 7, 90],
+      [50, 7, 80],
+    ])
+  })
 })
 
 describe("deleteTime", () => {
@@ -120,5 +136,49 @@ describe("deleteTime", () => {
       [0, 500000],
       [100, 300000],
     ])
+  })
+})
+
+describe("deleteTimeWithAllEvents", () => {
+  it("removes notes in the range and leaves those that reach into it", () => {
+    const track = trackOf(
+      note(0, 150),
+      note(20, 300),
+      note(100, 50),
+      note(199, 50),
+      note(200, 50),
+    )
+    track.deleteTimeWithAllEvents([100, 200])
+    expect(notesOf(track)).toEqual([
+      [0, 150],
+      [20, 300],
+      [100, 50],
+    ])
+  })
+
+  it("removes the settings in the range too", () => {
+    const track = trackOf(
+      { ...programChangeMidiEvent(0, 0, 5), tick: 0 },
+      { ...programChangeMidiEvent(0, 0, 6), tick: 100 },
+      { ...controllerMidiEvent(0, 0, 7, 90), tick: 110 },
+      { ...setTempoMidiEvent(0, 400000), tick: 150 },
+      { ...controllerMidiEvent(0, 0, 10, 30), tick: 200 },
+    )
+    track.deleteTimeWithAllEvents([100, 200])
+    expect(othersOf(track)).toEqual([
+      [0, "programChange", 5],
+      [100, 10, 30],
+    ])
+  })
+
+  it("keeps the name and the color of the track", () => {
+    const track = trackOf(note(0, 50))
+    const color = { red: 1, green: 2, blue: 3, alpha: 255 }
+    track.setName("piano")
+    track.setColor(color)
+    track.deleteTimeWithAllEvents([0, 100])
+    expect(notesOf(track)).toEqual([])
+    expect(track.name).toBe("piano")
+    expect(track.color).toMatchObject(color)
   })
 })

@@ -1,4 +1,5 @@
 import { useTheme } from "@emotion/react"
+import type { Range } from "@signal-app/core"
 import type { LoopSetting } from "@signal-app/player"
 import type React from "react"
 import type { FC } from "react"
@@ -69,6 +70,21 @@ function drawIncompleteMeasures(
     ctx.stroke()
     ctx.restore()
   })
+}
+
+function drawTimeRange(
+  ctx: CanvasRenderingContext2D,
+  range: Range,
+  height: number,
+  transform: TickTransform,
+  theme: Theme,
+) {
+  const x = transform.getX(range[0])
+  ctx.save()
+  ctx.globalAlpha = 0.5
+  ctx.fillStyle = theme.themeColor
+  ctx.fillRect(x, 0, transform.getX(range[1]) - x, height)
+  ctx.restore()
 }
 
 function drawLoopPoints(
@@ -165,6 +181,8 @@ export interface PianoRulerProps {
   incompleteMeasures: readonly RulerIncompleteMeasure[]
   timeSignatures: RulerTimeSignature[]
   loop: LoopSetting | null
+  // The selected range
+  timeRange: Range | null
   // Not called for a press on a time signature that can be moved
   onPointerDown?: React.PointerEventHandler<HTMLCanvasElement> | undefined
   onPointerDownTimeSignature: (
@@ -193,6 +211,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   incompleteMeasures,
   timeSignatures,
   loop,
+  timeRange,
   onPointerDown,
   onPointerDownTimeSignature,
   onClickTimeSignature,
@@ -246,6 +265,9 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
     ctx.clearRect(0, 0, width, height)
     ctx.save()
     ctx.translate(-scrollLeft + 0.5, 0)
+    if (timeRange !== null) {
+      drawTimeRange(ctx, timeRange, height, transform, theme)
+    }
     drawIncompleteMeasures(ctx, height, incompleteMeasures, theme)
     drawRuler(ctx, height, rulerBeats, theme)
     if (loop !== null) {

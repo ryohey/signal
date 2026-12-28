@@ -1,0 +1,8 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"ruler","at":{"tick":960},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Insert Time"}}
+{"do":"input","value":3,"on":"field","at":{"index":1}}
+{"do":"input","value":"beats","on":"field","at":{"index":2}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"drums","is":[{"tick":0,"pitch":36,"duration":120},{"tick":480,"pitch":38,"duration":120},{"tick":2400,"pitch":36,"duration":120},{"tick":2880,"pitch":38,"duration":120}]}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":55,"duration":1920}]}

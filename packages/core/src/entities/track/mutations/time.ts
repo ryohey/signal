@@ -1,3 +1,4 @@
+import { partition } from "lodash-es"
 import type { ControllerEvent } from "midifile-ts"
 import {
   isControllerEvent,
@@ -30,18 +31,28 @@ const MOMENT_SUBTYPES: readonly string[] = [
   "cuePoint",
 ]
 
+// These belong to the track rather than to a time
+const TRACK_SUBTYPES: readonly string[] = ["trackName", "signal", "endOfTrack"]
+
 const subtypeOf = (e: TrackEvent) => ("subtype" in e ? e.subtype : "")
 
 /**
  * Moves everything from `tick` on later by `duration`. A note that is still
- * sounding at `tick` keeps its length.
+ * sounding at `tick` keeps its length. At the start of the song, the tempo,
+ * instruments and other settings stay there, so they apply to the new time.
  */
 export const insertTime =
   (tick: number, duration: number): TrackEventsMutator =>
   (events) => {
     updateEvents(
       getAll()(events)
-        .filter((e) => e.tick >= tick)
+        .filter(
+          (e) =>
+            e.tick >= tick &&
+            (e.tick > 0 ||
+              isNoteEvent(e) ||
+              MOMENT_SUBTYPES.includes(subtypeOf(e))),
+        )
         .map((e) => ({ id: e.id, tick: e.tick + duration })),
     )(events)
   }
@@ -105,4 +116,26 @@ export const deleteTime =
         .map((e) => ({ id: e.id, tick: e.tick - length })),
     ])(events)
     addEvents<TrackEventOf<ControllerEvent>>(retained)(events)
+  }
+
+/**
+ * Removes every event in the range, settings included, and moves everything
+ * after it earlier. A note that starts before the range is left as it is, even
+ * when it reaches into the range. The name and the color of the track stay.
+ */
+export const deleteTimeWithAllEvents =
+  ([start, end]: Range): TrackEventsMutator =>
+  (events) => {
+    const length = end - start
+    if (length <= 0) {
+      return
+    }
+    const [removed, kept] = partition(
+      getAll()(events).filter((e) => e.tick >= start),
+      (e) => e.tick < end && !TRACK_SUBTYPES.includes(subtypeOf(e)),
+    )
+    removeEvents(removed.map((e) => e.id))(events)
+    updateEvents(
+      kept.map((e) => ({ id: e.id, tick: Math.max(start, e.tick - length) })),
+    )(events)
   }

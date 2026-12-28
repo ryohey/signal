@@ -1,3 +1,4 @@
+import type { TimeUnit } from "@signal-app/ruler-editor"
 import {
   ContextMenu,
   type ContextMenuProps,
@@ -11,6 +12,7 @@ import { Localized } from "../../../localize/useLocalization"
 import { useAddTimeSignature } from "../hooks/useAddTimeSignature"
 import { useRulerEditor } from "../hooks/useRulerEditor"
 import { useSetLoop } from "../hooks/useSetLoop"
+import { InsertTimeDialog } from "./InsertTimeDialog"
 import { TimeSignatureDialog } from "./TimeSignatureDialog"
 
 export interface RulerContextMenuProps extends ContextMenuProps {
@@ -19,16 +21,22 @@ export interface RulerContextMenuProps extends ContextMenuProps {
   // Where the pointer was, to tell which measure was clicked
   exactTick: number
   selectedTimeSignatureEventIds: Set<number>
+  // Whether the pointer was in the selected range of time
+  canDeleteTime: boolean
+  onClickDeleteTime: () => void
 }
 
 export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   tick,
   exactTick,
   selectedTimeSignatureEventIds,
+  canDeleteTime,
+  onClickDeleteTime,
   ...props
 }) => {
   const { setLoopBegin, setLoopEnd } = useSetLoop()
   const {
+    insertTime,
     removeTimeSignatures,
     getIncompleteMeasureAt,
     completeMeasureAt,
@@ -38,6 +46,7 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   const addTimeSignature = useAddTimeSignature()
   const [isOpenTimeSignatureDialog, setOpenTimeSignatureDialog] =
     useState(false)
+  const [isOpenInsertTimeDialog, setOpenInsertTimeDialog] = useState(false)
 
   const isTimeSignatureSelected = selectedTimeSignatureEventIds.size > 0
 
@@ -84,6 +93,11 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
     addTimeSignature(tick, numerator, denominator)
   }
 
+  const _insertTime = (amount: number, unit: TimeUnit) => {
+    pushHistory()
+    insertTime(tick, amount, unit)
+  }
+
   return (
     <>
       <ContextMenu {...props}>
@@ -94,6 +108,12 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
         <MenuItem onClick={onClickSetLoopEnd}>
           <Localized name="set-loop-end" />
           <HotKey>Alt+Click</HotKey>
+        </MenuItem>
+        <MenuItem onClick={() => setOpenInsertTimeDialog(true)}>
+          <Localized name="insert-time" />
+        </MenuItem>
+        <MenuItem onClick={onClickDeleteTime} disabled={!canDeleteTime}>
+          <Localized name="delete-time" />
         </MenuItem>
         <MenuItem onClick={onClickAddTimeSignature}>
           <Localized name="add-time-signature" />
@@ -119,6 +139,11 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
         open={isOpenTimeSignatureDialog}
         onClose={closeOpenTimeSignatureDialog}
         onClickOK={_addTimeSignature}
+      />
+      <InsertTimeDialog
+        open={isOpenInsertTimeDialog}
+        onClose={() => setOpenInsertTimeDialog(false)}
+        onClickOK={_insertTime}
       />
     </>
   )

@@ -1,0 +1,8 @@
+{"do":"open","song":"settings-at-start"}
+{"do":"click","on":"ruler","at":{"tick":0},"button":"right"}
+{"see":"menu","is":["Set Loop Start","Set Loop End","Insert Time","Add Time Signature"]}
+{"do":"click","on":"text","at":{"name":"Insert Time"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"strings","is":[{"tick":1920,"pitch":60,"duration":480},{"tick":3840,"pitch":64,"duration":480},{"tick":4320,"pitch":65,"duration":480}]}
+{"see":"song.controls","track":"strings","is":[{"tick":0,"kind":"controller 7","value":40},{"tick":0,"kind":"pitchBend","value":12288},{"tick":0,"kind":"programChange","value":48}]}
+{"see":"song.tempo","is":[{"tick":0,"bpm":160}]}
