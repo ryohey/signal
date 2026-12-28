@@ -3,6 +3,11 @@
   "name": "signal",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  // Used only while the DNS record of signalmidi.app is proxied. See README.md.
+  "routes": [{ "pattern": "signalmidi.app/*", "zone_name": "signalmidi.app" }],
+  // Off by default with a route. The previews need them too.
+  "workers_dev": true,
+  "preview_urls": true,
   // The Worker runs only when no file matches, so the editor itself is free.
   "assets": {
     "directory": "../dist",
