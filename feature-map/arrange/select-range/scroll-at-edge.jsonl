@@ -1,0 +1,5 @@
+{"do":"open","song":"long"}
+{"do":"screen","name":"arrange"}
+{"do":"drag","on":"arrange","from":{"tick":2400,"track":"piano"},"to":{"tick":11320,"track":"piano"},"restAtEnd":4}
+{"do":"key","keys":"Delete"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":24000,"pitch":60,"duration":480}]}

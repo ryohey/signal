@@ -14,6 +14,7 @@ Selects points in the graph of the control pane and moves them to another time o
 
 - [observed] Dragging a point changes its time and value, and the new time snaps to the grid. `drag-point`
 - [observed] Selecting goes by time only: the height of the box does not matter. Selected points move together and keep their distances. Other points stay where they are. `drag-selected-points`
+- [observed] Dragging the box to the edge of the view scrolls the view for as long as the pointer stays there, and the box grows with it. `scroll-at-edge`
 - [observed] A point dropped at the time of another point replaces it. `drop-on-point`
 - [observed] Each value stops at the end of the range on its own, so points moved together can lose their differences in value. `values-stop-at-top`
 - [observed] One undo takes back one whole drag, and one redo repeats it. `undo-and-redo`
