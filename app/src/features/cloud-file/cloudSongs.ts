@@ -183,7 +183,7 @@ const versions = () =>
   (songs()[":id"] as unknown as { versions: VersionRoutes }).versions
 
 export async function listVersions(id: string): Promise<Version[]> {
-  const res = await versions().$get({ param: { id } })
+  const res = await reportFailure(versions().$get({ param: { id } }))
   await assertOk(res)
   return (await res.json()).versions
 }
@@ -198,10 +198,12 @@ export async function saveVersion(
     type: "audio/midi",
   })
   await assertOk(
-    await versions().$post({
-      param: { id },
-      form: { name, midi, ...(label && { label }) },
-    }),
+    await reportFailure(
+      versions().$post({
+        param: { id },
+        form: { name, midi, ...(label && { label }) },
+      }),
+    ),
   )
 }
 
@@ -211,15 +213,19 @@ export async function renameVersion(
   label: string,
 ) {
   await assertOk(
-    await versions()[":version"].$put({
-      param: { id, version },
-      json: { label },
-    }),
+    await reportFailure(
+      versions()[":version"].$put({
+        param: { id, version },
+        json: { label },
+      }),
+    ),
   )
 }
 
 export async function getVersionMidi(id: string, version: string) {
-  const res = await versions()[":version"].$get({ param: { id, version } })
+  const res = await reportFailure(
+    versions()[":version"].$get({ param: { id, version } }),
+  )
   await assertOk(res)
   return new Uint8Array(await res.arrayBuffer())
 }
