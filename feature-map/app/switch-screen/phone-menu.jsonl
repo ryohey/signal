@@ -1,0 +1,7 @@
+{"do":"open","song":"one-track","with":["phone"]}
+{"do":"click","on":"toolbar.menu","fingers":1}
+{"do":"click","on":"text","at":{"name":"Arrange"},"fingers":1}
+{"see":"screen","is":"arrange"}
+{"do":"click","on":"toolbar.menu","fingers":1}
+{"do":"click","on":"text","at":{"name":"Tempo"},"fingers":1}
+{"see":"screen","is":"tempo"}

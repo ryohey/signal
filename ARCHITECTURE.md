@@ -130,6 +130,14 @@ These rules are enforced by lint:
 - `app/scripts/check-callback-captures.mjs` reports callbacks that capture variables from the enclosing component or hook.
 - Biome's `noRestrictedImports` allows importing `app/src/services/services` only from hooks, actions, services, feature `context`, and tests, and allows `app/src/hooks/internal` (hooks that return core instances) only from the editor hooks, `useSyncTrackQuery`, and `useEventView`.
 
+### 5.6 Phone Layout
+
+`useIsCompact` is true in a browser window of the size of a phone, and never in the desktop app. Then `RootView` shows `CompactBar` and `CompactFooter` (`app/src/components/Compact`) instead of the navigation and the transport panel.
+
+- The editors stay the same components. They leave out toolbars, split panes and scroll bars, and put their tools into the bars with `CompactTools`, a portal, so that the tools keep the scopes of the editor.
+- A finger has more tools than the mouse (hand, resize). They are in `compactTool`, next to the saved `mouseMode` of larger screens. Read the tool in use with `usePianoRollTool` or `useTempoTool`.
+- What needs a right click or a key elsewhere is in `SelectionBar`, which is there with the selection tool, or in the menu through `CompactMenuPortal` if it needs no selection.
+
 ## 6. Platform Dependencies
 
 - Web: Web Audio / AudioWorklet, Web MIDI, IndexedDB, File System Access (optional).

@@ -20,6 +20,7 @@ Work with songs saved in the cloud.
 - Long operations confirm when needed and report progress.
 - Cloud access uses the API package. This feature only runs the user flow.
 - `/edit?song=<id>` opens a cloud song. A public song of somebody else opens as a new song that is not in the cloud, also without signing in. `useOpenSongFromUrl` reads the address at the start, and `services/reactions.ts` keeps it up to date while a cloud song is open.
+- Other devices and AI apps can change the open song. `CloudSongUpdateNotice` watches its document in Firestore and offers to reload. A save sends the time of the version that it is based on, and the backend refuses it when there is a newer one. `useCloudFile` then asks whether to overwrite or to reload. `cloudSongVersion.ts` keeps the known versions, so that the own saves show no notice.
 
 ## Version history
 

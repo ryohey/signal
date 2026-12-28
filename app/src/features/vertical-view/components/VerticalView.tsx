@@ -1,10 +1,15 @@
 import type { FC } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { VerticalCanvas } from "./VerticalCanvas"
-import { VerticalViewToolbar } from "./VerticalViewToolbar"
+import {
+  VerticalViewCompactTools,
+  VerticalViewToolbar,
+} from "./VerticalViewToolbar"
 
 export const VerticalView: FC = () => {
   const ref = useAutoFocus<HTMLDivElement>()
+  const isCompact = useIsCompact()
 
   return (
     <div
@@ -19,7 +24,7 @@ export const VerticalView: FC = () => {
       tabIndex={0}
       ref={ref}
     >
-      <VerticalViewToolbar />
+      {isCompact ? <VerticalViewCompactTools /> : <VerticalViewToolbar />}
       <VerticalCanvas />
     </div>
   )

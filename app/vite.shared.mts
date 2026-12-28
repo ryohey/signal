@@ -34,7 +34,8 @@ export const sharedConfig = (mode: string): UserConfig => ({
     "process.env": loadEnv(
       mode,
       path.resolve(import.meta.dirname, ".."),
-      "FIREBASE_",
+      // Everyone can read these in the bundle, so not SENTRY_AUTH_TOKEN
+      ["FIREBASE_", "SENTRY_DSN", "VERCEL_ENV"],
     ),
   },
 })

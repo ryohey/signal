@@ -1,16 +1,17 @@
 import { useTheme } from "@emotion/react"
 import { isRunningInElectron } from "@signal-app/core"
-import { Menu, MenuItem } from "@signal-app/ui"
+import { Menu } from "@signal-app/ui"
 import type { FC } from "react"
 import { useAuth } from "../../hooks/useAuth"
 import { useRootView } from "../../hooks/useRootView"
 import AccountIcon from "../../images/icons/account.svg"
 import { Localized } from "../../localize/useLocalization"
+import { AccountMenu } from "./AccountMenu"
 import { IconStyle, Tab, TabTitle } from "./Tab"
 
 export const UserButton: FC = () => {
-  const { account, signOut } = useAuth()
-  const { setOpenSignInDialog, setOpenUserSettingsDialog } = useRootView()
+  const { account } = useAuth()
+  const { setOpenSignInDialog } = useRootView()
 
   const onClickSignIn = () => {
     if (isRunningInElectron()) {
@@ -49,21 +50,7 @@ export const UserButton: FC = () => {
         </Tab>
       }
     >
-      <MenuItem
-        onClick={() =>
-          window.open(`https://signalmidi.app/users/${account.id}`)
-        }
-      >
-        <Localized name="profile" />
-      </MenuItem>
-
-      <MenuItem onClick={() => setOpenUserSettingsDialog(true)}>
-        <Localized name="user-settings" />
-      </MenuItem>
-
-      <MenuItem onClick={() => signOut()}>
-        <Localized name="sign-out" />
-      </MenuItem>
+      <AccountMenu accountId={account.id} />
     </Menu>
   )
 }

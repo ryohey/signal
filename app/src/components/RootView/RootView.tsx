@@ -1,10 +1,12 @@
 import type { FC } from "react"
 import { ArrangeEditor } from "../../features/arrange/components/ArrangeEditor"
 import { CloudFileDialog } from "../../features/cloud-file/components/CloudFileDialog"
+import { CloudSongUpdateNotice } from "../../features/cloud-file/components/CloudSongUpdateNotice"
 import { VersionHistoryDialog } from "../../features/cloud-file/components/VersionHistoryDialog"
 import { ControlSettingDialog } from "../../features/control-pane/components/dialogs/ControlSettingDialog"
 import { ExportProgressDialog } from "../../features/export/components/ExportProgressDialog"
 import { PianoRollEditor } from "../../features/piano-roll/components/PianoRollEditor"
+import { useCompactKeyHeight } from "../../features/piano-roll/hooks/useCompactKeyHeight"
 import { SettingDialog } from "../../features/setting/components/SettingDialog"
 import { TempoEditor } from "../../features/tempo-editor/components/TempoEditor"
 import { TransportPanel } from "../../features/transport-panel/components/TransportPanel"
@@ -13,8 +15,11 @@ import { useKeyboardFocusFallback } from "../../hooks/useAutoFocus"
 import { useDisableBrowserContextMenu } from "../../hooks/useDisableBrowserContextMenu"
 import { useDisableZoom } from "../../hooks/useDisableZoom"
 import { useGlobalKeyboardShortcut } from "../../hooks/useGlobalKeyboardShortcut"
+import { useIsCompact } from "../../hooks/useIsCompact"
 import { useRouter } from "../../hooks/useRouter"
 import { BuildInfo } from "../BuildInfo"
+import { CompactBar } from "../Compact/CompactBar"
+import { CompactFooter } from "../Compact/CompactFooter"
 import { Head } from "../Head/Head"
 import { HelpDialog } from "../Help/HelpDialog"
 import { EditMenuChildrenProvider } from "../Navigation/EditMenuPortal"
@@ -41,6 +46,8 @@ const Routes: FC = () => {
 
 export const RootView: FC = () => {
   const keyboardShortcutProps = useGlobalKeyboardShortcut()
+  const isCompact = useIsCompact()
+  useCompactKeyHeight()
   useKeyboardFocusFallback()
   useDisableZoom()
   useDisableBrowserContextMenu()
@@ -61,7 +68,7 @@ export const RootView: FC = () => {
             // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
             tabIndex={0}
           >
-            <Navigation />
+            {isCompact ? <CompactBar /> : <Navigation />}
             <div
               style={{
                 height: "100%",
@@ -72,7 +79,7 @@ export const RootView: FC = () => {
               }}
             >
               <Routes />
-              <TransportPanel />
+              {isCompact ? <CompactFooter /> : <TransportPanel />}
               <BuildInfo />
             </div>
           </div>
@@ -84,6 +91,7 @@ export const RootView: FC = () => {
       <SignInDialog />
       <CloudFileDialog />
       <VersionHistoryDialog />
+      <CloudSongUpdateNotice />
       <SettingDialog />
       <ControlSettingDialog />
       <OnInit />

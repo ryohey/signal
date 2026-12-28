@@ -1,4 +1,4 @@
-import { GLNode, useTransform } from "@ryohey/webgl-react"
+import { GLNode, usePixelRatio, useTransform } from "@ryohey/webgl-react"
 import type { Rect } from "@signal-app/geometry"
 import type { vec4 } from "gl-matrix"
 import type { FC } from "react"
@@ -16,13 +16,18 @@ export const NoteRectangles: FC<NoteRectanglesProps> = ({
   zIndex = 0,
 }) => {
   const projectionMatrix = useTransform()
+  const pixelRatio = usePixelRatio()
 
   return (
     <GLNode
       // biome-ignore lint/suspicious/noExplicitAny: not used in WebGL2 disabled environment
       shader={null as any}
       shaderFallback={NoteShader}
-      uniforms={{ projectionMatrix, strokeColor }}
+      uniforms={{
+        projectionMatrix,
+        strokeColor,
+        pixelRatio,
+      }}
       buffer={rects}
       zIndex={zIndex}
     />

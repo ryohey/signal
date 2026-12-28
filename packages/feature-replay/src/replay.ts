@@ -97,6 +97,9 @@ const soundFontPath = (name: string) =>
 // a small one, for songs that only have drums
 const OTHER_SOUND_FONT = "A320U_drums.sf2"
 
+// the page of a phone, between the bars of the browser
+const PHONE_SIZE = { width: 390, height: 664 }
+
 // how two fingers are held, in pixels
 const FINGER_DISTANCE = 80
 const PIXELS_PER_TOUCH_MOVE = 10
@@ -1112,10 +1115,11 @@ export const openReplayPage = async (
   needs: PageNeeds,
 ): Promise<ReplayPage> => {
   const { extras, usesCloud, draws, hasTouch = false } = needs
+  const isPhone = extras.includes("phone")
   const context = await browser.newContext({
-    viewport: { width: 1280, height: 800 },
+    viewport: isPhone ? PHONE_SIZE : { width: 1280, height: 800 },
     locale: "en-US",
-    hasTouch,
+    hasTouch: hasTouch || isPhone,
     serviceWorkers: "block",
     // everybody would see the songs that other replays publish
     ...(usesCloud

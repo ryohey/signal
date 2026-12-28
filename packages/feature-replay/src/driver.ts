@@ -57,7 +57,7 @@ export type Driver = {
 const TIMEBASE = 480
 const DEFAULT_PIXELS_PER_TICK = 0.1
 const RULER_HEIGHT = 32
-const PIANO_KEY_WIDTH = 64
+const PIANO_KEY_WIDTHS = [64, 40] // the second one on a phone
 const BLACK_KEYS = [1, 3, 6, 8, 10]
 const MAX_BPM = 320
 const MAX_PITCH_BEND = 0x4000
@@ -88,7 +88,7 @@ const getSurface = (layout: ScreenLayout) =>
   findRulerAndSurface(layout)?.surface ?? null
 
 const getPianoKeys = ({ canvases }: ScreenLayout) =>
-  canvases.find((c) => c.width === PIANO_KEY_WIDTH && c.height > 128)
+  canvases.find((c) => PIANO_KEY_WIDTHS.includes(c.width) && c.height > 128)
 
 // the velocity lane or the graph of a controller, below the piano roll
 const getControlSurface = ({ canvases }: ScreenLayout, surface: Rect) =>

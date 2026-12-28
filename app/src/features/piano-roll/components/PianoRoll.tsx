@@ -1,27 +1,40 @@
 import useComponentSize from "@rehooks/component-size"
 import { clamp } from "lodash-es"
 import { type FC, useEffect, useRef } from "react"
-import { Layout, WHEEL_SCROLL_RATE } from "../../../Constants"
+import { WHEEL_SCROLL_RATE } from "../../../Constants"
 import {
   HorizontalScaleScrollBar,
   VerticalScaleScrollBar,
 } from "../../../components/inputs/ScaleScrollBar"
 import { isTouchPadEvent } from "../../../helpers/touchpad"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useTouch } from "../../../hooks/useTouch"
 import ControlPane from "../../control-pane/components/ControlPane"
 import { useIsRhythmTrack } from "../hooks/useIsRhythmTrack"
 import { useKeyScroll } from "../hooks/useKeyScroll"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
+import { usePianoKeysLayout } from "../hooks/usePianoKeysLayout"
 import { usePianoNotesKeyboardShortcut } from "../hooks/usePianoNotesKeyboardShortcut"
 import { usePianoRoll } from "../hooks/usePianoRoll"
+import { useRevealNotes } from "../hooks/useRevealNotes"
+import { PianoRollMenuItems } from "./compact/PianoRollMenuItems"
+import { PianoRollSelectionBar } from "./compact/PianoRollSelectionBar"
+import { PianoRollTools, useIsLaneOpen } from "./compact/PianoRollTools"
 import { PianoRollStage } from "./PianoRollStage"
 import { StyledSplitPane } from "./StyledSplitPane"
+
+const RevealNotes: FC = () => {
+  useRevealNotes()
+  return null
+}
 
 const PianoRollWrapper: FC = () => {
   const { transform, scrollBy } = useNoteCoordTransform()
   const { setActivePane } = usePianoRoll()
   const isRhythmTrack = useIsRhythmTrack()
+  const isCompact = useIsCompact()
+  const [isLaneOpen] = useIsLaneOpen()
   const {
     contentHeight,
     scrollTop,
@@ -45,9 +58,10 @@ const PianoRollWrapper: FC = () => {
 
   const alphaRef = useRef<HTMLDivElement>(null)
   const { height: alphaHeight = 0 } = useComponentSize(alphaRef)
+  const pianoKeysLayout = usePianoKeysLayout()
   const keyWidth = isRhythmTrack
-    ? Layout.keyWidth + Layout.drumKeysWidth
-    : Layout.keyWidth
+    ? pianoKeysLayout.keyWidth + pianoKeysLayout.drumKeysWidth
+    : pianoKeysLayout.keyWidth
 
   const onClickScaleUpHorizontal = () => scaleAroundPointX(0.2, 0)
   const onClickScaleDownHorizontal = () => scaleAroundPointX(-0.2, 0)
@@ -113,6 +127,76 @@ const PianoRollWrapper: FC = () => {
     [setActivePane],
   )
 
+  const notesPane = (
+    <div
+      style={{
+        flexGrow: 1,
+        position: "relative",
+        outline: "none",
+        // the piano keys are higher than the pane
+        overflow: isCompact ? "hidden" : undefined,
+        // keeps the bar over the selection below sheets and dialogs
+        isolation: isCompact ? "isolate" : undefined,
+      }}
+      onWheel={onWheel}
+      ref={alphaRef}
+      {...keyboardShortcutProps}
+      onFocus={onFocusNotes}
+      onBlur={onBlurNotes}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
+      tabIndex={0}
+    >
+      <PianoRollStage
+        width={size.width}
+        height={alphaHeight}
+        keyWidth={keyWidth}
+      />
+      {isCompact && <PianoRollSelectionBar />}
+      {/* Two fingers scroll and zoom on a phone */}
+      {!isCompact && (
+        <VerticalScaleScrollBar
+          scrollOffset={scrollTop}
+          contentLength={contentHeight}
+          onScroll={setScrollTopInPixels}
+          onClickScaleUp={onClickScaleUpVertical}
+          onClickScaleDown={onClickScaleDownVertical}
+          onClickScaleReset={onClickScaleResetVertical}
+        />
+      )}
+    </div>
+  )
+
+  if (isCompact) {
+    return (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          flexGrow: 1,
+          minWidth: 0,
+          background: "var(--color-background)",
+        }}
+        ref={ref}
+      >
+        <RevealNotes />
+        <PianoRollTools />
+        <PianoRollMenuItems />
+        {notesPane}
+        {isLaneOpen && (
+          <div
+            style={{
+              height: "36%",
+              flexShrink: 0,
+              borderTop: "1px solid var(--color-divider)",
+            }}
+          >
+            <ControlPane axisWidth={keyWidth} />
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return (
     <div
       style={{
@@ -128,30 +212,7 @@ const PianoRollWrapper: FC = () => {
         defaultSize={"60%"}
         onChange={onChangeSplitPane}
       >
-        <div
-          style={{ flexGrow: 1, position: "relative", outline: "none" }}
-          onWheel={onWheel}
-          ref={alphaRef}
-          {...keyboardShortcutProps}
-          onFocus={onFocusNotes}
-          onBlur={onBlurNotes}
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: The editor needs focus to receive keyboard shortcuts.
-          tabIndex={0}
-        >
-          <PianoRollStage
-            width={size.width}
-            height={alphaHeight}
-            keyWidth={keyWidth}
-          />
-          <VerticalScaleScrollBar
-            scrollOffset={scrollTop}
-            contentLength={contentHeight}
-            onScroll={setScrollTopInPixels}
-            onClickScaleUp={onClickScaleUpVertical}
-            onClickScaleDown={onClickScaleDownVertical}
-            onClickScaleReset={onClickScaleResetVertical}
-          />
-        </div>
+        {notesPane}
         <div
           style={{
             borderTop: "1px solid var(--color-divider)",

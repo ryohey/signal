@@ -11,7 +11,7 @@ import { Localized, useLocalization } from "../../../localize/useLocalization"
 import type { CloudSong } from "../cloudSongs"
 import { useLoadSong } from "../hooks/cloudSong"
 import { useCloudFileList } from "../hooks/useCloudFile"
-import { CloudFileRow } from "./CloudFileRow"
+import { CloudFileRow, dateCellStyle } from "./CloudFileRow"
 
 const headerCellStyle = css`
   display: flex;
@@ -120,8 +120,7 @@ export const CloudFileList = () => {
           )}
         </div>
         <div
-          css={headerCellStyle}
-          style={{ width: "12rem" }}
+          css={[headerCellStyle, dateCellStyle]}
           onClick={() => {
             if (selectedColumn === "date") {
               setSortAscending(!sortAscending)

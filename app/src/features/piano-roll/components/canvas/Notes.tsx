@@ -1,5 +1,6 @@
 import { GLFallback, HitArea } from "@ryohey/webgl-react"
 import React, { type FC } from "react"
+import { useIsCompact } from "../../../../hooks/useIsCompact"
 import { useSettings } from "../../../setting/hooks/useSettings"
 import { useAddNoteToSelectionGesture } from "../../gestures/useAddNoteToSelectionGesture"
 import {
@@ -30,12 +31,14 @@ export interface NotesProps {
 
 export const Notes: FC<NotesProps> = (props) => {
   const { mouseMode } = usePianoRoll()
+  const isCompact = useIsCompact()
   const notes = useNotes()
 
   return (
     <>
       <NotesContent notes={notes} {...props} />
-      {mouseMode === "pencil" && (
+      {/* useFindNote takes their place on a phone */}
+      {mouseMode === "pencil" && !isCompact && (
         <NoteHitAreas notes={notes} zIndex={props.zIndex} />
       )}
     </>

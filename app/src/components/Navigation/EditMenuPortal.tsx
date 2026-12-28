@@ -8,14 +8,18 @@ import {
   useState,
 } from "react"
 
+// The menu of the phone layout only has what needs no selection
+type EditMenuPlace = "edit" | "compact"
+
 type EditMenuEntry = {
   id: string
+  place: EditMenuPlace
   children: ReactNode
 }
 
 type EditMenuChildrenContextValue = {
   entries: EditMenuEntry[]
-  register: (id: string, children: ReactNode) => void
+  register: (id: string, place: EditMenuPlace, children: ReactNode) => void
   unregister: (id: string) => void
 }
 
@@ -39,12 +43,12 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
 }) => {
   const [entries, setEntries] = useState<EditMenuEntry[]>([])
 
-  const register = (id: string, children: ReactNode) => {
+  const register = (id: string, place: EditMenuPlace, children: ReactNode) => {
     setEntries((prev) => {
       const index = prev.findIndex((entry) => entry.id === id)
 
       if (index === -1) {
-        return [...prev, { id, children }]
+        return [...prev, { id, place, children }]
       }
 
       if (prev[index].children === children) {
@@ -52,7 +56,7 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
       }
 
       const next = [...prev]
-      next[index] = { id, children }
+      next[index] = { id, place, children }
       return next
     })
   }
@@ -68,19 +72,29 @@ export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
   )
 }
 
-export const useEditMenuChildren = () => {
+export const useEditMenuChildren = (place: EditMenuPlace = "edit") => {
   const { entries } = useEditMenuChildrenContext()
-  return entries
+  return entries.filter((entry) => entry.place === place)
 }
 
-export const EditMenuPortal: FC<{ children: ReactNode }> = ({ children }) => {
+const useMenuPortal = (place: EditMenuPlace, children: ReactNode) => {
   const { register, unregister } = useEditMenuChildrenContext()
   const id = useId()
 
   useEffect(() => {
-    register(id, children)
+    register(id, place, children)
     return () => unregister(id)
-  }, [children, id, register, unregister])
+  }, [children, id, place, register, unregister])
+}
 
+export const EditMenuPortal: FC<{ children: ReactNode }> = ({ children }) => {
+  useMenuPortal("edit", children)
+  return null
+}
+
+export const CompactMenuPortal: FC<{ children: ReactNode }> = ({
+  children,
+}) => {
+  useMenuPortal("compact", children)
   return null
 }

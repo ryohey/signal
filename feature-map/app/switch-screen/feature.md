@@ -8,6 +8,7 @@ Goes between the piano roll, the arrange view and the tempo screen. The vertical
 
 - Press the Piano Roll, Arrange or Tempo tab: `tabs`
 - Press Ctrl or ⌘ with 1, 2 or 3: `shortcuts`
+- On a phone, open the menu at the top left and tap a screen: `phone-menu`
 
 ## Rules
 

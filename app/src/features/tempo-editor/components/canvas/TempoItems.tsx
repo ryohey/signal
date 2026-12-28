@@ -6,7 +6,7 @@ import { LineGraphItems } from "../../../control-pane/components/LineGraph/LineG
 import { transformEvents } from "../../helpers/transformEvents"
 import { useChangeTempo } from "../../hooks/useChangeTempo"
 import { useDragSelectionGesture } from "../../hooks/useDragSelectionGesture"
-import { useTempoEditor } from "../../hooks/useTempoEditor"
+import { useTempoEditor, useTempoTool } from "../../hooks/useTempoEditor"
 import { useTempoItems } from "../../hooks/useTempoItems"
 import { useTempoTransform } from "../../hooks/useTempoTransform"
 import type { TempoGraphItem } from "../TempoGraphItem"
@@ -19,7 +19,8 @@ export interface TempoItemsProps {
 }
 
 export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
-  const { mouseMode, selectedEventIds } = useTempoEditor()
+  const { selectedEventIds } = useTempoEditor()
+  const tool = useTempoTool()
   const tempoItems = useTempoItems()
   const { transform } = useTempoTransform()
   const { scrollLeft, contentWidth } = useTickScroll()
@@ -36,7 +37,7 @@ export const TempoItems: FC<TempoItemsProps> = ({ width, zIndex }) => {
   }))
 
   const handlePointerDownItem = (e: PointerEvent, itemId: number) => {
-    if (mouseMode !== "selection") {
+    if (tool !== "selection") {
       return
     }
     e.stopPropagation()

@@ -1,5 +1,5 @@
 import { type Song, songFromMidi } from "@signal-app/core"
-import { basename } from "../../../helpers/path"
+import { getNameFromUrl } from "../../../helpers/path"
 import { useSongCallback } from "../../../hooks/useSongCallback"
 import { getCloud } from "../../../services/cloud"
 import {
@@ -56,8 +56,8 @@ const getCloudSongId = (song: Song) => {
   return song.cloudSongId
 }
 
-const updateSong = async (song: Song) => {
-  await updateCloudSong(getCloudSongId(song), song)
+const updateSong = async (song: Song, options: { overwrite: boolean }) => {
+  await updateCloudSong(getCloudSongId(song), song, options)
   song.isSaved = true
 }
 
@@ -65,7 +65,7 @@ export const useLoadSongFromExternalMidiFile = () => {
   "use memo"
   return async (midiFileUrl: string) => {
     const song = songFromMidi(await getExternalMidi(midiFileUrl))
-    song.name = basename(midiFileUrl) ?? ""
+    song.name = getNameFromUrl(midiFileUrl)
     song.isSaved = true
     return song
   }

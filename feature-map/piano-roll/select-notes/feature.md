@@ -16,6 +16,8 @@ Selects notes in the piano roll, so that one operation (such as transposing or d
 - Edit menu, Select Next or Select Previous: `menu-next`, `menu-prev`
 - Right-click a piano key and choose Select Notes of This Pitch: `piano-key`
 - On a touch screen, drag a box with one finger and the selection tool: `finger`
+- On a phone, tap a note or drag a box with the selection tool: `phone-tap`, `phone-bar`
+- On a phone, Select All in the menu at the top left: `phone-select-all`
 
 ## Rules
 
@@ -30,6 +32,7 @@ Selects notes in the piano roll, so that one operation (such as transposing or d
 - [observed] Escape clears the selection. `escape`
 - [observed] Needs a decision: with the selection tool, clicking a note without dragging does not select it, and clears the current selection. `selection-click`
 - [observed] After a box was dragged with a finger, the Edit menu works on the selected notes. `finger`
+- [observed] On a phone, a bar with Cut, Copy, Paste, Duplicate and Delete is there as long as the selection tool is chosen, and not with the other tools. Its last button opens a menu with the rest, such as Transpose and Velocity. `phone-bar`
 
 ## Pitfalls
 

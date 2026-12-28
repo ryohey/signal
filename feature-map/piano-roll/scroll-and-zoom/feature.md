@@ -16,6 +16,7 @@ Changes which part of the song is on the screen: scrolls through time and pitch,
 - Drag a scroll bar [unrecorded: no step for dragging a scroll bar]
 - On a touch screen, drag with two fingers: `two-fingers`
 - On a touch screen, move two fingers apart or together: `pinch`
+- On a phone, drag with one finger and the hand tool: `phone-hand`
 
 ## Rules
 
@@ -29,6 +30,7 @@ Changes which part of the song is on the screen: scrolls through time and pitch,
 - [observed] Ctrl or ⌘ with the left or right arrow moves the view earlier or later, and with up or down towards higher or lower keys. `arrow-keys`
 - [observed] Two fingers pull the view along with them and draw nothing. `two-fingers`
 - [observed] Moving two fingers apart sideways zooms in time, and moving them apart up and down zooms in pitch. The place between the fingers stays roughly where it is. `pinch`
+- [observed] The hand tool of a phone pulls the view along and draws nothing. `phone-hand`
 
 ## Pitfalls
 

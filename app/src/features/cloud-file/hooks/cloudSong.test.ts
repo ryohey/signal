@@ -24,7 +24,10 @@ beforeEach(() => {
     updatedAt: "2026-12-27T00:00:00.000Z",
     publishedAt: "2026-12-27T00:00:00.000Z",
     isPublic: true,
+    isHidden: false,
     playCount: 0,
+    description: "",
+    tags: [],
     author: { id: "alice", name: "Alice" },
   })
   vi.mocked(getCloudSongMidi).mockResolvedValue(

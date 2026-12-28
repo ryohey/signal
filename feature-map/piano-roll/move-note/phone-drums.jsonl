@@ -1,0 +1,6 @@
+{"do":"open","song":"four-tracks","with":["phone"]}
+{"do":"click","on":"toolbar.trackList","fingers":1}
+{"do":"click","on":"trackList","at":{"track":"drums"},"fingers":1}
+{"do":"click","on":"toolbar.pencil","fingers":1}
+{"do":"drag","on":"pianoRoll.note","from":{"tick":480,"pitch":38,"part":"center"},"to":{"tick":960,"pitch":40},"fingers":1}
+{"see":"song.notes","track":"drums","is":[{"tick":0,"pitch":36,"duration":120},{"tick":960,"pitch":36,"duration":120},{"tick":960,"pitch":40,"duration":120},{"tick":1440,"pitch":38,"duration":120}]}

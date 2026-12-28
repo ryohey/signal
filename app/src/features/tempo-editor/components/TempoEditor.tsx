@@ -1,8 +1,10 @@
 import type { FC } from "react"
 import { useAutoFocus } from "../../../hooks/useAutoFocus"
+import { useIsCompact } from "../../../hooks/useIsCompact"
 import { TempoEditorScope } from "../hooks/useTempoEditor"
 import { useTempoEditorGlobalKeyboardShortcut } from "../hooks/useTempoEditorGlobalKeyboardShortcut"
 import { useTempoEditorKeyboardShortcut } from "../hooks/useTempoEditorKeyboardShortcut"
+import { TempoCompactTools } from "./TempoCompactTools"
 import { TempoEditMenu } from "./TempoEditMenu"
 import { TempoGraph } from "./TempoGraph"
 import { TempoGraphToolbar } from "./toolbar/TempoGraphToolbar"
@@ -10,6 +12,7 @@ import { TempoGraphToolbar } from "./toolbar/TempoGraphToolbar"
 const Content: FC = () => {
   const keyboardShortcutProps = useTempoEditorKeyboardShortcut()
   const ref = useAutoFocus<HTMLDivElement>()
+  const isCompact = useIsCompact()
 
   useTempoEditorGlobalKeyboardShortcut()
 
@@ -29,7 +32,7 @@ const Content: FC = () => {
         tabIndex={0}
         ref={ref}
       >
-        <TempoGraphToolbar />
+        {isCompact ? <TempoCompactTools /> : <TempoGraphToolbar />}
         <TempoGraph />
       </div>
     </>

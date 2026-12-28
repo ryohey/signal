@@ -1,6 +1,9 @@
+import { Agent } from "node:http"
 import path from "node:path"
 import { defineConfig, mergeConfig, type UserConfig } from "vite"
 import { sharedConfig } from "./vite.shared.mts"
+
+const agent = new Agent({ keepAlive: true })
 
 const webConfig: UserConfig = {
   plugins: [
@@ -32,11 +35,35 @@ const webConfig: UserConfig = {
   ],
   build: {
     rolldownOptions: {
-      input: { auth: path.resolve(import.meta.dirname, "auth.html") },
+      input: {
+        auth: path.resolve(import.meta.dirname, "auth.html"),
+        connect: path.resolve(import.meta.dirname, "connect.html"),
+      },
     },
     sourcemap: true,
   },
   resolve: { dedupe: ["react", "react-dom"] },
+  server: {
+    // Like vercel.json in production, but to the emulators of signal-backend
+    proxy: Object.fromEntries(
+      [
+        "/mcp",
+        "/oauth/token",
+        "/.well-known/oauth-protected-resource",
+        "/.well-known/oauth-authorization-server",
+      ].map((path) => [
+        path,
+        {
+          target: "http://127.0.0.1:5001",
+          rewrite: (url: string) => `/signal-9546d/us-central1/api${url}`,
+          // The functions emulator answers some requests with 400 when others
+          // close their connection
+          agent,
+          headers: { connection: "keep-alive" },
+        },
+      ]),
+    ),
+  },
 }
 
 export default defineConfig(({ mode }) =>
