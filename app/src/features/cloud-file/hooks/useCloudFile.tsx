@@ -12,8 +12,14 @@ import { useSongCallback } from "../../../hooks/useSongCallback"
 import { useLocalization } from "../../../localize/useLocalization"
 import { downloadSongAsMidi } from "../../../midi/downloadSongAsMidi"
 import { songStore } from "../../../services/services"
-import { type CloudSong, deleteCloudSong, listOwnSongs } from "../cloudSongs"
+import {
+  type CloudSong,
+  CloudSongChangedError,
+  deleteCloudSong,
+  listOwnSongs,
+} from "../cloudSongs"
 import { useCreateSong, useUpdateSong } from "./cloudSong"
+import { useReloadSong } from "./useReloadSong"
 
 export const useCloudFile = () => {
   const { setOpenCloudFileDialog, setOpenPublishDialog } = useRootView()
@@ -35,10 +41,48 @@ export const useCloudFile = () => {
   const openFile = useOpenFile()
   const updateSong = useUpdateSong()
   const createSong = useCreateSong()
+  const reloadSong = useReloadSong()
   const { onUserExplicitAction } = useAutoSave()
 
+  const withProgress = async (save: () => Promise<void>): Promise<true> => {
+    const closeProgress = showProgress(localized["song-saving"])
+    await save().finally(closeProgress)
+    return true
+  }
+
+  // Asks first when the stored song has changes that are not in the editor
   // true: saved
-  // false: canceled at the name prompt or failed to save
+  // false: canceled, or loaded the stored song instead
+  const saveOverStored = async (): Promise<boolean> => {
+    try {
+      return await withProgress(() => updateSong({ overwrite: false }))
+    } catch (e) {
+      if (!(e instanceof CloudSongChangedError)) {
+        throw e
+      }
+    }
+    const res = await dialog.show({
+      title: localized["cloud-song-changed"],
+      message: localized["cloud-song-changed-description"],
+      actions: [
+        { title: localized["overwrite"], key: "overwrite" },
+        { title: localized["reload-song"], key: "reload" },
+        { title: localized["cancel"], key: "cancel" },
+      ],
+    })
+    switch (res) {
+      case "overwrite":
+        return await withProgress(() => updateSong({ overwrite: true }))
+      case "reload":
+        await reloadSong()
+        return false
+      default:
+        return false
+    }
+  }
+
+  // true: saved
+  // false: canceled or failed to save
   const saveOrCreateSong = async (): Promise<boolean> => {
     if (getName().length === 0) {
       const text = await prompt.show({
@@ -50,16 +94,16 @@ export const useCloudFile = () => {
       setName(text)
     }
     const isNewSong = !isCloudSaved()
-    const save = isNewSong ? createSong : updateSong
-    const closeProgress = showProgress(localized["song-saving"])
+    const save = isNewSong ? () => withProgress(createSong) : saveOverStored
     try {
-      await save()
+      const isStored = await save()
+      if (!isStored) {
+        return false
+      }
     } catch (e) {
-      closeProgress()
       alert((e as Error).message)
       return false
     }
-    closeProgress()
     onUserExplicitAction()
     toast.success(localized[isNewSong ? "song-created" : "song-saved"])
     return true
@@ -142,7 +186,13 @@ export const useCloudFile = () => {
         if (!(await promptName(localized["rename"]))) {
           return
         }
-        await (isCloudSaved() ? updateSong() : createSong())
+        if (
+          !(await (isCloudSaved()
+            ? saveOverStored()
+            : withProgress(createSong)))
+        ) {
+          return
+        }
         onUserExplicitAction()
         toast.success(localized["song-saved"])
       }),

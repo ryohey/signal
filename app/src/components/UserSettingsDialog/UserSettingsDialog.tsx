@@ -4,6 +4,7 @@ import type { FC } from "react"
 import { useAuth } from "../../hooks/useAuth"
 import { useRootView } from "../../hooks/useRootView"
 import { Localized } from "../../localize/useLocalization"
+import { ConnectedApps } from "./ConnectedApps"
 
 const UserCard = () => {
   const { account } = useAuth()
@@ -67,6 +68,7 @@ export const UserSettingsDialog: FC = () => {
           <Button onClick={onClickProfile}>
             <Localized name="profile" />
           </Button>
+          {account !== null && <ConnectedApps />}
           <Button style={{ color: "var(--color-red)" }} onClick={onClickDelete}>
             <Localized name="delete-account" />
           </Button>

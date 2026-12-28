@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client"
 import { App } from "./App"
+import { SignInPage } from "./SignInPage"
 
 const rootElement = document.querySelector("#root")
 
@@ -8,4 +9,8 @@ if (rootElement === null) {
 }
 
 const root = createRoot(rootElement)
-root.render(<App />)
+root.render(
+  <App>
+    <SignInPage />
+  </App>,
+)
