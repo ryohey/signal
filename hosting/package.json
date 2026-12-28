@@ -1,0 +1,24 @@
+{
+  "name": "@signal-app/hosting",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Serves signalmidi.app from Cloudflare Workers",
+  "type": "module",
+  "scripts": {
+    "files": "cp public/_headers public/_redirects ../dist/",
+    "preview": "pnpm run files && wrangler dev",
+    "deploy:production": "pnpm run files && wrangler deploy",
+    "deploy:preview": "pnpm run files && wrangler preview",
+    "test": "vitest run",
+    "lint": "biome lint .",
+    "typecheck": "tsc --noEmit",
+    "lint:fix": "biome check . --write",
+    "format": "biome format . --write"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

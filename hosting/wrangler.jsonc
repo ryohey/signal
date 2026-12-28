@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "signal",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // The Worker runs only when no file matches, so the editor itself is free.
+  "assets": {
+    "directory": "../dist",
+    // Files keep their names, as on Vercel. public/_redirects has /edit etc.
+    "html_handling": "none",
+  },
+  // `wrangler preview` fails without this block.
+  "previews": {},
+}
