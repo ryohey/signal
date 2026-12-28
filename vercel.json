@@ -75,6 +75,10 @@
       "source": "/.well-known/oauth-authorization-server",
       "destination": "https://us-central1-signal-9546d.cloudfunctions.net/api/.well-known/oauth-authorization-server"
     },
+    {
+      "source": "/.well-known/openai-apps-challenge",
+      "destination": "/openai-apps-challenge.txt"
+    },
     { "source": "/connect", "destination": "/connect.html" },
     { "source": "/edit", "destination": "/edit.html" },
     { "source": "/auth", "destination": "/auth.html" },
