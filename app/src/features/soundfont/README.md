@@ -13,7 +13,7 @@ Choose and manage SoundFonts for playback.
 - List built-in, downloaded, and user SoundFonts. Select one.
 - Add and remove SoundFonts.
 - On desktop, scan folders for SoundFont files.
-- Load the selected SoundFont into the synthesizer.
+- Load the selected SoundFont into the synthesizer. The built-in one is downloaded from the first of several servers that works (`electron/assets/soundfonts/README.md`).
 
 ## Design Notes
 

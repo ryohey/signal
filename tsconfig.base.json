@@ -3,7 +3,9 @@
     "target": "esnext",
     "module": "esnext",
     "moduleResolution": "Bundler",
-    "lib": ["ES2023", "dom", "ESNext.Collection"],
+    // What all browsers of "browserslist" in the root package.json have.
+    // Anything newer than this has to stay a type error.
+    "lib": ["ES2023", "dom"],
     "strict": true,
     "skipLibCheck": true,
     "esModuleInterop": true,

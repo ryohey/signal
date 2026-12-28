@@ -24,6 +24,15 @@
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/electron/assets/soundfonts/A320U.sf2"]
     },
     "lint": {},
+    "//#lint:browsers": {
+      "inputs": [
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "app/src/**",
+        "packages/*/src/**"
+      ]
+    },
     "lint:fix": {},
     "format": {},
     "dev": {

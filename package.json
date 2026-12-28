@@ -5,12 +5,13 @@
   "scripts": {
     "dev": "turbo run dev --parallel",
     "build": "pnpm run build:app",
-    "build:app": "turbo build && cpx \"app/dist/**/*\" dist",
+    "build:app": "turbo run lint:browsers build && cpx \"app/dist/**/*\" dist",
     "serve": "pnpm dlx http-server dist",
     "test": "turbo test",
     "verify": "turbo run lint typecheck test --affected",
     "verify:all": "turbo run lint typecheck test",
     "lint": "turbo lint",
+    "lint:browsers": "eslint app/src packages/*/src",
     "lint:fix": "turbo lint:fix",
     "format": "turbo format",
     "format:check": "turbo format:check",
@@ -41,14 +42,25 @@
   "engines": {
     "node": ">=24 <25"
   },
+  "browserslist": [
+    "chrome >= 115",
+    "edge >= 115",
+    "firefox >= 115",
+    "safari >= 16.4",
+    "ios_saf >= 16.4"
+  ],
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@testing-library/dom": "catalog:",
     "@types/aria-query": "catalog:",
+    "@typescript-eslint/parser": "catalog:",
     "cpx": "catalog:",
     "rimraf": "catalog:",
     "turbo": "catalog:",
+    "typescript": "catalog:eslint",
     "concurrently": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-compat": "catalog:",
     "knip": "catalog:"
   },
   "packageManager": "pnpm@10.34.5"

@@ -12,7 +12,8 @@ Serves signalmidi.app from Cloudflare Workers. Vercel stays ready to take over f
 
 ## Responsibilities
 
-- Files are served without running the Worker. Such requests are free and have no limit.
+- Files are served without running the Worker. Such requests are free and have no limit. `/assets/soundfonts` relies on
+  this, so do not set `run_worker_first` for it. A file can have at most 25 MiB.
 - The Worker runs for all other paths and forwards them. The free plan has 100,000 of these a day.
 
 ## Try it
@@ -31,6 +32,9 @@ It needs these settings under Settings > Secrets and variables > Actions, and do
 - Variables of the repository: `CLOUDFLARE_ACCOUNT_ID`, `SENTRY_DSN`, and the `FIREBASE_*` ones of `.env.example`
   except `FIREBASE_USE_PRODUCTION`
 - Secret: `CLOUDFLARE_API_TOKEN`, from Cloudflare's token template "Edit Cloudflare Workers"
+- Secret, optional: `SENTRY_AUTH_TOKEN`, an organization token of Sentry. With it, each deployment of `main` becomes a
+  release in Sentry. Together with the GitHub integration of Sentry, "Fixes SIGNAL-123" in the description of a pull
+  request then resolves that issue when the pull request is deployed.
 
 Vercel builds only `main` (`git.deploymentEnabled` in `vercel.json`), because each build costs money there. So both hosts
 always have the same version, and the domain can go back to Vercel at any time.

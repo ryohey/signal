@@ -144,4 +144,12 @@ These rules are enforced by lint:
 - Desktop: Electron preload APIs for files and SoundFont scanning.
 - Cloud: Firebase Auth, Firestore, Functions.
 
+The web app supports the browsers in `browserslist` of the root `package.json`. The oldest Chrome is 115, because spessasynth does not start in older ones. APIs that one of them does not have fail the build:
+
+- JavaScript: the `lib` in `tsconfig.base.json` and `app/tsconfig.json` has only what all of them support, so `Set.prototype.union` is a type error. Do not add `ESNext` there.
+- Web APIs: `pnpm lint:browsers` runs eslint-plugin-compat, which is part of `pnpm build:app`. It knows globals and what is on `navigator`, but not methods of other objects, HTML attributes or CSS. Look those up.
+- Syntax: Vite compiles for the same list.
+
+When the list changes, change `lib` with it.
+
 Behavior varies with browser capability and permissions. Some flows need Firebase auth and matching indexes and rules. Export and playback speed depend on CPU and audio support.

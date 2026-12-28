@@ -36,8 +36,14 @@ jobs:
       SENTRY_DSN: ${{ vars.SENTRY_DSN }}
       # The name that Sentry shows for the environment
       VERCEL_ENV: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+      VERCEL_GIT_COMMIT_SHA: ${{ github.sha }}
+      HAS_SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Sentry looks for the commits since the last release
+          fetch-depth: 0
+          filter: blob:none
       - name: Check that the variables are set
         run: |
           for name in FIREBASE_API_KEY FIREBASE_AUTH_DOMAIN FIREBASE_PROJECT_ID \
@@ -69,3 +75,16 @@ jobs:
             pnpm --dir hosting deploy:preview --name "$PREVIEW"
           fi | tee "$GITHUB_STEP_SUMMARY"
         shell: bash
+      # Resolves the issues that merged pull requests name with "Fixes SIGNAL-123"
+      - name: Create the release in Sentry
+        if: github.event_name == 'push' && env.HAS_SENTRY_AUTH_TOKEN == 'true'
+        uses: getsentry/action-release@v3
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: codingcafe-jp
+          SENTRY_PROJECT: signal
+        with:
+          environment: production
+          release: ${{ github.sha }}
+          # Do not fail when the commit of the last release is unknown
+          ignore_missing: true

@@ -17,7 +17,9 @@
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "noImplicitAny": true,
-    "lib": ["ES2023", "dom", "ESNext.Collection"],
+    // What all browsers of "browserslist" in the root package.json have.
+    // Anything newer than this has to stay a type error.
+    "lib": ["ES2023", "dom"],
     "strictNullChecks": true,
     "alwaysStrict": true,
     "useDefineForClassFields": true,
