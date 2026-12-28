@@ -1,5 +1,6 @@
 {
   "outputDirectory": "dist",
+  "git": { "deploymentEnabled": { "**": false, "main": true } },
   "rewrites": [
     { "source": "/", "destination": "https://signalmidi.vercel.app/" },
     {

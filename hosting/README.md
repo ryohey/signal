@@ -33,6 +33,9 @@ It needs these settings under Settings > Secrets and variables > Actions, and do
   except `FIREBASE_USE_PRODUCTION`
 - Secret: `CLOUDFLARE_API_TOKEN`, from Cloudflare's token template "Edit Cloudflare Workers"
 
+Vercel builds only `main` (`git.deploymentEnabled` in `vercel.json`), because each build costs money there. So both hosts
+always have the same version, and the domain can go back to Vercel at any time.
+
 ## Before the domain moves
 
 The assets of signal-landing (`/_next`) go through this Worker and count toward the 100,000 requests. When the domain
