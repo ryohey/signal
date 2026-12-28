@@ -1,36 +1,40 @@
-const LANDING = "https://signalmidi.vercel.app"
-const COMMUNITY = "https://signal-community-gamma.vercel.app"
-const BACKEND = "https://us-central1-signal-9546d.cloudfunctions.net/api"
+/** The sites that are not on Cloudflare */
+export const EXTERNAL_SITES = {
+  community: "https://signal-community-gamma.vercel.app",
+  backend: "https://us-central1-signal-9546d.cloudfunctions.net/api",
+}
+
+export type Site = "landing" | keyof typeof EXTERNAL_SITES
 
 // Which site has a path. "/*" at the end also matches the path without it.
-const ROUTES: readonly (readonly [string, string])[] = [
-  ["/", LANDING],
-  ["/en/*", LANDING],
-  ["/fr/*", LANDING],
-  ["/ja/*", LANDING],
-  ["/zh-hans/*", LANDING],
-  ["/zh-hant/*", LANDING],
-  ["/sitemap-landing.xml", LANDING],
-  ["/privacy", LANDING],
-  ["/terms", LANDING],
-  ["/ai", LANDING],
-  ["/support", LANDING],
-  ["/_next/*", LANDING],
+const ROUTES: readonly (readonly [string, Site])[] = [
+  ["/", "landing"],
+  ["/en/*", "landing"],
+  ["/fr/*", "landing"],
+  ["/ja/*", "landing"],
+  ["/zh-hans/*", "landing"],
+  ["/zh-hant/*", "landing"],
+  ["/sitemap-landing.xml", "landing"],
+  ["/privacy", "landing"],
+  ["/terms", "landing"],
+  ["/ai", "landing"],
+  ["/support", "landing"],
+  ["/_next/*", "landing"],
 
-  ["/robots.txt", COMMUNITY],
-  ["/community-sitemap.xml", COMMUNITY],
-  ["/profile", COMMUNITY],
-  ["/home", COMMUNITY],
-  ["/users/*", COMMUNITY],
-  ["/songs/*", COMMUNITY],
-  ["/reports", COMMUNITY],
-  ["/embed/*", COMMUNITY],
-  ["/community-assets/*", COMMUNITY],
+  ["/robots.txt", "community"],
+  ["/community-sitemap.xml", "community"],
+  ["/profile", "community"],
+  ["/home", "community"],
+  ["/users/*", "community"],
+  ["/songs/*", "community"],
+  ["/reports", "community"],
+  ["/embed/*", "community"],
+  ["/community-assets/*", "community"],
 
-  ["/mcp", BACKEND],
-  ["/oauth/token", BACKEND],
-  ["/.well-known/oauth-protected-resource/*", BACKEND],
-  ["/.well-known/oauth-authorization-server", BACKEND],
+  ["/mcp", "backend"],
+  ["/oauth/token", "backend"],
+  ["/.well-known/oauth-protected-resource/*", "backend"],
+  ["/.well-known/oauth-authorization-server", "backend"],
 ]
 
 const matches = (pattern: string, path: string) => {
@@ -41,8 +45,27 @@ const matches = (pattern: string, path: string) => {
   return path === parent || path.startsWith(`${parent}/`)
 }
 
-/** The address that answers for a URL of signalmidi.app, null if none does */
-export const findDestination = (url: URL): string | null => {
-  const route = ROUTES.find(([pattern]) => matches(pattern, url.pathname))
-  return route === undefined ? null : route[1] + url.pathname + url.search
+/** The site that answers for a path of signalmidi.app, null if none does */
+export const findSite = (path: string): Site | null =>
+  ROUTES.find(([pattern]) => matches(pattern, path))?.[1] ?? null
+
+/** The links to languages before each language had an address of its own */
+const OLD_LANGUAGE_LINKS: ReadonlyMap<string | null, string> = new Map([
+  ["fr", "/fr"],
+  ["ja", "/ja"],
+  ["zh", "/zh-hans"],
+  ["zh-Hans", "/zh-hans"],
+  ["zh-Hant", "/zh-hant"],
+])
+
+/** Where an old link like /?lang=ja goes now, null for all other addresses */
+export const findNewAddress = (url: URL): string | null => {
+  const path = OLD_LANGUAGE_LINKS.get(url.searchParams.get("lang"))
+  if (url.pathname !== "/" || path === undefined) {
+    return null
+  }
+  const address = new URL(url)
+  address.pathname = path
+  address.searchParams.delete("lang")
+  return address.href
 }

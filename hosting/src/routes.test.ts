@@ -1,27 +1,37 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import vercel from "../../vercel.json"
-import { findDestination } from "./routes"
+import { EXTERNAL_SITES, findNewAddress, findSite } from "./routes"
 
-const find = (path: string) =>
-  findDestination(new URL(path, "https://signalmidi.app"))
-
-describe("findDestination", () => {
-  it("keeps the path and the query", () => {
-    expect(find("/songs/abc/card.png?v=2")).toBe(
-      "https://signal-community-gamma.vercel.app/songs/abc/card.png?v=2",
-    )
-    expect(find("/oauth/token")).toBe(
-      "https://us-central1-signal-9546d.cloudfunctions.net/api/oauth/token",
-    )
-  })
-
+describe("findSite", () => {
   it("does not match paths that only begin alike", () => {
-    expect(find("/january")).toBeNull()
-    expect(find("/homepage")).toBeNull()
-    expect(find("/privacy/x")).toBeNull()
+    expect(findSite("/january")).toBeNull()
+    expect(findSite("/homepage")).toBeNull()
+    expect(findSite("/privacy/x")).toBeNull()
   })
 })
+
+describe("findNewAddress", () => {
+  const find = (path: string) =>
+    findNewAddress(new URL(path, "https://signalmidi.app"))
+
+  it("replaces the language in the query and keeps the rest", () => {
+    expect(find("/?lang=zh&utm_source=a")).toBe(
+      "https://signalmidi.app/zh-hans?utm_source=a",
+    )
+  })
+
+  it("leaves other addresses alone", () => {
+    expect(find("/")).toBeNull()
+    expect(find("/?lang=xx")).toBeNull()
+    expect(find("/home?lang=ja")).toBeNull()
+  })
+})
+
+const VERCEL_SITES = {
+  ...EXTERNAL_SITES,
+  landing: "https://signalmidi.vercel.app",
+}
 
 // While both hosts are in use, they have to agree
 describe("vercel.json", () => {
@@ -40,7 +50,9 @@ describe("vercel.json", () => {
         text
           .replace(/:lang(\(.*\))?/, "ja")
           .replace(/\/:path\*/, rest === "" ? "" : `/${rest}`)
-      expect(find(fill(source))).toBe(fill(destination))
+      const path = fill(source)
+      const site = findSite(path)
+      expect(site && VERCEL_SITES[site] + path).toBe(fill(destination))
     }
   })
 })

@@ -9,6 +9,9 @@
     // Files keep their names, as on Vercel. public/_redirects has /edit etc.
     "html_handling": "none",
   },
-  // `wrangler preview` fails without this block.
-  "previews": {},
+  "services": [{ "binding": "LANDING", "service": "signal-landing" }],
+  // Previews do not take over the bindings above.
+  "previews": {
+    "services": [{ "binding": "LANDING", "service": "signal-landing" }],
+  },
 }
