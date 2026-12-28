@@ -109,6 +109,10 @@ Representative core modules:
 - What the app can do: an index, one description per feature, operation logs, and fast tests
 - Consult the feature's `feature.md` before changing its behavior. Only people mark behavior as `[confirmed]`
 
+**Hosting (`/hosting`)**
+
+- The Cloudflare Worker for signalmidi.app. Until the domain moves, change `vercel.json` and `hosting/` together
+
 **Electron Application (`/electron`)**
 
 - Cross-platform desktop wrapper
@@ -140,7 +144,7 @@ Note: The static website project has been moved to a separate repository and is 
 - **Graphics:** WebGL for performance-critical rendering
 - **Build/Quality:** Vite, Turbo (monorepo), Biome
 - **Desktop:** Electron with Forge
-- **Cloud:** `@signal-app/api` (auth, song storage), Vercel (hosting)
+- **Cloud:** `@signal-app/api` (auth, song storage), Vercel (hosting), moving to Cloudflare Workers (`hosting/README.md`)
 
 ### File Organization
 
