@@ -189,6 +189,8 @@ const triggerAutoScrollAtom = atom(null, (get, set, playerPosition: number) => {
 export const tickScrollSlice = atomSlice({
   state,
   actions: {
+    // Read at call time in handlers that scroll while they run
+    getScrollLeft: atom(null, (get) => get(state.scrollLeft)),
     getTick: atom(null, (get, _set, offsetX: number) => {
       const transform = get(state.transform)
       const scrollLeft = get(state.scrollLeft)

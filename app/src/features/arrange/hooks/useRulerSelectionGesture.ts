@@ -2,8 +2,8 @@ import { ArrangeSelection } from "@signal-app/arrange-editor"
 import type { Range } from "@signal-app/core"
 import type { PointerEvent } from "react"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
-import { observeDrag } from "../../../helpers/observeDrag"
 import { useQuantizer } from "../../../hooks/useQuantizer"
+import { useScrollingDrag } from "../../../hooks/useScrollingDrag"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useArrangeEditor } from "./useArrangeEditor"
 import { useArrangeView } from "./useArrangeView"
@@ -16,6 +16,7 @@ export const useRulerSelectionGesture = (): PointerDownHandler<
   const { quantizeFloor, quantizeCeil } = useQuantizer()
   const arrangeEditor = useArrangeEditor()
   const { transform, scrollLeft } = useTickScroll()
+  const observeDrag = useScrollingDrag()
 
   const selectionFromTickRange = (range: Range) => {
     const trackCount = arrangeEditor.getTrackCount()
@@ -39,14 +40,11 @@ export const useRulerSelectionGesture = (): PointerDownHandler<
     }
 
     const startPosX = e.nativeEvent.offsetX + scrollLeft
-    const startClientX = e.nativeEvent.clientX
     const startTick = transform.getTick(startPosX)
 
     observeDrag(e.nativeEvent, {
-      onMouseMove: (e) => {
-        const deltaPx = e.clientX - startClientX
-        const selectionToPx = startPosX + deltaPx
-        const endTick = transform.getTick(selectionToPx)
+      onMouseMove: (_e, delta) => {
+        const endTick = transform.getTick(startPosX + delta.x)
         setSelection(selectionFromTickRange([startTick, endTick]))
       },
     })

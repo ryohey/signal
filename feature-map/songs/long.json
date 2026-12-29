@@ -1,0 +1,27 @@
+{
+  "tempo": [
+    { "tick": 0, "bpm": 120 },
+    { "tick": 4800, "bpm": 100 },
+    { "tick": 13440, "bpm": 140 },
+    { "tick": 24000, "bpm": 90 }
+  ],
+  "tracks": [
+    {
+      "name": "piano",
+      "channel": 0,
+      "notes": [
+        { "tick": 0, "pitch": 60, "duration": 480 },
+        { "tick": 4800, "pitch": 60, "duration": 480 },
+        { "tick": 9600, "pitch": 60, "duration": 480 },
+        { "tick": 12000, "pitch": 60, "duration": 480 },
+        { "tick": 24000, "pitch": 60, "duration": 480 }
+      ],
+      "controls": [
+        { "tick": 0, "controller": 7, "value": 100 },
+        { "tick": 4800, "controller": 7, "value": 60 },
+        { "tick": 9600, "controller": 7, "value": 90 },
+        { "tick": 24000, "controller": 7, "value": 80 }
+      ]
+    }
+  ]
+}

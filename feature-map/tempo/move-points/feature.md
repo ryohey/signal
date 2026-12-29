@@ -14,6 +14,7 @@ Moves points of the tempo graph to another time or another tempo, one point or s
 
 - [observed] The time of the dragged point snaps to the grid, also while Shift is held. With the quantize button off, it does not snap. The tempo never snaps. `drag-a-point`
 - [observed] A box selects the points by their time only. It does not have to reach their height. `drag-selected-points`
+- [observed] Dragging the box to the edge of the view scrolls the view for as long as the pointer stays there, and the box grows with it. `scroll-at-edge`
 - [observed] Selected points move together and keep their distances in time and tempo. `drag-selected-points`
 - [observed] Dragging a point outside the selection selects only that point. `drag-outside-selection`
 - [observed] A point moved onto the time of a point that is not moving replaces it. `drop-on-another-point`

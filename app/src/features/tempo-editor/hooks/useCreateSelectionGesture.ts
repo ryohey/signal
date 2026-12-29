@@ -1,8 +1,7 @@
 import { Range } from "@signal-app/core"
 import { Point } from "@signal-app/geometry"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
-import { getClientPos } from "../../../helpers/mouseEvent"
-import { observeDrag } from "../../../helpers/observeDrag"
+import { useScrollingDrag } from "../../../hooks/useScrollingDrag"
 import type { TempoCoordTransform } from "../entities/TempoCoordTransform"
 import { useTempoEditor, useTempoEditorService } from "./useTempoEditor"
 
@@ -11,10 +10,10 @@ export const useCreateSelectionGesture = (): PointerDownHandler<
 > => {
   const { setSelectedEventIds, setSelection } = useTempoEditor()
   const tempoEditor = useTempoEditorService()
+  const observeDrag = useScrollingDrag()
 
   return (e, startPoint, transform) => {
     const start = transform.fromPosition(startPoint)
-    const startClientPos = getClientPos(e)
 
     setSelectedEventIds([])
 
@@ -25,10 +24,8 @@ export const useCreateSelectionGesture = (): PointerDownHandler<
     setSelection(selection)
 
     observeDrag(e, {
-      onMouseMove: (e) => {
-        const posPx = getClientPos(e)
-        const deltaPx = Point.sub(posPx, startClientPos)
-        const local = Point.add(startPoint, deltaPx)
+      onMouseMove: (_e, delta) => {
+        const local = Point.add(startPoint, delta)
         const end = transform.fromPosition(local)
         selection = {
           fromTick: Math.min(start.tick, end.tick),

@@ -1,9 +1,10 @@
 import { Point } from "@signal-app/geometry"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
-import { observeDrag } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
+import { useScrollingDrag } from "../../../hooks/useScrollingDrag"
 import { Selection } from "../entities/Selection"
+import { useKeyScroll } from "../hooks/useKeyScroll"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoRoll } from "../hooks/usePianoRoll"
 import { usePianoRollEditor } from "../hooks/usePianoRollEditor"
@@ -14,6 +15,12 @@ export const useSelectNoteGesture = (): PointerDownHandler => {
   const { quantizeRound } = useQuantizer()
   const pianoRollEditor = usePianoRollEditor()
   const { setPosition, getIsPlaying } = usePlayer()
+  const { getScrollTop, setScrollTop } = useKeyScroll()
+  const observeDrag = useScrollingDrag({
+    insetBottom: 0,
+    getScrollTop,
+    setScrollTop,
+  })
 
   return (e) => {
     const local = getLocal(e)
