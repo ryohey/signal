@@ -1,6 +1,7 @@
-import { GLCanvas, Transform } from "@ryohey/webgl-react"
+import { Transform } from "@ryohey/webgl-react"
 import { Point } from "@signal-app/geometry"
 import type { CSSProperties, FC } from "react"
+import { GLCanvas } from "../../../../components/GLCanvas/GLCanvas"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
