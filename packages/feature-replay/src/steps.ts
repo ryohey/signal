@@ -171,6 +171,8 @@ const drag = <N extends string, F extends z.ZodType, T extends z.ZodType>(
     fingers: z.union([z.literal(1), z.literal(2)]).optional(),
     hold: modifiers,
     holdWhileMoving: modifiers,
+    // seconds to stay at the end before letting go
+    restAtEnd: z.number().positive().optional(),
   })
 
 const dragSchemas = [

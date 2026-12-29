@@ -24,9 +24,13 @@ export async function writeClipboardData<T extends object>(
 
 export function readJSONFromClipboard(e: ClipboardEvent) {
   const jsonString = e.clipboardData?.getData("text/plain")
-  if (jsonString) {
-    const obj = JSON.parse(jsonString)
-    return obj
+  if (!jsonString) {
+    return null
   }
-  return null
+  try {
+    return JSON.parse(jsonString)
+  } catch {
+    // Any text can be on the clipboard
+    return null
+  }
 }

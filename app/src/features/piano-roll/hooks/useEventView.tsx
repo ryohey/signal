@@ -5,6 +5,7 @@ import {
   type TrackEvent,
 } from "@signal-app/core"
 import { atom, useAtomValue, useSetAtom } from "jotai"
+import { selectAtom } from "jotai/utils"
 import { useEffect } from "react"
 import { useTrackInstance } from "../../../hooks/internal/useTrackInstance"
 import { tickScrollSlice } from "../../../hooks/useTickScroll"
@@ -43,6 +44,10 @@ const windowedEventsAtom = atom((get) => {
 const programChangeEventsAtom = atom((get) =>
   get(windowedEventsAtom).filter(isProgramChangeEvent),
 )
-const noteEventsAtom = atom((get) =>
-  get(windowedEventsAtom).filter(isNoteEvent),
+// Scrolling can change the range without changing the visible notes. Keep
+// their identity so webgl-react can reuse the uploaded geometry.
+const noteEventsAtom = selectAtom(
+  windowedEventsAtom,
+  (events) => events.filter(isNoteEvent),
+  (a, b) => a.length === b.length && a.every((event, i) => event === b[i]),
 )

@@ -1,3 +1,4 @@
 /edit /edit.html 200
 /auth /auth.html 200
 /connect /connect.html 200
+/.well-known/openai-apps-challenge /openai-apps-challenge.txt 200

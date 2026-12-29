@@ -34,6 +34,7 @@ Provides MIDI event scheduling and playback components for Signal.
   - Accepts optional `systemParameters` to render with the same settings as playback.
 - `SoundFont`
   - Loads/parses SF2/SF3 data and exposes drum-kit preset/sample metadata.
+  - `loadFromURLs` takes several addresses of the same file and uses the first one that works.
 
 ## Core Concepts
 

@@ -23,6 +23,7 @@ Selects notes in the piano roll, so that one operation (such as transposing or d
 
 - [observed] A box selects the notes inside its times and pitches. `selection-box`, `pitch-range`
 - [observed] A note that is only partly inside the times of the box is selected too. `partial-overlap`
+- [observed] Dragging the box to the edge of the view scrolls the view for as long as the pointer stays there, and the box grows with it. `scroll-at-edge`
 - [observed] A new box replaces the selection. `new-box`
 - [observed] Holding Shift and clicking another note adds it to the selection. `shift-click`
 - [observed] Holding Shift and clicking a selected note removes it from the selection. `shift-click-off`

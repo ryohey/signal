@@ -6,6 +6,7 @@ import {
   MIDIPatchTools,
   SoundBankLoader,
 } from "spessasynth_core"
+import { fetchFirst } from "./fetchFirst.js"
 
 export interface SoundFontPreset {
   name: string
@@ -206,10 +207,9 @@ export class SoundFont {
     return drumKitPresets
   }
 
-  static async loadFromURL(url: string) {
-    const response = await fetch(url)
-    const data = await response.arrayBuffer()
-    return await SoundFont.load(data)
+  /** The URLs have the same file. The first one that works is used. */
+  static async loadFromURLs(urls: readonly string[]) {
+    return await SoundFont.load(await fetchFirst(urls))
   }
 
   static async load(data: ArrayBuffer) {

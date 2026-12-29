@@ -37,12 +37,28 @@ export class IndexedDBStorage<Data, Metadata> {
     })
   }
 
-  private async getCatalog(): Promise<Catalog<Metadata>> {
+  // The browser can close the connection at any time, for example when the data
+  // of the site is cleared. Connect again in that case.
+  private async getStore(
+    name: string,
+    mode: IDBTransactionMode,
+  ): Promise<IDBObjectStore> {
     if (!this.db) {
       throw new Error("Database not initialized")
     }
-    const transaction = this.db.transaction(catalogStoreName, "readonly")
-    const store = transaction.objectStore(catalogStoreName)
+    try {
+      return this.db.transaction(name, mode).objectStore(name)
+    } catch (e) {
+      if ((e as Error).name !== "InvalidStateError") {
+        throw e
+      }
+      this.db = await this.openDatabase()
+      return this.db.transaction(name, mode).objectStore(name)
+    }
+  }
+
+  private async getCatalog(): Promise<Catalog<Metadata>> {
+    const store = await this.getStore(catalogStoreName, "readonly")
     const request = store.get(catalogKey)
     const result = await requestToPromise<Catalog<Metadata> | undefined>(
       request,
@@ -51,11 +67,7 @@ export class IndexedDBStorage<Data, Metadata> {
   }
 
   private async setCatalog(catalog: Catalog<Metadata>): Promise<void> {
-    if (!this.db) {
-      throw new Error("Database not initialized")
-    }
-    const transaction = this.db.transaction(catalogStoreName, "readwrite")
-    const store = transaction.objectStore(catalogStoreName)
+    const store = await this.getStore(catalogStoreName, "readwrite")
     const request = store.put(catalog, catalogKey)
     await requestToPromise(request)
   }
@@ -73,11 +85,7 @@ export class IndexedDBStorage<Data, Metadata> {
   }
 
   async saveMany(items: { data: Data; metadata: Metadata }[]) {
-    if (!this.db) {
-      throw new Error("Database not initialized")
-    }
-    const transaction = this.db.transaction(filesStoreName, "readwrite")
-    const store = transaction.objectStore(filesStoreName)
+    const store = await this.getStore(filesStoreName, "readwrite")
 
     const results: { id: number; metadata: Metadata }[] = []
 
@@ -101,11 +109,7 @@ export class IndexedDBStorage<Data, Metadata> {
   }
 
   async load(id: number): Promise<Data | null> {
-    if (!this.db) {
-      throw new Error("Database not initialized")
-    }
-    const transaction = this.db.transaction(filesStoreName, "readonly")
-    const store = transaction.objectStore(filesStoreName)
+    const store = await this.getStore(filesStoreName, "readonly")
     const request = store.get(id)
     const result = await requestToPromise<Data | undefined>(request)
     return result ?? null
@@ -116,11 +120,7 @@ export class IndexedDBStorage<Data, Metadata> {
   }
 
   async deleteMany(ids: number[]): Promise<void> {
-    if (!this.db) {
-      throw new Error("Database not initialized")
-    }
-    const transaction = this.db.transaction(filesStoreName, "readwrite")
-    const store = transaction.objectStore(filesStoreName)
+    const store = await this.getStore(filesStoreName, "readwrite")
     for (const id of ids) {
       store.delete(id)
     }

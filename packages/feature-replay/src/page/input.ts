@@ -15,6 +15,7 @@ export type Gesture = {
   times: number
   modifiers: Modifiers
   modifiersWhileMoving: Modifiers
+  restAtEnd: number // milliseconds
   // the surface to stay on, if the gesture is on a canvas
   surface: Rect | null
 }
@@ -211,6 +212,7 @@ export const installInput = () => {
     times,
     modifiers,
     modifiersWhileMoving,
+    restAtEnd,
     surface,
   }: Gesture) => {
     const { button, buttons } = BUTTONS[buttonName]
@@ -267,6 +269,11 @@ export const installInput = () => {
           await settle()
         }
         last = next
+      }
+
+      if (restAtEnd > 0) {
+        await window.__clock.advance(restAtEnd)
+        await settle()
       }
 
       const released = { button, buttons: 0, detail, ...modifiers }

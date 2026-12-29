@@ -305,7 +305,10 @@ export class Player {
     if (e.type !== "channel" && "subtype" in e) {
       switch (e.subtype) {
         case "setTempo":
-          this._currentTempo.set(60000000 / e.microsecondsPerBeat)
+          // A broken file can have a tempo of 0, which would make the position NaN
+          if (e.microsecondsPerBeat > 0) {
+            this._currentTempo.set(60000000 / e.microsecondsPerBeat)
+          }
           break
         default:
           break

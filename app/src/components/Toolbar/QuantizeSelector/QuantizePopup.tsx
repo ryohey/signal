@@ -28,6 +28,11 @@ const containerStyle = css`
     display: flex;
   }
 
+  /* the class of the polyfill in index.tsx */
+  &.\\:popover-open {
+    display: flex;
+  }
+
   @supports (top: anchor(bottom)) {
     position-anchor: --quantize;
     inset: auto;

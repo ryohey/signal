@@ -1,8 +1,8 @@
 import { Point } from "@signal-app/geometry"
 import type { PointerDownHandler } from "../../../gesture/PointerDownHandler"
-import { observeDrag } from "../../../helpers/observeDrag"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useQuantizer } from "../../../hooks/useQuantizer"
+import { useScrollingDrag } from "../../../hooks/useScrollingDrag"
 import type { ControlCoordTransform } from "../entities/ControlCoordTransform"
 import type { ControlSelection } from "../entities/ControlSelection"
 import { useControlSelection } from "../hooks/useControlSelection"
@@ -13,6 +13,7 @@ export const useCreateSelectionGesture = (): PointerDownHandler<
   const { setPosition, getIsPlaying } = usePlayer()
   const { setSelectedEventIds, setSelection } = useControlSelection()
   const { quantizeRound } = useQuantizer()
+  const observeDrag = useScrollingDrag()
 
   return (
     e,
