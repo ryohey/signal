@@ -26,6 +26,8 @@ jobs:
       (github.event_name == 'push' ||
       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
+    outputs:
+      preview_url: ${{ steps.deploy.outputs.preview_url }}
     env:
       FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
       FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
@@ -64,6 +66,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:app
       - name: Deploy
+        id: deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -74,6 +77,14 @@ jobs:
           else
             pnpm --dir hosting deploy:preview --name "$PREVIEW"
           fi | tee "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            url=$(sed -n 's/^Preview URL: *\(https:[^ ]*\).*/\1/p' "$GITHUB_STEP_SUMMARY")
+            if [ -z "$url" ]; then
+              echo "::error::wrangler did not print the URL of the preview"
+              exit 1
+            fi
+            echo "preview_url=$url" >> "$GITHUB_OUTPUT"
+          fi
         shell: bash
       # Resolves the issues that merged pull requests name with "Fixes SIGNAL-123"
       - name: Create the release in Sentry
@@ -88,3 +99,35 @@ jobs:
           release: ${{ github.sha }}
           # Do not fail when the commit of the last release is unknown
           ignore_missing: true
+
+  # A job of its own, so that the code of the pull request does not run with the
+  # permission to write to pull requests
+  comment:
+    needs: deploy
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Write the URL of the preview to the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENTS: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments
+          COMMENT: repos/${{ github.repository }}/issues/comments
+          PREVIEW_URL: ${{ needs.deploy.outputs.preview_url }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- cloudflare-preview -->'
+          body="$marker
+          **Cloudflare preview**: $PREVIEW_URL/edit
+
+          Deployed from $COMMIT"
+          # One comment for each pull request, which later pushes update
+          id=$(gh api --paginate "$COMMENTS?per_page=100" --jq \
+            ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "$COMMENT/$id" -f body="$body" --silent
+          else
+            gh api "$COMMENTS" -f body="$body" --silent
+          fi
+        shell: bash
