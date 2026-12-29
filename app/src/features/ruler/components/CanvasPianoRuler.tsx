@@ -287,6 +287,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
 
   return (
     <DrawCanvas
+      data-ruler
       draw={draw}
       width={width}
       height={height}

@@ -21,5 +21,5 @@ The timeline ruler shown above the piano roll, arrange view, and tempo graph.
 - The ruler follows the scroll and zoom of the timeline feature that hosts it, so every timeline shares one ruler implementation.
 - Time signature edits use the ruler editor package. The feature holds only UI state, such as the selected time signature.
 - A time signature reacts only on its flag. A drag in the space above it selects a range.
-- The selected range is UI state of the ruler. The host can follow it with `onSelectTimeRange`, as the arrange view does to select the notes below.
+- The selected range is UI state of the ruler. A click anywhere else in the app clears it. The host can follow it with `onSelectTimeRange`, as the arrange view does to select the notes below.
 - Time, time signature and loop changes are song edits and are part of undo and redo.

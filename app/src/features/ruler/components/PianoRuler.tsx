@@ -65,7 +65,7 @@ const RulerContent: FC<PianoRulerProps> = ({
     isInTimeRange,
     insertTimeRange,
     deleteTimeRange,
-  } = useTimeRange()
+  } = useTimeRange({ isMenuOpen: menuProps.isOpen })
   const selectTimeRangeGesture = useSelectTimeRangeGesture({
     onSelect: (range, pointerType) => {
       // The ruler only uses the range in its context menu, which a finger

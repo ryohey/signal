@@ -21,7 +21,7 @@ Makes room in the middle of a song, or cuts a part out of it, in every track at 
 - [observed] The range snaps outwards to the grid. `delete`
 - [observed] A range can start right at a time signature, by dragging in the space above its flag. `from-time-signature`
 - [observed] Delete Time is only offered on the selected range. `outside-range`
-- [observed] A click on the ruler clears the range. `click-clears-range`
+- [observed] A click on the ruler, or anywhere else, clears the range. `click-clears-range`, `click-elsewhere-clears-range`
 - [observed] One undo takes back inserting or deleting. `insert-bars`, `insert-range`, `delete`
 
 ## Pitfalls
