@@ -1,10 +1,28 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "signal",
+  "name": "signal-app",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  // The paths of this repository. signal-community and signal-landing are Workers
+  // of their own, and signal-landing has all other paths. "*" also matches queries.
   // Used only while the DNS record of signalmidi.app is proxied. See README.md.
-  "routes": [{ "pattern": "signalmidi.app/*", "zone_name": "signalmidi.app" }],
+  "routes": [
+    { "pattern": "signalmidi.app/edit*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/auth*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/connect*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/assets/*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/service-worker.js*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/workbox-*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/manifest.webmanifest*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/favicon.svg*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/icon-*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/cursor-pencil.svg*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/openai-apps-challenge.txt*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/.well-known/openai-apps-challenge*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/.well-known/oauth-*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/mcp*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/oauth/token*", "zone_name": "signalmidi.app" },
+  ],
   // Off by default with a route. The previews need them too.
   "workers_dev": true,
   "preview_urls": true,
@@ -14,9 +32,6 @@
     // Files keep their names, as on Vercel. public/_redirects has /edit etc.
     "html_handling": "none",
   },
-  "services": [{ "binding": "LANDING", "service": "signal-landing" }],
-  // Previews do not take over the bindings above.
-  "previews": {
-    "services": [{ "binding": "LANDING", "service": "signal-landing" }],
-  },
+  // `wrangler preview` fails without this block.
+  "previews": {},
 }

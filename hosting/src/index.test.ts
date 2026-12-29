@@ -1,8 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import worker from "./index"
 
-const env = { LANDING: { fetch: vi.fn<typeof fetch>() } }
-
 afterEach(() => {
   vi.unstubAllGlobals()
 })
@@ -19,7 +17,6 @@ describe("worker", () => {
         body: "{}",
         headers: { authorization: "Bearer x", "cf-connecting-ip": "192.0.2.1" },
       }),
-      env,
     )
 
     expect(response).toBe(answer)
@@ -39,28 +36,8 @@ describe("worker", () => {
 
   it("answers 404 for unknown paths", async () => {
     const response = await worker.fetch(
-      new Request("https://signalmidi.app/nothing"),
-      env,
+      new Request("https://signalmidi.app/editor"),
     )
     expect(response.status).toBe(404)
-  })
-
-  it("passes the pages of signal-landing to its Worker", async () => {
-    const page = new Response("page")
-    env.LANDING.fetch.mockResolvedValueOnce(page)
-    const request = new Request("https://signalmidi.app/ja")
-    expect(await worker.fetch(request, env)).toBe(page)
-    expect(env.LANDING.fetch).toHaveBeenCalledWith(request, {
-      redirect: "manual",
-    })
-  })
-
-  it("redirects old links to languages", async () => {
-    const response = await worker.fetch(
-      new Request("https://signalmidi.app/?lang=ja"),
-      env,
-    )
-    expect(response.status).toBe(308)
-    expect(response.headers.get("location")).toBe("https://signalmidi.app/ja")
   })
 })

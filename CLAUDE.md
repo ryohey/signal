@@ -111,7 +111,7 @@ Representative core modules:
 
 **Hosting (`/hosting`)**
 
-- The Cloudflare Worker for signalmidi.app. Until the domain moves, change `vercel.json` and `hosting/` together
+- The Cloudflare Worker for the editor on signalmidi.app. New files and pages need a route in `hosting/wrangler.jsonc`. Until Vercel is gone, change `vercel.json` too
 
 **Electron Application (`/electron`)**
 
@@ -144,7 +144,7 @@ Note: The static website project has been moved to a separate repository and is 
 - **Graphics:** WebGL for performance-critical rendering
 - **Build/Quality:** Vite, Turbo (monorepo), Biome
 - **Desktop:** Electron with Forge
-- **Cloud:** `@signal-app/api` (auth, song storage), Vercel (hosting), moving to Cloudflare Workers (`hosting/README.md`)
+- **Cloud:** `@signal-app/api` (auth, song storage), Cloudflare Workers (`hosting/README.md`), with Vercel as a fallback for now
 
 ### File Organization
 
