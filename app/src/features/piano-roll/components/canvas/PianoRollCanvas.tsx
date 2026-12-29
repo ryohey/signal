@@ -1,6 +1,7 @@
 import { useTheme } from "@emotion/react"
-import { GLCanvas, Transform } from "@ryohey/webgl-react"
+import { Transform } from "@ryohey/webgl-react"
 import { type FC, type MouseEventHandler, useEffect } from "react"
+import { GLCanvas } from "../../../../components/GLCanvas/GLCanvas"
 import { Beats } from "../../../../components/GLNodes/Beats"
 import { PlaybackCursor } from "../../../../components/PlaybackCursor"
 import { matrixFromTranslation } from "../../../../helpers/matrix"
