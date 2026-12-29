@@ -1,0 +1,8 @@
+{"do":"open","song":"four-tracks"}
+{"do":"click","on":"ruler","at":{"tick":960},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Insert Time"}}
+{"do":"click","on":"text","at":{"name":"OK"}}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":0,"pitch":64,"duration":480},{"tick":3840,"pitch":62,"duration":480}]}
+{"see":"song.notes","track":"strings","is":[{"tick":0,"pitch":55,"duration":1920}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":0,"pitch":64,"duration":480},{"tick":1920,"pitch":62,"duration":480}]}

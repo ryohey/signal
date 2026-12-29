@@ -9,13 +9,14 @@ import {
 } from "@signal-app/core"
 import type { Unsubscribe } from "@signal-app/observable"
 import type { TimeSignatureEvent } from "midifile-ts"
-import type { TimeSignatureItem } from "./entities"
+import type { TimeSignatureItem, TimeUnit } from "./entities"
 
 export interface RulerSong {
   measures: readonly Measure[]
   timebase: number
   insertTime(tick: number, duration: number): void
   deleteTime(range: Range): void
+  deleteTimeWithAllEvents(range: Range): void
 }
 
 // Time signatures live on the conductor track, but where a measure starts
@@ -130,6 +131,32 @@ export class SongRulerEditor {
     if (measure !== undefined) {
       this.song.deleteTime([measure.tick, measure.endTick])
     }
+  }
+
+  // Adds empty time at `tick`, in every track. The length of a measure or beat
+  // is the one in effect right before `tick`, because a time signature that
+  // starts there moves later. The one at the start of the song does not move.
+  insertTime = (tick: number, amount: number, unit: TimeUnit): void => {
+    const { measures, timebase } = this.song
+    const { duration, ticksPerBeat } = Measure.getMeasureStart(
+      measures,
+      Math.max(0, tick - 1),
+      timebase,
+    )
+    const unitLength = unit === "measure" ? duration : ticksPerBeat
+    this.song.insertTime(tick, Math.round(amount * unitLength))
+  }
+
+  // Adds as much empty time as the range is long, at its start.
+  insertTimeRange = ([start, end]: Range): void => {
+    this.song.insertTime(start, end - start)
+  }
+
+  // Cuts the range out of every track, with every event in it. At the start
+  // of the song, settings such as the tempo stay in effect. Notes that start
+  // before the range keep their length.
+  deleteTime = (range: Range): void => {
+    this.song.deleteTimeWithAllEvents(range)
   }
 
   observeTimeSignatures = (listener: () => void): Unsubscribe =>

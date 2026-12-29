@@ -1,4 +1,5 @@
 import { useTheme } from "@emotion/react"
+import type { Range } from "@signal-app/core"
 import type { LoopSetting } from "@signal-app/player"
 import type React from "react"
 import type { FC } from "react"
@@ -14,6 +15,7 @@ import type { RulerTimeSignature } from "../hooks/useTimeSignatures"
 
 const textPadding = 2
 const TIME_SIGNATURE_HIT_WIDTH = 20
+const TIME_SIGNATURE_HEIGHT = 16
 
 function drawRuler(
   ctx: CanvasRenderingContext2D,
@@ -69,6 +71,21 @@ function drawIncompleteMeasures(
     ctx.stroke()
     ctx.restore()
   })
+}
+
+function drawTimeRange(
+  ctx: CanvasRenderingContext2D,
+  range: Range,
+  height: number,
+  transform: TickTransform,
+  theme: Theme,
+) {
+  const x = transform.getX(range[0])
+  ctx.save()
+  ctx.globalAlpha = 0.5
+  ctx.fillStyle = theme.themeColor
+  ctx.fillRect(x, 0, transform.getX(range[1]) - x, height)
+  ctx.restore()
 }
 
 function drawLoopPoints(
@@ -141,19 +158,16 @@ function drawTimeSignatures(
   events.forEach((e) => {
     const label = `${e.numerator}/${e.denominator}`
     const size = ctx.measureText(label)
-    const textHeight =
-      size.actualBoundingBoxAscent + size.actualBoundingBoxDescent
     ctx.fillStyle = e.isSelected
       ? theme.themeColor
       : theme.secondaryBackgroundColor
-    const flagHeight = textHeight + textPadding * 4
     drawFlag(
       ctx,
       e.x,
-      height - flagHeight,
+      height - TIME_SIGNATURE_HEIGHT,
       size.width + textPadding * 2,
-      flagHeight,
-      textHeight,
+      TIME_SIGNATURE_HEIGHT,
+      TIME_SIGNATURE_HEIGHT / 2,
     )
     ctx.fillStyle = e.isSelected ? theme.onSurfaceColor : theme.textColor
     ctx.fillText(label, e.x + textPadding, height - textPadding)
@@ -165,8 +179,10 @@ export interface PianoRulerProps {
   incompleteMeasures: readonly RulerIncompleteMeasure[]
   timeSignatures: RulerTimeSignature[]
   loop: LoopSetting | null
+  // The selected range
+  timeRange: Range | null
   // Not called for a press on a time signature that can be moved
-  onPointerDown?: React.PointerEventHandler<HTMLCanvasElement> | undefined
+  onPointerDown: React.PointerEventHandler<HTMLCanvasElement>
   onPointerDownTimeSignature: (
     e: React.PointerEvent<HTMLCanvasElement>,
     timeSignature: RulerTimeSignature,
@@ -193,6 +209,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   incompleteMeasures,
   timeSignatures,
   loop,
+  timeRange,
   onPointerDown,
   onPointerDownTimeSignature,
   onClickTimeSignature,
@@ -210,7 +227,17 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
 
   const getQuantizedTick = (offsetX: number) => quantizeRound(getTick(offsetX))
 
-  const timeSignatureHitTest = (offsetX: number) => {
+  // Only the flag itself, so that a range can be dragged in the space above it
+  const timeSignatureHitTest = ({
+    offsetX,
+    offsetY,
+  }: {
+    offsetX: number
+    offsetY: number
+  }) => {
+    if (offsetY < height - TIME_SIGNATURE_HEIGHT) {
+      return undefined
+    }
     const x = offsetX + scrollLeft
     return timeSignatures.findLast(
       (e) => e.x < x && e.x + TIME_SIGNATURE_HIT_WIDTH >= x,
@@ -218,16 +245,16 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
   }
 
   const _onPointerDown: React.PointerEventHandler<HTMLCanvasElement> = (e) => {
-    const timeSignature = timeSignatureHitTest(e.nativeEvent.offsetX)
+    const timeSignature = timeSignatureHitTest(e.nativeEvent)
     if (e.button === 0 && timeSignature?.isMovable) {
       onPointerDownTimeSignature(e, timeSignature)
     } else {
-      onPointerDown?.(e)
+      onPointerDown(e)
     }
   }
 
   const onMouseDown: React.MouseEventHandler<HTMLCanvasElement> = (e) => {
-    const timeSignature = timeSignatureHitTest(e.nativeEvent.offsetX)
+    const timeSignature = timeSignatureHitTest(e.nativeEvent)
     const tick = getQuantizedTick(e.nativeEvent.offsetX)
     const exactTick = getTick(e.nativeEvent.offsetX)
 
@@ -246,6 +273,9 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
     ctx.clearRect(0, 0, width, height)
     ctx.save()
     ctx.translate(-scrollLeft + 0.5, 0)
+    if (timeRange !== null) {
+      drawTimeRange(ctx, timeRange, height, transform, theme)
+    }
     drawIncompleteMeasures(ctx, height, incompleteMeasures, theme)
     drawRuler(ctx, height, rulerBeats, theme)
     if (loop !== null) {
@@ -257,6 +287,7 @@ export const CanvasPianoRuler: FC<PianoRulerProps> = ({
 
   return (
     <DrawCanvas
+      data-ruler
       draw={draw}
       width={width}
       height={height}

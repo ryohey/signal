@@ -21,7 +21,7 @@ import { Ruler } from "../../ruler"
 import { TrackName } from "../../track-list/components/TrackName"
 import { useArrangeNoteTransform } from "../hooks/useArrangeNoteTransform"
 import { useArrangeView } from "../hooks/useArrangeView"
-import { useRulerSelectionGesture } from "../hooks/useRulerSelectionGesture"
+import { useSelectTimeRange } from "../hooks/useSelectTimeRange"
 import { useTrackScroll } from "../hooks/useTrackScroll"
 import { ArrangeSelectionBar } from "./ArrangeCompactTools"
 import { ArrangeContextMenu } from "./ArrangeContextMenu"
@@ -75,7 +75,7 @@ export const ArrangeView: FC = () => {
   const { contentWidth, scrollLeft, setAutoScroll } = useTickScroll()
   const { setPath } = useRouter()
   const selectTrack = useSelectTrack()
-  const rulerSelectionGesture = useRulerSelectionGesture()
+  const selectTimeRange = useSelectTimeRange()
 
   const ref = useRef<HTMLDivElement>(null)
   const size = useComponentSize(ref)
@@ -250,7 +250,7 @@ export const ArrangeView: FC = () => {
           }}
         >
           <Ruler
-            onPointerDown={rulerSelectionGesture}
+            onSelectTimeRange={selectTimeRange}
             style={{
               background: theme.backgroundColor,
               borderBottom: `1px solid ${theme.dividerColor}`,

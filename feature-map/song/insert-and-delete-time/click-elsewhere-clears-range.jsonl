@@ -1,0 +1,5 @@
+{"do":"open","song":"four-tracks"}
+{"do":"drag","on":"ruler","from":{"tick":500},"to":{"tick":1400}}
+{"do":"click","on":"toolbar.selection"}
+{"do":"click","on":"ruler","at":{"tick":1000},"button":"right"}
+{"see":"menu","is":["Set Loop Start","Set Loop End","Insert Time","Add Time Signature"]}

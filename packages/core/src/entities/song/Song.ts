@@ -401,6 +401,15 @@ export class Song {
     this.updateEndOfSong()
   }
 
+  // The same, but nothing in the range is kept, not even settings such as the
+  // tempo, unless the range is at the start of the song. Notes that start
+  // before the range keep their length.
+  deleteTimeWithAllEvents(range: Range) {
+    this.tracks.forEach((t) => t.deleteTimeWithAllEvents(range))
+    this.loop = this.loop && Loop.deleteTime(this.loop, range)
+    this.updateEndOfSong()
+  }
+
   updateEndOfSong() {
     this.tracks.forEach((t) => t.updateEndOfTrack())
   }
