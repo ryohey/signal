@@ -17,6 +17,7 @@ Makes room in the middle of a song, or cuts a part out of it, in every track at 
 - [observed] At the start of the song, notes move but the tempo, instruments and other settings stay. `insert-at-start`
 - [observed] Delete Time removes the notes that start in the range and moves everything after it earlier. A note that starts before the range keeps its length, even when it reaches into the range. `delete`
 - [observed] Delete Time also removes the settings in the range, such as time signatures. What follows then goes by the ones before the range. `delete-settings`
+- [observed] When the range is at the start of the song, the tempo, time signature, instruments and other settings stay in effect. `delete-start`
 - [observed] The range snaps outwards to the grid. `delete`
 - [observed] A range can start right at a time signature, by dragging in the space above its flag. `from-time-signature`
 - [observed] Delete Time is only offered on the selected range. `outside-range`
@@ -26,7 +27,7 @@ Makes room in the middle of a song, or cuts a part out of it, in every track at 
 ## Pitfalls
 
 - A right-click outside the range clears it. Insert Time then asks for the length.
-- Deleting the start of a song also deletes the tempo and the instruments that are set there.
+- A tempo or instrument change in the range is lost, unless the range is at the start of the song.
 - A drag that starts on the flag of a time signature moves it instead of selecting a range.
 - In the arrange view, the same drag also selects the range in every track.
 - Bars and beats are as long as they are right before the place where time is inserted.

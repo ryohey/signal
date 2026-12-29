@@ -122,12 +122,19 @@ export const deleteTime =
  * Removes every event in the range, settings included, and moves everything
  * after it earlier. A note that starts before the range is left as it is, even
  * when it reaches into the range. The name and the color of the track stay.
+ *
+ * A range at the start of the song is where the tempo, instruments and other
+ * settings of the whole song are made, so there they stay in effect.
  */
 export const deleteTimeWithAllEvents =
   ([start, end]: Range): TrackEventsMutator =>
   (events) => {
     const length = end - start
     if (length <= 0) {
+      return
+    }
+    if (start <= 0) {
+      deleteTime([start, end])(events)
       return
     }
     const [removed, kept] = partition(

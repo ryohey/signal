@@ -152,8 +152,9 @@ export class SongRulerEditor {
     this.song.insertTime(start, end - start)
   }
 
-  // Cuts the range out of every track, with every event in it. Notes that
-  // start before the range keep their length.
+  // Cuts the range out of every track, with every event in it. At the start
+  // of the song, settings such as the tempo stay in effect. Notes that start
+  // before the range keep their length.
   deleteTime = (range: Range): void => {
     this.song.deleteTimeWithAllEvents(range)
   }

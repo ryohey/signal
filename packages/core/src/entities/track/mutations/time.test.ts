@@ -171,13 +171,37 @@ describe("deleteTimeWithAllEvents", () => {
     ])
   })
 
+  it("keeps the settings in effect when the song loses its start", () => {
+    const track = trackOf(
+      note(0, 50),
+      note(100, 50),
+      { ...programChangeMidiEvent(0, 0, 5), tick: 0 },
+      { ...controllerMidiEvent(0, 0, 7, 90), tick: 0 },
+      { ...controllerMidiEvent(0, 0, 7, 80), tick: 50 },
+      { ...setTempoMidiEvent(0, 400000), tick: 0 },
+    )
+    track.deleteTimeWithAllEvents([0, 100])
+    expect(notesOf(track)).toEqual([[0, 50]])
+    expect(othersOf(track)).toEqual(
+      expect.arrayContaining([
+        [0, "programChange", 5],
+        [0, 7, 80],
+        [0, "setTempo", null],
+      ]),
+    )
+    expect(othersOf(track)).toHaveLength(3)
+  })
+
   it("keeps the name and the color of the track", () => {
-    const track = trackOf(note(0, 50))
+    const track = trackOf(note(0, 50), note(100, 50))
     const color = { red: 1, green: 2, blue: 3, alpha: 255 }
     track.setName("piano")
     track.setColor(color)
-    track.deleteTimeWithAllEvents([0, 100])
-    expect(notesOf(track)).toEqual([])
+    for (const e of track.events.filter((e) => !isNoteEvent(e))) {
+      track.updateEvent(e.id, { tick: 110 })
+    }
+    track.deleteTimeWithAllEvents([100, 200])
+    expect(notesOf(track)).toEqual([[0, 50]])
     expect(track.name).toBe("piano")
     expect(track.color).toMatchObject(color)
   })
