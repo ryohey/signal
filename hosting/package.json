@@ -5,7 +5,7 @@
   "description": "Serves signalmidi.app from Cloudflare Workers",
   "type": "module",
   "scripts": {
-    "files": "cp public/_headers public/_redirects ../dist/",
+    "files": "cp public/_headers public/_redirects ../dist/ && node scripts/checkRoutes.mts",
     "preview": "pnpm run files && wrangler dev",
     "deploy:production": "pnpm run files && wrangler deploy",
     "deploy:preview": "pnpm run files && wrangler preview",
