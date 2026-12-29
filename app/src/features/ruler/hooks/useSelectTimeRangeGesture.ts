@@ -1,27 +1,28 @@
 import type { Range } from "@signal-app/core"
 import type { PointerEvent } from "react"
-import { observeDrag } from "../../../helpers/observeDrag"
 import { useQuantizer } from "../../../hooks/useQuantizer"
+import { useScrollingDrag } from "../../../hooks/useScrollingDrag"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 
 // A click with a slightly shaky hand should not select a range
 const DRAG_THRESHOLD = 4
 
 export const useSelectTimeRangeGesture = ({
-  selectTimeRange,
+  onSelect,
 }: {
-  selectTimeRange: (range: Range) => void
+  onSelect: (range: Range, pointerType: string) => void
 }) => {
   const { transform, scrollLeft } = useTickScroll()
   const { quantizeFloor, quantizeCeil } = useQuantizer()
+  const observeDrag = useScrollingDrag()
 
   return (e: PointerEvent) => {
-    // The range is only used in the context menu, which a finger cannot open.
-    // Ctrl and Alt set the loop.
-    if (e.button !== 0 || e.pointerType === "touch" || e.ctrlKey || e.altKey) {
+    // Ctrl and Alt set the loop
+    if (e.button !== 0 || e.ctrlKey || e.altKey) {
       return
     }
 
+    const { pointerType } = e
     const startX = e.nativeEvent.offsetX + scrollLeft
     let isStarted = false
 
@@ -34,10 +35,10 @@ export const useSelectTimeRangeGesture = ({
         const ticks = [startX, startX + delta.x].map((x) =>
           Math.max(0, transform.getTick(x)),
         )
-        selectTimeRange([
-          quantizeFloor(Math.min(...ticks)),
-          quantizeCeil(Math.max(...ticks)),
-        ])
+        onSelect(
+          [quantizeFloor(Math.min(...ticks)), quantizeCeil(Math.max(...ticks))],
+          pointerType,
+        )
       },
     })
   }

@@ -7,7 +7,7 @@ import { useRulerEditor } from "./useRulerEditor"
 /** The range of time that is selected on the ruler */
 export function useTimeRange() {
   const [timeRange, selectTimeRange] = useState<Range | null>(null)
-  const { deleteTime } = useRulerEditor()
+  const { insertTimeRange, deleteTime } = useRulerEditor()
   const { pushHistory } = useHistory()
 
   const clearTimeRange = () => selectTimeRange(null)
@@ -23,6 +23,13 @@ export function useTimeRange() {
     clearTimeRange,
     isInTimeRange: (tick: number) =>
       timeRange !== null && Range.contains(timeRange, tick),
+    // The range stays and shows the new time
+    insertTimeRange: () => {
+      if (timeRange !== null) {
+        pushHistory()
+        insertTimeRange(timeRange)
+      }
+    },
     deleteTimeRange: () => {
       if (timeRange !== null) {
         pushHistory()

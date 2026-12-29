@@ -147,6 +147,11 @@ export class SongRulerEditor {
     this.song.insertTime(tick, Math.round(amount * unitLength))
   }
 
+  // Adds as much empty time as the range is long, at its start.
+  insertTimeRange = ([start, end]: Range): void => {
+    this.song.insertTime(start, end - start)
+  }
+
   // Cuts the range out of every track, with every event in it. Notes that
   // start before the range keep their length.
   deleteTime = (range: Range): void => {

@@ -1,3 +1,4 @@
+import type { Range } from "@signal-app/core"
 import type React from "react"
 import { type FC, useState } from "react"
 import { useContextMenu } from "../../../hooks/useContextMenu"
@@ -20,7 +21,7 @@ import { RulerContextMenu } from "./RulerContextMenu"
 import { TimeSignatureDialog } from "./TimeSignatureDialog"
 
 export interface PianoRulerProps {
-  onPointerDown?: React.PointerEventHandler<HTMLCanvasElement>
+  onSelectTimeRange?: (range: Range) => void
   style?: React.CSSProperties
   className?: string
 }
@@ -32,7 +33,7 @@ interface TimeSignatureDialogState {
 }
 
 const RulerContent: FC<PianoRulerProps> = ({
-  onPointerDown,
+  onSelectTimeRange,
   style,
   className,
 }) => {
@@ -62,13 +63,25 @@ const RulerContent: FC<PianoRulerProps> = ({
     selectTimeRange,
     clearTimeRange,
     isInTimeRange,
+    insertTimeRange,
     deleteTimeRange,
   } = useTimeRange()
-  const selectTimeRangeGesture = useSelectTimeRangeGesture({ selectTimeRange })
+  const selectTimeRangeGesture = useSelectTimeRangeGesture({
+    onSelect: (range, pointerType) => {
+      // The ruler only uses the range in its context menu, which a finger
+      // cannot open
+      if (pointerType !== "touch") {
+        selectTimeRange(range)
+      }
+      onSelectTimeRange?.(range)
+    },
+  })
 
-  const _onPointerDown: React.PointerEventHandler<HTMLCanvasElement> = (e) => {
-    selectTimeRangeGesture(e)
-    onPointerDown?.(e)
+  // A right-click in the range acts on it
+  const clearTimeRangeUnlessUsed = (button: number, tick: number) => {
+    if (button !== 2 || !isInTimeRange(tick)) {
+      clearTimeRange()
+    }
   }
 
   const onClickTimeSignature = (
@@ -77,6 +90,7 @@ const RulerContent: FC<PianoRulerProps> = ({
     tick: number,
     exactTick: number,
   ) => {
+    clearTimeRangeUnlessUsed(e.button, exactTick)
     if (e.detail === 2) {
       setTimeSignatureDialogState(timeSignature)
     } else {
@@ -110,12 +124,13 @@ const RulerContent: FC<PianoRulerProps> = ({
     tick: number,
     exactTick: number,
   ) => {
+    clearTimeRangeUnlessUsed(e.button, exactTick)
     setRightClickTick(tick)
     setRightClickExactTick(exactTick)
     onContextMenu(e)
   }
 
-  const onClickDeleteTime = () => {
+  const onDeleteTimeRange = () => {
     deleteTimeRange()
     // It may have been in the range
     clearSelectedTimeSignature()
@@ -142,7 +157,7 @@ const RulerContent: FC<PianoRulerProps> = ({
         incompleteMeasures={incompleteMeasures}
         timeSignatures={timeSignatures}
         timeRange={timeRange}
-        onPointerDown={_onPointerDown}
+        onPointerDown={selectTimeRangeGesture}
         onPointerDownTimeSignature={moveTimeSignatureGesture}
         onClickTimeSignature={onClickTimeSignature}
         onClickRuler={onClickRuler}
@@ -154,8 +169,9 @@ const RulerContent: FC<PianoRulerProps> = ({
         {...menuProps}
         tick={rightClickTick}
         exactTick={rightClickExactTick}
-        canDeleteTime={isInTimeRange(rightClickExactTick)}
-        onClickDeleteTime={onClickDeleteTime}
+        isInTimeRange={isInTimeRange(rightClickExactTick)}
+        onInsertTimeRange={insertTimeRange}
+        onDeleteTimeRange={onDeleteTimeRange}
         selectedTimeSignatureEventIds={selectedTimeSignatureEventIds}
       />
       <TimeSignatureDialog

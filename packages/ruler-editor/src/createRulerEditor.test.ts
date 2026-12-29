@@ -271,6 +271,13 @@ describe("createRulerEditor", () => {
       expect(notes()).toEqual([4, 7, 12])
     })
 
+    it("inserts the length of a range at its start", () => {
+      const { editor, beat, signatures, notes } = setup()
+      editor.insertTimeRange([beat * 2, beat * 5])
+      expect(signatures()).toEqual([0, 11])
+      expect(notes()).toEqual([0, 6, 11])
+    })
+
     it("deletes time signatures with the range and moves the loop", () => {
       const { editor, song, beat, signatures, notes } = setup()
       song.loop = { begin: beat * 8, end: beat * 11 }

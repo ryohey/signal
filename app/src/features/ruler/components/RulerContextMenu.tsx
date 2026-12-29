@@ -22,16 +22,18 @@ export interface RulerContextMenuProps extends ContextMenuProps {
   exactTick: number
   selectedTimeSignatureEventIds: Set<number>
   // Whether the pointer was in the selected range of time
-  canDeleteTime: boolean
-  onClickDeleteTime: () => void
+  isInTimeRange: boolean
+  onInsertTimeRange: () => void
+  onDeleteTimeRange: () => void
 }
 
 export const RulerContextMenu: FC<RulerContextMenuProps> = ({
   tick,
   exactTick,
   selectedTimeSignatureEventIds,
-  canDeleteTime,
-  onClickDeleteTime,
+  isInTimeRange,
+  onInsertTimeRange,
+  onDeleteTimeRange,
   ...props
 }) => {
   const { setLoopBegin, setLoopEnd } = useSetLoop()
@@ -93,6 +95,14 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
     addTimeSignature(tick, numerator, denominator)
   }
 
+  const onClickInsertTime = () => {
+    if (isInTimeRange) {
+      onInsertTimeRange()
+    } else {
+      setOpenInsertTimeDialog(true)
+    }
+  }
+
   const _insertTime = (amount: number, unit: TimeUnit) => {
     pushHistory()
     insertTime(tick, amount, unit)
@@ -109,10 +119,10 @@ export const RulerContextMenu: FC<RulerContextMenuProps> = ({
           <Localized name="set-loop-end" />
           <HotKey>Alt+Click</HotKey>
         </MenuItem>
-        <MenuItem onClick={() => setOpenInsertTimeDialog(true)}>
+        <MenuItem onClick={onClickInsertTime}>
           <Localized name="insert-time" />
         </MenuItem>
-        <MenuItem onClick={onClickDeleteTime} disabled={!canDeleteTime}>
+        <MenuItem onClick={onDeleteTimeRange} disabled={!isInTimeRange}>
           <Localized name="delete-time" />
         </MenuItem>
         <MenuItem onClick={onClickAddTimeSignature}>
