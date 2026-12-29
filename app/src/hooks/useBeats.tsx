@@ -35,7 +35,19 @@ export function BeatsProvider({
         x: Math.round(transform.getX(b.tick)),
       }),
     )
-    setBeats(beats)
+    // The canvas transform handles scrolling between beat boundaries.
+    setBeats((prev) =>
+      prev.length === beats.length &&
+      prev.every(
+        (b, i) =>
+          b.tick === beats[i].tick &&
+          b.x === beats[i].x &&
+          b.measure === beats[i].measure &&
+          b.beat === beats[i].beat,
+      )
+        ? prev
+        : beats,
+    )
   }, [transform, tickRange, measures, timebase, setBeats])
 
   return <ScopeProvider scope={scope}>{children}</ScopeProvider>
