@@ -1,0 +1,6 @@
+{"do":"open","song":"long"}
+{"do":"click","on":"toolbar.selection"}
+{"do":"click","on":"text","at":{"name":"Volume"}}
+{"do":"drag","on":"control","from":{"tick":2400,"value":80},"to":{"tick":9200,"value":80},"restAtEnd":2}
+{"do":"key","keys":"Delete"}
+{"see":"song.controls","track":"piano","is":[{"tick":0,"kind":"controller 7","value":100},{"tick":0,"kind":"programChange","value":0},{"tick":24000,"kind":"controller 7","value":80}]}

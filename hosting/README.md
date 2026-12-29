@@ -30,6 +30,7 @@ pnpm --dir hosting preview
 ## Deploying
 
 `.github/workflows/deploy.yml` builds in GitHub Actions and deploys `main` to production and pull requests to previews.
+The URL of the preview is in a comment on the pull request, which each push updates.
 It needs these settings under Settings > Secrets and variables > Actions, and does nothing without
 `CLOUDFLARE_ACCOUNT_ID`:
 

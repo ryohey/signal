@@ -16,6 +16,7 @@ Marks a block of the arrange view, covering a stretch of time on one or more tra
 
 - [observed] A range covers every track between the start and the end of the drag, in either direction. Other tracks are not part of it. `drag-across-tracks`
 - [observed] With the default setting, the range widens to whole measures. `drag-across-tracks`
+- [observed] Dragging a range to the edge of the view scrolls the view for as long as the pointer stays there, and the range grows with it. `scroll-at-edge`
 - [observed] The grid setting in the toolbar changes how finely the range snaps. `grid-setting`
 - [observed] A note belongs to the range if it starts inside. A note that starts earlier and reaches into the range is not selected. `starts-inside`
 - [observed] Escape, or a click elsewhere in the track rows, clears the selection. `clear-selection`

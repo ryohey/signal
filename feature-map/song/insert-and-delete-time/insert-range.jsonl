@@ -1,0 +1,8 @@
+{"do":"open","song":"four-tracks"}
+{"do":"drag","on":"ruler","from":{"tick":1400},"to":{"tick":500}}
+{"do":"click","on":"ruler","at":{"tick":1000},"button":"right"}
+{"do":"click","on":"text","at":{"name":"Insert Time"}}
+{"see":"dialog","is":null}
+{"see":"song.notes","track":"drums","is":[{"tick":0,"pitch":36,"duration":120},{"tick":1440,"pitch":38,"duration":120},{"tick":1920,"pitch":36,"duration":120},{"tick":2400,"pitch":38,"duration":120}]}
+{"do":"key","keys":"Mod+Z"}
+{"see":"song.notes","track":"drums","is":[{"tick":0,"pitch":36,"duration":120},{"tick":480,"pitch":38,"duration":120},{"tick":960,"pitch":36,"duration":120},{"tick":1440,"pitch":38,"duration":120}]}

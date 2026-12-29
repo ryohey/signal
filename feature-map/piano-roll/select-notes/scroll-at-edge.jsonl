@@ -1,0 +1,6 @@
+{"do":"open","song":"long"}
+{"do":"click","on":"toolbar.selection"}
+{"do":"drag","on":"pianoRoll","from":{"tick":2400,"pitch":62},"to":{"tick":9160,"pitch":58},"restAtEnd":4}
+{"do":"key","keys":"Delete"}
+{"see":"song.notes","track":"piano","is":[{"tick":0,"pitch":60,"duration":480},{"tick":24000,"pitch":60,"duration":480}]}
+{"see":"view","is":{"fromTick":4810,"toTick":14800,"highestPitch":70.5,"lowestPitch":47.9},"within":{"fromTick":20,"toTick":20,"highestPitch":0.2,"lowestPitch":0.2}}

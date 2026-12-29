@@ -1,3 +1,4 @@
+import type { Range } from "@signal-app/core"
 import type React from "react"
 import { type FC, useState } from "react"
 import { useContextMenu } from "../../../hooks/useContextMenu"
@@ -7,7 +8,9 @@ import { useIncompleteMeasures } from "../hooks/useIncompleteMeasures"
 import { useMoveTimeSignatureGesture } from "../hooks/useMoveTimeSignatureGesture"
 import { useRuler } from "../hooks/useRuler"
 import { useRulerBeats } from "../hooks/useRulerBeats"
+import { useSelectTimeRangeGesture } from "../hooks/useSelectTimeRangeGesture"
 import { useSetLoop } from "../hooks/useSetLoop"
+import { useTimeRange } from "../hooks/useTimeRange"
 import {
   type RulerTimeSignature,
   useTimeSignatures,
@@ -18,7 +21,7 @@ import { RulerContextMenu } from "./RulerContextMenu"
 import { TimeSignatureDialog } from "./TimeSignatureDialog"
 
 export interface PianoRulerProps {
-  onPointerDown?: React.PointerEventHandler<HTMLCanvasElement>
+  onSelectTimeRange?: (range: Range) => void
   style?: React.CSSProperties
   className?: string
 }
@@ -30,7 +33,7 @@ interface TimeSignatureDialogState {
 }
 
 const RulerContent: FC<PianoRulerProps> = ({
-  onPointerDown,
+  onSelectTimeRange,
   style,
   className,
 }) => {
@@ -55,12 +58,39 @@ const RulerContent: FC<PianoRulerProps> = ({
     selectTimeSignature,
   })
 
+  const {
+    timeRange,
+    selectTimeRange,
+    clearTimeRange,
+    isInTimeRange,
+    insertTimeRange,
+    deleteTimeRange,
+  } = useTimeRange({ isMenuOpen: menuProps.isOpen })
+  const selectTimeRangeGesture = useSelectTimeRangeGesture({
+    onSelect: (range, pointerType) => {
+      // The ruler only uses the range in its context menu, which a finger
+      // cannot open
+      if (pointerType !== "touch") {
+        selectTimeRange(range)
+      }
+      onSelectTimeRange?.(range)
+    },
+  })
+
+  // A right-click in the range acts on it
+  const clearTimeRangeUnlessUsed = (button: number, tick: number) => {
+    if (button !== 2 || !isInTimeRange(tick)) {
+      clearTimeRange()
+    }
+  }
+
   const onClickTimeSignature = (
     e: React.MouseEvent,
     timeSignature: RulerTimeSignature,
     tick: number,
     exactTick: number,
   ) => {
+    clearTimeRangeUnlessUsed(e.button, exactTick)
     if (e.detail === 2) {
       setTimeSignatureDialogState(timeSignature)
     } else {
@@ -86,6 +116,7 @@ const RulerContent: FC<PianoRulerProps> = ({
       setPosition(tick)
     }
     clearSelectedTimeSignature()
+    clearTimeRange()
   }
 
   const onRightClick = (
@@ -93,9 +124,16 @@ const RulerContent: FC<PianoRulerProps> = ({
     tick: number,
     exactTick: number,
   ) => {
+    clearTimeRangeUnlessUsed(e.button, exactTick)
     setRightClickTick(tick)
     setRightClickExactTick(exactTick)
     onContextMenu(e)
+  }
+
+  const onDeleteTimeRange = () => {
+    deleteTimeRange()
+    // It may have been in the range
+    clearSelectedTimeSignature()
   }
 
   const closeOpenTimeSignatureDialog = () => {
@@ -118,7 +156,8 @@ const RulerContent: FC<PianoRulerProps> = ({
         rulerBeats={rulerBeats}
         incompleteMeasures={incompleteMeasures}
         timeSignatures={timeSignatures}
-        onPointerDown={onPointerDown}
+        timeRange={timeRange}
+        onPointerDown={selectTimeRangeGesture}
         onPointerDownTimeSignature={moveTimeSignatureGesture}
         onClickTimeSignature={onClickTimeSignature}
         onClickRuler={onClickRuler}
@@ -130,6 +169,9 @@ const RulerContent: FC<PianoRulerProps> = ({
         {...menuProps}
         tick={rightClickTick}
         exactTick={rightClickExactTick}
+        isInTimeRange={isInTimeRange(rightClickExactTick)}
+        onInsertTimeRange={insertTimeRange}
+        onDeleteTimeRange={onDeleteTimeRange}
         selectedTimeSignatureEventIds={selectedTimeSignatureEventIds}
       />
       <TimeSignatureDialog
