@@ -1,4 +1,4 @@
-import { useRenderer } from "@ryohey/webgl-react"
+import { isWebGL2, useRenderer } from "@ryohey/webgl-react"
 import { useEffect, useState } from "react"
 
 /**
@@ -65,8 +65,7 @@ async function createTexture(
 ) {
   // Try once more in case the network was interrupted
   const image = await loadImage(src).catch(() => loadImage(src))
-  const source =
-    gl instanceof WebGL2RenderingContext ? image : resizeToPowerOfTwo(image)
+  const source = isWebGL2(gl) ? image : resizeToPowerOfTwo(image)
 
   const texture = gl.createTexture()
   if (!texture) {
