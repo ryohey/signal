@@ -3,6 +3,8 @@ import assert from "node:assert/strict"
 import { readFileSync, readdirSync } from "node:fs"
 import {
   parseEntry,
+  includeDesktopImport,
+  storeNotes,
   changes,
   desktopNotes,
   webEntries,
@@ -139,4 +141,84 @@ test("Web, GitHub and store notes preserve the sentences from each PR", () => {
   assert.ok(
     release.endsWith("<!-- signal-entries: 20260101-all 20260104-next -->"),
   )
+})
+
+test("shared by default, scoped only for explicit exceptions", () => {
+  const source = `---
+id: 20260101-all
+type: feature
+sources: ["#123"]
+---
+## ja
+
+再生できます。
+
+## en
+
+Play.`
+  const entry = parseEntry(common.id, source)
+  assert.deepEqual(entry.platforms, common.platforms)
+  for (const platform of common.platforms) {
+    assert.equal(changes([], [entry], platform).length, 1)
+    assert.deepEqual(changes([entry], [entry], platform), [])
+  }
+  for (const invalid of ["[]", "null", "[desktop]", "[mac, mac]"]) {
+    assert.throws(() =>
+      parseEntry(
+        common.id,
+        source.replace("type:", "platforms: " + invalid + "\ntype:"),
+      ),
+    )
+  }
+})
+
+test("only selected historical originals reach desktop, once, without a Web notification", () => {
+  const original = { ...web, backfill: true }
+  const other = { ...original, id: "20260103-unrelated" }
+  const before = [original, other]
+  const after = includeDesktopImport(before, [original.id])
+  assert.deepEqual(webHistory(after), webHistory(before))
+  for (const platform of ["mac", "windows"]) {
+    assert.deepEqual(
+      changes(before, after, platform).map((e) => e.id),
+      [original.id],
+    )
+    assert.deepEqual(changes(after, after, platform), [])
+  }
+  assert.throws(() => includeDesktopImport(before, ["unknown"]))
+  assert.throws(() => includeDesktopImport(before, [original.id, original.id]))
+  assert.throws(() => includeDesktopImport([web], [web.id]))
+})
+
+test("only overflowing store translations get a whole-bullet excerpt", () => {
+  const exact = {
+    ...common,
+    text: { en: "A".repeat(1498), ja: "再生できます。" },
+  }
+  assert.equal(storeNotes([exact], "windows", "en"), bullets([exact], "en"))
+  const items = [common, exact]
+  assert.equal(storeNotes(items, "mac", "en"), bullets(items, "en"))
+  assert.equal(storeNotes(items, "windows", "ja"), bullets(items, "ja"))
+  assert.equal(
+    storeNotes(items, "windows", "en"),
+    "- Play.\n\nAll desktop updates\nhttps://signalmidi.app/changelog/desktop",
+  )
+  const many = Array(600).fill(common)
+  for (const [store, limit] of [
+    ["mac", 4000],
+    ["windows", 1500],
+  ]) {
+    const result = storeNotes(many, store, "zh-Hant")
+    assert.ok(result.length <= limit)
+    assert.ok(
+      result.endsWith("https://signalmidi.app/zh-hant/changelog/desktop"),
+    )
+    assert.ok(
+      result
+        .split("\n\n")[0]
+        .split("\n")
+        .every((line) => line === "- Play."),
+    )
+  }
+  assert.throws(() => storeNotes([exact, common], "windows", "en"))
 })

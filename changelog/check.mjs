@@ -1,4 +1,4 @@
-import { git, platforms, resolve, snapshot } from "./entries.mjs"
+import { desktopImport, git, platforms, resolve, snapshot } from "./entries.mjs"
 const base = process.argv[2]
 if (base && !/^0+$/.test(base)) {
   const changed = git(
@@ -10,6 +10,7 @@ if (base && !/^0+$/.test(base)) {
     "HEAD",
     "--",
     "changelog/entries/",
+    desktopImport,
   )
   if (changed)
     throw Error(

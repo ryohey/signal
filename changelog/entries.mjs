@@ -6,6 +6,7 @@ export const platforms = ["web", "mac", "windows"]
 export const locales = ["en", "ja", "fr", "zh-Hans", "zh-Hant"]
 const kinds = ["feature", "improvement", "fix"]
 const directory = "changelog/entries/"
+export const desktopImport = "changelog/desktop-import.json"
 const idPattern = /^\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 function entryDate(id) {
@@ -37,9 +38,12 @@ export function parseEntry(id, source) {
     ),
     id,
   )
+  // Shared editor changes are the default. An explicit list narrows the scope.
+  if (!("platforms" in data)) data.platforms = [...platforms]
   assert(
     Array.isArray(data.platforms) &&
       data.platforms.length &&
+      new Set(data.platforms).size === data.platforms.length &&
       data.platforms.every((p) => platforms.includes(p)),
     id,
   )
@@ -53,7 +57,7 @@ export function parseEntry(id, source) {
     if (key in data)
       assert(typeof data[key] === "string" && idPattern.test(data[key]), id)
   }
-  // Imported Web changes already shipped. They must never enter a store draft.
+  // Historical originals describe Web deployments. See includeDesktopImport.
   if ("backfill" in data) {
     assert.equal(data.backfill, true, id)
     assert.deepEqual(data.platforms, ["web"], id)
@@ -94,16 +98,50 @@ export function snapshot(ref) {
     "--end-of-options",
     ref + "^{commit}",
   )
-  const paths = git("ls-tree", "-r", "--name-only", commit, "--", directory)
+  const paths = git(
+    "ls-tree",
+    "-r",
+    "--name-only",
+    commit,
+    "--",
+    directory,
+    desktopImport,
+  )
     .split("\n")
     .filter(Boolean)
-  return paths.map((path) => {
-    assert(path.endsWith(".md"), path)
-    return parseEntry(
-      path.slice(directory.length, -3),
-      git("show", commit + ":" + path),
-    )
+  const entries = paths
+    .filter((path) => path !== desktopImport)
+    .map((path) => {
+      assert(path.endsWith(".md"), path)
+      return parseEntry(
+        path.slice(directory.length, -3),
+        git("show", commit + ":" + path),
+      )
+    })
+  if (!paths.includes(desktopImport)) return entries
+  return includeDesktopImport(
+    entries,
+    JSON.parse(git("show", commit + ":" + desktopImport)),
+  )
+}
+
+// Shared features that reached Web before the first automated desktop notes.
+// Use the original ID and translations, and only at refs containing the import.
+export function includeDesktopImport(entries, ids) {
+  assert(Array.isArray(ids))
+  const pending = new Set(ids)
+  assert.equal(pending.size, ids.length, "Duplicate desktop import")
+  const result = entries.map((entry) => {
+    if (!pending.delete(entry.id)) return entry
+    assert(entry.backfill, entry.id + " is not a historical Web entry")
+    return { ...entry, platforms: [...platforms] }
   })
+  assert.equal(
+    pending.size,
+    0,
+    "Unknown desktop import: " + [...pending].join(", "),
+  )
+  return result
 }
 
 // Track the original ID through wording changes, independently per platform.
@@ -174,6 +212,33 @@ export function bullets(items, language) {
   return items
     .map((item) => "- " + (item.text[language] ?? item.text.en))
     .join("\n")
+}
+
+// Preserve complete bullets in their normal order. The public release always
+// has the full list. A store can lag by more than one desktop release.
+export function storeNotes(items, platform, language) {
+  const limit = platform === "mac" ? 4000 : 1500
+  const full = bullets(items, language)
+  if (full.length <= limit) return full
+  const label = {
+    en: "All desktop updates",
+    ja: "デスクトップ版の更新履歴",
+    fr: "Toutes les mises à jour de la version de bureau",
+    "zh-Hans": "桌面版更新日志",
+    "zh-Hant": "桌面版更新記錄",
+  }[language]
+  const prefix = language === "en" ? "" : "/" + language.toLowerCase()
+  const link =
+    label + "\nhttps://signalmidi.app" + prefix + "/changelog/desktop"
+  const lines = []
+  let remaining = limit - link.length - 2
+  for (const line of full.split("\n")) {
+    if (line.length > remaining) break
+    lines.push(line)
+    remaining -= line.length + 1
+  }
+  assert(lines.length, "Shorten the first " + language + " release note")
+  return lines.join("\n") + "\n\n" + link
 }
 
 export function desktopNotes(before, after) {

@@ -63,6 +63,8 @@ When you change the price in Partner Center, change the tier in the workflow too
 Include [changelog entries](../changelog/README.md) in the implementation PR.
 The notes job publishes text on GitHub for a tested desktop tag. It does not
 indicate approval by either store. Each store job reads the current live
-version from its own API and includes the changes since that tag. If a store
-has no applicable changes or the text exceeds its limit, the job stops before
-submission. Inspect the selected tag and entries instead of reusing old text.
+version from its own API and includes the changes since that tag. GitHub and
+the site show every applicable change. When a translation exceeds the store
+limit (1,500 characters on Windows, 4,000 on Mac), the store receives whole
+bullets in order followed by a link to the full desktop history. A job with
+no applicable entries or no room for the first bullet stops before submission.

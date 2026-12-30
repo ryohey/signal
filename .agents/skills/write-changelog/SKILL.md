@@ -47,7 +47,6 @@ Example for PR #784 in `changelog/entries/20261229-insert-selected-duration.md`:
 ---
 id: 20261229-insert-selected-duration
 type: improvement
-platforms: [web, mac, windows]
 sources: ["#784"]
 ---
 
@@ -60,7 +59,7 @@ sources: ["#784"]
 Select a range and choose Insert Time to add that much space without entering a duration.
 ```
 
-Use only verified platforms from `web`, `mac`, `windows`. Use PR references or stable evidence paths in `sources`. Never require the future merge SHA. Locale sections each contain one plain paragraph. Metadata, paths and source references stay out of public copy.
+Omit `platforms` for shared changes. They automatically reach Web, Mac and Windows. Specify a list only for exceptions, such as `platforms: [web]` for a service worker or `platforms: [mac, windows]` for desktop file handling. Check whether the affected controls are available on each platform. Use the same scope for a correction unless it applies to a subset. Use PR references or stable evidence paths in `sources`. Never require the future merge SHA. Locale sections each contain one plain paragraph. Metadata, paths and source references stay out of public copy.
 
 For a wording correction, append a complete replacement with a new ID and `supersedes: <prior-id>`. Use `retracts: <prior-id>` only on platforms where the change never shipped. Include a new ID, platforms and sources, without public prose. On platforms where the change shipped, preserve its history and describe the removal in a separate ordinary entry. Reject dangling references, cycles or competing successors.
 
@@ -70,7 +69,7 @@ Page generation, GitHub Releases and store submissions are read-only consumers. 
 
 - **Web** — `/<lang>/changelog/web`. The app build publishes a flat `entries` array in `/app-changelog.json`. Each entry keeps its original ID and creation date (`YYYY-MM-DD`, UTC) through corrections. Only the landing site's static build groups entries by `date`, currently by week starting Monday. Keep deployment dates and display groups out of the source records. The editor announces each newer build and includes a Web history link only when the count of non-imported entries increases.
 - **Desktop** — `/<lang>/changelog/desktop`. Group by published desktop GitHub Release tag, newest first. Compare the preceding desktop release tree with the tagged tree. Ignore draft and prerelease versions. Include Mac and Windows changes only, listing shared outcomes once. Mark single-platform items. Never infer store availability from a GitHub tag.
-- **Store text** — for each store independently, compare its last publicly shipped tag with the tag being submitted. Pin that pair for retries. Use localized plain-text bullets for that platform, preserving warnings and conditions within the store limits. An earlier Web appearance never consumes a Desktop or store item.
+- **Store text** — for each store independently, compare its last publicly shipped tag with the tag being submitted. Pin that pair for retries. Use localized plain-text bullets for that platform, preserving warnings and conditions within the store limits. An earlier Web appearance never consumes a Desktop or store item. If the store limit is exceeded, the renderer keeps whole bullets in order and links to the full desktop history. GitHub and the site retain every item.
 
 Use separate pages even when dates coincide. Within each date or version, render a single flat list in stable order (feature, improvement, fix, then ID). Omit empty groups. Do not generate a combined feed, special layout or image slot.
 
