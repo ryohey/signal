@@ -7,7 +7,7 @@ name: Store release
 
 on:
   push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+", "v[0-9]+.[0-9]+.[0-9]+-mac"]
   # To retry one store, choose the tag in "Use workflow from".
   workflow_dispatch:
     inputs:
@@ -29,19 +29,27 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
+      source: ${{ steps.checkout.outputs.commit }}
+      mac_retry: ${{ steps.version.outputs.mac_retry }}
     steps:
       - name: Read the version from the tag
         id: version
         env:
           REF: ${{ github.ref }}
         run: |
-          if [[ ! "$REF" =~ ^refs/tags/v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+          if [[ ! "${REF%-mac}" =~ ^refs/tags/v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
             echo "::error::Run this workflow on a tag such as v1.2.3, not $REF"
             exit 1
           fi
           echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          if [[ "$REF" == *-mac ]]; then
+            echo "mac_retry=true" >> "$GITHUB_OUTPUT"
+            echo "source=${REF%-mac}" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        id: checkout
         with:
+          ref: ${{ steps.version.outputs.source || github.sha }}
           persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -55,6 +63,7 @@ jobs:
   # Publish text only. This job has no store credentials or packaged binaries.
   notes:
     needs: test
+    if: needs.test.outputs.mac_retry != 'true'
     outputs:
       changed: ${{ steps.history.outputs.changed }}
     runs-on: ubuntu-latest
@@ -78,7 +87,7 @@ jobs:
 
   windows:
     needs: test
-    if: github.event_name == 'push' || inputs.store != 'mac'
+    if: needs.test.outputs.mac_retry != 'true' && (github.event_name == 'push' || inputs.store != 'mac')
     runs-on: windows-latest
     timeout-minutes: 60
     environment: store-release
@@ -145,8 +154,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.test.outputs.source }}
           persist-credentials: false
           fetch-depth: 0
+      # Keep HEAD, the app and the changelog at the tested release commit.
+      - name: Use the corrected Fastfile from the Mac retry tag
+        if: needs.test.outputs.mac_retry == 'true'
+        run: git restore --source="$GITHUB_SHA" -- electron/fastlane/Fastfile
       - name: Check the settings
         shell: bash
         run: ./electron/scripts/check-env.sh VERSION FIREBASE_API_KEY FIREBASE_AUTH_DOMAIN FIREBASE_PROJECT_ID FIREBASE_STORAGE_BUCKET FIREBASE_MESSAGING_SENDER_ID FIREBASE_APP_ID APPLE_DISTRIBUTION_CERTIFICATE_NAME APPLE_INSTALLER_CERTIFICATE_NAME

@@ -9,8 +9,10 @@ platform :mac do
       UI.user_error!("Set APPLE_USES_NON_EXEMPT_ENCRYPTION to true or false")
     end
 
-    packages = Dir[File.expand_path("../out/make/*.pkg", __dir__)]
-    UI.user_error!("Expected one pkg, found #{packages.length}") unless packages.length == 1
+    # Electron Forge 8 puts packages under the maker and architecture.
+    package_dir = File.expand_path("../out/make/pkg/universal", __dir__)
+    packages = Dir[File.join(package_dir, "*.pkg")]
+    UI.user_error!("Expected one pkg in #{package_dir}, found #{packages.length}") unless packages.length == 1
 
     app_store_connect_api_key(
       key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
