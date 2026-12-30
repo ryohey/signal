@@ -9,18 +9,10 @@ creation date in UTC. Leave internal work out. CI rejects changes to entries
 already on main. For later corrections and retractions, append a new record
 referring to the previous ID.
 
-For a ready, same-repository PR without entries, Write changelog uses GitHub
-Models with the repository token to propose five translations and commit them
-to the PR head. The base branch supplies the code and writing guide. The job
-only reads PR data, never runs PR code, and uses a compare-and-set commit.
-It skips forks, drafts and Dependabot. The repository must allow Models
-inference and Actions writes to the source branch. No personal API key is
-needed. Check the generated text with the PR, especially after additional
-pushes. A PR that already includes notes owns its text. The workflow will not
-overwrite it. For an ambiguous change, unavailable model or exhausted quota,
-add the entries with the writing skill. GitHub can suppress downstream workflows
-on token-authored commits. If checks are required on a new head, push any
-editorial changes normally or reopen the PR to trigger checks.
+Write and review the localized sentences with the implementation. CI checks
+the format and append-only history. Each release selects the applicable entries
+and combines the reviewed sentences verbatim. Missing entries produce no text.
+No model access or permission to push to PR branches is needed.
 
 ## Consumers
 

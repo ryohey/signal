@@ -8,9 +8,8 @@ import {
   webWeeks,
   resolve,
   monday,
-  locales,
+  bullets,
 } from "./entries.mjs"
-import { formatDrafts } from "./write.mjs"
 
 const common = {
   id: "20260101-all",
@@ -89,26 +88,26 @@ test("references reject cycles, competing successors and missing targets", () =>
     resolve([fixed, { ...common, supersedes: fixed.id }], "web"),
   )
 })
-test("writer only creates validated localized entries, never arbitrary paths", () => {
-  assert.deepEqual(
-    formatDrafts({ status: "no-user-visible-changes" }, 10, "20261229"),
-    [],
-  )
-  const draft = {
-    slug: "insert-time",
-    platforms: ["web"],
-    type: "feature",
-    text: Object.fromEntries(locales.map((l) => [l, "Insert time."])),
+test("Web, GitHub and store notes preserve the sentences from each PR", () => {
+  const second = {
+    ...common,
+    id: "20260104-next",
+    type: "fix",
+    text: {
+      ja: "再生中の音切れを修正しました。",
+      en: "Fixed dropouts during playback.",
+    },
   }
-  const generate = (item) =>
-    formatDrafts({ status: "write", items: [item] }, 10, "20261229")
-  assert.equal(
-    generate(draft)[0].path,
-    "changelog/entries/20261229-insert-time.md",
+  const entries = [second, common]
+  const expected = [common.text.ja, second.text.ja]
+  const [week] = webWeeks([], entries, "2026-01-05")
+  assert.deepEqual(
+    week.items.map((item) => item.text.ja),
+    expected,
   )
-  assert.throws(() => generate({ ...draft, slug: "../test" }))
-  assert.throws(() => generate({ ...draft, platforms: ["unknown"] }))
-  assert.throws(() =>
-    generate({ ...draft, text: { ...draft.text, ja: "## ja\ntext" } }),
-  )
+  const list = expected.map((line) => "- " + line).join("\n")
+  for (const platform of ["mac", "windows"]) {
+    assert.equal(bullets(changes([], entries, platform), "ja"), list)
+  }
+  assert.ok(desktopNotes([], entries).includes("## 日本語\n\n" + list))
 })
