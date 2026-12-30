@@ -6,6 +6,7 @@ import {
   changes,
   desktopNotes,
   webEntries,
+  webHistory,
   resolve,
   bullets,
 } from "./entries.mjs"
@@ -49,6 +50,40 @@ test("Web exposes flat dated entries and excludes Desktop-only changes", () => {
     { id: web.id, date: "2026-01-02", type: web.type, text: web.text },
   ])
   assert.deepEqual(webEntries([common, web, mac]), items)
+})
+test("historical Web notes stay out of new notices, desktop releases and store drafts", () => {
+  const source = `---
+id: 20200101-original
+platforms: [web]
+sources: [commit]
+type: feature
+backfill: true
+---
+## en
+
+Play a note.
+
+## ja
+
+音を鳴らせます。`
+  const original = parseEntry("20200101-original", source)
+  const records = [
+    original,
+    web,
+    { ...fixed, platforms: ["web"], supersedes: original.id },
+  ]
+  const { entries, count } = webHistory(records)
+  assert.equal(count, 1)
+  assert.equal(entries.length, 2)
+  assert.equal(entries[0].date, "2020-01-01")
+  assert.equal(entries[0].text.en, fixed.text.en)
+  assert.equal(desktopNotes([], records), "")
+  for (const store of ["mac", "windows"]) {
+    assert.deepEqual(changes([], records, store), [])
+    assert.throws(() =>
+      parseEntry(original.id, source.replace("[web]", "[web, " + store + "]")),
+    )
+  }
 })
 test("stores have separate baselines and shared GitHub changes appear once per language", () => {
   const all = [web, common, mac]

@@ -25,9 +25,15 @@ export function parseEntry(id, source) {
   assert.equal(data.id, id)
   assert(
     Object.keys(data).every((k) =>
-      ["id", "type", "platforms", "sources", "supersedes", "retracts"].includes(
-        k,
-      ),
+      [
+        "id",
+        "type",
+        "platforms",
+        "sources",
+        "supersedes",
+        "retracts",
+        "backfill",
+      ].includes(k),
     ),
     id,
   )
@@ -46,6 +52,12 @@ export function parseEntry(id, source) {
   for (const key of ["retracts", "supersedes"]) {
     if (key in data)
       assert(typeof data[key] === "string" && idPattern.test(data[key]), id)
+  }
+  // Imported Web changes already shipped. They must never enter a store draft.
+  if ("backfill" in data) {
+    assert.equal(data.backfill, true, id)
+    assert.deepEqual(data.platforms, ["web"], id)
+    assert(!data.retracts && !data.supersedes, id)
   }
   const text = {}
   if (data.retracts) {
@@ -148,6 +160,14 @@ export function webEntries(records) {
     ...item,
     date: entryDate(item.id),
   }))
+}
+
+// Corrections keep the original ID, including corrections to archived text.
+export function webHistory(records) {
+  const entries = webEntries(records)
+  const imported = new Set(records.filter((r) => r.backfill).map((r) => r.id))
+  const count = entries.filter((e) => !imported.has(e.id)).length
+  return { entries, count }
 }
 
 export function bullets(items, language) {

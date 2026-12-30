@@ -37,6 +37,8 @@ Write Japanese and English for every item. Add the destination's other requested
 
 In `ryohey/signal`, add one file per user outcome to `changelog/entries/YYYYMMDD-<slug>.md` **in the same PR as the code**. Use the date the entry was first written (UTC) and a short lowercase kebab-case slug. Set `id` to the full filename without `.md`, including the date. Keep it stable across retries, even on another day. Never use the filename date to decide when a change shipped. One record can serve multiple platforms. Never create separate Web and Desktop copies of the same fact. For a review or dry run, return proposed text without writing.
 
+The [historical import](../../../changelog/README.md#historical-web-entries) reserves `backfill: true` for previously shipped Web originals. Omit it for all new work, including corrections to historical text.
+
 Before merging, refine the new file in the PR. Once it reaches main, never edit, rename, move or delete it. On retry, reuse an identical entry and flag conflicting uses of the ID. An independent later change gets its own ID. Do not store publication dates, versions, published flags, consumed IDs or generated articles in the repository. No post-deploy commit is needed.
 
 Example for PR #784 in `changelog/entries/20261229-insert-selected-duration.md`:
@@ -66,7 +68,7 @@ For a wording correction, append a complete replacement with a new ID and `super
 
 Page generation, GitHub Releases and store submissions are read-only consumers. Do not publish, tag or submit from this skill. Generate articles automatically from the reviewed sentences. Never concatenate commit titles or rewrite unrelated entries on a rebuild.
 
-- **Web** — `/<lang>/changelog/web`. The app build publishes a flat `entries` array in `/app-changelog.json`. Each entry keeps its original ID and creation date (`YYYY-MM-DD`, UTC) through corrections. Only the landing site's static build groups entries by `date`, currently by week starting Monday. Keep deployment dates and display groups out of the source records. The editor announces each newer build and includes a Web history link only when the entry count increases.
+- **Web** — `/<lang>/changelog/web`. The app build publishes a flat `entries` array in `/app-changelog.json`. Each entry keeps its original ID and creation date (`YYYY-MM-DD`, UTC) through corrections. Only the landing site's static build groups entries by `date`, currently by week starting Monday. Keep deployment dates and display groups out of the source records. The editor announces each newer build and includes a Web history link only when the count of non-imported entries increases.
 - **Desktop** — `/<lang>/changelog/desktop`. Group by published desktop GitHub Release tag, newest first. Compare the preceding desktop release tree with the tagged tree. Ignore draft and prerelease versions. Include Mac and Windows changes only, listing shared outcomes once. Mark single-platform items. Never infer store availability from a GitHub tag.
 - **Store text** — for each store independently, compare its last publicly shipped tag with the tag being submitted. Pin that pair for retries. Use localized plain-text bullets for that platform, preserving warnings and conditions within the store limits. An earlier Web appearance never consumes a Desktop or store item.
 

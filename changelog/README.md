@@ -14,12 +14,33 @@ the format and append-only history. Each release selects the applicable entries
 and combines the reviewed sentences verbatim. Missing entries produce no text.
 No model access or permission to push to PR branches is needed.
 
+## Historical Web entries
+
+The one-time import covers the [first commit](https://github.com/ryohey/signal/commit/e29d85506c41877aa901deb730bdffb7afa21a96)
+through [the last change before the live feed](https://github.com/ryohey/signal/commit/a143e013).
+The earliest verified successful Vercel production deployment was
+[2020-09-26](https://api.github.com/repos/ryohey/signal/deployments/272996983/statuses).
+Earlier development is summarized by what was usable in that build.
+
+Only imported originals have `backfill: true` and `platforms: [web]`. Their
+filename date is the earliest confirmed successful production date in UTC
+for the documented outcome. Sources identify the implementing commits,
+the deployed revision when different, and its deployment status. A failed
+deployment does not establish availability. Two 2021 deployments used
+alternate merge commits with identical trees.
+
+These entries appear in the public feed but do not increase the editor's
+notification count. Desktop history for pre-automation releases lives
+[on the landing site](https://github.com/ryohey/signal-landing/tree/main/changelog)
+and never enters a new release or store submission. Append corrections to
+imported entries normally, without setting the flag again.
+
 ## Consumers
 
 - Cloudflare and Vercel run `node changelog/web.mjs`. The build resolves Web
   entries from the checkout and writes `/app-changelog.json` outside Workbox.
   Its `entries` array contains one object per change with `id`, `date`, `type`
-  and localized `text`. The date is the original file's UTC creation date
+  and localized `text`. The date is the original file's UTC date
   in `YYYY-MM-DD` format. Corrections keep the original date and ID.
   Only the deploy workflow compares the result with the previous public
   feed to decide whether to rebuild the site.
@@ -28,7 +49,7 @@ No model access or permission to push to PR branches is needed.
   including those with no release notes. Workbox waits for explicit activation
   or for the old tabs to close. Only the requesting tab reloads. After the
   first visit, starting a newer build triggers a toast. It links to the Web
-  list only if the Web entry count increased since the last seen build.
+  list only if the non-imported Web entry count increased since the last seen build.
   Both numbers travel with the bundle so the editor never fetches the feed.
   Older builds without the new UI must first close and reopen to pick it up.
 - For a tested desktop tag the separate notes job creates a text-only GitHub
