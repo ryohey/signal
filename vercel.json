@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "node scripts/web-inputs.mjs --vercel",
   "buildCommand": "node changelog/web.mjs",
   "outputDirectory": "dist",
   "git": { "deploymentEnabled": { "**": false, "main": true } },
