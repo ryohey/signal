@@ -99,6 +99,7 @@ export default {
     "auto-scroll": "Auto Scroll",
     help: "Help",
     changelog: "Changelog",
+    menu: "Menu",
     "update-available": "A new version is available",
     "reload-update": "Reload to update",
     "discard-and-update":
@@ -592,6 +593,7 @@ export default {
     "auto-scroll": "Défilement Automatique",
     help: "Aide",
     changelog: "Historique des mises à jour",
+    menu: "Menu",
     "update-available": "Nouvelle version disponible",
     "reload-update": "Recharger pour mettre à jour",
     "discard-and-update":
@@ -1086,6 +1088,7 @@ export default {
     "auto-scroll": "自動でスクロール",
     help: "ヘルプ",
     changelog: "更新履歴",
+    menu: "メニュー",
     "update-available": "最新バージョンがあります",
     "reload-update": "再読み込みしてアップデート",
     "discard-and-update":
@@ -1569,6 +1572,7 @@ export default {
     "auto-scroll": "自动滚动",
     help: "帮助",
     changelog: "更新日志",
+    menu: "菜单",
     "update-available": "有新版本可用",
     "reload-update": "重新加载以更新",
     "discard-and-update": "歌曲有未保存的更改。要放弃更改并更新吗？",
@@ -2045,6 +2049,7 @@ export default {
     "auto-scroll": "自動滾動",
     help: "說明",
     changelog: "更新記錄",
+    menu: "選單",
     "update-available": "有新版本可用",
     "reload-update": "重新載入以更新",
     "discard-and-update": "歌曲有未儲存的變更。要捨棄變更並更新嗎？",
@@ -2529,6 +2534,7 @@ export default {
     "auto-scroll": "Automatické posúvanie",
     help: "Pomoc",
     changelog: "História zmien",
+    menu: "Ponuka",
     "update-available": "Je dostupná nová verzia",
     "reload-update": "Aktualizovať obnovením stránky",
     "discard-and-update":

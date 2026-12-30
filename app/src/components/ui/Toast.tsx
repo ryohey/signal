@@ -6,6 +6,7 @@ import CheckCircle from "mdi-react/CheckCircleIcon"
 import Info from "mdi-react/InformationIcon"
 import { type FC, useEffect, useState } from "react"
 import { createPortal } from "react-dom"
+import { useIsCompact, useIsLandscape } from "../../hooks/useIsCompact"
 import type { Theme } from "../../theme/Theme"
 
 export interface ToastProps {
@@ -73,6 +74,8 @@ export const Toast: FC<ToastProps> = ({
   action,
 }) => {
   const exitDuration = action ? 8000 : 5000
+  const compact = useIsCompact()
+  const landscape = useIsLandscape()
   const [show, setShow] = useState(true)
 
   useEffect(() => {
@@ -88,9 +91,12 @@ export const Toast: FC<ToastProps> = ({
       style={{
         position: "fixed",
         pointerEvents: "none",
-        bottom: "2rem",
-        left: 0,
-        right: 0,
+        // Leave both the editing tools and playback controls clear in portrait.
+        bottom:
+          compact && !landscape
+            ? "calc(7.25rem + env(safe-area-inset-bottom, 0px))"
+            : "2rem",
+        insetInline: compact ? "0.75rem" : 0,
         display: "flex",
       }}
     >

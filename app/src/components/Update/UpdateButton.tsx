@@ -98,7 +98,11 @@ export function UpdateToast() {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ marginLeft: "0.75rem", color: "inherit" }}
+            style={{
+              marginLeft: "0.75rem",
+              color: "inherit",
+              whiteSpace: "nowrap",
+            }}
           >
             {t["see-changes"]} ↗
           </a>

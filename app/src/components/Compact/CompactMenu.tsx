@@ -1,7 +1,9 @@
 import { css } from "@emotion/react"
 import { MenuDivider, MenuItem, Sheet } from "@signal-app/ui"
+import RefreshIcon from "mdi-react/RefreshIcon"
 import { type FC, Fragment, type ReactNode } from "react"
 import { useExportSong } from "../../features/export/hooks/useExport"
+import { useApplyUpdate } from "../../hooks/useApplyUpdate"
 import { useAuth } from "../../hooks/useAuth"
 import { useIsLandscape } from "../../hooks/useIsCompact"
 import { useRootView } from "../../hooks/useRootView"
@@ -104,7 +106,9 @@ const ExportItem: FC<{ format: "WAV" | "MP3" }> = ({ format }) => {
 export const CompactMenu: FC<{
   open: boolean
   onOpenChange: (open: boolean) => void
-}> = ({ open, onOpenChange }) => {
+  updateAvailable: boolean
+}> = ({ open, onOpenChange, updateAvailable }) => {
+  const { apply, disabled } = useApplyUpdate()
   const songName = useSongSelector((song) => song.name)
   const { account } = useAuth()
   const { setOpenSettingDialog, setOpenSignInDialog } = useRootView()
@@ -120,6 +124,18 @@ export const CompactMenu: FC<{
       }
     >
       <ScreenSelector onSelect={() => onOpenChange(false)} />
+      {updateAvailable && (
+        <MenuItem onClick={apply} disabled={disabled}>
+          <RefreshIcon
+            size={20}
+            style={{
+              marginRight: "0.5rem",
+              color: disabled ? "inherit" : "var(--color-theme)",
+            }}
+          />
+          <Localized name="reload-update" />
+        </MenuItem>
+      )}
       {/* The bar only has room for a part of the playback buttons there */}
       {isLandscape && <CompactTransport />}
       {editItems.map(({ id, children }) => (

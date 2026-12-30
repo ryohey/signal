@@ -2,25 +2,25 @@
 id: 20261230-update-editor
 type: feature
 platforms: [web]
-sources: [app/src/components/Update/UpdateButton.tsx]
+sources: [app/src/components/Update/UpdateButton.tsx, app/src/components/Compact/CompactMenu.tsx]
 ---
 
 ## ja
 
-新しいバージョンがあると、画面の右下に更新ボタンが表示されます。曲の編集中でも、保存を済ませてから好きなタイミングで更新できます。
+新しいバージョンがあると、パソコンでは画面右下に更新ボタンが、スマートフォンでは左上のメニューに青い点が表示されます。曲を保存してから、好きなタイミングで更新できます。
 
 ## en
 
-When a new version is ready, an update button appears in the editor. You can finish editing and save your song before you reload.
+When an update is ready, look for the update button at the bottom right on a computer or a blue dot on the menu at the top left on a phone. You can save your song before updating.
 
 ## fr
 
-Un bouton de mise à jour apparaît dans l’éditeur dès qu’une nouvelle version est disponible. Vous pouvez terminer et enregistrer votre morceau avant de recharger la page.
+Lorsqu’une mise à jour est disponible, un bouton apparaît en bas à droite sur ordinateur ou un point bleu sur le menu en haut à gauche sur téléphone. Vous pouvez enregistrer votre morceau avant de lancer la mise à jour.
 
 ## zh-Hans
 
-新版本就绪后，编辑器中会出现更新按钮。您可以先完成编辑并保存歌曲，再重新加载页面。
+有新版本时，电脑屏幕右下角会显示更新按钮，手机屏幕左上角的菜单会出现蓝点。您可以先保存乐曲，再选择合适的时间更新。
 
 ## zh-Hant
 
-新版本準備就緒後，編輯器中會出現更新按鈕。您可以先完成編輯並儲存歌曲，再重新載入頁面。
+有新版本時，電腦螢幕右下角會顯示更新按鈕，手機螢幕左上角的選單會出現藍點。您可以先儲存樂曲，再選擇合適的時間更新。
