@@ -1,6 +1,6 @@
 ---
 name: write-changelog
-description: Write or review signal's user-facing changelog, weekly Web updates, GitHub Releases and Mac or Windows store notes. Use for 更新履歴, リリースノート, ストア申請文, or deciding whether a change deserves a note.
+description: Write or review signal's user-facing changelog, separate Web and Desktop release pages, GitHub Releases and Mac or Windows store notes. Use for 更新履歴, リリースノート, ストア申請文, or deciding whether a change deserves a note.
 ---
 
 # Write signal's changelog
@@ -15,64 +15,72 @@ Write for someone making music with signal. Help them recognize a problem that w
 4. Exclude internal-only work. Refactoring, tests, replay logs, dependency bumps, builds, deployments, telemetry, maintenance and developer docs earn no entry on their own. For a mixed change, cover only the observable result. A test for an old behavior is no evidence that the behavior changed. Skip reverts with no net effect, duplicates, unreleased flags and plans.
 5. If evidence is incomplete, omit the claim and report the uncertainty privately to the caller. Do not expose private data or undisclosed security details. Distinguish missing evidence from a verified empty range.
 
-**No publishable change:** return `no-user-visible-changes` when nothing qualifies. Create no note, article, announcement, notification or release sequence increment. Withdraw obsolete unpublished drafts for reverted changes. Never invent a generic maintenance line to fill a store field. Report a required empty field to the submitter.
+**No publishable change:** return `no-user-visible-changes` when nothing qualifies. Create no note, article, announcement, notification or release sequence increment. Exclude changes reverted within the range from the rendered list. Never invent a generic maintenance line to fill a store field. Report a required empty field to the submitter.
 
 ## Edit by task
 
 - One item covers one outcome for one task. Combine related commits, follow-up fixes and UI polish. Split independent outcomes even inside one PR. Split when platform eligibility differs. A fix released before and later regressed deserves a new entry if the regression reached users.
-- Classify as `feature` for a new capability, `improvement` for a better existing workflow or `fix` for a corrected failure. Put any required action or compatibility warning first, then the most useful change. Group the rest by category, omitting empty headings.
+- Classify as `feature` for a new capability, `improvement` for a better existing workflow or `fix` for a corrected failure. Keep the category in metadata. Start an affected item with any required action or compatibility warning.
 - For a feature, lead with the result. Add the shortest way to try it. For an improvement, name the step saved or the new behavior. For a fix, name the trigger and recognizable symptom. Retain meaningful limits such as “in Firefox” or “at the start of a song.”
-- Aim for one sentence per ordinary item, two if the second gives an action or condition. Give at most one major change a descriptive headline and a short paragraph with a concrete musical example. A small fixes-only edition needs no introduction. Length serves clarity. Never add filler to hit a count.
-- Avoid implementation names, issue numbers, internal links, applause, generic “various fixes” and unsupported promises. Use performance figures only with comparable measurements and conditions. Explain the result in text even when a screenshot is available.
+- Use one plain-text bullet per outcome, including major features. Aim for one sentence, two if the second helps someone act. No promotional lead, feature title, category heading, nested list, screenshot, video or closing paragraph. The renderer supplies the date or version and bullet markers.
+- Avoid implementation names, issue numbers, internal links, applause, generic “various fixes” and unsupported promises. Use performance figures only with comparable measurements and conditions.
 
 ## Localize the meaning
 
 Write Japanese and English for every item. Add the destination's other requested locales using the same facts. Match each locale's UI and keep the product name lowercase `signal`. Read each version independently, then compare conditions, quantities, scope and certainty. Flag missing translations to the caller. Never label English copy as another language.
 
-- Japanese: use natural です・ます prose, 、 and 。, half-width digits and Latin letters, and 「」 around UI labels. Prefer the familiar musical term. Omit redundant subjects and avoid chains of nouns or repeated 「〜の改善を行いました」. Use short descriptive headings without a final 。.
-- English: use plain, active sentences and sentence case for headings. Use “you” for actions when helpful. Put conditions before instructions. Keep exact capitalization for UI labels. Avoid idioms, unexplained acronyms and literal translations.
+- Japanese: use natural です・ます prose, 、 and 。, half-width digits and Latin letters, and 「」 around UI labels. Prefer the familiar musical term. Omit redundant subjects and avoid chains of nouns or repeated 「〜の改善を行いました」.
+- English: use plain, active sentences. Use “you” for actions when helpful. Put conditions before instructions. Keep exact capitalization for UI labels. Avoid idioms, unexplained acronyms and literal translations.
 - In both languages, vary phrasing naturally. A reader who never saw the PR should understand the item on its own.
 
-## Files and publication boundaries
+## Append a change with its implementation
 
-All paths are relative to `ryohey/signal`. Only write the artifacts for the requested mode. For a review or dry run, return proposed text and findings without writing. Never create a tag, submit a build, or publish from this skill.
+In `ryohey/signal`, add one file per user outcome to `changelog/entries/<id>.md` **in the same PR as the code**. Use a unique, stable kebab-case ID and match the filename. One record can serve multiple platforms. Never create separate Web and Desktop copies of the same fact. For a review or dry run, return proposed text without writing.
 
-**Collect.** Write one Markdown file per outcome at `changelog/unreleased/<id>.md`. Use a stable lowercase English kebab-case ID for the outcome. Search existing notes, archived items and source references first. Update the existing draft for a follow-up. Preserve editorial edits. Use this structure (example only):
+Before merging, refine the new file in the PR. Once it reaches main, never edit, rename, move or delete it. On retry, reuse an identical entry and flag conflicting uses of the ID. An independent later change gets its own ID. Do not store publication dates, versions, published flags, consumed IDs or generated articles in the repository. No post-deploy commit is needed.
+
+Example for a change in PR #784:
 
 ```markdown
 ---
 id: insert-selected-duration
 type: improvement
 platforms: [web, mac, windows]
-sources: [e486775]
+sources: ["#784"]
 ---
 
 ## ja
 
-範囲を選択してから「時間を挿入」を使うと、その範囲と同じ長さの空きができます。長さを入力する手間が省けます。
+範囲を選択して「時間を挿入」を使うと、長さを入力せずに選択範囲と同じだけ空きを作れます。
 
 ## en
 
 Select a range and choose Insert Time to add that much space without entering a duration.
 ```
 
-Use only verified platforms from `web`, `mac`, `windows`. Record source commit IDs unique in the repository. Keep each locale's paragraph usable as plain text. For automation after merge, check the entire input range for missing drafts.
+Use only verified platforms from `web`, `mac`, `windows`. Use PR references or stable evidence paths in `sources`. Never require the future merge SHA. Locale sections each contain one plain paragraph. Metadata, paths and source references stay out of public copy.
 
-**Web edition.** Review weekly. Publish immediately for a major capability or urgent fix. Otherwise group related items into a coherent edition. If only a minor isolated change is pending, carry it forward for at most one more week. Include only changes available on the production Web app. A desktop-only item cannot trigger a Web edition.
+For a wording correction, append a complete replacement with a new ID and `supersedes: <prior-id>`. For a revert, append a record with a new ID, `retracts: <prior-id>`, platforms and sources, without public prose. Describe a removal that affected actual users in a separate ordinary entry. Reference an earlier record on the affected platforms only. Reject dangling references, cycles or competing successors.
 
-Write `changelog/releases/YYYY-MM-DD.md` using the supplied publication date, with YAML fields `date` (quoted ISO date), `through` (target commit) and `items` (ordered list of included IDs). Use `## ja`, `## en` and any other requested locale sections. Under each, write an optional lead and `###` category headings with bullets. Rewrite for flow. Do not repeat the lead in the bullets. Move included drafts unchanged to `changelog/archive/<id>.md` in the same change so stores can still find their source facts. Leave deferred drafts in place. Reuse an unpublished edition on retries. Never overwrite a published edition. For another edition on the same day append `-2`, `-3`, etc. Repeated input must not produce a second edition.
+## Read one channel at a time
 
-**Desktop and GitHub Releases.** For each store, compare its last publicly shipped tag with the current tag. For GitHub use the preceding desktop release tag. Read both archived and pending items and check their source changes against the exact range. Include qualifying changes even if a Web edition has yet to cover them. Verify against the diff for missing notes, reversions and platform exceptions. Deduplicate by outcome, never by article date. A file move or editorial revision is not a product change.
+Page generation, GitHub Releases and store submissions are read-only consumers. Do not publish, tag or submit from this skill. Generate articles automatically from the reviewed sentences. Never concatenate commit titles or rewrite unrelated entries on a rebuild.
 
-Return localized plain text grouped by store and locale, and Markdown for GitHub with platform-specific changes labeled. Keep common changes once on GitHub. Omit Web-only changes. Respect supplied store limits, cutting repetition before conditions or warnings. Preserve the selected source range and copy for retries in the caller's release record. Do not change Web publication state when preparing store text.
+- **Web** — `/<lang>/changelog/web`. Use successful production deployments of main. Compare the trees of consecutive deployed commits. Add each newly shipped Web outcome to the week of its first successful deployment (Monday start, UTC). Update the current week in place as deployments arrive. Use the Monday date as its stable anchor. Skip failed deployments, previews and repeated deliveries. Link the Web update toast directly to the newest nonempty Web week, never to Desktop.
+- **Desktop** — `/<lang>/changelog/desktop`. Group by published desktop GitHub Release tag, newest first. Compare the preceding desktop release tree with the tagged tree. Ignore draft and prerelease versions. Include Mac and Windows changes only, listing shared outcomes once. Mark single-platform items. Never infer store availability from a GitHub tag.
+- **Store text** — for each store independently, compare its last publicly shipped tag with the tag being submitted. Pin that pair for retries. Use localized plain-text bullets for that platform, preserving warnings and conditions within the store limits. An earlier Web appearance never consumes a Desktop or store item.
+
+Use separate pages even when dates coincide. Within each date or version, render a single flat list in stable order (feature, improvement, fix, then ID). Omit empty groups. Do not generate a combined feed, special layout or image slot.
+
+For each platform, resolve records at both boundaries. Follow corrections under the original outcome ID and suppress retracted outcomes at the target. Compare the resulting active IDs, not file modification times. A correction alone adds no release item or notification. For an existing article, apply later wording corrections to its original bullet without moving it. A later removal does not erase a historical release. Check the net behavior before combining related additions. Replaying the same inputs must produce the same list.
 
 ## Final check
 
-Read aloud. Can someone identify the control or symptom? Does every sentence earn its place? Check each locale against the target behavior, each ID against its sources and platform, and the resulting files against prior editions. Report excluded or uncertain items separately from public copy. If all candidates are uncertain, do not return an empty-range result. If facts are missing, return `needs-evidence` for the affected items and keep them pending.
+Read aloud. Can someone identify the control or symptom? Does every sentence earn its place? Check each locale against the target behavior, each ID against its sources and platform, and the resulting files against prior editions. Report excluded or uncertain items separately from public copy. If all candidates are uncertain, do not return an empty-range result. If facts are missing, return `needs-evidence` for the affected items and omit them from public copy.
 
 ## Editorial references
 
-- [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — curate for people, group related changes and separate pending material.
+- [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — curate for people, group related changes and keep dates explicit.
 - [GitLab changelog entries](https://docs.gitlab.com/development/changelog/) — give enough context to understand a change without reading the merge request.
 - [Microsoft style and voice](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice) — lead with useful information and make the next action easy to scan.
 - [Google developer documentation style](https://developers.google.com/style/highlights) — active voice, conditions before instructions and accessible wording for an international audience.

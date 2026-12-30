@@ -6,21 +6,19 @@ These examples use changes from signal's history. They illustrate decisions for 
 
 Read `feature-map/song/insert-and-delete-time/feature.md`, especially `insert-range` and `delete-start`. Check the labels in `app/src/localize/localization.ts`.
 
-If the previous edition predates the entire feature, group the new commands (0dfd5d0), selected duration (e486775) and handling of settings at the start (ffb439a) into one lead. The related operation logs (9139de3 and e8e2e61) support the claims. They do not add items.
+If the range covers the whole feature, group the insertion command (0dfd5d0) and selected duration (e486775) into one outcome. Deleting time serves a different goal. Include the behavior at the start of the song (ffb439a) in that second item. The operation logs (9139de3 and e8e2e61) support the claims but add no items.
 
-### 全トラックにまとめて小節を挿入
+Japanese output
 
-サビの前に2小節足したいときは、小節の目盛りをサビの先頭から2小節分ドラッグします。選んだ範囲を右クリックして「時間を挿入」を選ぶと、すべてのトラックでサビが2小節後ろに移ります。
+- 小節の目盛りで範囲を選び、右クリックして「時間を挿入」を選ぶと、すべてのトラックに選んだ範囲と同じ長さの空きができます。
+- 「時間を削除」で、曲の一部を全トラックまとめて詰められます。曲の冒頭を削っても、最初のテンポや拍子、楽器の設定は残ります。
 
-逆に、曲の一部を詰めたいときは「時間を削除」を使います。曲の冒頭を削っても、最初のテンポや拍子、各トラックの楽器は変わりません。
+English output
 
-### Make room across all tracks
+- Select a range on the ruler, right-click it and choose Insert Time to make that much room across all tracks.
+- Use Delete Time to cut a section across all tracks. Trimming the start of the song preserves the initial tempo, time signature and instrument settings.
 
-To add two bars before the chorus, drag across two bars on the ruler starting where the chorus begins. Right-click the range and choose Insert Time. The chorus moves two bars later on every track.
-
-To cut a section, select it and choose Delete Time. If you trim the start of the song, the initial tempo, time signature and instruments stay in place.
-
-A note already sounding at the insertion point keeps its length. Avoid a broader claim such as “every note moves.” The headings above are examples of copy, not locale keys.
+A note already sounding at the insertion point keeps its length. Avoid a broader claim such as “every note moves.”
 
 ## Same evidence, narrower interval
 
@@ -46,6 +44,21 @@ A separate failure during editing after graphics recovery has a different trigge
 | Preview URLs in pull requests (24cfd47) | Skip. Only contributors see the change. |
 | Internal reorganization with the same observable behavior | Skip, even if it touched many files. |
 | A claim that scrolling is faster based only on code structure | Withhold the claim pending evidence. Never invent a percentage. |
-| A feature added and fully reverted before it shipped | Remove the pending draft. No release item. |
+| A feature added and fully reverted before it shipped | Resolve the retraction at read time. No release item. |
 
 For a range containing only the first three rows, return `no-user-visible-changes`. The public output is empty.
+
+## Independent page generation
+
+Consider this hypothetical sequence. The letters represent immutable entry IDs.
+
+| Event | Expected result |
+| --- | --- |
+| Monday production deploy includes A (all platforms) and B (Web only) | Web shows A and B in one weekly list. Desktop stays unchanged. |
+| Wednesday production deploy includes C (Mac only) and D (Web only) | The same Web week now shows A, B and D. |
+| Desktop tag v1.1.0 covering those changes is published on Wednesday | Desktop shows A and C under v1.1.0. Only C needs a Mac label. The Web page is unchanged. |
+| Identical deployment or tag is processed again | Neither page gains an item. No write to main. |
+| A wording correction supersedes A the following week | The text of A is corrected in place. No new week or version appears. |
+| Windows last shipped v1.0.0 and Mac last shipped v1.1.0 | A remains eligible for the next Windows submission. Mac does not repeat A or C. |
+
+If a change ships on Web and is reverted before either desktop tag includes it, keep the historical Web entry. Omit the addition and its reversal from Desktop when they have no net effect there.
