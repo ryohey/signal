@@ -27,7 +27,7 @@ catalog:
   "@babel/core": 7.29.21
   "@rolldown/plugin-babel": 0.3.2
   "@ryohey/react-svg-spinners": 0.3.2
-  "@ryohey/webgl-react": 0.8.2
+  "@ryohey/webgl-react": 0.8.3
   "@sentry/browser": 11.29.0
   "@signal-app/api": 0.8.0
   "@svgr/plugin-svgo": 8.1.0
