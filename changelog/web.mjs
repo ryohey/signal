@@ -1,5 +1,10 @@
 import { execFileSync } from "node:child_process"
-import { readdirSync, readFileSync, writeFileSync } from "node:fs"
+import {
+  appendFileSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs"
 import { parseEntry, webWeeks } from "./entries.mjs"
 
 const url = "https://signalmidi.app/edit-changelog.json"
@@ -29,3 +34,9 @@ execFileSync("pnpm", ["build:app"], {
 })
 // Write after Workbox builds the precache.
 writeFileSync("dist/edit-changelog.json", JSON.stringify({ weeks }))
+if (
+  process.env.GITHUB_OUTPUT &&
+  JSON.stringify(weeks) !== JSON.stringify(previous)
+) {
+  appendFileSync(process.env.GITHUB_OUTPUT, "changed=true\n")
+}

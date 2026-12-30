@@ -205,15 +205,17 @@ export function desktopNotes(before, after) {
     "zh-Hans": "简体中文",
     "zh-Hant": "繁體中文",
   }
-  return locales
+  const ordered = [...items.values()].sort(byKind)
+  // Preserve the entry permalinks without showing IDs in the release notes.
+  const ids = ordered.map((item) => item.id).join(" ")
+  const body = locales
     .map((lang) => {
-      const lines = [...items.values()]
-        .sort(byKind)
-        .map(
-          ({ label, text }) =>
-            "- " + (label ? "(" + label + ") " : "") + (text[lang] ?? text.en),
-        )
+      const lines = ordered.map(
+        ({ label, text }) =>
+          "- " + (label ? "(" + label + ") " : "") + (text[lang] ?? text.en),
+      )
       return ["## " + labels[lang], "", ...lines].join("\n")
     })
     .join("\n\n")
+  return body + "\n\n<!-- signal-entries: " + ids + " -->"
 }

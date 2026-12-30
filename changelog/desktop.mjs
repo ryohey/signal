@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { writeFileSync } from "node:fs"
+import { appendFileSync, writeFileSync } from "node:fs"
 import { chdir } from "node:process"
 import { fileURLToPath } from "node:url"
 import {
@@ -61,6 +61,9 @@ if (platform === "github") {
         "--notes-file",
         "release-notes.md",
       )
+      if (process.env.GITHUB_OUTPUT) {
+        appendFileSync(process.env.GITHUB_OUTPUT, "changed=true\n")
+      }
     }
   }
 } else {

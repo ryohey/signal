@@ -28,16 +28,19 @@ No model access or permission to push to PR branches is needed.
   close and reopen to pick it up.
 - For a tested desktop tag the separate notes job creates a text-only GitHub
   Release. It compares published, stable ancestor tags, skips an existing
-  release and omits empty lists. The headings in `desktopNotes` also delimit
-  languages for signal-landing. Earlier GitHub Releases remain snapshots.
+  release and omits empty lists. The headings delimit languages. A hidden
+  comment maps each bullet to its original entry ID for permanent links. Earlier GitHub Releases remain snapshots.
 - [Store submissions](../electron/RELEASE.md) use separate live versions. Keep
   the corresponding tags available. Retries against the same tag and live
   version are deterministic. Once the store advances, its new live version is
   the new baseline. Avoid concurrent submissions.
-- signal-landing reads the feed and the public GitHub API on separate pages.
+- After a production feed change or a newly published desktop release,
+  `rebuild-landing.yml` checks out the public main branch of signal-landing and
+  publishes its static build with the existing Cloudflare credentials. The
+  token needs access to both Workers on that account. The hourly landing
+  build also picks up missed updates. Readers make no calls to either API.
   English uses `/changelog/web` and `/changelog/desktop`, other languages have
-  a language prefix. Both pages need the editor and landing routes on the
-  same production domain.
+  a language prefix. Append a week, version or entry ID for a permalink.
 
 ## Verification
 

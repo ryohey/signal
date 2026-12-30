@@ -109,5 +109,9 @@ test("Web, GitHub and store notes preserve the sentences from each PR", () => {
   for (const platform of ["mac", "windows"]) {
     assert.equal(bullets(changes([], entries, platform), "ja"), list)
   }
-  assert.ok(desktopNotes([], entries).includes("## 日本語\n\n" + list))
+  const release = desktopNotes([], entries)
+  assert.ok(release.includes("## 日本語\n\n" + list))
+  assert.ok(
+    release.endsWith("<!-- signal-entries: 20260101-all 20260104-next -->"),
+  )
 })

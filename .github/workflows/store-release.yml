@@ -55,6 +55,8 @@ jobs:
   # Publish text only. This job has no store credentials or packaged binaries.
   notes:
     needs: test
+    outputs:
+      changed: ${{ steps.history.outputs.changed }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -68,7 +70,8 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: node changelog/desktop.mjs github
+      - id: history
+        run: node changelog/desktop.mjs github
         env:
           VERSION: ${{ needs.test.outputs.version }}
           GH_TOKEN: ${{ github.token }}
@@ -182,3 +185,10 @@ jobs:
           FASTLANE_SKIP_UPDATE_CHECK: "true"
           FASTLANE_OPT_OUT_USAGE: "true"
         run: bundle exec fastlane mac release
+
+  landing:
+    needs: notes
+    if: needs.notes.outputs.changed == 'true' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    uses: ./.github/workflows/rebuild-landing.yml
+    secrets:
+      cloudflare_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
