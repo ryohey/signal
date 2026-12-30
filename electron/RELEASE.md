@@ -15,6 +15,13 @@ The version comes from the tag. It must be higher than the version in the stores
 
 The workflow is [`store-release.yml`](../.github/workflows/store-release.yml). To retry one store, run it by hand and choose the tag in "Use workflow from".
 
+If the Mac upload failed because of a Fastfile bug, re-running the original
+tag would use the same broken Fastfile. After merging the fix, push a tag
+such as `v0.6.0-mac` on the corrected commit. This tests and builds the
+existing `v0.6.0` source with only the Fastfile from the retry tag. It runs
+the Mac submission only. Check App Store Connect before retrying a build
+that may already have been submitted.
+
 ## Rules
 
 - This repository is public and the store versions are paid. Never upload the packages as artifacts or to GitHub Releases.
