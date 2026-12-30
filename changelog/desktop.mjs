@@ -3,12 +3,12 @@ import { appendFileSync, writeFileSync } from "node:fs"
 import { chdir } from "node:process"
 import { fileURLToPath } from "node:url"
 import {
-  bullets,
   changes,
   desktopNotes,
   git,
   locales,
   snapshot,
+  storeNotes,
 } from "./entries.mjs"
 
 // Fastlane and msstore start inside electron/.
@@ -79,10 +79,7 @@ if (platform === "github") {
     )
   const notes = {}
   for (const lang of locales) {
-    const text = bullets(items, lang)
-    if (text.length > (platform === "mac" ? 4000 : 1500))
-      throw Error("Shorten the " + lang + " release notes")
-    notes[lang] = text
+    notes[lang] = storeNotes(items, platform, lang)
   }
   process.stdout.write(JSON.stringify(notes))
 }

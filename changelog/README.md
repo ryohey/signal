@@ -9,6 +9,10 @@ creation date in UTC. Leave internal work out. CI rejects changes to entries
 already on main. For later corrections and retractions, append a new record
 referring to the previous ID.
 
+Omit `platforms` for the shared editor. Only list exceptions, for example
+`platforms: [web]`, `platforms: [mac, windows]`, or `platforms: [mac]`.
+Keep corrections within the scope of the original entry.
+
 Write and review the localized sentences with the implementation. CI checks
 the format and append-only history. Each release selects the applicable entries
 and combines the reviewed sentences verbatim. Missing entries produce no text.
@@ -34,6 +38,12 @@ notification count. Desktop history for pre-automation releases lives
 [on the landing site](https://github.com/ryohey/signal-landing/tree/main/changelog)
 and never enters a new release or store submission. Append corrections to
 imported entries normally, without setting the flag again.
+
+The one-time `desktop-import.json` lists the shared changes in the Web
+import that were still pending on desktop after v0.5.0. The snapshot at each
+Git ref reads its own list. Both stores reuse the original text and IDs
+without changing the public Web feed. Leave the import frozen. New entries
+use the default shared scope or their own explicit platform list.
 
 ## Consumers
 
