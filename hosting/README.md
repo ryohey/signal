@@ -30,7 +30,11 @@ pnpm --dir hosting preview
 ## Deploying
 
 `.github/workflows/deploy.yml` builds in GitHub Actions and deploys `main` to production and pull requests to previews.
-The URL of the preview is in a comment on the pull request, which each push updates.
+The changes job checks the entire PR or push. It skips unrelated changes before
+installing dependencies. For shared TypeScript and changelog entries it compares
+the browser code for all three pages and the generated Web history. A skipped
+deployment creates no preview comment, Sentry release or Web update notification.
+When a preview is deployed, the workflow updates one comment on the PR.
 It needs these settings under Settings > Secrets and variables > Actions, and does nothing without
 `CLOUDFLARE_ACCOUNT_ID`:
 
@@ -41,8 +45,9 @@ It needs these settings under Settings > Secrets and variables > Actions, and do
   release in Sentry. Together with the GitHub integration of Sentry, "Fixes SIGNAL-123" in the description of a pull
   request then resolves that issue when the pull request is deployed.
 
-Vercel builds only `main` (`git.deploymentEnabled` in `vercel.json`), because each build costs money there. So both hosts
-always have the same version, and the domain can go back to Vercel at any time.
+Vercel builds only `main`. Its ignore command uses the same file checks before
+installation. It builds conservatively when a Vite comparison would be needed,
+when `vercel.json` changes or when the previous deployment commit is unavailable.
 
 ## Switching between the hosts
 

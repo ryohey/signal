@@ -10,21 +10,59 @@ on:
   pull_request:
     branches: [main]
 
-# Only the newest commit of a branch matters
+# A newer PR revision replaces the old preview. An unrelated push to main
+# must not displace a pending production deployment.
 concurrency:
   group: deploy-${{ github.ref }}
+  queue: ${{ github.event_name == 'push' && 'max' || 'single' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
+  changes:
     # Pull requests from forks cannot read the secret
     if: >-
       vars.CLOUDFLARE_ACCOUNT_ID != '' &&
       (github.event_name == 'push' ||
       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.paths.outputs.plan == 'build' || steps.compare.outputs.changed == 'true' }}
+    env:
+      # Compare the entire PR merge against its first parent, or the entire push.
+      BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fetch the base of a multi-commit push
+        if: github.event_name == 'push'
+        run: |
+          if [[ ! "$BASE" =~ ^0+$ ]] && ! git cat-file -e "$BASE^{commit}"; then
+            git fetch --no-tags --depth=1 origin "$BASE" || echo "Will build without a baseline"
+          fi
+      - id: paths
+        run: node scripts/web-inputs.mjs "$BASE"
+      - uses: pnpm/action-setup@v4
+        if: steps.paths.outputs.plan == 'compare'
+      - uses: actions/setup-node@v4
+        if: steps.paths.outputs.plan == 'compare'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.paths.outputs.plan == 'compare'
+        run: pnpm install --frozen-lockfile --filter signal
+      - id: compare
+        if: steps.paths.outputs.plan == 'compare'
+        run: node app/scripts/web-changes.mts "$BASE"
+
+  deploy:
+    needs: changes
+    if: needs.changes.outputs.changed == 'true'
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.history.outputs.changed }}

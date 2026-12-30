@@ -9,11 +9,8 @@ import {
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterEach, beforeAll, describe, expect, it } from "vitest"
-import {
-  changedNames,
-  type Fingerprint,
-  getFingerprint,
-} from "./electron-changes.mts"
+import { changedNames, type Fingerprint } from "./compare-builds.mts"
+import { getFingerprint } from "./electron-changes.mts"
 
 const files = {
   "app/vite.config.mts": `export default { base: "/" }`,
