@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import { appendFileSync, writeFileSync } from "node:fs"
 import { chdir } from "node:process"
 import { fileURLToPath } from "node:url"
+import { publishNotes } from "./github.mjs"
 import {
   changes,
   desktopNotes,
@@ -39,32 +40,14 @@ function baseline(tag) {
 
 if (platform === "github") {
   const gh = (...args) => execFileSync("gh", args, { encoding: "utf8" }).trim()
-  const published = gh(
-    "api",
-    "--paginate",
-    "repos/{owner}/{repo}/releases?per_page=100",
-    "--jq",
-    ".[] | select(.draft == false and .prerelease == false) | .tag_name",
-  ).split("\n")
-  if (!published.includes(target)) {
-    const previous = earlier.find((tag) => published.includes(tag))
+  const changed = publishNotes(gh, target, earlier, (previous) => {
     const body = desktopNotes(baseline(previous), after)
-    if (body) {
-      writeFileSync("release-notes.md", body)
-      gh(
-        "release",
-        "create",
-        target,
-        "--verify-tag",
-        "--title",
-        target,
-        "--notes-file",
-        "release-notes.md",
-      )
-      if (process.env.GITHUB_OUTPUT) {
-        appendFileSync(process.env.GITHUB_OUTPUT, "changed=true\n")
-      }
-    }
+    if (!body) return
+    writeFileSync("release-notes.md", body)
+    return "release-notes.md"
+  })
+  if (changed && process.env.GITHUB_OUTPUT) {
+    appendFileSync(process.env.GITHUB_OUTPUT, "changed=true\n")
   }
 } else {
   if (!["mac", "windows"].includes(platform) || !live)
