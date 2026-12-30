@@ -28,6 +28,7 @@ import { OnBeforeUnload } from "../OnBeforeUnload/OnBeforeUnload"
 import { OnInit } from "../OnInit/OnInit"
 import { PublishDialog } from "../PublishDialog/PublishDialog"
 import { SignInDialog } from "../SignInDialog/SignInDialog"
+import { UpdateToast } from "../Update/UpdateButton"
 import { DeleteAccountDialog } from "../UserSettingsDialog/DeleteAccountDialog"
 import { UserSettingsDialog } from "../UserSettingsDialog/UserSettingsDialog"
 import { DropZone } from "./DropZone"
@@ -81,6 +82,7 @@ export const RootView: FC = () => {
               <Routes />
               {isCompact ? <CompactFooter /> : <TransportPanel />}
               <BuildInfo />
+              <UpdateToast />
             </div>
           </div>
         </DropZone>

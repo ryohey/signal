@@ -6,6 +6,7 @@ import { useSoundFont } from "../../features/soundfont/hooks/useSoundFont"
 import { useIsLandscape } from "../../hooks/useIsCompact"
 import { type RoutePath, useRouter } from "../../hooks/useRouter"
 import { Localized } from "../../localize/useLocalization"
+import { UpdateButton } from "../Update/UpdateButton"
 import { CompactMenu } from "./CompactMenu"
 import { CompactToolsSlot } from "./CompactTools"
 import { CompactPlayButtons } from "./CompactTransport"
@@ -83,6 +84,7 @@ export const CompactBar: FC = () => {
       <CompactToolsSlot name="view" />
       {isLandscape && <HistoryButtons />}
       {isLandscape && <CompactPlayButtons />}
+      {isLandscape && <UpdateButton />}
     </div>
   )
 }

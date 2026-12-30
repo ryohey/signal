@@ -10,6 +10,7 @@ import type { FC, ReactNode } from "react"
 import { useRootView } from "../../hooks/useRootView"
 import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
+import { useChangelogUrl } from "../Update/UpdateButton"
 
 interface HotKeyProps {
   hotKeys: string[][]
@@ -58,6 +59,7 @@ const HotKey: FC<HotKeyProps> = ({ hotKeys, text }) => {
 
 export const HelpDialog: FC = () => {
   const { openHelpDialog, setOpenHelpDialog } = useRootView()
+  const url = useChangelogUrl()
   const close = () => setOpenHelpDialog(false)
 
   return (
@@ -174,6 +176,14 @@ export const HelpDialog: FC = () => {
         <HotKey hotKeys={[["?"]]} text={<Localized name="open-help" />} />
       </DialogContent>
       <DialogActions>
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: "inherit", marginRight: "auto" }}
+        >
+          <Localized name="changelog" /> ↗
+        </a>
         <Button onClick={close}>
           <Localized name="close" />
         </Button>

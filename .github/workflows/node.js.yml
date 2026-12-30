@@ -24,6 +24,11 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: node --test changelog/*.test.mjs
+      - name: Check entries and enforce append-only history
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node changelog/check.mjs "$BASE"
       - run: pnpm verify
         if: github.event_name == 'pull_request'
         env:

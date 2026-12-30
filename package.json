@@ -61,7 +61,8 @@
     "concurrently": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-compat": "catalog:",
-    "knip": "catalog:"
+    "knip": "catalog:",
+    "yaml": "catalog:"
   },
   "packageManager": "pnpm@10.34.5"
 }

@@ -9,6 +9,7 @@ import { createPortal } from "react-dom"
 import type { Theme } from "../../theme/Theme"
 
 export interface ToastProps {
+  action?: React.ReactNode
   message: string
   severity: ToastSeverity
   onExited: () => void
@@ -65,9 +66,13 @@ const SeverityIcon: FC<{ severity: ToastSeverity }> = ({ severity }) => {
   }
 }
 
-const exitDuration = 5000
-
-export const Toast: FC<ToastProps> = ({ message, severity, onExited }) => {
+export const Toast: FC<ToastProps> = ({
+  message,
+  severity,
+  onExited,
+  action,
+}) => {
+  const exitDuration = action ? 8000 : 5000
   const [show, setShow] = useState(true)
 
   useEffect(() => {
@@ -82,16 +87,22 @@ export const Toast: FC<ToastProps> = ({ message, severity, onExited }) => {
     <div
       style={{
         position: "fixed",
+        pointerEvents: "none",
         bottom: "2rem",
         left: 0,
         right: 0,
         display: "flex",
       }}
     >
-      <div css={contentStyle(show)}>
+      <div
+        role="status"
+        style={{ pointerEvents: "auto" }}
+        css={contentStyle(show)}
+      >
         <SeverityIcon severity={severity} />
         <div style={{ width: "0.5rem" }} />
         <span>{message}</span>
+        {action}
       </div>
     </div>,
     document.body,

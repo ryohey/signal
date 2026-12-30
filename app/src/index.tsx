@@ -1,6 +1,8 @@
 import * as Sentry from "@sentry/browser"
+import { isRunningInElectron } from "@signal-app/core"
 import { createRoot } from "react-dom/client"
 import { App } from "./components/App/App"
+import { watchUpdates } from "./helpers/webUpdate"
 
 Sentry.init({
   dsn: process.env["SENTRY_DSN"],
@@ -31,15 +33,12 @@ if (rootElement === null) {
 const root = createRoot(rootElement)
 root.render(<App />)
 
-if ("serviceWorker" in navigator && process.env["NODE_ENV"] === "production") {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("/service-worker.js", { scope: "/edit" })
-      .then((registration) => {
-        console.log("SW registered: ", registration)
-      })
-      .catch((registrationError) => {
-        console.log("SW registration failed: ", registrationError)
-      })
-  })
+if (
+  !isRunningInElectron() &&
+  "serviceWorker" in navigator &&
+  process.env["NODE_ENV"] === "production"
+) {
+  void watchUpdates(navigator.serviceWorker).catch((error) =>
+    console.warn("Service worker unavailable", error),
+  )
 }

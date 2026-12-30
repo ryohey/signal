@@ -64,7 +64,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build:app
+      - run: node changelog/web.mjs
       - name: Deploy
         id: deploy
         env:
