@@ -35,15 +35,15 @@ Write Japanese and English for every item. Add the destination's other requested
 
 ## Append a change with its implementation
 
-In `ryohey/signal`, add one file per user outcome to `changelog/entries/<id>.md` **in the same PR as the code**. Use a unique, stable kebab-case ID and match the filename. One record can serve multiple platforms. Never create separate Web and Desktop copies of the same fact. For a review or dry run, return proposed text without writing.
+In `ryohey/signal`, add one file per user outcome to `changelog/entries/YYYYMMDD-<slug>.md` **in the same PR as the code**. Use the date the entry was first written (UTC) and a short lowercase kebab-case slug. Set `id` to the full filename without `.md`, including the date. Keep it stable across retries, even on another day. Never use the filename date to decide when a change shipped. One record can serve multiple platforms. Never create separate Web and Desktop copies of the same fact. For a review or dry run, return proposed text without writing.
 
 Before merging, refine the new file in the PR. Once it reaches main, never edit, rename, move or delete it. On retry, reuse an identical entry and flag conflicting uses of the ID. An independent later change gets its own ID. Do not store publication dates, versions, published flags, consumed IDs or generated articles in the repository. No post-deploy commit is needed.
 
-Example for a change in PR #784:
+Example for PR #784 in `changelog/entries/20261229-insert-selected-duration.md`:
 
 ```markdown
 ---
-id: insert-selected-duration
+id: 20261229-insert-selected-duration
 type: improvement
 platforms: [web, mac, windows]
 sources: ["#784"]
