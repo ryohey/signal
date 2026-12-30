@@ -65,8 +65,15 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: node changelog/web.mjs
+      # The build is self-contained. Compare only to avoid redundant site builds.
       - id: history
-        run: node changelog/web.mjs
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          if ! curl -fsS --max-time 15 https://signalmidi.app/app-changelog.json | cmp -s - dist/app-changelog.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Deploy
         id: deploy
         env:

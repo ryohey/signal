@@ -5,9 +5,8 @@ import {
   parseEntry,
   changes,
   desktopNotes,
-  webWeeks,
+  webEntries,
   resolve,
-  monday,
   bullets,
 } from "./entries.mjs"
 
@@ -42,21 +41,14 @@ test("file names match entry IDs and the shipped examples are valid", () => {
     parseEntry(file.slice(0, -3), readFileSync(new URL(file, folder), "utf8"))
   assert.throws(() => parseEntry("20260229-bad", ""))
 })
-test("weekly groups are based on successful deployments, including UTC year boundaries", () => {
-  assert.equal(monday("2027-01-03T23:59:59Z"), "2026-12-28")
-  assert.deepEqual(webWeeks([], [mac], "2027-01-01"), [])
-  const first = webWeeks([], [common], "2026-12-29")
-  const second = webWeeks(first, [mac, common, web], "2027-01-03")
-  assert.equal(second.length, 1)
-  assert.deepEqual(
-    second[0].items.map((i) => i.id),
-    [common.id, web.id],
-  )
-  assert.deepEqual(webWeeks(second, [common, mac, web], "2027-01-04"), second)
-  assert.deepEqual(
-    webWeeks(first, [common, web], "2027-01-04").map((w) => w.week),
-    ["2027-01-04", "2026-12-28"],
-  )
+test("Web exposes flat dated entries and excludes Desktop-only changes", () => {
+  assert.deepEqual(webEntries([mac]), [])
+  const items = webEntries([mac, web, common])
+  assert.deepEqual(items, [
+    { id: common.id, date: "2026-01-01", type: common.type, text: common.text },
+    { id: web.id, date: "2026-01-02", type: web.type, text: web.text },
+  ])
+  assert.deepEqual(webEntries([common, web, mac]), items)
 })
 test("stores have separate baselines and shared GitHub changes appear once per language", () => {
   const all = [web, common, mac]
@@ -69,15 +61,14 @@ test("stores have separate baselines and shared GitHub changes appear once per l
   assert.equal(desktopNotes([], [web]), "")
 })
 test("corrections keep their place and retractions suppress unshipped changes", () => {
-  const old = webWeeks([], [common], "2026-11-30")
-  const corrected = webWeeks(old, [fixed, common], "2026-12-30")
+  const corrected = webEntries([fixed, common])
   assert.equal(corrected.length, 1)
-  assert.equal(corrected[0].items[0].text.en, fixed.text.en)
-  const all = [common, fixed, revert]
-  assert.deepEqual(webWeeks(corrected, all, "2027-01-01"), corrected)
-  assert.deepEqual(webWeeks([], all, "2027-01-01"), [])
+  assert.equal(corrected[0].date, "2026-01-01")
+  assert.equal(corrected[0].id, common.id)
+  assert.equal(corrected[0].text.en, fixed.text.en)
+  assert.deepEqual(webEntries([common, fixed, revert]), [])
   assert.equal(desktopNotes([common], [common, fixed]), "")
-  assert.equal(desktopNotes([], all), "")
+  assert.equal(desktopNotes([], [common, fixed, revert]), "")
 })
 test("references reject cycles, competing successors and missing targets", () => {
   assert.throws(() => resolve([fixed], "web"))
@@ -100,9 +91,8 @@ test("Web, GitHub and store notes preserve the sentences from each PR", () => {
   }
   const entries = [second, common]
   const expected = [common.text.ja, second.text.ja]
-  const [week] = webWeeks([], entries, "2026-01-05")
   assert.deepEqual(
-    week.items.map((item) => item.text.ja),
+    webEntries(entries).map((item) => item.text.ja),
     expected,
   )
   const list = expected.map((line) => "- " + line).join("\n")

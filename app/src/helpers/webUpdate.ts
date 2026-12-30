@@ -77,12 +77,22 @@ export async function activateUpdate() {
   })
 }
 
-export function recordWeek(week: string, storage: Storage) {
-  const key = "signal:lastSeenReleaseWeek"
-  const previous = storage.getItem(key)
-  if (previous !== null && week <= previous) {
-    return false
+// Read the version of the bundle that actually started, even when offline.
+// A stale tab must not overwrite a newer build's record.
+export type UpdateNotice = "updated" | "with-notes" | null
+export function recordBuild(
+  builtAt: number,
+  entryCount: number,
+  storage: Storage,
+): UpdateNotice {
+  const key = "signal:lastWebBuild"
+  const previous = JSON.parse(storage.getItem(key) ?? "null")
+  if (previous && builtAt <= previous.builtAt) {
+    return null
   }
-  storage.setItem(key, week)
-  return previous !== null && week !== ""
+  storage.setItem(key, JSON.stringify({ builtAt, entryCount }))
+  if (!previous) {
+    return null
+  }
+  return entryCount > previous.entryCount ? "with-notes" : "updated"
 }

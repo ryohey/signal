@@ -16,16 +16,21 @@ No model access or permission to push to PR branches is needed.
 
 ## Consumers
 
-- Cloudflare and Vercel run `node changelog/web.mjs`. On production builds it
-  reads the previous public feed (404 on first deploy), groups new Web changes
-  by UTC Monday and builds the app with the latest nonempty week. The feed
-  ships at `/edit-changelog.json` alongside that build, outside Workbox. Failed
-  builds and previews cannot advance the production feed. No write to main.
+- Cloudflare and Vercel run `node changelog/web.mjs`. The build resolves Web
+  entries from the checkout and writes `/app-changelog.json` outside Workbox.
+  Its `entries` array contains one object per change with `id`, `date`, `type`
+  and localized `text`. The date is the original file's UTC creation date
+  in `YYYY-MM-DD` format. Corrections keep the original date and ID.
+  Only the deploy workflow compares the result with the previous public
+  feed to decide whether to rebuild the site.
 - The editor checks for updates through the browser's Service Worker API.
-  Workbox waits for explicit activation or for the old tabs to close. Only the
-  requesting tab reloads. The toast compares the running week's ID to the
-  highest seen on this device. Older builds without the new UI must first
-  close and reopen to pick it up.
+  A build timestamp in the precached bundle changes on every deployment,
+  including those with no release notes. Workbox waits for explicit activation
+  or for the old tabs to close. Only the requesting tab reloads. After the
+  first visit, starting a newer build triggers a toast. It links to the Web
+  list only if the Web entry count increased since the last seen build.
+  Both numbers travel with the bundle so the editor never fetches the feed.
+  Older builds without the new UI must first close and reopen to pick it up.
 - For a tested desktop tag the separate notes job creates a text-only GitHub
   Release. It compares published, stable ancestor tags, skips an existing
   release and omits empty lists. The headings delimit languages. A hidden
@@ -39,8 +44,10 @@ No model access or permission to push to PR branches is needed.
   publishes its static build with the existing Cloudflare credentials. The
   token needs access to both Workers on that account. The hourly landing
   build also picks up missed updates. Readers make no calls to either API.
-  English uses `/changelog/web` and `/changelog/desktop`, other languages have
-  a language prefix. Append a week, version or entry ID for a permalink.
+  The landing build groups Web entries by `date` (currently Monday through
+  Sunday in UTC). English uses `/changelog/web` and `/changelog/desktop`.
+  Other languages have a language prefix. Append an entry ID for a link
+  that stays valid across changes in grouping.
 
 ## Verification
 

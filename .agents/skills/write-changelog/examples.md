@@ -54,11 +54,11 @@ Consider this hypothetical sequence. The letters represent immutable entry IDs.
 
 | Event | Expected result |
 | --- | --- |
-| Monday production deploy includes A (all platforms) and B (Web only) | Web shows A and B in one weekly list. Desktop stays unchanged. |
-| Wednesday production deploy includes C (Mac only) and D (Web only) | The same Web week now shows A, B and D. |
+| A (all platforms) and B (Web only) are written Monday and deployed together | The feed contains A and B. The landing build groups them by their dates. Desktop stays unchanged. |
+| A Wednesday deploy includes C (Mac only) and D (Web only, written the previous Sunday) | The feed contains A, B and D. The site shows D in the preceding week. |
 | Desktop tag v1.1.0 covering those changes is published on Wednesday | Desktop shows A and C under v1.1.0. Only C needs a Mac label. The Web page is unchanged. |
 | Identical deployment or tag is processed again | Neither page gains an item. No write to main. |
-| A wording correction supersedes A the following week | The text of A is corrected in place. No new week or version appears. |
+| A wording correction supersedes A the following week | A keeps its original ID and date. A user who already saw all entries gets the update toast without a history link. |
 | Windows last shipped v1.0.0 and Mac last shipped v1.1.0 | A remains eligible for the next Windows submission. Mac does not repeat A or C. |
 
 If a change ships on Web and is reverted before either desktop tag includes it, keep the historical Web entry. Omit the addition and its reversal from Desktop when they have no net effect there.

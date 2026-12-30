@@ -4,6 +4,11 @@ import vercel from "../../vercel.json"
 import { hasRoute } from "../scripts/wranglerRoutes.mts"
 import { BACKEND, isBackendPath } from "./routes"
 
+it("serves the static changelog from the editor deployment", () => {
+  expect(hasRoute("/app-changelog.json")).toBe(true)
+  expect(isBackendPath("/app-changelog.json")).toBe(false)
+})
+
 describe("isBackendPath", () => {
   it("does not match paths that only begin alike", () => {
     expect(isBackendPath("/mcp/x")).toBe(false)

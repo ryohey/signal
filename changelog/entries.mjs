@@ -8,10 +8,15 @@ const kinds = ["feature", "improvement", "fix"]
 const directory = "changelog/entries/"
 const idPattern = /^\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*$/
 
-export function parseEntry(id, source) {
+function entryDate(id) {
   assert(idPattern.test(id), id)
   const date = id.slice(0, 8).replace(/(....)(..)(..)/, "$1-$2-$3")
   assert.equal(new Date(date).toISOString().slice(0, 10), date)
+  return date
+}
+
+export function parseEntry(id, source) {
+  entryDate(id)
   const match = /^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$/.exec(
     source.replaceAll("\r\n", "\n"),
   )
@@ -137,46 +142,12 @@ export function changes(before, after, platform) {
     .sort(byKind)
 }
 
-export function monday(date) {
-  const day = new Date(date)
-  day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7))
-  return day.toISOString().slice(0, 10)
-}
-
-// A successful deployment publishes its own history atomically with the editor.
-// Rebuilding a failed deploy reads the same previous history.
-export function webWeeks(previous, entries, date) {
-  const current = resolve(entries, "web")
-  const seen = new Set()
-  const weeks = previous.map(({ week, items }) => {
-    assert(monday(week) === week && items.length)
-    return {
-      week,
-      items: items
-        .map((item) => {
-          const entry = current.get(item.id)
-          assert(
-            entry && !seen.has(item.id),
-            "Stale deployment or duplicate entry: " + item.id,
-          )
-          seen.add(item.id)
-          return entry.retracts
-            ? item
-            : { id: item.id, type: entry.type, text: entry.text }
-        })
-        .sort(byKind),
-    }
-  })
-  const additions = changes([], entries, "web").filter(
-    (item) => !seen.has(item.id),
-  )
-  if (additions.length) {
-    const week = monday(date)
-    if (weeks[0]?.week !== week) weeks.unshift({ week, items: [] })
-    weeks[0].items.push(...additions)
-    weeks[0].items.sort(byKind)
-  }
-  return weeks
+// Keep the original date and ID when a later record corrects the wording.
+export function webEntries(records) {
+  return changes([], records, "web").map((item) => ({
+    ...item,
+    date: entryDate(item.id),
+  }))
 }
 
 export function bullets(items, language) {

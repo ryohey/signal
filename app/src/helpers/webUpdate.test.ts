@@ -2,19 +2,29 @@ import { afterEach, expect, it, vi } from "vitest"
 import {
   activateUpdate,
   getUpdate,
-  recordWeek,
+  recordBuild,
   watchUpdates,
 } from "./webUpdate"
 
 afterEach(() => vi.unstubAllGlobals())
 
-it("only announces a newer week after a successful startup", () => {
+it("announces each newer deployment even when no release notes exist", () => {
   localStorage.clear()
-  expect(recordWeek("2026-12-21", localStorage)).toBe(false)
-  expect(recordWeek("2026-12-28", localStorage)).toBe(true)
-  expect(recordWeek("2026-12-28", localStorage)).toBe(false)
-  expect(recordWeek("2026-12-21", localStorage)).toBe(false)
-  expect(recordWeek("2026-12-28", localStorage)).toBe(false)
+  expect(recordBuild(100, 0, localStorage)).toBeNull()
+  expect(recordBuild(200, 0, localStorage)).toBe("updated")
+  expect(recordBuild(200, 0, localStorage)).toBeNull()
+  expect(recordBuild(300, 1, localStorage)).toBe("with-notes")
+  expect(recordBuild(400, 1, localStorage)).toBe("updated")
+  localStorage.clear()
+})
+
+it("ignores stale tabs and links to changes across skipped deployments", () => {
+  localStorage.clear()
+  expect(recordBuild(100, 10, localStorage)).toBeNull()
+  expect(recordBuild(90, 9, localStorage)).toBeNull()
+  expect(recordBuild(100, 10, localStorage)).toBeNull()
+  expect(recordBuild(500, 13, localStorage)).toBe("with-notes")
+  expect(recordBuild(500, 13, localStorage)).toBeNull()
   localStorage.clear()
 })
 

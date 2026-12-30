@@ -3,7 +3,12 @@ import { isRunningInElectron } from "@signal-app/core"
 import { Tooltip } from "@signal-app/ui"
 import DownloadIcon from "mdi-react/DownloadIcon"
 import { useEffect, useState, useSyncExternalStore } from "react"
-import { getUpdate, recordWeek, subscribe } from "../../helpers/webUpdate"
+import {
+  getUpdate,
+  recordBuild,
+  subscribe,
+  type UpdateNotice,
+} from "../../helpers/webUpdate"
 import { useApplyUpdate } from "../../hooks/useApplyUpdate"
 import {
   useCurrentLanguage,
@@ -64,36 +69,40 @@ export function UpdateButton() {
 }
 
 export function UpdateToast() {
-  const [show, setShow] = useState(false)
+  const [notice, setNotice] = useState<UpdateNotice>(null)
   const url = useChangelogUrl()
   const t = useLocalization()
-  const week = process.env["SIGNAL_RELEASE_WEEK"]
   useEffect(() => {
-    if (week === undefined || isRunningInElectron()) {
+    const builtAt = Number(process.env["SIGNAL_BUILD_TIME"])
+    const count = Number(process.env["SIGNAL_CHANGELOG_COUNT"])
+    if (!builtAt || isRunningInElectron()) {
       return
     }
     try {
-      if (recordWeek(week, window.localStorage)) {
-        setShow(true)
+      const update = recordBuild(builtAt, count, window.localStorage)
+      if (update) {
+        setNotice(update)
       }
     } catch {
       /* storage disabled */
     }
-  }, [week])
-  return show ? (
+  }, [])
+  return notice ? (
     <Toast
       severity="success"
       message={t["app-updated"]}
-      onExited={() => setShow(false)}
+      onExited={() => setNotice(null)}
       action={
-        <a
-          href={url + "#" + week}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ marginLeft: "0.75rem", color: "inherit" }}
-        >
-          {t["see-changes"]} ↗
-        </a>
+        notice === "with-notes" && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ marginLeft: "0.75rem", color: "inherit" }}
+          >
+            {t["see-changes"]} ↗
+          </a>
+        )
       }
     />
   ) : null

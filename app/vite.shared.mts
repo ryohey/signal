@@ -42,7 +42,14 @@ export const sharedConfig = (mode: string): UserConfig => ({
       mode,
       path.resolve(import.meta.dirname, ".."),
       // Everyone can read these in the bundle, so not SENTRY_AUTH_TOKEN
-      ["FIREBASE_", "SENTRY_DSN", "VERCEL_ENV", "VERCEL_GIT_COMMIT_SHA", "SIGNAL_RELEASE_WEEK"],
+      [
+        "FIREBASE_",
+        "SENTRY_DSN",
+        "VERCEL_ENV",
+        "VERCEL_GIT_COMMIT_SHA",
+        "SIGNAL_BUILD_TIME",
+        "SIGNAL_CHANGELOG_COUNT",
+      ],
     ),
   },
 })

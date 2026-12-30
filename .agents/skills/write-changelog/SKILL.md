@@ -15,7 +15,7 @@ Write for someone making music with signal. Help them recognize a problem that w
 4. Exclude internal-only work. Refactoring, tests, replay logs, dependency bumps, builds, deployments, telemetry, maintenance and developer docs earn no entry on their own. For a mixed change, cover only the observable result. A test for an old behavior is no evidence that the behavior changed. Skip reverts with no net effect, duplicates, unreleased flags and plans.
 5. If evidence is incomplete, omit the claim and report the uncertainty privately to the caller. Do not expose private data or undisclosed security details. Distinguish missing evidence from a verified empty range.
 
-**No publishable change:** return `no-user-visible-changes` when nothing qualifies. Create no note, article, announcement, notification or release sequence increment. Exclude changes reverted within the range from the rendered list. Never invent a generic maintenance line to fill a store field. Report a required empty field to the submitter.
+**No publishable change:** return `no-user-visible-changes` when nothing qualifies. Create no note, article or release announcement. The editor detects every deployment independently. Exclude changes reverted within the range from the rendered list. Never invent a generic maintenance line to fill a store field. Report a required empty field to the submitter.
 
 ## Edit by task
 
@@ -60,19 +60,19 @@ Select a range and choose Insert Time to add that much space without entering a 
 
 Use only verified platforms from `web`, `mac`, `windows`. Use PR references or stable evidence paths in `sources`. Never require the future merge SHA. Locale sections each contain one plain paragraph. Metadata, paths and source references stay out of public copy.
 
-For a wording correction, append a complete replacement with a new ID and `supersedes: <prior-id>`. For a revert, append a record with a new ID, `retracts: <prior-id>`, platforms and sources, without public prose. Describe a removal that affected actual users in a separate ordinary entry. Reference an earlier record on the affected platforms only. Reject dangling references, cycles or competing successors.
+For a wording correction, append a complete replacement with a new ID and `supersedes: <prior-id>`. Use `retracts: <prior-id>` only on platforms where the change never shipped. Include a new ID, platforms and sources, without public prose. On platforms where the change shipped, preserve its history and describe the removal in a separate ordinary entry. Reject dangling references, cycles or competing successors.
 
 ## Read one channel at a time
 
 Page generation, GitHub Releases and store submissions are read-only consumers. Do not publish, tag or submit from this skill. Generate articles automatically from the reviewed sentences. Never concatenate commit titles or rewrite unrelated entries on a rebuild.
 
-- **Web** — `/<lang>/changelog/web`. Use successful production deployments of main. Compare the trees of consecutive deployed commits. Add each newly shipped Web outcome to the week of its first successful deployment (Monday start, UTC). Update the current week in place as deployments arrive. Use the Monday date as its stable anchor. Skip failed deployments, previews and repeated deliveries. Link the Web update toast directly to the newest nonempty Web week, never to Desktop.
+- **Web** — `/<lang>/changelog/web`. The app build publishes a flat `entries` array in `/app-changelog.json`. Each entry keeps its original ID and creation date (`YYYY-MM-DD`, UTC) through corrections. Only the landing site's static build groups entries by `date`, currently by week starting Monday. Keep deployment dates and display groups out of the source records. The editor announces each newer build and includes a Web history link only when the entry count increases.
 - **Desktop** — `/<lang>/changelog/desktop`. Group by published desktop GitHub Release tag, newest first. Compare the preceding desktop release tree with the tagged tree. Ignore draft and prerelease versions. Include Mac and Windows changes only, listing shared outcomes once. Mark single-platform items. Never infer store availability from a GitHub tag.
 - **Store text** — for each store independently, compare its last publicly shipped tag with the tag being submitted. Pin that pair for retries. Use localized plain-text bullets for that platform, preserving warnings and conditions within the store limits. An earlier Web appearance never consumes a Desktop or store item.
 
 Use separate pages even when dates coincide. Within each date or version, render a single flat list in stable order (feature, improvement, fix, then ID). Omit empty groups. Do not generate a combined feed, special layout or image slot.
 
-For each platform, resolve records at both boundaries. Follow corrections under the original outcome ID and suppress retracted outcomes at the target. Compare the resulting active IDs, not file modification times. A correction alone adds no release item or notification. For an existing article, apply later wording corrections to its original bullet without moving it. A later removal does not erase a historical release. Check the net behavior before combining related additions. Replaying the same inputs must produce the same list.
+For each platform, resolve records at both boundaries. Follow corrections under the original outcome ID and suppress retracted outcomes at the target. Compare the resulting active IDs, not file modification times. A correction alone adds no release item or history link to the update toast. For an existing article, apply later wording corrections to its original bullet without moving it. A later removal does not erase a historical release. Check the net behavior before combining related additions. Replaying the same inputs must produce the same list.
 
 ## Final check
 
