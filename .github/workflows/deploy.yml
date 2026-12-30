@@ -27,6 +27,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     outputs:
+      changed: ${{ steps.history.outputs.changed }}
       preview_url: ${{ steps.deploy.outputs.preview_url }}
     env:
       FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
@@ -64,7 +65,15 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build:app
+      - run: node changelog/web.mjs
+      # The build is self-contained. Compare only to avoid redundant site builds.
+      - id: history
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          if ! curl -fsS --max-time 15 https://signalmidi.app/app-changelog.json | cmp -s - dist/app-changelog.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Deploy
         id: deploy
         env:
@@ -131,3 +140,10 @@ jobs:
             gh api "$COMMENTS" -f body="$body" --silent
           fi
         shell: bash
+
+  landing:
+    needs: deploy
+    if: github.event_name == 'push' && needs.deploy.outputs.changed == 'true' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    uses: ./.github/workflows/rebuild-landing.yml
+    secrets:
+      cloudflare_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}

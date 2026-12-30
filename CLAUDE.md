@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Follow the shared [release note instructions](AGENTS.md) when preparing a PR.
+
 ## Development Commands
 
 ### Core Commands

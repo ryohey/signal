@@ -1,7 +1,9 @@
 {
+  "buildCommand": "node changelog/web.mjs",
   "outputDirectory": "dist",
   "git": { "deploymentEnabled": { "**": false, "main": true } },
   "rewrites": [
+    { "source": "/changelog/:path*", "destination": "https://signalmidi.vercel.app/changelog/:path*" },
     { "source": "/", "destination": "https://signalmidi.vercel.app/" },
     {
       "source": "/:lang(en|fr|ja|zh-hans|zh-hant)",

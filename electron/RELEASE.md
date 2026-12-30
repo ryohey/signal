@@ -60,4 +60,9 @@ When you change the price in Partner Center, change the tier in the workflow too
 
 ## Release notes
 
-`fastlane/release_notes.txt` is used for every language in the Mac App Store. The Microsoft Store keeps the text of the previous release.
+Include [changelog entries](../changelog/README.md) in the implementation PR.
+The notes job publishes text on GitHub for a tested desktop tag. It does not
+indicate approval by either store. Each store job reads the current live
+version from its own API and includes the changes since that tag. If a store
+has no applicable changes or the text exceeds its limit, the job stops before
+submission. Inspect the selected tag and entries instead of reusing old text.

@@ -7,6 +7,7 @@
   // of their own, and signal-landing has all other paths. "*" also matches queries.
   // Used only while the DNS record of signalmidi.app is proxied. See README.md.
   "routes": [
+    { "pattern": "signalmidi.app/app-changelog.json*", "zone_name": "signalmidi.app" },
     { "pattern": "signalmidi.app/edit*", "zone_name": "signalmidi.app" },
     { "pattern": "signalmidi.app/auth*", "zone_name": "signalmidi.app" },
     { "pattern": "signalmidi.app/connect*", "zone_name": "signalmidi.app" },

@@ -1,3 +1,6 @@
+/app-changelog.json
+  Cache-Control: no-cache
+
 /connect
   Content-Security-Policy: frame-ancestors 'none'
   X-Frame-Options: DENY

@@ -18,12 +18,24 @@ platform :mac do
       key_content: ENV.fetch("APP_STORE_CONNECT_KEY_P8")
     )
 
+    app = Spaceship::ConnectAPI::App.find("jp.codingcafe.signal")
+    live = app.get_live_app_store_version(platform: Spaceship::ConnectAPI::Platform::MAC_OS)
+    raw = sh("node", File.expand_path("../../changelog/desktop.mjs", __dir__), "mac",
+             live&.version_string || "first", log: false)
+    notes = JSON.parse(raw)
+    # Passing an unknown language to deliver would create a new store listing.
+    localized = { "default" => notes.fetch("en") }
+    live&.get_app_store_version_localizations&.each do |listing|
+      locale = listing.locale
+      language = locale.start_with?("zh-") ? locale : locale.split("-").first
+      localized[locale] = notes.fetch(language, notes.fetch("en"))
+    end
     upload_to_app_store(
       app_identifier: "jp.codingcafe.signal",
       platform: "osx",
       pkg: packages.first,
       app_version: ENV.fetch("VERSION"),
-      release_notes: { "default" => File.read(File.expand_path("release_notes.txt", __dir__)) },
+      release_notes: localized,
       skip_screenshots: true,
       force: true,
       run_precheck_before_submit: false,

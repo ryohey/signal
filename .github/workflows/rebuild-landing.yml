@@ -1,0 +1,37 @@
+# Rebuild the static site only after the editor feed or GitHub Release is public.
+# Both repositories already deploy to the same Cloudflare account.
+name: Rebuild landing
+on:
+  workflow_call:
+    secrets:
+      cloudflare_token:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-landing
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ryohey/signal-landing
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          REQUIRE_SONGS: "true"
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.cloudflare_token }}

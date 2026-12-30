@@ -5,7 +5,7 @@ generateSW({
   globDirectory: "dist",
   maximumFileSizeToCacheInBytes: 50000000,
   clientsClaim: true,
-  skipWaiting: true,
+  skipWaiting: false,
   runtimeCaching: [
     {
       urlPattern: /^\/.*$/,

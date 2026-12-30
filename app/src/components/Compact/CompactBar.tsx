@@ -1,11 +1,12 @@
 import { css } from "@emotion/react"
 import { CircularProgress, TouchButton } from "@signal-app/ui"
 import MenuIcon from "mdi-react/MenuIcon"
-import { type FC, useState } from "react"
+import { type FC, useState, useSyncExternalStore } from "react"
 import { useSoundFont } from "../../features/soundfont/hooks/useSoundFont"
+import { getUpdate, subscribe } from "../../helpers/webUpdate"
 import { useIsLandscape } from "../../hooks/useIsCompact"
 import { type RoutePath, useRouter } from "../../hooks/useRouter"
-import { Localized } from "../../localize/useLocalization"
+import { Localized, useLocalization } from "../../localize/useLocalization"
 import { CompactMenu } from "./CompactMenu"
 import { CompactToolsSlot } from "./CompactTools"
 import { CompactPlayButtons } from "./CompactTransport"
@@ -20,6 +21,17 @@ const containerStyle = css`
   box-sizing: border-box;
   padding: 0 0.25rem;
   background: var(--color-background);
+`
+
+const updateDot = css`
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-theme);
+  box-shadow: 0 0 0 2px var(--color-background);
 `
 
 // In landscape the tools give way first, as far as they can
@@ -58,13 +70,28 @@ export const CompactBar: FC = () => {
   const isLandscape = useIsLandscape()
   const { isLoading: isSynthLoading } = useSoundFont()
   const [isMenuOpen, setMenuOpen] = useState(false)
+  const updateAvailable = useSyncExternalStore(subscribe, getUpdate) !== null
+  const t = useLocalization()
 
   return (
     <div css={containerStyle}>
-      <TouchButton data-toolbar-action="menu" onClick={() => setMenuOpen(true)}>
+      <TouchButton
+        data-toolbar-action="menu"
+        style={{ position: "relative" }}
+        aria-label={
+          updateAvailable ? `${t.menu} · ${t["update-available"]}` : t.menu
+        }
+        aria-expanded={isMenuOpen}
+        onClick={() => setMenuOpen(true)}
+      >
         <MenuIcon />
+        {updateAvailable && <span css={updateDot} aria-hidden="true" />}
       </TouchButton>
-      <CompactMenu open={isMenuOpen} onOpenChange={setMenuOpen} />
+      <CompactMenu
+        open={isMenuOpen}
+        onOpenChange={setMenuOpen}
+        updateAvailable={updateAvailable}
+      />
 
       <div css={nameStyle}>
         {path === "/track" ? (

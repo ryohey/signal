@@ -7,6 +7,7 @@ import Loop from "mdi-react/LoopIcon"
 import MetronomeIcon from "mdi-react/MetronomeIcon"
 import Stop from "mdi-react/StopIcon"
 import type { FC } from "react"
+import { UpdateButton } from "../../../components/Update/UpdateButton"
 import { Localized } from "../../../localize/useLocalization"
 import { useSoundFont } from "../../soundfont/hooks/useSoundFont"
 import { useCurrentMBTTime } from "../hooks/useCurrentMBTTime"
@@ -88,6 +89,7 @@ export const TransportPanel: FC = () => {
         borderTop: "1px solid var(--color-divider)",
         height: "3rem",
         boxSizing: "border-box",
+        position: "relative",
       }}
     >
       <Tooltip title={<Localized name="rewind" />} side="top">
@@ -148,11 +150,17 @@ export const TransportPanel: FC = () => {
 
       <Timestamp />
 
-      {isSynthLoading && (
-        <div style={{ position: "absolute", right: "1em" }}>
-          <CircularProgress size="1rem" />
-        </div>
-      )}
+      <div
+        style={{
+          position: "absolute",
+          right: "0.5rem",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
+        {isSynthLoading && <CircularProgress size="1rem" />}
+        <UpdateButton />
+      </div>
     </div>
   )
 }
