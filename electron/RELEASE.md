@@ -7,6 +7,10 @@ git tag v0.5.0
 git push origin v0.5.0
 ```
 
+You can also create the tag by publishing a GitHub Release. Leave its
+description blank so the workflow can fill it with the reviewed changelog.
+Existing descriptions, drafts and prereleases are left alone.
+
 The version comes from the tag. It must be higher than the version in the stores. `electron/package.json` does not have to be edited.
 
 The workflow is [`store-release.yml`](../.github/workflows/store-release.yml). To retry one store, run it by hand and choose the tag in "Use workflow from".
