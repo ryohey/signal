@@ -24,3 +24,5 @@ A MIDI file can be opened from outside of the app, for example with a double cli
 ## Pitfalls
 
 - Up to version 0.4.0 a file given to signal.exe was ignored, and starting the app again opened a second window that never finished loading.
+- What the taskbar does with a dropped file is up to Windows, and the app never hears of it. Seen on 2026-12-31 with the installed package: the taskbar of Windows 10 (tried on Windows Server 2022, which has the same one) pins the file to the list of the app ("Pin to signal"), but only for file types that the package declares. The one of Windows 11 (24H2 and 25H2) refuses files on the button of the app, and on that of Notepad too. To open a file by dropping it, drop it on the window.
+- Up to version 0.6.0 the package did not tell Windows that it opens MIDI files.
