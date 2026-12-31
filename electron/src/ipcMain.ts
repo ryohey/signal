@@ -12,12 +12,14 @@ import { getArgument } from "./arguments"
 import { signInWithBrowser } from "./auth"
 import { loadDialogFolder, saveDialogFolder } from "./dialogFolder"
 import type { FirebaseCredential } from "./FirebaseCredential"
+import type { MenuLanguage } from "./menuLabels"
 import type { TextFieldCommand } from "./preload"
 
 interface Callbacks {
   getMainWindow: () => BrowserWindow | null
   onReady: () => void
   onAuthStateChanged: (isLoggedIn: boolean) => void
+  onLanguageChanged: (language: MenuLanguage) => void
   onMainWindowClose: () => void
   onAuthCallback: (credential: FirebaseCredential) => void
 }
@@ -26,6 +28,7 @@ const api = ({
   getMainWindow,
   onReady,
   onAuthStateChanged,
+  onLanguageChanged,
   onMainWindowClose,
   onAuthCallback,
 }: Callbacks) => ({
@@ -121,6 +124,9 @@ const api = ({
   },
   authStateChanged: (_e: IpcMainInvokeEvent, isLoggedIn: boolean) => {
     onAuthStateChanged(isLoggedIn)
+  },
+  languageChanged: (_e: IpcMainInvokeEvent, language: MenuLanguage) => {
+    onLanguageChanged(language)
   },
   editTextField: (
     { sender }: IpcMainInvokeEvent,

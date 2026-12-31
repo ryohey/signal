@@ -104,6 +104,7 @@ const api: ElectronAPI = {
   getArgument: invoke("getArgument"),
   openAuthWindow: invoke("openAuthWindow"),
   authStateChanged: invoke("authStateChanged"),
+  languageChanged: invoke("languageChanged"),
   closeMainWindow: invoke("closeMainWindow"),
 }
 
