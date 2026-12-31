@@ -1,5 +1,6 @@
 param([string]$Only = "")
 $ErrorActionPreference = "Stop"
+if ([Environment]::OSVersion.Version.Build -lt 22000) { Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue }
 $out = Join-Path $PSScriptRoot "out"
 New-Item -ItemType Directory -Force $out | Out-Null
 Set-Location (Join-Path $PSScriptRoot "../electron")
@@ -23,6 +24,8 @@ Get-Process | Where-Object { $_.SI -eq (Get-Process -Id $PID).SI } | ForEach-Obj
 Set-ItemProperty "HKCU:\Control Panel\Desktop" WallPaper ""
 Set-ItemProperty "HKCU:\Control Panel\Colors" Background "200 200 200"
 
+New-Item "HKCU:\Software\Microsoft\Windows\CurrentVersion\Start" -Force -ErrorAction SilentlyContinue | Out-Null
+Set-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Start" AllAppsViewMode 2 -Type DWord
 function Shot($name) {
   $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
   $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
@@ -40,10 +43,10 @@ foreach ($v in "old", "main", "fixed") {
   Remove-Item "$un\AppxSignature.p7x", "$un\AppxBlockMap.xml", "$un\[[]Content_Types[]].xml" -ErrorAction SilentlyContinue
   Remove-Item -Recurse "$un\AppxMetadata" -ErrorAction SilentlyContinue
   $m = Get-Content -Raw "$un\AppxManifest.xml"
-  $m = $m -replace 'Name="signal-ci"', "Name=`"signal-ci-$v`"" -replace '<DisplayName>signal</DisplayName>', "<DisplayName>sig$v</DisplayName>" -replace 'DisplayName="signal"', "DisplayName=`"sig$v`""
+  $m = $m -replace 'Name="signal-ci"', "Name=`"signal-ci-$v`"" -replace '<DisplayName>signal</DisplayName>', "<DisplayName>0$v</DisplayName>" -replace 'DisplayName="signal"', "DisplayName=`"0$v`""
   if ($v -eq "old") {
     Remove-Item "$un\assets\*"; Copy-Item "$PSScriptRoot\old\*" "$un\assets"
-    $m = $m -replace 'StoreLogo.png','SampleAppx.50x50.png' -replace '(?s)<uap:VisualElements.*?</uap:VisualElements>', '<uap:VisualElements BackgroundColor="transparent" DisplayName="sigold" Square150x150Logo="assets\SampleAppx.150x150.png" Square44x44Logo="assets\SampleAppx.44x44.png" Description="MIDI Editor"><uap:DefaultTile Wide310x150Logo="assets\SampleAppx.310x150.png" /></uap:VisualElements>'
+    $m = $m -replace 'StoreLogo.png','SampleAppx.50x50.png' -replace '(?s)<uap:VisualElements.*?</uap:VisualElements>', '<uap:VisualElements BackgroundColor="transparent" DisplayName="0old" Square150x150Logo="assets\SampleAppx.150x150.png" Square44x44Logo="assets\SampleAppx.44x44.png" Description="MIDI Editor"><uap:DefaultTile Wide310x150Logo="assets\SampleAppx.310x150.png" /></uap:VisualElements>'
   }
   Set-Content "$un\AppxManifest.xml" $m
   Remove-Item "$un\*.pri"
@@ -61,36 +64,23 @@ foreach ($v in "old", "main", "fixed") {
   $l = $ws.CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\0-$v.lnk")
   $l.TargetPath = "shell:AppsFolder\$aumid"; $l.Save()
 }
-foreach ($scale in 100, 175) {
+foreach ($scale in 100, 150) {
   [Display]::Scale($scale) | Add-Content $log
-  Get-Process explorer | Stop-Process -Force; Start-Sleep 6
+  Get-Process explorer, StartMenuExperienceHost | Stop-Process -Force; Start-Sleep 6
   if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer; Start-Sleep 4 }
-  foreach ($v in "old", "main", "fixed") {
-    $aumid = "$((Get-AppxPackage signal-ci-$v).PackageFamilyName)!electron"
-    foreach ($s in 16, 24, 32, 36, 48, 64, 72, 96, 256) {
-      foreach ($f in @{n="icon";v=4}, @{n="default";v=0}) {
-        try { [Shell32X]::Save("shell:AppsFolder\$aumid", $s, $f.v, "$out/$v-$scale-$($f.n)-$s.raw") } catch { "$v $s $($f.n) $_" | Add-Content $log }
-      }
+  try {
+    foreach ($v in "old", "main", "fixed") {
+      Start-Process "shell:AppsFolder\$((Get-AppxPackage signal-ci-$v).PackageFamilyName)!electron"; Start-Sleep 5
     }
-    try {
-      Start-Process "shell:AppsFolder\$aumid"; Start-Sleep 7
-      $sh.MinimizeAll(); Start-Sleep 2; Shot "$v-$scale-1-desktop"
-      [Shell32X]::Key(0x5B); Start-Sleep 3; Shot "$v-$scale-4-start"
-      [System.Windows.Forms.SendKeys]::SendWait("sig$v"); Start-Sleep 5; Shot "$v-$scale-2-search"
-      [Shell32X]::Key(0x1B); Start-Sleep 1; [Shell32X]::Key(0x1B); Start-Sleep 1
-      Start-Process explorer.exe "shell:AppsFolder"; Start-Sleep 4
-      $w = @($sh.Windows())[-1]
-      $w.Document.CurrentViewMode = 1; $w.Document.IconSize = 96
-      $w.Document.SelectItem($w.Document.Folder.ParseName($aumid), 1 + 4 + 8 + 16); Start-Sleep 3
-      Shot "$v-$scale-3-apps"; $w.Quit()
-      if ($v -eq "fixed") {
-        Start-Process "ms-settings:appsfeatures"; Start-Sleep 7
-        [System.Windows.Forms.SendKeys]::SendWait("{TAB}"); Start-Sleep 1
-        [System.Windows.Forms.SendKeys]::SendWait("sig"); Start-Sleep 4; Shot "$v-$scale-5-settings"
-        Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force
-      }
-      Get-Process signal -ErrorAction SilentlyContinue | Stop-Process -Force
-    } catch { "$v $scale $_" | Add-Content $log }
-  }
+    Shot "$scale-1-windows"
+    [Shell32X]::AltTab($true); Start-Sleep 2; Shot "$scale-2-alttab"; [Shell32X]::AltTab($false); Start-Sleep 1
+    $sh.MinimizeAll(); Start-Sleep 2; Shot "$scale-3-desktop"
+    [Shell32X]::Key(0x5B); Start-Sleep 4; Shot "$scale-4-start"
+    [Shell32X]::Wheel(700, 700, -1200); Start-Sleep 2; Shot "$scale-5-start-list"
+    [Shell32X]::Key(0x1B); Start-Sleep 1; [Shell32X]::Key(0x1B); Start-Sleep 1
+    Start-Process "ms-settings:appsfeatures"; Start-Sleep 9
+    [Shell32X]::Wheel(600, 700, -300); Start-Sleep 3; Shot "$scale-6-settings"
+    Get-Process SystemSettings, signal -ErrorAction SilentlyContinue | Stop-Process -Force
+  } catch { "$scale $_" | Add-Content $log }
 }
 exit 0
