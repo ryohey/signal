@@ -11,7 +11,8 @@ A MIDI file can be opened from outside of the app, for example with a double cli
 - On macOS, open a file while the app is not running [unrecorded: the scripts cannot look inside an app that macOS started. The song did open when tried by hand on 2026-12-23]
 - On Windows, start signal.exe with a file: `start-with-file`
 - On Windows, start the app a second time: `start-twice`
-- On Windows, double click a file [unrecorded: the package for the Microsoft Store does not tell Windows that it opens MIDI files]
+- On Windows, choose the app under Open with in Explorer, or double click a file once the app is the default for MIDI files [unrecorded: only the installed package tells Windows about these files. The workflow "Electron build" installs it and opens one]
+- On Windows, drag a file to the button of the app in the taskbar [unrecorded: the scripts cannot reach the taskbar. See Pitfalls]
 
 ## Rules
 
