@@ -46,7 +46,7 @@ const webConfig: UserConfig = {
   },
   resolve: { dedupe: ["react", "react-dom"] },
   server: {
-    // Like vercel.json in production, but to the emulators of signal-backend
+    // Like hosting/src/routes.ts in production, but to the emulators of signal-backend
     proxy: Object.fromEntries(
       [
         "/mcp",

@@ -1,8 +1,7 @@
 # Hosting
 
 Serves the editor on signalmidi.app from the Cloudflare Worker `signal-app`. The Workers `signal-community` and
-`signal-landing`, in repositories of the same names, serve the other pages. Vercel stays ready to take over for some time; until it is gone,
-`vercel.json` and this directory have to agree, which `src/routes.test.ts` checks.
+`signal-landing`, in repositories of the same names, serve the other pages.
 
 ## Entry Point
 
@@ -45,17 +44,8 @@ It needs these settings under Settings > Secrets and variables > Actions, and do
   release in Sentry. Together with the GitHub integration of Sentry, "Fixes SIGNAL-123" in the description of a pull
   request then resolves that issue when the pull request is deployed.
 
-Vercel builds only `main`. Its ignore command uses the same file checks before
-installation. It builds conservatively when a Vite comparison would be needed,
-when `vercel.json` changes or when the previous deployment commit is unavailable.
+## DNS
 
-## Switching between the hosts
-
-The DNS record `A signalmidi.app` in the Cloudflare dashboard points at Vercel (216.198.79.1). Its proxy status decides who
-answers:
-
-- **Proxied** (orange cloud): the routes of the three Workers apply.
-- **DNS only** (gray cloud): Vercel answers.
-
-Changes take up to five minutes, the time that the record is kept in caches. Before turning the proxy on, the universal
-certificate has to be active (SSL/TLS > Edge Certificates), because browsers open .app domains only with HTTPS.
+The routes apply only while the DNS record of `signalmidi.app` in the Cloudflare dashboard is proxied (orange cloud). No
+server is behind it: signal-landing answers everything that has no more specific route. To go back to an earlier version,
+revert the commit, or roll the Worker back under Deployments in the dashboard.

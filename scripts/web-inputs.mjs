@@ -1,4 +1,4 @@
-// This first pass runs before installing dependencies, including on Vercel.
+// This first pass runs before installing dependencies.
 import { execFileSync } from "node:child_process"
 import { appendFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
@@ -50,8 +50,7 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const vercel = process.argv[2] === "--vercel"
-  const base = vercel ? process.env.VERCEL_GIT_PREVIOUS_SHA : process.argv[2]
+  const base = process.argv[2]
   let result = "build"
   if (base && !/^0+$/.test(base)) {
     try {
@@ -62,14 +61,12 @@ if (
       )
         .split("\0")
         .filter(Boolean)
-      if (!vercel || !files.includes("vercel.json")) result = plan(files)
+      result = plan(files)
     } catch {
       console.warn("Could not compare revisions. Building the web app.")
     }
   }
   console.log("Web deployment:", result)
-  // Vercel runs this before Vite is installed. Exit 0 cancels the build.
-  if (vercel) process.exitCode = result === "skip" ? 0 : 1
-  else if (process.env.GITHUB_OUTPUT)
+  if (process.env.GITHUB_OUTPUT)
     appendFileSync(process.env.GITHUB_OUTPUT, `plan=${result}\n`)
 }

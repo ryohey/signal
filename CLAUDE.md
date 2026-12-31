@@ -45,7 +45,7 @@ Follow the shared [release note instructions](AGENTS.md) when preparing a PR.
 ### Backend
 
 - Firestore rules, indexes, and Cloud Functions live in [signal-backend](https://github.com/ryohey/signal-backend), the only repository that deploys to Firebase
-- The pages with published songs (`/home`, `/songs`, `/users`, `/profile`, `/reports`, `/embed`) live in [signal-community](https://github.com/ryohey/signal-community). `vercel.json` forwards to them in production; `pnpm dev` redirects to their dev server on port 5173
+- The pages with published songs (`/home`, `/songs`, `/users`, `/profile`, `/reports`, `/embed`) live in [signal-community](https://github.com/ryohey/signal-community). It is a Cloudflare Worker with routes of its own on signalmidi.app; `pnpm dev` redirects to their dev server on port 5173
 - The app reaches the backend only through `app/src/services/cloud.ts`, which uses the npm package `@signal-app/api` from `client/` in signal-backend. Do not import Firebase here
 - `pnpm run firebase` - Start the Firebase emulators from a clone of signal-backend next to this repository
 - `FIREBASE_USE_PRODUCTION=true`, in the shell or `.env`, makes `pnpm dev` and `pnpm dev:electron` use the production backend, with real accounts and songs, instead of the emulators
@@ -113,7 +113,7 @@ Representative core modules:
 
 **Hosting (`/hosting`)**
 
-- The Cloudflare Worker for the editor on signalmidi.app. New files and pages need a route in `hosting/wrangler.jsonc`. Until Vercel is gone, change `vercel.json` too
+- The Cloudflare Worker for the editor on signalmidi.app. New files and pages need a route in `hosting/wrangler.jsonc`.
 
 **Electron Application (`/electron`)**
 
@@ -146,7 +146,7 @@ Note: The static website project has been moved to a separate repository and is 
 - **Graphics:** WebGL for performance-critical rendering
 - **Build/Quality:** Vite, Turbo (monorepo), Biome
 - **Desktop:** Electron with Forge
-- **Cloud:** `@signal-app/api` (auth, song storage), Cloudflare Workers (`hosting/README.md`), with Vercel as a fallback for now
+- **Cloud:** `@signal-app/api` (auth, song storage), Cloudflare Workers (`hosting/README.md`)
 
 ### File Organization
 
