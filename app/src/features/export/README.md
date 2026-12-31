@@ -12,7 +12,7 @@ Export a song as audio.
 
 - Render the song with the current SoundFont and encode it to an audio file.
 - Show progress. Allow cancel.
-- Warn when the song is too short.
+- Warn when the song is too short, and when the export fails, for example because memory runs out.
 
 ## Design Notes
 

@@ -176,6 +176,8 @@ export default {
     "exporting-audio": "Exporting audio...",
     "file-type": "File Type",
     "export-error-too-short": "Song is too short",
+    "export-error-failed":
+      "The song couldn't be exported. There may not be enough memory. Close other apps or tabs and try again.",
     "set-loop-start": "Set Loop Start",
     "set-loop-end": "Set Loop End",
     "switch-tab": "Switch Tab",
@@ -670,6 +672,8 @@ export default {
     "exporting-audio": "Exportation de l'audio...",
     "file-type": "Type de Fichier",
     "export-error-too-short": "Le morceau est trop court",
+    "export-error-failed":
+      "Impossible d'exporter le morceau. La mémoire est peut-être insuffisante. Fermez d'autres applications ou onglets, puis réessayez.",
     "set-loop-start": "Mêttre le début de la boucle",
     "set-loop-end": "Mêttre la fin de la boucle",
     "switch-tab": "Changer d'onglet",
@@ -1165,6 +1169,8 @@ export default {
     "exporting-audio": "オーディオを書き出し中...",
     "file-type": "ファイル形式",
     "export-error-too-short": "曲が短すぎます",
+    "export-error-failed":
+      "曲を書き出せませんでした。メモリが足りない可能性があります。ほかのアプリやタブを閉じて、もう一度お試しください。",
     "set-loop-start": "ループ開始位置を設定",
     "set-loop-end": "ループ終了位置を設定",
     "switch-tab": "タブを切り替え",
@@ -1647,6 +1653,8 @@ export default {
     "exporting-audio": "正在导出音频...",
     "file-type": "文件格式",
     "export-error-too-short": "这首曲目长度太短了",
+    "export-error-failed":
+      "无法导出歌曲。可能是内存不足。请关闭其他应用或标签页后重试。",
     "set-loop-start": "设置循环开始位置",
     "set-loop-end": "设置循环结束位置",
     "switch-tab": "切换标签",
@@ -2124,6 +2132,8 @@ export default {
     "exporting-audio": "正在匯出音檔...",
     "file-type": "文件格式",
     "export-error-too-short": "曲目長度太短了",
+    "export-error-failed":
+      "無法匯出歌曲。可能是記憶體不足。請關閉其他應用程式或分頁後再試一次。",
     "set-loop-start": "設定循環開始位置",
     "set-loop-end": "設定循環結束位置",
     "switch-tab": "切換標籤",
@@ -2611,6 +2621,8 @@ export default {
     "exporting-audio": "Exportovanie audia...",
     "file-type": "Typ súboru",
     "export-error-too-short": "Skladba je príliš krátka",
+    "export-error-failed":
+      "Skladbu sa nepodarilo exportovať. Možno nie je dostatok pamäte. Zatvorte iné aplikácie alebo karty a skúste to znova.",
     "set-loop-start": "Nastaviť začiatok slučky",
     "set-loop-end": "Nastaviť koniec slučky",
     "switch-tab": "Prepnúť záložku",

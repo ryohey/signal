@@ -1,8 +1,10 @@
 import { renderAudio } from "@signal-app/player"
 import { act, renderHook } from "@testing-library/react"
+import { useDialog } from "dialog-hooks"
 import { Provider } from "jotai"
 import { expect, it, vi } from "vitest"
 import { downloadBlob } from "../../../helpers/Downloader"
+import { useLocalization } from "../../../localize/useLocalization"
 import { encodeWAV } from "../lib/encodeAudio"
 import { useExport, useExportSong } from "./useExport"
 
@@ -37,8 +39,14 @@ const pendingRender = () => {
   return { promise, finish }
 }
 
+const showDialog = vi.fn()
+
 const setup = () => {
   vi.resetAllMocks()
+  vi.mocked(useDialog).mockReturnValue({ show: showDialog })
+  vi.mocked(useLocalization).mockReturnValue({
+    "export-error-failed": "failed message",
+  } as ReturnType<typeof useLocalization>)
   return renderHook(() => ({ run: useExportSong(), ...useExport() }), {
     wrapper: Provider,
   }).result
@@ -89,10 +97,11 @@ it("skips the download if canceled during encoding", async () => {
   })
   await act(() => result.current.run("WAV"))
   expect(downloadBlob).not.toHaveBeenCalled()
+  expect(showDialog).not.toHaveBeenCalled()
   expect(result.current.openExportProgressDialog).toBe(false)
 })
 
-it("closes progress on failure", async () => {
+it("closes progress and tells the user on failure", async () => {
   const result = setup()
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
   const error = new Error("failed")
@@ -100,6 +109,10 @@ it("closes progress on failure", async () => {
   await act(() => result.current.run("WAV"))
   expect(warn).toHaveBeenCalledWith(error)
   warn.mockRestore()
+  expect(showDialog).toHaveBeenCalledTimes(1)
+  expect(showDialog).toHaveBeenCalledWith(
+    expect.objectContaining({ message: "failed message" }),
+  )
   expect(result.current.openExportProgressDialog).toBe(false)
 })
 

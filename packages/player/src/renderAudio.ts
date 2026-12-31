@@ -38,6 +38,9 @@ export const renderAudio = async (
   const synth = new WorkletSynthesizer(offline, {
     eventsEnabled: false,
   })
+  // When something fails before isReady is awaited, destroy() rejects it. The
+  // caller already gets the original error.
+  synth.isReady.catch(() => {})
   let progressTimer: ReturnType<typeof setInterval> | undefined
   try {
     synth.connect(offline.destination)
