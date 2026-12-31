@@ -122,21 +122,19 @@ function Round($r) {
   Quit signal
   Try- "$r pinned shift" { DropOnButton "fff.mid" "^signal" "$r-pinned-shift" -shift; Log "opened $(Wait-Title signal 'fff.mid' 8) $(Titled)"; Reset }
 }
-Try- "hover, then drop in the window" {
-  Folder; Pick "eee.mid"; $p = Center (Find-Button "^signal")
-  [In]::Glide($p[0], 600); [In]::Glide($p[0], $p[1])
-  foreach ($k in 1..6) { [In]::Wiggle(1000); Log "after $k s the window seen is '$([In]::At(500, 400))'" }; Shot "window-hover"
-  [In]::Glide(500, 400); [In]::Hover(600); Shot "window-over"; [In]::Up()
-  Log "opened: $(Wait-Title signal 'eee.mid' 8) '$(Titles signal)'"; Shot "window-after"
-}
-Round "handler"
-if ($old -and $id) {
-  # signal as the default program
-  New-Item -Force HKCU:\Software\Classes\.mid -ErrorAction SilentlyContinue | Out-Null
-  New-Item -Force HKCU:\Software\Classes\.mid\OpenWithProgids | Out-Null
-  New-ItemProperty HKCU:\Software\Classes\.mid\OpenWithProgids -Name $id -Value ([byte[]]@()) -PropertyType None -Force | Out-Null
-  Set-Item HKCU:\Software\Classes\.mid $id
-  Round "default"
+[Sh]::Open("$dir\bbb.mid", $id); Log "opened $(Wait-Title signal 'bbb.mid' 20)"
+Try- "recent" { Menu "^signal" "recent"; [In]::Key(0x1B) }
+if ($old) {
+  Quit signal
+  Try- "pinned" { DropOnButton "ccc.mid" "^signal" "pinned"; [In]::Key(0x1B); Menu "^signal" "pinned"
+    # the only file in the list, above the name of the app
+    $p = Center (Find-Button "^signal"); [In]::Move($p[0], 613); Start-Sleep -Milliseconds 500; Shot "pinned-choose"; [In]::Click()
+    Log "file from the list opened: $(Wait-Title signal 'ccc.mid' 30) '$(Titles signal)'"; Shot "pinned-opened"
+    Folder; $q = Find-Button "^signal" }
+} else {
+  Try- "notepad" { Start-Process notepad.exe; Start-Sleep 8; DropOnButton "note.txt" "Notepad" "notepad"; Log "titles '$(Titles notepad)'"
+    Folder; Pick "note.txt"; $p = Center (Find-Button "Notepad"); [In]::Glide($p[0], 600); [In]::Glide($p[0], $p[1])
+    foreach ($k in 1..5) { [In]::Wiggle(1000); Log "after $k s the window seen is '$([In]::At(500, 400))'" }; Shot "notepad-hover"; [In]::Key(0x1B); [In]::Up() }
 }
 $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq "image/jpeg"
 $q = New-Object System.Drawing.Imaging.EncoderParameters 1
