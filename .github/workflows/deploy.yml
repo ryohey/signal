@@ -76,8 +76,8 @@ jobs:
       FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
       SENTRY_DSN: ${{ vars.SENTRY_DSN }}
       # The name that Sentry shows for the environment
-      VERCEL_ENV: ${{ github.event_name == 'push' && 'production' || 'preview' }}
-      VERCEL_GIT_COMMIT_SHA: ${{ github.sha }}
+      DEPLOY_ENV: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+      DEPLOY_COMMIT: ${{ github.sha }}
       HAS_SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4

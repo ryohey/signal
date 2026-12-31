@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import vercel from "../../vercel.json"
 import { hasRoute } from "../scripts/wranglerRoutes.mts"
-import { BACKEND, isBackendPath } from "./routes"
+import { isBackendPath } from "./routes"
 
 it("serves the static changelog from the editor deployment", () => {
   expect(hasRoute("/app-changelog.json")).toBe(true)
@@ -16,27 +15,35 @@ describe("isBackendPath", () => {
   })
 })
 
-// While both hosts are in use, they have to agree
-describe("vercel.json", () => {
+describe("routes of wrangler.jsonc", () => {
   const redirects = readFileSync(
     new URL("../public/_redirects", import.meta.url),
     "utf8",
   )
+  const pages = redirects
+    .split("\n")
+    .filter((line) => line.startsWith("/"))
+    .map((line) => line.split(" ")[0] ?? "")
 
-  it.each(vercel.rewrites)("$source", ({ source, destination }) => {
-    if (destination.startsWith("/")) {
-      expect(redirects).toContain(`${source} ${destination} 200\n`)
-      expect(hasRoute(source)).toBe(true)
-      return
-    }
-    const isBackend = destination.startsWith(BACKEND)
-    for (const rest of ["", "a", "a/b.js"]) {
-      const path = source
-        .replace(/:lang(\(.*\))?/, "ja")
-        .replace(/\/:path\*/, rest === "" ? "" : `/${rest}`)
-      expect(isBackendPath(path)).toBe(isBackend)
-      // The other sites are Workers with routes of their own
-      expect(hasRoute(path)).toBe(isBackend)
-    }
+  it.each(pages)("has the page %s", (path) => {
+    expect(hasRoute(path)).toBe(true)
   })
+
+  it.each([
+    "/mcp",
+    "/oauth/token",
+    "/.well-known/oauth-protected-resource",
+    "/.well-known/oauth-protected-resource/mcp",
+    "/.well-known/oauth-authorization-server",
+  ])("forwards %s to the backend", (path) => {
+    expect(isBackendPath(path)).toBe(true)
+    expect(hasRoute(path)).toBe(true)
+  })
+
+  it.each(["/", "/ja", "/home", "/songs/a", "/embed/a", "/robots.txt"])(
+    "leaves %s to the other Workers",
+    (path) => {
+      expect(hasRoute(path)).toBe(false)
+    },
+  )
 })

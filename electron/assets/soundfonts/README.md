@@ -6,8 +6,8 @@ See `A320U-license.txt` for the license.
 - The desktop app reads them from this directory.
 - The web app downloads them from the first of these that works
   (`packages/core/src/entities/soundFont/factorySoundFont.ts`): jsDelivr, unpkg, signalmidi.app. unpkg serves the npm
-  package of this directory. signalmidi.app is last because the files are large: Vercel charges for the transfer, and
-  Cloudflare serves them for free as static files.
+  package of this directory. signalmidi.app is last because the files are large. Cloudflare serves them for free
+  as static files.
 
 The addresses are cached forever. To change a file, raise the version here and in `factorySoundFont.ts`, point the commits
 there at one that has the new files, and publish:

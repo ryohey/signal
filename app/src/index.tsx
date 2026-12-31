@@ -6,9 +6,9 @@ import { watchUpdates } from "./helpers/webUpdate"
 
 Sentry.init({
   dsn: process.env["SENTRY_DSN"],
-  environment: process.env["VERCEL_ENV"],
+  environment: process.env["DEPLOY_ENV"],
   // The name of the release that deploy.yml creates
-  release: process.env["VERCEL_GIT_COMMIT_SHA"],
+  release: process.env["DEPLOY_COMMIT"],
   integrations: [Sentry.browserTracingIntegration()],
   // Every visit would be more than the plans of Sentry include
   tracesSampleRate: 0.01,

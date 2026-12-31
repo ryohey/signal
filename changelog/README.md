@@ -47,7 +47,7 @@ use the default shared scope or their own explicit platform list.
 
 ## Consumers
 
-- Cloudflare and Vercel run `node changelog/web.mjs`. The build resolves Web
+- The Web build runs `node changelog/web.mjs`. The build resolves Web
   entries from the checkout and writes `/app-changelog.json` outside Workbox.
   Its `entries` array contains one object per change with `id`, `date`, `type`
   and localized `text`. The date is the original file's UTC date

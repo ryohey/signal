@@ -107,7 +107,7 @@ export const buildTarget = (
   return { name, commit, dist: path.join(dir, "dist") }
 }
 
-// the pages of the site and the files they are in, as in vercel.json
+// the pages of the site and the files they are in, as in hosting/public/_redirects
 const PAGES = [{ path: /^\/edit$/, file: "edit.html" }]
 
 const CONTENT_TYPES: Record<string, string> = {

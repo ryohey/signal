@@ -45,8 +45,8 @@ export const sharedConfig = (mode: string): UserConfig => ({
       [
         "FIREBASE_",
         "SENTRY_DSN",
-        "VERCEL_ENV",
-        "VERCEL_GIT_COMMIT_SHA",
+        "DEPLOY_ENV",
+        "DEPLOY_COMMIT",
         "SIGNAL_BUILD_TIME",
         "SIGNAL_CHANGELOG_COUNT",
       ],

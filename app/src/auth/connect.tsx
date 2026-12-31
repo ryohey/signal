@@ -9,7 +9,7 @@ if (rootElement === null) {
 }
 
 // Another site could show this page in a frame and make people click "Allow"
-// without seeing it. vercel.json forbids that too.
+// without seeing it. hosting/public/_headers forbids that too.
 if (window.top === window.self) {
   createRoot(rootElement).render(
     <App>
