@@ -64,8 +64,8 @@ catalogs:
       specifier: 0.3.2
       version: 0.3.2
     '@ryohey/webgl-react':
-      specifier: 0.8.3
-      version: 0.8.3
+      specifier: 0.8.4
+      version: 0.8.4
     '@sentry/browser':
       specifier: 11.29.0
       version: 11.29.0
@@ -335,7 +335,7 @@ importers:
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@ryohey/webgl-react':
         specifier: 'catalog:'
-        version: 0.8.3(react@19.3.1)
+        version: 0.8.4(react@19.3.1)
       '@sentry/browser':
         specifier: 'catalog:'
         version: 11.29.0
@@ -3542,8 +3542,8 @@ packages:
       react: ^18.2.0
       react-dom: ^18.2.0
 
-  '@ryohey/webgl-react@0.8.3':
-    resolution: {integrity: sha512-RZ2VmuDtf3sDOr8JtnmvkVslbhLXNOr62RuGi0ok0lpreJm4NtJwvoIHSPrcWtkRoa733lJYJ07i0NsEmu6qWw==}
+  '@ryohey/webgl-react@0.8.4':
+    resolution: {integrity: sha512-kUUAhn6oPaJjgYTEhHZypetdNvIcEdQRcUzvBzmdipFQThPhUqGdC/iNNcTQocAjPfIAi5VKKGTWbIoZIc7fKg==}
     peerDependencies:
       react: '>=18.1.0'
 
@@ -6147,9 +6147,9 @@ packages:
     resolution: {integrity: sha512-72E9+uLc27Mt718pMHt9VMNiAL4LMsmDbBva8mxWUCkT07fSzEGMYUCk0XWY6lp0j6RBAG4cJ3mWuZv2OE3s0g==}
     engines: {node: '>=0.10.0'}
 
-  stb-vorbis@0.0.8:
-    resolution: {integrity: sha512-Ie2aMUt/su9FkfDefNy0Zmbx1U3/UO8MQU0vpdPfrymgGL4DaWXt17aT6KX7ZjrpLHicij4x+e3pTtGQEP3duw==}
-    engines: {node: '>=18'}
+  stb-vorbis@0.0.9:
+    resolution: {integrity: sha512-yCA/KSil2gg+acFDn+n+5q8GzNGM2eItdvDfpcmhy9Wa7qsm5w6Mpe/k1zI5FSYRucYMHFuCNvqwmqXQcAzMVQ==}
+    engines: {node: '>=20'}
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
@@ -9258,7 +9258,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@ryohey/webgl-react@0.8.3(react@19.3.1)':
+  '@ryohey/webgl-react@0.8.4(react@19.3.1)':
     dependencies:
       '@rehooks/component-size': 1.0.3(react@19.3.1)
       gl-matrix: 3.4.4
@@ -12098,7 +12098,7 @@ snapshots:
   spessasynth_core@4.4.16:
     dependencies:
       fflate: 0.8.3
-      stb-vorbis: 0.0.8
+      stb-vorbis: 0.0.9
 
   spessasynth_lib@4.4.13:
     dependencies:
@@ -12113,7 +12113,7 @@ snapshots:
       define-property: 0.2.5
       object-copy: 0.1.0
 
-  stb-vorbis@0.0.8: {}
+  stb-vorbis@0.0.9: {}
 
   std-env@4.3.0: {}
 
