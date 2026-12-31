@@ -25,3 +25,4 @@ Turns the song into an audio file, played with the SoundFont in use, and downloa
 
 - The export is only possible in a replay when the song is opened with the SoundFont.
 - Another sample rate only takes effect after a reload that the app starts itself, which a replay cannot follow.
+- A replay cannot make an export fail. When it fails, for example because memory runs out, the progress dialog closes and a dialog titled Export says the song couldn't be exported. The tests of `useExport` cover this.

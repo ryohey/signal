@@ -89,6 +89,13 @@ export const useExportSong = () => {
       sampleRate: chosenSampleRate === null ? 44100 : synth.sampleRate,
       // Use live slider values. MP3 normalizes to peak, so master volume only affects WAV.
       systemParameters: synth.systemParameters,
-    }).catch((error) => console.warn(error))
+    }).catch(async (error) => {
+      console.warn(error)
+      await dialog.show({
+        title: localized["export"],
+        message: localized["export-error-failed"],
+        actions: [{ title: "OK", key: "ok" }],
+      })
+    })
   }
 }

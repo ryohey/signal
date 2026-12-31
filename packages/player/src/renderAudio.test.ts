@@ -8,11 +8,20 @@ vi.mock("./playerEventsToMidi.js", () => ({
 vi.mock("spessasynth_core", () => ({ BasicMIDI: { copyFrom: vi.fn() } }))
 vi.mock("spessasynth_lib", () => ({
   WorkletSynthesizer: class {
+    private rejectReady!: (error: Error) => void
+    // The real synth rejects this in destroy(). Vitest fails the run if nobody
+    // handles it.
+    isReady = new Promise<void>((_, reject) => {
+      this.rejectReady = reject
+    })
     connect = vi.fn()
     startOfflineRender = vi
       .fn()
       .mockRejectedValue(new Error("invalid sound bank"))
-    destroy = destroy
+    destroy = () => {
+      destroy()
+      this.rejectReady(new Error("The synthesizer has been destroyed."))
+    }
   },
 }))
 
