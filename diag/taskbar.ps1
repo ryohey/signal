@@ -30,6 +30,7 @@ Set-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanc
 
 function Bar() { $A::RootElement.FindFirst($S::Children, (New-Object System.Windows.Automation.PropertyCondition($A::ClassNameProperty, "Shell_TrayWnd"))) }
 function Find-Button($re) {
+  $script:tries++
   foreach ($e in (Bar).FindAll($S::Descendants, $all)) {
     $c = $e.Current
     if ($c.Name -match $re -and $c.BoundingRectangle.Width -gt 0 -and $c.BoundingRectangle.Width -lt 400) { return $e }
@@ -84,8 +85,8 @@ function Menu($re, $label) {
 function Pin($re, $label) {
   Menu $re $label
   $m = $A::RootElement.FindFirst($S::Descendants, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, "Pin to taskbar")))
-  if ($m) { $p = Center $m; [In]::Move($p[0], $p[1]); Start-Sleep -Milliseconds 300; [In]::Click(); Log "pinned $label" } else { Log "no 'Pin to taskbar' for $label"; [In]::Key(0x1B) }
-  Start-Sleep 2
+  if ($m) { $p = Center $m; [In]::Move($p[0], $p[1]); Start-Sleep -Milliseconds 300; [In]::Click(); Log "pinned $label" } else { Log "no 'Pin to taskbar' for $label"; $A::RootElement.FindAll($S::Children, $all) | ForEach-Object { Log "  top $($_.Current.ClassName) '$($_.Current.Name)'" }; $A::RootElement.FindAll($S::Descendants, (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::MenuItem))) | ForEach-Object { Log "  item '$($_.Current.Name)'" }; [In]::Key(0x1B) }
+  Start-Sleep 2; Shot "$label-done"
 }
 function Quit($p) { Get-Process $p -ErrorAction SilentlyContinue | ForEach-Object { $_.CloseMainWindow() | Out-Null }; Start-Sleep 3; Get-Process $p -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
 
@@ -98,9 +99,9 @@ Try- "association" {
   foreach ($k in "HKLM:\Software\Classes\.mid", "HKCU:\Software\Classes\.mid") { if (Test-Path $k) { Log "$k default '$((Get-Item $k).GetValue(''))' type '$((Get-Item $k).GetValue('Content Type'))'" } }
   $id = $ids | Where-Object { $_ -like "AppX*" } | Select-Object -First 1
   [Sh]::Open("$dir\aaa.mid", $id)
-  Log "started with file: $(Wait-Title signal '^aaa.mid' 40) '$(Titles signal)'"; Shot "started-with-file"
+  Log "started with file: $(Wait-Title signal 'aaa.mid' 40) '$(Titles signal)'"; Shot "started-with-file"
   [Sh]::Open("$dir\bbb.mid", $id)
-  Log "running, opened: $(Wait-Title signal '^bbb.mid' 20) '$(Titles signal)' count $(@(Get-Process signal | Where-Object MainWindowTitle).Count)"
+  Log "running, opened: $(Wait-Title signal 'bbb.mid' 20) '$(Titles signal)' count $(@(Get-Process signal | Where-Object MainWindowTitle).Count)"
 }
 Try- "pin signal" { Pin "^signal" "signal-pin" }
 Try- "running: hover, then drop on the button" { DropOnButton "ccc.mid" "^signal" "running-drop"; Log "titles '$(Titles signal)' front '$([In]::Front())'" }
@@ -109,17 +110,26 @@ Try- "running: hover, then drop in the window" {
   [In]::Key(0x1B); Folder; Pick "eee.mid"; $p = Center (Find-Button "^signal")
   [In]::Glide(400, 560); [In]::Glide($p[0], $p[1]); [In]::Hover(2500); Log "front '$([In]::Front())'"
   [In]::Glide(700, 400); [In]::Hover(600); Shot "window-over"; [In]::Up()
-  Log "opened: $(Wait-Title signal '^eee.mid' 10) '$(Titles signal)'"; Shot "window-after"
+  Log "opened: $(Wait-Title signal 'eee.mid' 10) '$(Titles signal)'"; Shot "window-after"
 }
 Try- "recent files" { Menu "^signal" "signal-recent"; [In]::Key(0x1B) }
 Quit signal
 Try- "pinned" { DropOnButton "fff.mid" "^signal" "pinned-drop"; Log "titles '$(Titles signal)'" ; [In]::Key(0x1B); Menu "^signal" "pinned-drop"; [In]::Key(0x1B) }
 Quit signal
-Try- "pinned with shift" { DropOnButton "aaa.mid" "^signal" "pinned-shift" -shift; Log "opened $(Wait-Title signal '^aaa.mid' 15) titles '$(Titles signal)'" }
+Try- "pinned with shift" { DropOnButton "aaa.mid" "^signal" "pinned-shift" -shift; Log "opened $(Wait-Title signal 'aaa.mid' 15) titles '$(Titles signal)'" }
 Quit signal
 Try- "pinned, a file it does not open" { DropOnButton "note.txt" "^signal" "pinned-txt"; [In]::Key(0x1B) }
 Quit signal
 Try- "notepad" { Start-Process notepad.exe; Start-Sleep 5; Pin "Notepad" "notepad-pin"; DropOnButton "note.txt" "Notepad" "notepad-running"; Log "titles '$(Titles notepad)'"; Quit notepad
   [In]::Key(0x1B); DropOnButton "note.txt" "Notepad" "notepad-pinned"; Log "titles '$(Titles notepad)'"; Quit notepad
   [In]::Key(0x1B); DropOnButton "note.txt" "Notepad" "notepad-shift" -shift; Log "titles '$(Titles notepad)'" }
+$enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq "image/jpeg"
+$q = New-Object System.Drawing.Imaging.EncoderParameters 1
+$q.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 45L
+Write-Host "##[group]pictures"
+foreach ($f in Get-ChildItem $out -Filter *.png | Sort-Object Name) {
+  $b = New-Object System.Drawing.Bitmap $f.FullName; $m = New-Object IO.MemoryStream; $b.Save($m, $enc, $q)
+  $t = [Convert]::ToBase64String($m.ToArray())
+  for ($i = 0; $i -lt $t.Length; $i += 8000) { Write-Host "PIC $($f.BaseName) $($t.Substring($i, [Math]::Min(8000, $t.Length - $i)))" }
+}
 exit 0
