@@ -18,5 +18,12 @@ npx electron-forge make --arch=x64 --platform=win32
 
 $msix = @(Get-ChildItem out/make -Recurse -Filter *.msix)
 if ($msix.Count -ne 1) { throw "Expected one msix, found $($msix.Count)" }
+
+# Windows does not read these files, see forge.config.js
+$zip = [IO.Compression.ZipFile]::OpenRead($msix[0].FullName)
+$ignored = $zip.Entries.FullName -like "resources.*.pri"
+$zip.Dispose()
+if ($ignored) { throw "The icons for scaled displays are left out: $ignored" }
+
 Copy-Item $msix[0].FullName out/signal.msix
 Write-Host "Created out/signal.msix ($([math]::Round($msix[0].Length / 1MB)) MB)"

@@ -1,5 +1,11 @@
-const { existsSync, readdirSync } = require("node:fs")
+const {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} = require("node:fs")
 const path = require("node:path")
+const msixTools = require("electron-windows-msix/lib/bin")
 
 require("dotenv").config()
 
@@ -117,6 +123,21 @@ const findWindowsKit = () => {
     .sort((a, b) => b.localeCompare(a, "en", { numeric: true }))
     .map((name) => path.join(root, name, "x64"))
     .find((dir) => existsSync(path.join(dir, "makeappx.exe")))
+}
+
+// By default makepri.exe lists the images for scaled displays in separate files
+// (resources.scale-150.pri), meant for the resource packages of a bundle. Windows
+// ignores them in a single package and shows the image for 100% with a margin.
+// The maker has no option for this, so its step that writes the configuration is
+// wrapped here. make-windows-store.ps1 checks the result.
+const { priConfig } = msixTools
+msixTools.priConfig = async (program) => {
+  await priConfig(program)
+  const config = readFileSync(program.priConfig, "utf8")
+  writeFileSync(
+    program.priConfig,
+    config.replace(/<packaging>.*<\/packaging>/s, ""),
+  )
 }
 
 module.exports = {
