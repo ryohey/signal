@@ -34,13 +34,17 @@ function Shot($name) {
 $sh = New-Object -ComObject Shell.Application
 $ws = New-Object -ComObject WScript.Shell
 
-foreach ($v in "main", "fixed") {
+foreach ($v in "old", "main", "fixed") {
   $un = "$env:TEMP\un-$v"
   & "$bin\makeappx.exe" unpack /p out/signal.msix /d $un /o | Out-Null
   Remove-Item "$un\AppxSignature.p7x", "$un\AppxBlockMap.xml", "$un\[[]Content_Types[]].xml" -ErrorAction SilentlyContinue
   Remove-Item -Recurse "$un\AppxMetadata" -ErrorAction SilentlyContinue
   $m = Get-Content -Raw "$un\AppxManifest.xml"
   $m = $m -replace 'Name="signal-ci"', "Name=`"signal-ci-$v`"" -replace '<DisplayName>signal</DisplayName>', "<DisplayName>sig$v</DisplayName>" -replace 'DisplayName="signal"', "DisplayName=`"sig$v`""
+  if ($v -eq "old") {
+    Remove-Item "$un\assets\*"; Copy-Item "$PSScriptRoot\old\*" "$un\assets"
+    $m = $m -replace 'StoreLogo.png','SampleAppx.50x50.png' -replace '(?s)<uap:VisualElements.*?</uap:VisualElements>', '<uap:VisualElements BackgroundColor="transparent" DisplayName="sigold" Square150x150Logo="assets\SampleAppx.150x150.png" Square44x44Logo="assets\SampleAppx.44x44.png" Description="MIDI Editor"><uap:DefaultTile Wide310x150Logo="assets\SampleAppx.310x150.png" /></uap:VisualElements>'
+  }
   Set-Content "$un\AppxManifest.xml" $m
   Remove-Item "$un\*.pri"
   if ($v -eq "fixed") {
@@ -48,7 +52,7 @@ foreach ($v in "main", "fixed") {
     $c.resources.RemoveChild($c.resources.packaging) | Out-Null
     $c.Save("$un\priconfig.xml")
   }
-  & "$bin\makepri.exe" new /pr $un /cf "$un\priconfig.xml" /mn "$un\AppxManifest.xml" /of "$un\resources.pri" /o | Out-Null
+  if ($v -ne "old") { & "$bin\makepri.exe" new /pr $un /cf "$un\priconfig.xml" /mn "$un\AppxManifest.xml" /of "$un\resources.pri" /o | Out-Null }
   Get-ChildItem $un -Filter *.pri | ForEach-Object { "$v $($_.Name) $($_.Length)" } | Add-Content $log
   & "$bin\makeappx.exe" pack /d $un /p "$env:TEMP\$v.msix" /o | Out-Null
   & "$bin\signtool.exe" sign /fd SHA256 /sha1 $cert.Thumbprint "$env:TEMP\$v.msix" | Out-Null
@@ -57,11 +61,11 @@ foreach ($v in "main", "fixed") {
   $l = $ws.CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\0-$v.lnk")
   $l.TargetPath = "shell:AppsFolder\$aumid"; $l.Save()
 }
-foreach ($scale in 100, 150, 175) {
+foreach ($scale in 100, 175) {
   [Display]::Scale($scale) | Add-Content $log
   Get-Process explorer | Stop-Process -Force; Start-Sleep 6
   if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer; Start-Sleep 4 }
-  foreach ($v in "main", "fixed") {
+  foreach ($v in "old", "main", "fixed") {
     $aumid = "$((Get-AppxPackage signal-ci-$v).PackageFamilyName)!electron"
     foreach ($s in 16, 24, 32, 36, 48, 64, 72, 96, 256) {
       foreach ($f in @{n="icon";v=4}, @{n="default";v=0}) {
@@ -71,7 +75,7 @@ foreach ($scale in 100, 150, 175) {
     try {
       Start-Process "shell:AppsFolder\$aumid"; Start-Sleep 7
       $sh.MinimizeAll(); Start-Sleep 2; Shot "$v-$scale-1-desktop"
-      [Shell32X]::Key(0x5B); Start-Sleep 3
+      [Shell32X]::Key(0x5B); Start-Sleep 3; Shot "$v-$scale-4-start"
       [System.Windows.Forms.SendKeys]::SendWait("sig$v"); Start-Sleep 5; Shot "$v-$scale-2-search"
       [Shell32X]::Key(0x1B); Start-Sleep 1; [Shell32X]::Key(0x1B); Start-Sleep 1
       Start-Process explorer.exe "shell:AppsFolder"; Start-Sleep 4
@@ -79,6 +83,12 @@ foreach ($scale in 100, 150, 175) {
       $w.Document.CurrentViewMode = 1; $w.Document.IconSize = 96
       $w.Document.SelectItem($w.Document.Folder.ParseName($aumid), 1 + 4 + 8 + 16); Start-Sleep 3
       Shot "$v-$scale-3-apps"; $w.Quit()
+      if ($v -eq "fixed") {
+        Start-Process "ms-settings:appsfeatures"; Start-Sleep 7
+        [System.Windows.Forms.SendKeys]::SendWait("{TAB}"); Start-Sleep 1
+        [System.Windows.Forms.SendKeys]::SendWait("sig"); Start-Sleep 4; Shot "$v-$scale-5-settings"
+        Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force
+      }
       Get-Process signal -ErrorAction SilentlyContinue | Stop-Process -Force
     } catch { "$v $scale $_" | Add-Content $log }
   }
