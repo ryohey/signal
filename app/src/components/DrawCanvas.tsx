@@ -16,6 +16,7 @@ export default class DrawCanvas extends Component<DrawCanvasProps> {
       throw new Error("failed to getContext 2d")
     }
     this.ctx = ctx
+    // The browser empties the canvas when the graphics process restarts
     this.canvas?.addEventListener("contextrestored", this.drawCanvas)
     this.drawCanvas()
   }
@@ -28,14 +29,28 @@ export default class DrawCanvas extends Component<DrawCanvasProps> {
     this.drawCanvas()
   }
 
-  // The browser empties the canvas when the graphics process restarts
-  private drawCanvas = () => {
-    if (this.props.draw && this.ctx) {
-      this.ctx.save()
-      this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio)
-      this.props.draw(this.ctx)
-      this.ctx.restore()
+  drawCanvas = () => {
+    const { canvas, ctx } = this
+    if (!canvas || !ctx) {
+      return
     }
+    const { width, height, draw } = this.props
+    const ratio = window.devicePixelRatio
+    const pixelWidth = isNumber(width) ? Math.round(width * ratio) : undefined
+    const pixelHeight = isNumber(height)
+      ? Math.round(height * ratio)
+      : undefined
+    // Setting the size clears the canvas, so do it right before drawing
+    if (pixelWidth !== undefined && canvas.width !== pixelWidth) {
+      canvas.width = pixelWidth
+    }
+    if (pixelHeight !== undefined && canvas.height !== pixelHeight) {
+      canvas.height = pixelHeight
+    }
+    ctx.save()
+    ctx.scale(ratio, ratio)
+    draw(ctx)
+    ctx.restore()
   }
 
   override render() {
@@ -48,8 +63,6 @@ export default class DrawCanvas extends Component<DrawCanvasProps> {
           }
         }}
         {...props}
-        width={isNumber(width) ? width * window.devicePixelRatio : undefined}
-        height={isNumber(height) ? height * window.devicePixelRatio : undefined}
         style={{ ...style, width, height }}
       />
     )

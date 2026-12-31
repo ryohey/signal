@@ -1,6 +1,7 @@
 import { css, useTheme } from "@emotion/react"
 import useComponentSize from "@rehooks/component-size"
-import { type FC, useEffect, useRef } from "react"
+import { type FC, useRef } from "react"
+import DrawCanvas from "../../../components/DrawCanvas"
 import { getHeardTick, useHeardTickEffect } from "../../../hooks/usePlayer"
 import { useSongSelector } from "../../../hooks/useSongSelector"
 import { createKeyboardLayout, getKeyRange } from "../entities/KeyboardLayout"
@@ -43,7 +44,7 @@ const containerStyle = css`
  */
 export const VerticalCanvas: FC = () => {
   const containerRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const canvasRef = useRef<DrawCanvas>(null)
   const { width, height } = useComponentSize(containerRef)
   const theme = useTheme()
   const tracks = useVerticalTracks()
@@ -86,38 +87,22 @@ export const VerticalCanvas: FC = () => {
 
   const { onPointerDown } = useScrub(containerRef, pixelsPerTick)
 
-  const draw = (tick: number) => {
-    const canvas = canvasRef.current
-    const ctx = canvas?.getContext("2d")
-    if (!canvas || !ctx || width === 0 || height === 0) {
+  const draw = (ctx: CanvasRenderingContext2D) => {
+    if (width === 0 || height === 0) {
       return
     }
-    // Setting the size clears the canvas, so do it right before drawing
-    const ratio = window.devicePixelRatio
-    const pixelWidth = Math.round(width * ratio)
-    const pixelHeight = Math.round(height * ratio)
-    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-      canvas.width = pixelWidth
-      canvas.height = pixelHeight
-    }
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-    drawVerticalView(ctx, scene, tick)
+    drawVerticalView(ctx, scene, getHeardTick())
   }
-  useHeardTickEffect(draw)
 
-  // The browser empties the canvas when the graphics process restarts
-  useEffect(() => {
-    const canvas = canvasRef.current
-    const onRestored = () => draw(getHeardTick())
-    canvas?.addEventListener("contextrestored", onRestored)
-    return () => canvas?.removeEventListener("contextrestored", onRestored)
-  }, [draw])
+  useHeardTickEffect(() => canvasRef.current?.drawCanvas())
 
   return (
     <div css={containerStyle} ref={containerRef} onPointerDown={onPointerDown}>
-      <canvas
+      <DrawCanvas
         ref={canvasRef}
-        style={{ width, height }}
+        draw={draw}
+        width={width}
+        height={height}
         data-testid="vertical-view"
       />
     </div>
