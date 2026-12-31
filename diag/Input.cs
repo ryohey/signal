@@ -24,8 +24,13 @@ public static class In {
     int sx = cx, sy = cy;
     for (int i = 1; i <= 25; i++) { Move(sx + (x - sx) * i / 25, sy + (y - sy) * i / 25); Thread.Sleep(25); }
   }
-  // stays there, but as a hand does
-  public static void Hover(int ms) { int x = cx, y = cy; for (int t = 0; t < ms; t += 100) { Move(x + (t / 100) % 2, y); Thread.Sleep(100); } }
+  // stays there
+  public static void Hover(int ms) { Thread.Sleep(ms); }
+  [StructLayout(LayoutKind.Sequential)] struct PT { public int x, y; }
+  [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(PT p);
+  [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr h, int f);
+  // the title of the window that is seen at a point
+  public static string At(int x, int y) { var s = new StringBuilder(300); GetWindowText(GetAncestor(WindowFromPoint(new PT { x = x, y = y }), 2), s, 300); return s.ToString(); }
   public static void Down() { mouse_event(2, 0, 0, 0, IntPtr.Zero); }
   public static void Up() { mouse_event(4, 0, 0, 0, IntPtr.Zero); }
   public static void Right() { mouse_event(8, 0, 0, 0, IntPtr.Zero); Thread.Sleep(80); mouse_event(16, 0, 0, 0, IntPtr.Zero); }

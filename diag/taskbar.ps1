@@ -29,14 +29,16 @@ foreach ($f in "aaa","bbb","ccc","ddd","eee","fff") { [IO.File]::WriteAllBytes("
 Set-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced HideFileExt 0
 
 function Bar() { $A::RootElement.FindFirst($S::Children, (New-Object System.Windows.Automation.PropertyCondition($A::ClassNameProperty, "Shell_TrayWnd"))) }
+$old = [int]$v.CurrentBuild -lt 22000
+# UI Automation does not list the buttons of the older taskbar, so they are taken from their order
 function Find-Button($re) {
-  $script:tries++
+  if ($old) { return $(if ($re -match "signal") { ,@(632, 748) } else { ,@(680, 748) }) }
   foreach ($e in (Bar).FindAll($S::Descendants, $all)) {
     $c = $e.Current
-    if ($c.Name -match $re -and $c.BoundingRectangle.Width -gt 0 -and $c.BoundingRectangle.Width -lt 400) { return $e }
+    if ($c.Name -match $re -and $c.BoundingRectangle.Width -gt 0 -and $c.BoundingRectangle.Width -lt 100) { return $e }
   }
 }
-function Center($e) { $r = $e.Current.BoundingRectangle; @([int]($r.X + $r.Width/2), [int]($r.Y + $r.Height/2)) }
+function Center($e) { if ($e -is [array]) { return $e }; $r = $e.Current.BoundingRectangle; @([int]($r.X + $r.Width/2), [int]($r.Y + $r.Height/2)) }
 function Titles($p) { (Get-Process $p -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | ForEach-Object MainWindowTitle) -join " | " }
 function Wait-Title($p, $re, $sec) { foreach ($i in 1..$sec) { if ((Titles $p) -match $re) { return $true }; Start-Sleep 1 }; return $false }
 function Find-Item($name) {
@@ -67,16 +69,16 @@ function DropOnButton($file, $re, $label, [switch]$shift) {
   Pick $file
   $b = Find-Button $re; if (-not $b) { [In]::Up(); throw "no button $re" }
   $p = Center $b
-  Log "button '$($b.Current.Name)' at $p"
+  if (!$old) { Log "button '$($b.Current.Name)' at $p" }
   [In]::Glide(400, 560)
   if ($shift) { [In]::KeyDown(0x10) }
   [In]::Glide($p[0], $p[1])
   [In]::Hover(700); Shot "$label-over"
   [In]::Hover(2500); Shot "$label-hover3s"
-  Log "front while hovering: '$([In]::Front())'"
+  Log "window seen while hovering: '$([In]::At(500, 400))'"
   [In]::Up(); Start-Sleep -Milliseconds 300
   if ($shift) { [In]::KeyUp(0x10) }
-  Start-Sleep 12; Shot "$label-after"
+  Start-Sleep 7; Shot "$label-after"
 }
 function Menu($re, $label) {
   $b = Find-Button $re; if (-not $b) { throw "no button $re" }
@@ -84,15 +86,25 @@ function Menu($re, $label) {
 }
 function Pin($re, $label) {
   Menu $re $label
-  $m = $A::RootElement.FindFirst($S::Descendants, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, "Pin to taskbar")))
-  if ($m) { $p = Center $m; [In]::Move($p[0], $p[1]); Start-Sleep -Milliseconds 300; [In]::Click(); Log "pinned $label" } else { Log "no 'Pin to taskbar' for $label"; $A::RootElement.FindAll($S::Children, $all) | ForEach-Object { Log "  top $($_.Current.ClassName) '$($_.Current.Name)'" }; $A::RootElement.FindAll($S::Descendants, (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::MenuItem))) | ForEach-Object { Log "  item '$($_.Current.Name)'" }; [In]::Key(0x1B) }
+  $p = Center (Find-Button $re)
+  [In]::Move($p[0] - 50, $(if ($old) { 674 } else { 657 })); Start-Sleep -Milliseconds 500; Shot "$label-choose"; [In]::Click()
   Start-Sleep 2; Shot "$label-done"
 }
 function Quit($p) { Get-Process $p -ErrorAction SilentlyContinue | ForEach-Object { $_.CloseMainWindow() | Out-Null }; Start-Sleep 3; Get-Process $p -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
 
+if (Get-Process CloudExperienceHost*, WWAHost, UserOOBEBroker, WebExperienceHost* -ErrorAction SilentlyContinue) { Log "first run is showing" }
+New-Item -Force "HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE" | Out-Null
+Set-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE" DisablePrivacyExperience 1
+if (-not (Bar)) {
+  Get-Process | Where-Object MainWindowTitle | ForEach-Object { Log "  $($_.Name) '$($_.MainWindowTitle)'" }
+  Get-Process WWAHost, CloudExperienceHost*, UserOOBEBroker, FirstLogonAnim -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+  Start-Sleep 3
+  if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe }
+  Start-Sleep 12
+}
 (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2
 Shot "start"
-Try- "taskbar" { foreach ($e in (Bar).FindAll($S::Descendants, $all)) { Log "  $($e.Current.ClassName) '$($e.Current.Name)' $($e.Current.BoundingRectangle)" } }
+Try- "taskbar" { if (-not (Bar)) { throw "no taskbar" }; foreach ($e in (Bar).FindAll($S::Descendants, $all)) { Log "  $($e.Current.ClassName) '$($e.Current.Name)' $($e.Current.BoundingRectangle)" } }
 
 Try- "association" {
   $ids = (Get-Item "HKCU:\Software\Classes\.mid\OpenWithProgids").Property; Log "progids: $ids"
@@ -108,8 +120,8 @@ Try- "running: hover, then drop on the button" { DropOnButton "ccc.mid" "^signal
 Try- "running with shift" { [In]::Key(0x1B); DropOnButton "ddd.mid" "^signal" "running-shift" -shift; Log "titles '$(Titles signal)'" }
 Try- "running: hover, then drop in the window" {
   [In]::Key(0x1B); Folder; Pick "eee.mid"; $p = Center (Find-Button "^signal")
-  [In]::Glide(400, 560); [In]::Glide($p[0], $p[1]); [In]::Hover(2500); Log "front '$([In]::Front())'"
-  [In]::Glide(700, 400); [In]::Hover(600); Shot "window-over"; [In]::Up()
+  [In]::Glide(400, 560); [In]::Glide($p[0], $p[1]); [In]::Hover(3500); Log "window seen while hovering '$([In]::At(500, 400))'"; Shot "window-hover"
+  [In]::Glide(500, 400); [In]::Hover(600); Shot "window-over"; [In]::Up()
   Log "opened: $(Wait-Title signal 'eee.mid' 10) '$(Titles signal)'"; Shot "window-after"
 }
 Try- "recent files" { Menu "^signal" "signal-recent"; [In]::Key(0x1B) }
