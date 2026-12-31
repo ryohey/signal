@@ -1,10 +1,12 @@
 import { app, type MenuItemConstructorOptions } from "electron"
+import type { MenuLabels } from "./menuLabels"
 
 const isMac = process.platform === "darwin"
 
 type ClickHandler = NonNullable<MenuItemConstructorOptions["click"]>
 
 export interface MenuTemplateProps {
+  labels: MenuLabels
   isLoggedIn: boolean
   onClickNew: () => void
   onClickOpen: () => void
@@ -36,6 +38,7 @@ export interface MenuTemplateProps {
 }
 
 export const menuTemplate = ({
+  labels,
   isLoggedIn,
   onClickNew,
   onClickOpen,
@@ -71,132 +74,149 @@ export const menuTemplate = ({
         {
           label: app.name,
           submenu: [
-            { role: "about" },
+            { role: "about", label: labels["about-app"] },
             { type: "separator" },
-            { label: "Settings", click: onClickSetting },
+            { label: labels.settings, click: onClickSetting },
             { type: "separator" },
-            { role: "services" },
+            { role: "services", label: labels.services },
             { type: "separator" },
-            { role: "hide" },
-            { role: "hideothers" },
-            { role: "unhide" },
+            { role: "hide", label: labels["hide-app"] },
+            { role: "hideothers", label: labels["hide-others"] },
+            { role: "unhide", label: labels["show-all"] },
             { type: "separator" },
-            { role: "quit" },
+            { role: "quit", label: labels["quit-app"] },
           ],
         },
       ]
     : []) as MenuItemConstructorOptions[]),
   // { role: 'fileMenu' }
   {
-    label: "File",
+    label: labels.file,
     submenu: [
-      { label: "New", accelerator: "CmdOrCtrl+N", click: onClickNew },
-      { label: "Open", accelerator: "CmdOrCtrl+O", click: onClickOpen },
-      { label: "Save", accelerator: "CmdOrCtrl+S", click: onClickSave },
       {
-        label: "Save As",
+        label: labels["new-song"],
+        accelerator: "CmdOrCtrl+N",
+        click: onClickNew,
+      },
+      {
+        label: labels["open-song"],
+        accelerator: "CmdOrCtrl+O",
+        click: onClickOpen,
+      },
+      {
+        label: labels["save-song"],
+        accelerator: "CmdOrCtrl+S",
+        click: onClickSave,
+      },
+      {
+        label: labels["save-as"],
         accelerator: "CmdOrCtrl+Shift+S",
         click: onClickSaveAs,
       },
-      ...(isLoggedIn ? [{ label: "Rename", click: onClickRename }] : []),
+      ...(isLoggedIn ? [{ label: labels.rename, click: onClickRename }] : []),
       { type: "separator" },
-      ...(isLoggedIn ? [{ label: "Import", click: onClickImport }] : []),
+      ...(isLoggedIn ? [{ label: labels.import, click: onClickImport }] : []),
       {
-        label: "Export",
+        label: labels.export,
         submenu: [
           { label: "WAV", click: onClickExportWav },
           { label: "MP3", click: onClickExportMp3 },
         ],
       },
       { type: "separator" },
-      { label: "Settings", click: onClickSetting },
+      { label: labels.settings, click: onClickSetting },
       { type: "separator" },
-      isMac ? { role: "close" } : { role: "quit" },
+      isMac
+        ? { role: "close", label: labels["close-window"] }
+        : { role: "quit", label: labels.quit },
     ] as MenuItemConstructorOptions[],
   },
   // { role: 'editMenu' }
   {
-    label: "Edit",
+    label: labels.edit,
     submenu: [
-      { label: "Undo", accelerator: "CmdOrCtrl+Z", click: onClickUndo },
-      { label: "Redo", accelerator: "CmdOrCtrl+Y", click: onClickRedo },
+      { label: labels.undo, accelerator: "CmdOrCtrl+Z", click: onClickUndo },
+      { label: labels.redo, accelerator: "CmdOrCtrl+Y", click: onClickRedo },
       { type: "separator" },
-      { label: "Cut", accelerator: "CmdOrCtrl+X", click: onClickCut },
-      { label: "Copy", accelerator: "CmdOrCtrl+C", click: onClickCopy },
-      { label: "Paste", accelerator: "CmdOrCtrl+V", click: onClickPaste },
+      { label: labels.cut, accelerator: "CmdOrCtrl+X", click: onClickCut },
+      { label: labels.copy, accelerator: "CmdOrCtrl+C", click: onClickCopy },
+      { label: labels.paste, accelerator: "CmdOrCtrl+V", click: onClickPaste },
       {
-        label: "Duplicate",
+        label: labels.duplicate,
         accelerator: "CmdOrCtrl+D",
         click: onClickDuplicate,
       },
-      { label: "Delete", accelerator: "Delete", click: onClickDelete },
+      { label: labels.delete, accelerator: "Delete", click: onClickDelete },
       { type: "separator" },
       {
-        label: "Select All",
+        label: labels["select-all"],
         accelerator: "CmdOrCtrl+A",
         click: onClickSelectAll,
       },
       {
-        label: "Select Next Note",
+        label: labels["select-next-note"],
         accelerator: "CmdOrCtrl+Shift+Down",
         click: onClickSelectNextNote,
       },
       {
-        label: "Select Previous Note",
+        label: labels["select-previous-note"],
         accelerator: "CmdOrCtrl+Shift+Up",
         click: onClickSelectPreviousNote,
       },
       { type: "separator" },
-      { label: "Octave Up", click: onClickTransposeUpOctave },
-      { label: "Octave Down", click: onClickTransposeDownOctave },
-      { label: "Transpose", accelerator: "T", click: onClickTranspose },
+      { label: labels["octave-up"], click: onClickTransposeUpOctave },
+      { label: labels["octave-down"], click: onClickTransposeDownOctave },
+      { label: labels.transpose, accelerator: "T", click: onClickTranspose },
       { type: "separator" },
-      { label: "Quantize", accelerator: "Q", click: onClickQuantize },
-      { label: "Humanize", click: onClickHumanize },
-      { label: "Velocity", click: onClickVelocity },
+      { label: labels.quantize, accelerator: "Q", click: onClickQuantize },
+      { label: labels.humanize, click: onClickHumanize },
+      { label: labels.velocity, click: onClickVelocity },
     ],
   },
   // { role: 'viewMenu' }
   {
-    label: "View",
+    label: labels.view,
     submenu: [
       // for development. It would drop the song.
       ...((app.isPackaged
         ? []
         : [
-            { role: "reload" },
-            { role: "forceReload" },
+            { role: "reload", label: labels.reload },
+            { role: "forceReload", label: labels["force-reload"] },
           ]) as MenuItemConstructorOptions[]),
-      { role: "toggleDevTools" },
+      { role: "toggleDevTools", label: labels["toggle-dev-tools"] },
       { type: "separator" },
-      { role: "resetZoom" },
-      { role: "zoomIn" },
-      { role: "zoomOut" },
+      { role: "resetZoom", label: labels["actual-size"] },
+      { role: "zoomIn", label: labels["zoom-in"] },
+      { role: "zoomOut", label: labels["zoom-out"] },
       { type: "separator" },
-      { role: "togglefullscreen" },
+      { role: "togglefullscreen", label: labels["toggle-full-screen"] },
     ],
   },
   // { role: 'windowMenu' }
   {
-    label: "Window",
+    label: labels.window,
     submenu: [
-      { role: "minimize" },
-      { role: "zoom" },
+      { role: "minimize", label: labels.minimize },
+      { role: "zoom", label: labels.zoom },
       ...((isMac
         ? [
             { type: "separator" },
-            { role: "front" },
+            { role: "front", label: labels["bring-all-to-front"] },
             { type: "separator" },
-            { role: "window" },
+            { role: "window", label: labels.window },
           ]
-        : [{ role: "close" }]) as MenuItemConstructorOptions[]),
+        : [
+            { role: "close", label: labels["close-window"] },
+          ]) as MenuItemConstructorOptions[]),
     ],
   },
   {
     role: "help",
+    label: labels.help,
     submenu: [
-      { label: "Help", click: onClickHelp },
-      { label: "Support", click: onClickSupport },
+      { label: labels.help, click: onClickHelp },
+      { label: labels.support, click: onClickSupport },
     ],
   },
 ]

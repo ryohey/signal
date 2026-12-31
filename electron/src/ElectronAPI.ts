@@ -1,4 +1,5 @@
 import type { FirebaseCredential } from "./FirebaseCredential"
+import type { MenuLanguage } from "./menuLabels"
 
 export type Unsubscribe = () => void
 
@@ -54,5 +55,7 @@ export type ElectronAPI = {
   getArgument: () => Promise<string | null>
   openAuthWindow: () => Promise<void>
   authStateChanged: (isLoggedIn: boolean) => void
+  // tells which language the page shows, for the menu bar
+  languageChanged: (language: MenuLanguage) => void
   closeMainWindow: () => void
 }

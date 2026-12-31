@@ -157,6 +157,8 @@ const isMissingGpuOfCI = (message: string) =>
 // never the songs and settings of whoever runs this
 export const startArguments = (userData: string, file?: string) => [
   `--user-data-dir=${userData}`,
+  // the scripts choose the items of the menu bar by their English names
+  "--lang=en-US",
   // Draws the notes on a machine without a GPU, which Electron no longer does
   // by itself
   "--enable-unsafe-swiftshader",
@@ -179,6 +181,8 @@ export const startDesktopApp = async ({
   const electron = await _electron.launch({
     executablePath: packagedApp(electronDir).executable,
     args: startArguments(userData, file),
+    // what Linux looks at instead of --lang
+    env: { ...process.env, LANGUAGE: "en" },
   })
   // on Windows the app is the child of a shell, so ask the app itself
   const pid = await electron.evaluate(() => process.pid)

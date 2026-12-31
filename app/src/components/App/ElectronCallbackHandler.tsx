@@ -1,5 +1,5 @@
 import { useToast } from "dialog-hooks"
-import type { FC } from "react"
+import { type FC, useEffect } from "react"
 import { useCloudFile } from "../../features/cloud-file/hooks/useCloudFile"
 import { useExportSong } from "../../features/export/hooks/useExport"
 import { useAuth } from "../../hooks/useAuth"
@@ -7,6 +7,7 @@ import { useElectronSongFile } from "../../hooks/useElectronSongFile"
 import { useHistory } from "../../hooks/useHistory"
 import { useRootView } from "../../hooks/useRootView"
 import { useSongFile } from "../../hooks/useSongFile"
+import { useCurrentLanguage } from "../../localize/useLocalization"
 import { getCloud } from "../../services/cloud"
 import { ElectronCallback } from "./ElectronCallback"
 
@@ -19,6 +20,12 @@ export const ElectronCallbackHandler: FC = () => {
   const toast = useToast()
   const { undo, redo } = useHistory()
   const exportSong = useExportSong()
+  const language = useCurrentLanguage()
+
+  // for the menu bar
+  useEffect(() => {
+    window.electronAPI.languageChanged(language)
+  }, [language])
 
   return (
     <ElectronCallback

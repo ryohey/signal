@@ -624,7 +624,7 @@ export default {
     "copy-selection": "Copier les éléments sélectionnés",
     "cut-selection": "Couper les éléments sélectionnés",
     "paste-selection": "Coller les éléments sélectionnés",
-    "select-all": "Tout sélectionnés",
+    "select-all": "Tout sélectionner",
     "select-next": "Selectionner le prochain",
     "select-previous": "Selectionner la précédente",
     "delete-selection": "Supprimer les éléments sélectionnés",
@@ -941,7 +941,7 @@ export default {
     "Orchestra Drum Kit": "Orchestra Drum Kit",
     "SFX Drum Kit": "SFX Drum Kit",
     /* */
-    velocity: "Velocité",
+    velocity: "Vélocité",
     "pitch-bend": "Modulateur de Hauteur",
     lyrics: "Paroles",
     volume: "Volume",

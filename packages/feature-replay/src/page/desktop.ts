@@ -110,6 +110,7 @@ export const installDesktop = () => {
       }
     },
     authStateChanged: () => {},
+    languageChanged: () => {},
     closeMainWindow: () => environment.setWindowClosed(),
   }
 
