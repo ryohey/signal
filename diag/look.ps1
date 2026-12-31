@@ -37,7 +37,10 @@ function Shot($name) {
 $sh = New-Object -ComObject Shell.Application
 $ws = New-Object -ComObject WScript.Shell
 
-foreach ($v in "old", "main", "fixed") {
+Add-AppxPackage out/signal.msix
+$l = $ws.CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\0-real.lnk")
+$l.TargetPath = "shell:AppsFolder\$((Get-AppxPackage signal-ci).PackageFamilyName)!electron"; $l.Save()
+foreach ($v in "old", "main") {
   $un = "$env:TEMP\un-$v"
   & "$bin\makeappx.exe" unpack /p out/signal.msix /d $un /o | Out-Null
   Remove-Item "$un\AppxSignature.p7x", "$un\AppxBlockMap.xml", "$un\[[]Content_Types[]].xml" -ErrorAction SilentlyContinue
@@ -49,7 +52,9 @@ foreach ($v in "old", "main", "fixed") {
     $m = $m -replace 'StoreLogo.png','SampleAppx.50x50.png' -replace '(?s)<uap:VisualElements.*?</uap:VisualElements>', '<uap:VisualElements BackgroundColor="transparent" DisplayName="0old" Square150x150Logo="assets\SampleAppx.150x150.png" Square44x44Logo="assets\SampleAppx.44x44.png" Description="MIDI Editor"><uap:DefaultTile Wide310x150Logo="assets\SampleAppx.310x150.png" /></uap:VisualElements>'
   }
   Set-Content "$un\AppxManifest.xml" $m
-  Remove-Item "$un\*.pri"
+  Get-ChildItem $un -Filter *.pri | ForEach-Object { "real $($_.Name) $($_.Length)" } | Add-Content $log
+  Remove-Item "$un\*.pri", "$un\priconfig.xml"
+  & "$bin\makepri.exe" createconfig /cf "$un\priconfig.xml" /dq en-US /o | Out-Null
   if ($v -eq "fixed") {
     [xml]$c = Get-Content -Raw "$un\priconfig.xml"
     $c.resources.RemoveChild($c.resources.packaging) | Out-Null
@@ -64,19 +69,21 @@ foreach ($v in "old", "main", "fixed") {
   $l = $ws.CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\0-$v.lnk")
   $l.TargetPath = "shell:AppsFolder\$aumid"; $l.Save()
 }
-foreach ($scale in 100, 150) {
+foreach ($scale in 100, 125, 150) {
   [Display]::Scale($scale) | Add-Content $log
   Get-Process explorer, StartMenuExperienceHost | Stop-Process -Force; Start-Sleep 6
   if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer; Start-Sleep 4 }
   try {
-    foreach ($v in "old", "main", "fixed") {
+    foreach ($v in "main") {
       Start-Process "shell:AppsFolder\$((Get-AppxPackage signal-ci-$v).PackageFamilyName)!electron"; Start-Sleep 5
     }
+    Shot "$scale-0-main"; Get-Process signal | Stop-Process -Force; Start-Sleep 2
+    Start-Process "shell:AppsFolder\$((Get-AppxPackage signal-ci).PackageFamilyName)!electron"; Start-Sleep 5
     Shot "$scale-1-windows"
     [Shell32X]::AltTab($true); Start-Sleep 2; Shot "$scale-2-alttab"; [Shell32X]::AltTab($false); Start-Sleep 1
     $sh.MinimizeAll(); Start-Sleep 2; Shot "$scale-3-desktop"
     [Shell32X]::Key(0x5B); Start-Sleep 4; Shot "$scale-4-start"
-    [Shell32X]::Wheel(700, 700, -1200); Start-Sleep 2; Shot "$scale-5-start-list"
+
     [Shell32X]::Key(0x1B); Start-Sleep 1; [Shell32X]::Key(0x1B); Start-Sleep 1
     Start-Process "ms-settings:appsfeatures"; Start-Sleep 9
     [Shell32X]::Wheel(600, 700, -300); Start-Sleep 3; Shot "$scale-6-settings"
