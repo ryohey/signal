@@ -1,7 +1,7 @@
 import { css, useTheme } from "@emotion/react"
 import useComponentSize from "@rehooks/component-size"
-import { type FC, useRef } from "react"
-import { useHeardTickEffect } from "../../../hooks/usePlayer"
+import { type FC, useEffect, useRef } from "react"
+import { getHeardTick, useHeardTickEffect } from "../../../hooks/usePlayer"
 import { useSongSelector } from "../../../hooks/useSongSelector"
 import { createKeyboardLayout, getKeyRange } from "../entities/KeyboardLayout"
 import {
@@ -86,7 +86,7 @@ export const VerticalCanvas: FC = () => {
 
   const { onPointerDown } = useScrub(containerRef, pixelsPerTick)
 
-  useHeardTickEffect((tick) => {
+  const draw = (tick: number) => {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx || width === 0 || height === 0) {
@@ -102,7 +102,16 @@ export const VerticalCanvas: FC = () => {
     }
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
     drawVerticalView(ctx, scene, tick)
-  })
+  }
+  useHeardTickEffect(draw)
+
+  // The browser empties the canvas when the graphics process restarts
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const onRestored = () => draw(getHeardTick())
+    canvas?.addEventListener("contextrestored", onRestored)
+    return () => canvas?.removeEventListener("contextrestored", onRestored)
+  }, [draw])
 
   return (
     <div css={containerStyle} ref={containerRef} onPointerDown={onPointerDown}>

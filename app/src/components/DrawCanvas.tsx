@@ -16,14 +16,20 @@ export default class DrawCanvas extends Component<DrawCanvasProps> {
       throw new Error("failed to getContext 2d")
     }
     this.ctx = ctx
+    this.canvas?.addEventListener("contextrestored", this.drawCanvas)
     this.drawCanvas()
+  }
+
+  override componentWillUnmount() {
+    this.canvas?.removeEventListener("contextrestored", this.drawCanvas)
   }
 
   override componentDidUpdate() {
     this.drawCanvas()
   }
 
-  drawCanvas() {
+  // The browser empties the canvas when the graphics process restarts
+  private drawCanvas = () => {
     if (this.props.draw && this.ctx) {
       this.ctx.save()
       this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio)
