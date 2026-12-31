@@ -18,6 +18,7 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 - Choose Velocity: `velocity`
 - Choose Settings or Help: `settings-and-help`
 - Choose Support in the Help menu: `menu-bar`
+- Choose another language in the Settings dialog: `language`
 - Press the keys that the desktop app shows next to these items: `keys`, `typing-in-fields`
 
 ## Rules
@@ -40,6 +41,7 @@ The Edit menu of the desktop app undoes and redoes, works on the clipboard, and 
 - [observed] Delete in the control pane keeps notes that are selected in the piano roll. `control-pane-and-notes`
 - [observed] On the tempo screen, Cut, Copy, Paste, Delete, and Duplicate work on the selected tempo points, and Select All selects all of them. `tempo-screen`
 - [observed] The menu bar has the same items on macOS and Windows, except that macOS also has Settings in the menu of the app and Close Window instead of Exit. Support opens the support page in the browser. `menu-bar`
+- [observed] The menu bar is in the language of the app. It changes as soon as another language is chosen in the Settings dialog, and stays after a restart. `language`
 - [observed] The keys of Undo, Redo, Select All, Copy, Paste, Duplicate, Delete, and Transpose do the same as the items. `keys`
 - [observed] In a field, such as the name of a track, letters and the keys of Undo, Cut, Copy, Paste, Delete, and Select All work on the text, and never on the notes behind the dialog. `typing-in-fields`
 

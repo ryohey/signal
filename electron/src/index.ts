@@ -13,6 +13,7 @@ import { defaultMenuTemplate } from "./defaultMenu"
 import { Ipc, type IpcEvent } from "./ipc"
 import { registerIpcMain } from "./ipcMain"
 import { menuTemplate } from "./menu"
+import { getMenuLabels, getMenuLanguage, type MenuLanguage } from "./menuLabels"
 
 const isMas = process.mas === true
 
@@ -58,6 +59,10 @@ process.on("unhandledRejection", (err) => {
 
 let mainWindow: BrowserWindow | null = null
 let mainMenu: Electron.Menu
+
+// What the menu bar depends on. The page tells both.
+let isLoggedIn = false
+let language: MenuLanguage = "en"
 
 // Whether the page of the main window can receive events. What comes earlier
 // waits for it.
@@ -110,9 +115,10 @@ const edit =
   (_item, _window, event) =>
     ipc.send(name, undefined, event.triggeredByAccelerator)
 
-function updateMainMenu(isLoggedIn: boolean) {
+function updateMainMenu() {
   mainMenu = Menu.buildFromTemplate(
     menuTemplate({
+      labels: getMenuLabels(language),
       isLoggedIn,
       onClickNew: () => {
         if (mainWindow === null) {
@@ -163,8 +169,13 @@ registerIpcMain({
     waiting = []
     callbacks.forEach((callback) => callback())
   },
-  onAuthStateChanged(isLoggedIn) {
-    updateMainMenu(isLoggedIn)
+  onAuthStateChanged(value) {
+    isLoggedIn = value
+    updateMainMenu()
+  },
+  onLanguageChanged(value) {
+    language = value
+    updateMainMenu()
   },
   onMainWindowClose() {
     mainWindow?.destroy()
@@ -242,7 +253,8 @@ const createWindow = (): void => {
     window.loadFile(path.join(__dirname, "..", "dist_renderer", "edit.html"))
   }
 
-  updateMainMenu(false)
+  isLoggedIn = false
+  updateMainMenu()
 
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("http")) {
@@ -260,6 +272,7 @@ const createWindow = (): void => {
 app.on("ready", () => {
   log.info("electron:event:ready")
   if (isFirstInstance) {
+    language = getMenuLanguage(app.getLocale())
     createWindow()
   }
 })
@@ -295,7 +308,9 @@ app.on("open-file", (event, filePath) => {
 
 app.on("browser-window-focus", (_event, window) => {
   log.info("electron:event:browser-window-focus")
-  const defaultMenu = Menu.buildFromTemplate(defaultMenuTemplate)
+  const defaultMenu = Menu.buildFromTemplate(
+    defaultMenuTemplate(getMenuLabels(language)),
+  )
   Menu.setApplicationMenu(window === mainWindow ? mainMenu : defaultMenu)
 })
 
