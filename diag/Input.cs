@@ -12,6 +12,9 @@ public static class In {
   [DllImport("user32.dll")] static extern bool GetCursorInfo(ref CI c);
   [DllImport("user32.dll")] static extern bool DrawIcon(IntPtr dc, int x, int y, IntPtr i);
   public static string Front() { var s = new StringBuilder(300); GetWindowText(GetForegroundWindow(), s, 300); return s.ToString(); }
+  [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr h);
+  [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr h, IntPtr dc);
+  [DllImport("gdi32.dll")] static extern bool BitBlt(IntPtr d, int x, int y, int w, int h, IntPtr s, int sx, int sy, int op);
   static int cx, cy;
   public static void Move(int x, int y) {
     cx = x; cy = y;
@@ -33,7 +36,7 @@ public static class In {
   public static void Shot(string file) {
     int w = GetSystemMetrics(0), h = GetSystemMetrics(1);
     using (var b = new Bitmap(w, h)) using (var g = Graphics.FromImage(b)) {
-      g.CopyFromScreen(0, 0, 0, 0, new Size(w, h), CopyPixelOperation.SourceCopy | CopyPixelOperation.CaptureBlt);
+      var src = GetDC(IntPtr.Zero); var dst = g.GetHdc(); BitBlt(dst, 0, 0, w, h, src, 0, 0, 0x40CC0020); g.ReleaseHdc(dst); ReleaseDC(IntPtr.Zero, src);
       var c = new CI(); c.size = Marshal.SizeOf(typeof(CI));
       if (GetCursorInfo(ref c) && c.cur != IntPtr.Zero) { var dc = g.GetHdc(); DrawIcon(dc, c.x, c.y, c.cur); g.ReleaseHdc(dc); }
       b.Save(file);
