@@ -1,0 +1,47 @@
+# Temporary: looks at how Windows shows the icon of the package. Not for main.
+name: Icon check
+on:
+  push:
+    branches: [claude/windows-icon-check]
+permissions:
+  contents: read
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      WINDOWS_PUBLISHER: CN=signal-ci
+      WINDOWS_PUBLISHER_DISPLAY_NAME: signal-ci
+      WINDOWS_PACKAGE_IDENTITY_NAME: signal-ci
+      WINDOWS_PACKAGE_DISPLAY_NAME: signal
+      WINDOWS_PACKAGE_DESCRIPTION: MIDI Editor
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+        working-directory: electron
+      - run: npm run build
+        working-directory: electron
+      # The icon does not depend on the page
+      - run: |
+          New-Item -ItemType Directory -Force electron/dist_renderer | Out-Null
+          Set-Content electron/dist_renderer/edit.html "<title>New song - signal</title>"
+          Set-Content electron/dist_renderer/index.html "<title>New song - signal</title>"
+        shell: pwsh
+      - run: ./electron/scripts/make-windows-store.ps1
+        shell: pwsh
+      - run: ./diag/look.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look-${{ matrix.os }}
+          path: diag/out
