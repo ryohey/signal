@@ -12,7 +12,7 @@ jobs:
       matrix:
         os: [windows-latest, windows-11-arm]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 20
     env:
       WINDOWS_PUBLISHER: CN=signal-ci
       WINDOWS_PUBLISHER_DISPLAY_NAME: signal-ci
