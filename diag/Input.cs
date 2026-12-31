@@ -38,6 +38,17 @@ public static class In {
   public static void KeyDown(byte k) { keybd_event(k, 0, 0, IntPtr.Zero); }
   public static void KeyUp(byte k) { keybd_event(k, 0, 2, IntPtr.Zero); }
   public static void Key(byte k) { KeyDown(k); Thread.Sleep(50); KeyUp(k); }
+  // the middle of the icon of signal in the taskbar, by its color
+  public static int FindSignal(int y0, int y1) {
+    int w = GetSystemMetrics(0), a = -1, z = -1;
+    using (var b = new Bitmap(w, y1 - y0)) using (var g = Graphics.FromImage(b)) {
+      var src = GetDC(IntPtr.Zero); var dst = g.GetHdc(); BitBlt(dst, 0, 0, w, y1 - y0, src, 0, y0, 0x00CC0020); g.ReleaseHdc(dst); ReleaseDC(IntPtr.Zero, src);
+      for (int x = 430; x < 830; x++) { int n = 0; for (int y = 0; y < y1 - y0; y++) { var c = b.GetPixel(x, y); if (Math.Abs(c.R - 56) < 14 && Math.Abs(c.G - 73) < 14 && Math.Abs(c.B - 212) < 16) n++; } if (n > 3) { if (a < 0) a = x; z = x; } }
+    }
+    return a < 0 ? -1 : (a + z) / 2;
+  }
+  // moves a little, as a hand does
+  public static void Wiggle(int ms) { int x = cx, y = cy; for (int t = 0; t < ms; t += 250) { Move(x + new[] { 0, 3, 0, -3 }[(t / 250) % 4], y); Thread.Sleep(250); } }
   public static void Shot(string file) {
     int w = GetSystemMetrics(0), h = GetSystemMetrics(1);
     using (var b = new Bitmap(w, h)) using (var g = Graphics.FromImage(b)) {

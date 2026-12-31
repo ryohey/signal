@@ -14,6 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022, windows-2025, windows-11-arm]
+        manifest: [new]
+        include:
+          - os: windows-2022
+            manifest: old
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
@@ -33,6 +37,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/build-electron
+      - if: matrix.manifest == 'old'
+        run: |
+          $f = "electron/appxmanifest-template.xml"
+          $t = [regex]::Replace([IO.File]::ReadAllText($f), "(?s)\s*<Extensions>.*</Extensions>", "")
+          [IO.File]::WriteAllText($f, $t)
+          Select-String fileTypeAssociation $f
+        shell: pwsh
       - run: ./electron/scripts/make-windows-store.ps1
         shell: pwsh
       - run: ./diag/taskbar.ps1

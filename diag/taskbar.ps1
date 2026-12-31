@@ -32,7 +32,7 @@ function Bar() { $A::RootElement.FindFirst($S::Children, (New-Object System.Wind
 $old = [int]$v.CurrentBuild -lt 22000
 # UI Automation does not list the buttons of the older taskbar, so they are taken from their order
 function Find-Button($re) {
-  if ($old) { return $(if ($re -match "signal") { ,@(632, 748) } else { ,@(680, 748) }) }
+  if ($old) { $x = [In]::FindSignal(730, 766); if ($x -lt 0) { return $null }; return ,@($x, 748) }
   foreach ($e in (Bar).FindAll($S::Descendants, $all)) {
     $c = $e.Current
     if ($c.Name -match $re -and $c.BoundingRectangle.Width -gt 0 -and $c.BoundingRectangle.Width -lt 100) { return $e }
@@ -70,11 +70,11 @@ function DropOnButton($file, $re, $label, [switch]$shift) {
   $b = Find-Button $re; if (-not $b) { [In]::Up(); throw "no button $re" }
   $p = Center $b
   if (!$old) { Log "button '$($b.Current.Name)' at $p" }
-  [In]::Glide(400, 560)
+  [In]::Glide($p[0], 600)
   if ($shift) { [In]::KeyDown(0x10) }
   [In]::Glide($p[0], $p[1])
   [In]::Hover(700); Shot "$label-over"
-  [In]::Hover(2500); Shot "$label-hover3s"
+  [In]::Wiggle(2500); Shot "$label-hover3s"
   Log "window seen while hovering: '$([In]::At(500, 400))'"
   [In]::Up(); Start-Sleep -Milliseconds 300
   if ($shift) { [In]::KeyUp(0x10) }
@@ -95,46 +95,49 @@ function Quit($p) { Get-Process $p -ErrorAction SilentlyContinue | ForEach-Objec
 if (Get-Process CloudExperienceHost*, WWAHost, UserOOBEBroker, WebExperienceHost* -ErrorAction SilentlyContinue) { Log "first run is showing" }
 New-Item -Force "HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE" | Out-Null
 Set-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE" DisablePrivacyExperience 1
-if (-not (Bar)) {
+if (-not (Bar) -or (Get-Process WWAHost, UserOOBEBroker -ErrorAction SilentlyContinue)) {
   Get-Process | Where-Object MainWindowTitle | ForEach-Object { Log "  $($_.Name) '$($_.MainWindowTitle)'" }
   Get-Process WWAHost, CloudExperienceHost*, UserOOBEBroker, FirstLogonAnim -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
   Start-Sleep 3
+  Get-Process explorer -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3
   if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe }
   Start-Sleep 12
 }
 (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2
 Shot "start"
-Try- "taskbar" { if (-not (Bar)) { throw "no taskbar" }; foreach ($e in (Bar).FindAll($S::Descendants, $all)) { Log "  $($e.Current.ClassName) '$($e.Current.Name)' $($e.Current.BoundingRectangle)" } }
-
-Try- "association" {
-  $ids = (Get-Item "HKCU:\Software\Classes\.mid\OpenWithProgids").Property; Log "progids: $ids"
-  foreach ($k in "HKLM:\Software\Classes\.mid", "HKCU:\Software\Classes\.mid") { if (Test-Path $k) { Log "$k default '$((Get-Item $k).GetValue(''))' type '$((Get-Item $k).GetValue('Content Type'))'" } }
-  $id = $ids | Where-Object { $_ -like "AppX*" } | Select-Object -First 1
-  [Sh]::Open("$dir\aaa.mid", $id)
-  Log "started with file: $(Wait-Title signal 'aaa.mid' 40) '$(Titles signal)'"; Shot "started-with-file"
-  [Sh]::Open("$dir\bbb.mid", $id)
-  Log "running, opened: $(Wait-Title signal 'bbb.mid' 20) '$(Titles signal)' count $(@(Get-Process signal | Where-Object MainWindowTitle).Count)"
-}
+Set-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced Start_TrackDocs 1
+$id = $null
+if (Test-Path "HKCU:\Software\Classes\.mid\OpenWithProgids") { $id = (Get-Item "HKCU:\Software\Classes\.mid\OpenWithProgids").Property | Where-Object { $_ -like "AppX*" } | Select-Object -First 1 }
+Log "progid '$id'"
+if ($id) { [Sh]::Open("$dir\aaa.mid", $id); Log "opened $(Wait-Title signal 'aaa.mid' 40)" } else { Start-Process "shell:AppsFolder\$aumid"; Wait-Title signal 'New song' 40 | Out-Null; Start-Sleep 2 }
 Try- "pin signal" { Pin "^signal" "signal-pin" }
-Try- "running: hover, then drop on the button" { DropOnButton "ccc.mid" "^signal" "running-drop"; Log "titles '$(Titles signal)' front '$([In]::Front())'" }
-Try- "running with shift" { [In]::Key(0x1B); DropOnButton "ddd.mid" "^signal" "running-shift" -shift; Log "titles '$(Titles signal)'" }
-Try- "running: hover, then drop in the window" {
-  [In]::Key(0x1B); Folder; Pick "eee.mid"; $p = Center (Find-Button "^signal")
-  [In]::Glide(400, 560); [In]::Glide($p[0], $p[1]); [In]::Hover(3500); Log "window seen while hovering '$([In]::At(500, 400))'"; Shot "window-hover"
-  [In]::Glide(500, 400); [In]::Hover(600); Shot "window-over"; [In]::Up()
-  Log "opened: $(Wait-Title signal 'eee.mid' 10) '$(Titles signal)'"; Shot "window-after"
+function Titled() { "titles '$(Titles signal)' wmp '$(Titles wmplayer)' '$(Titles setup_wm)'" }
+function Reset() { [In]::Key(0x1B); Get-Process wmplayer, setup_wm -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1 }
+function Round($r) {
+  if (-not (Get-Process signal -ErrorAction SilentlyContinue)) { Start-Process "shell:AppsFolder\$aumid"; Wait-Title signal 'signal' 40 | Out-Null; Start-Sleep 2 }
+  Try- "$r running" { DropOnButton "ccc.mid" "^signal" "$r-running"; Log (Titled); Reset }
+  Try- "$r running shift" { DropOnButton "ddd.mid" "^signal" "$r-running-shift" -shift; Log (Titled); Reset }
+  Quit signal
+  Try- "$r pinned" { DropOnButton "bbb.mid" "^signal" "$r-pinned"; Log (Titled); Reset; Menu "^signal" "$r-pinned"; Reset }
+  Quit signal
+  Try- "$r pinned shift" { DropOnButton "fff.mid" "^signal" "$r-pinned-shift" -shift; Log "opened $(Wait-Title signal 'fff.mid' 8) $(Titled)"; Reset }
 }
-Try- "recent files" { Menu "^signal" "signal-recent"; [In]::Key(0x1B) }
-Quit signal
-Try- "pinned" { DropOnButton "fff.mid" "^signal" "pinned-drop"; Log "titles '$(Titles signal)'" ; [In]::Key(0x1B); Menu "^signal" "pinned-drop"; [In]::Key(0x1B) }
-Quit signal
-Try- "pinned with shift" { DropOnButton "aaa.mid" "^signal" "pinned-shift" -shift; Log "opened $(Wait-Title signal 'aaa.mid' 15) titles '$(Titles signal)'" }
-Quit signal
-Try- "pinned, a file it does not open" { DropOnButton "note.txt" "^signal" "pinned-txt"; [In]::Key(0x1B) }
-Quit signal
-Try- "notepad" { Start-Process notepad.exe; Start-Sleep 5; Pin "Notepad" "notepad-pin"; DropOnButton "note.txt" "Notepad" "notepad-running"; Log "titles '$(Titles notepad)'"; Quit notepad
-  [In]::Key(0x1B); DropOnButton "note.txt" "Notepad" "notepad-pinned"; Log "titles '$(Titles notepad)'"; Quit notepad
-  [In]::Key(0x1B); DropOnButton "note.txt" "Notepad" "notepad-shift" -shift; Log "titles '$(Titles notepad)'" }
+Try- "hover, then drop in the window" {
+  Folder; Pick "eee.mid"; $p = Center (Find-Button "^signal")
+  [In]::Glide($p[0], 600); [In]::Glide($p[0], $p[1])
+  foreach ($k in 1..6) { [In]::Wiggle(1000); Log "after $k s the window seen is '$([In]::At(500, 400))'" }; Shot "window-hover"
+  [In]::Glide(500, 400); [In]::Hover(600); Shot "window-over"; [In]::Up()
+  Log "opened: $(Wait-Title signal 'eee.mid' 8) '$(Titles signal)'"; Shot "window-after"
+}
+Round "handler"
+if ($old -and $id) {
+  # signal as the default program
+  New-Item -Force HKCU:\Software\Classes\.mid -ErrorAction SilentlyContinue | Out-Null
+  New-Item -Force HKCU:\Software\Classes\.mid\OpenWithProgids | Out-Null
+  New-ItemProperty HKCU:\Software\Classes\.mid\OpenWithProgids -Name $id -Value ([byte[]]@()) -PropertyType None -Force | Out-Null
+  Set-Item HKCU:\Software\Classes\.mid $id
+  Round "default"
+}
 $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq "image/jpeg"
 $q = New-Object System.Drawing.Imaging.EncoderParameters 1
 $q.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 45L
