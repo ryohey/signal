@@ -40,8 +40,9 @@ jobs:
         shell: pwsh
       - run: ./diag/look.ps1
         shell: pwsh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: look-${{ matrix.os }}
-          path: diag/out
+      - if: always()
+        shell: pwsh
+        run: |
+          Compress-Archive diag/out/* r.zip
+          $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes("r.zip"))
+          for ($i = 0; $i -lt $b.Length; $i += 4000) { "B64:" + $b.Substring($i, [Math]::Min(4000, $b.Length - $i)) }
