@@ -1,5 +1,6 @@
 export function basename(path: string) {
-  return path.split("/").pop()
+  // Windows separates folders with a backslash
+  return path.split(/[\\/]/).pop()
 }
 
 // The name of the file that an address leads to, without its extension
