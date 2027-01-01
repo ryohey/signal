@@ -1,11 +1,14 @@
+import { ObservableValue } from "@signal-app/observable"
 import {
   createContext,
   type FC,
+  Fragment,
   type ReactNode,
   use,
   useEffect,
   useId,
   useState,
+  useSyncExternalStore,
 } from "react"
 
 // The menu of the phone layout only has what needs no selection
@@ -17,74 +20,77 @@ type EditMenuEntry = {
   children: ReactNode
 }
 
-type EditMenuChildrenContextValue = {
-  entries: EditMenuEntry[]
-  register: (id: string, place: EditMenuPlace, children: ReactNode) => void
-  unregister: (id: string) => void
-}
+// Not React state: the items change with every edit, and setting state in an
+// effect each time leaves an update behind for the next commit. After 50 quick
+// edits React takes that for an endless loop and throws in the middle of one.
+type EditMenuEntries = ObservableValue<readonly EditMenuEntry[]>
 
-const EditMenuChildrenContext =
-  createContext<EditMenuChildrenContextValue | null>(null)
+const EditMenuEntriesContext = createContext<EditMenuEntries | null>(null)
 
-const useEditMenuChildrenContext = () => {
-  const context = use(EditMenuChildrenContext)
+const useEditMenuEntries = () => {
+  const entries = use(EditMenuEntriesContext)
 
-  if (context === null) {
+  if (entries === null) {
     throw new Error(
-      "EditMenuChildren must be used within EditMenuChildrenProvider",
+      "The edit menu items must be used within EditMenuChildrenProvider",
     )
   }
 
-  return context
+  return entries
 }
 
 export const EditMenuChildrenProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  const [entries, setEntries] = useState<EditMenuEntry[]>([])
-
-  const register = (id: string, place: EditMenuPlace, children: ReactNode) => {
-    setEntries((prev) => {
-      const index = prev.findIndex((entry) => entry.id === id)
-
-      if (index === -1) {
-        return [...prev, { id, place, children }]
-      }
-
-      if (prev[index].children === children) {
-        return prev
-      }
-
-      const next = [...prev]
-      next[index] = { id, place, children }
-      return next
-    })
-  }
-
-  const unregister = (id: string) => {
-    setEntries((prev) => prev.filter((entry) => entry.id !== id))
-  }
-
-  const value = { entries, register, unregister }
+  const [entries] = useState<EditMenuEntries>(() => new ObservableValue([]))
 
   return (
-    <EditMenuChildrenContext value={value}>{children}</EditMenuChildrenContext>
+    <EditMenuEntriesContext value={entries}>{children}</EditMenuEntriesContext>
   )
 }
 
-export const useEditMenuChildren = (place: EditMenuPlace = "edit") => {
-  const { entries } = useEditMenuChildrenContext()
-  return entries.filter((entry) => entry.place === place)
+/**
+ * The items that the current view adds to a menu. Render it inside the menu, so
+ * that it is only mounted, and only updates, while the menu is open.
+ */
+export const EditMenuChildren: FC<{
+  place?: EditMenuPlace
+  divider?: ReactNode
+}> = ({ place = "edit", divider }) => {
+  const store = useEditMenuEntries()
+  const entries = useSyncExternalStore(
+    store.onChanged.subscribe,
+    () => store.value,
+  )
+
+  return entries
+    .filter((entry) => entry.place === place)
+    .map((entry) => (
+      <Fragment key={entry.id}>
+        {divider}
+        {entry.children}
+      </Fragment>
+    ))
 }
 
 const useMenuPortal = (place: EditMenuPlace, children: ReactNode) => {
-  const { register, unregister } = useEditMenuChildrenContext()
+  const store = useEditMenuEntries()
   const id = useId()
 
   useEffect(() => {
-    register(id, place, children)
-    return () => unregister(id)
-  }, [children, id, place, register, unregister])
+    const entry = { id, place, children }
+    const isNew = !store.value.some((e) => e.id === id)
+    store.set(
+      isNew
+        ? [...store.value, entry]
+        : store.value.map((e) => (e.id === id ? entry : e)),
+    )
+  }, [children, id, place, store])
+
+  useEffect(
+    () => () => store.set(store.value.filter((e) => e.id !== id)),
+    [id, store],
+  )
 }
 
 export const EditMenuPortal: FC<{ children: ReactNode }> = ({ children }) => {

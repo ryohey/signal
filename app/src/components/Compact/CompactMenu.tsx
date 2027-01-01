@@ -1,7 +1,7 @@
 import { css } from "@emotion/react"
 import { MenuDivider, MenuItem, Sheet } from "@signal-app/ui"
 import RefreshIcon from "mdi-react/RefreshIcon"
-import { type FC, Fragment, type ReactNode } from "react"
+import type { FC, ReactNode } from "react"
 import { useExportSong } from "../../features/export/hooks/useExport"
 import { useApplyUpdate } from "../../hooks/useApplyUpdate"
 import { useAuth } from "../../hooks/useAuth"
@@ -15,7 +15,7 @@ import TempoIcon from "../../images/icons/tempo.svg"
 import VerticalViewIcon from "../../images/icons/vertical-view.svg"
 import { Localized } from "../../localize/useLocalization"
 import { AccountMenu } from "../Navigation/AccountMenu"
-import { useEditMenuChildren } from "../Navigation/EditMenuPortal"
+import { EditMenuChildren } from "../Navigation/EditMenuPortal"
 import { SongFileMenu } from "../Navigation/SongFileMenu"
 import { CompactTransport } from "./CompactTransport"
 
@@ -113,7 +113,6 @@ export const CompactMenu: FC<{
   const { account } = useAuth()
   const { setOpenSettingDialog, setOpenSignInDialog } = useRootView()
   const isLandscape = useIsLandscape()
-  const editItems = useEditMenuChildren("compact")
 
   return (
     <Sheet
@@ -138,12 +137,7 @@ export const CompactMenu: FC<{
       )}
       {/* The bar only has room for a part of the playback buttons there */}
       {isLandscape && <CompactTransport />}
-      {editItems.map(({ id, children }) => (
-        <Fragment key={id}>
-          <MenuDivider />
-          {children}
-        </Fragment>
-      ))}
+      <EditMenuChildren place="compact" divider={<MenuDivider />} />
       <MenuDivider />
       <SongFileMenu />
       <MenuDivider />

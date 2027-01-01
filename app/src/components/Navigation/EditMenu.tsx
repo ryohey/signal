@@ -1,19 +1,18 @@
 import { MenuHotKey as HotKey, Menu, MenuItem } from "@signal-app/ui"
-import React, { type FC } from "react"
+import type { FC, ReactNode } from "react"
 import { useHasRedo, useHasUndo, useHistory } from "../../hooks/useHistory"
 import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
-import { useEditMenuChildren } from "./EditMenuPortal"
+import { EditMenuChildren } from "./EditMenuPortal"
 
 export interface EditMenuProps {
-  trigger: React.ReactNode
+  trigger: ReactNode
 }
 
 export const EditMenu: FC<EditMenuProps> = ({ trigger }) => {
   const { undo, redo } = useHistory()
   const hasUndo = useHasUndo()
   const hasRedo = useHasRedo()
-  const editMenuChildren = useEditMenuChildren()
 
   return (
     <Menu trigger={trigger}>
@@ -27,9 +26,7 @@ export const EditMenu: FC<EditMenuProps> = ({ trigger }) => {
         <HotKey>{envString.cmdOrCtrl}+Shift+Z</HotKey>
       </MenuItem>
 
-      {editMenuChildren.map((entry) => (
-        <React.Fragment key={entry.id}>{entry.children}</React.Fragment>
-      ))}
+      <EditMenuChildren />
     </Menu>
   )
 }
