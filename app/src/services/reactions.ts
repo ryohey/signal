@@ -51,7 +51,14 @@ export const registerReactions = () => {
       const { href } = window.location
       const newHref = withCloudSongId(href, songStore.song.cloudSongId)
       if (newHref !== href) {
-        window.history.replaceState(window.history.state, "", newHref)
+        // Not window.history.replaceState, which Google Analytics replaces to
+        // count page views. It would send the ID of the song.
+        History.prototype.replaceState.call(
+          window.history,
+          window.history.state,
+          "",
+          newHref,
+        )
       }
     })
   }
