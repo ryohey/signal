@@ -84,7 +84,7 @@ export class SoundFontSynth implements SynthOutput {
     this.syxBuffer.push(...e.data)
     const buf = this.syxBuffer
     if (buf.length > 0 && buf[buf.length - 1] === 0xf7) {
-      this.synth.systemExclusive(buf, 0, { time: eventTime })
+      this.synth.systemExclusive(buf, { time: eventTime })
       this.syxBuffer = []
     }
   }
