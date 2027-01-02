@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/browser"
 import { isRunningInElectron } from "@signal-app/core"
 import { createRoot } from "react-dom/client"
 import { App } from "./components/App/App"
+import { startAnalytics } from "./helpers/analytics"
 import { watchUpdates } from "./helpers/webUpdate"
 
 Sentry.init({
@@ -18,6 +19,8 @@ Sentry.init({
   // extensions inject
   denyUrls: [/\/edit(\.html)?$/],
 })
+
+startAnalytics()
 
 // Safari 16 and Firefox before 125
 if (!("popover" in HTMLElement.prototype)) {
