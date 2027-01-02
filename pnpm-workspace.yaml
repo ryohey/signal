@@ -70,8 +70,8 @@ catalog:
   react-window: 2.5.7
   react: 19.3.1
   rimraf: 6.1.6
-  spessasynth_core: 4.4.16
-  spessasynth_lib: 4.4.13
+  spessasynth_core: 4.5.0
+  spessasynth_lib: 4.5.0
   turbo: 2.11.17
   typescript: 7.1.2
   use-l10n: 0.0.4

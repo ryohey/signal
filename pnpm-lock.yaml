@@ -193,11 +193,11 @@ catalogs:
       specifier: 6.1.6
       version: 6.1.6
     spessasynth_core:
-      specifier: 4.4.16
-      version: 4.4.16
+      specifier: 4.5.0
+      version: 4.5.0
     spessasynth_lib:
-      specifier: 4.4.13
-      version: 4.4.13
+      specifier: 4.5.0
+      version: 4.5.0
     turbo:
       specifier: 2.11.17
       version: 2.11.17
@@ -821,10 +821,10 @@ importers:
         version: 1.5.5
       spessasynth_core:
         specifier: 'catalog:'
-        version: 4.4.16
+        version: 4.5.0
       spessasynth_lib:
         specifier: 'catalog:'
-        version: 4.4.13
+        version: 4.5.0
     devDependencies:
       '@types/lodash-es':
         specifier: 'catalog:'
@@ -4712,8 +4712,8 @@ packages:
       picomatch:
         optional: true
 
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
   file-entry-cache@11.1.5:
     resolution: {integrity: sha512-+PFTHITI08JIGhnNpGNI8T8inUpgZfk3GNEqfT9R2zZV2iFXg3CvqzSl/uEhs7TSGujYRELEANyDvS8Fj7+S7Q==}
@@ -6133,11 +6133,11 @@ packages:
     resolution: {integrity: sha512-d8EqvL+k/SOXCreS/SUzg2ciyHqBBLcN/yuRjFsbvVhHTE2pgei7oAhmPM7kWFbkX6OSMQfUq4KbkF3au9lhYQ==}
     engines: {node: '>= 12'}
 
-  spessasynth_core@4.4.16:
-    resolution: {integrity: sha512-2/wq9pcn5ER2/wQxVThX6ARBjL3saMR5SSSD5pGyf5huU/ywbqTRpMWTpNgAtnLtR81OebBQRmInHQZWU2dsSg==}
+  spessasynth_core@4.5.0:
+    resolution: {integrity: sha512-f5NEpgjF7SMzxM7fWKdxvdm8yY2z5FR8g38gxrZp1AYyRfXOpVyl6lKcKP7IuK18ptsvzZv8Gf1TitzZTciczg==}
 
-  spessasynth_lib@4.4.13:
-    resolution: {integrity: sha512-8VYCqSBAsX10dq92P/RtaEgJgHkfpnYjz9M5AI/nWrYUotCEpDFj8rolKzGQ50eNmMOSoeCFs+FjsLNcIay1Tg==}
+  spessasynth_lib@4.5.0:
+    resolution: {integrity: sha512-TQAYidKbSJNOJst8NmFg3ywo78PV1X31ZUQhHGA+FjqK/o5IgScqYBh4jLj9MjiZgjh37BWf0Qv/ZOvtEwIsxw==}
 
   split-string@3.1.0:
     resolution: {integrity: sha512-NzNVhJDYpwceVVii8/Hu6DKfD2G+NrQHlS/V/qgv763EYudVwEcMQNxd2lh+0VrUByXN/oJkl5grOhYWvQUYiw==}
@@ -6147,8 +6147,8 @@ packages:
     resolution: {integrity: sha512-72E9+uLc27Mt718pMHt9VMNiAL4LMsmDbBva8mxWUCkT07fSzEGMYUCk0XWY6lp0j6RBAG4cJ3mWuZv2OE3s0g==}
     engines: {node: '>=0.10.0'}
 
-  stb-vorbis@0.0.9:
-    resolution: {integrity: sha512-yCA/KSil2gg+acFDn+n+5q8GzNGM2eItdvDfpcmhy9Wa7qsm5w6Mpe/k1zI5FSYRucYMHFuCNvqwmqXQcAzMVQ==}
+  stb-vorbis@0.0.10:
+    resolution: {integrity: sha512-WktZYAF/TRaedNoY1qLti8n8LkYs3lvpNkSZQHwqL+I6VLWdeL6KGOzuPHBp12EvVCSpN/sYrTfY68A/y815kg==}
     engines: {node: '>=20'}
 
   std-env@4.3.0:
@@ -10521,7 +10521,7 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  fflate@0.8.3: {}
+  fflate@0.8.4: {}
 
   file-entry-cache@11.1.5:
     dependencies:
@@ -12095,14 +12095,14 @@ snapshots:
 
   source-map@0.8.0: {}
 
-  spessasynth_core@4.4.16:
+  spessasynth_core@4.5.0:
     dependencies:
-      fflate: 0.8.3
-      stb-vorbis: 0.0.9
+      fflate: 0.8.4
+      stb-vorbis: 0.0.10
 
-  spessasynth_lib@4.4.13:
+  spessasynth_lib@4.5.0:
     dependencies:
-      spessasynth_core: 4.4.16
+      spessasynth_core: 4.5.0
 
   split-string@3.1.0:
     dependencies:
@@ -12113,7 +12113,7 @@ snapshots:
       define-property: 0.2.5
       object-copy: 0.1.0
 
-  stb-vorbis@0.0.9: {}
+  stb-vorbis@0.0.10: {}
 
   std-env@4.3.0: {}
 
